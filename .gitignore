@@ -1,0 +1,8 @@
+node_modules
+pnpm-lock.yaml
+dist
+coverage
+.DS_Store
+.storybook-out
+storybook-static
+

@@ -1,0 +1,34 @@
+services:
+  dev:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.dev
+    working_dir: /workspace
+    volumes:
+      - .:/workspace
+    environment:
+      # hot reload estável em volume montado
+      CHOKIDAR_USEPOLLING: "1"
+      CHOKIDAR_INTERVAL: "100"
+    command: |
+      sh -c "pnpm install &&
+      pnpm -w -r build || true &&
+      pnpm -C apps/playground dev -- --host 0.0.0.0"
+    ports:
+      - "5173:5173"
+
+  storybook:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.dev
+    working_dir: /workspace
+    volumes:
+      - .:/workspace
+    environment:
+      CHOKIDAR_USEPOLLING: "1"
+      CHOKIDAR_INTERVAL: "100"
+    command: |
+      sh -c "pnpm install &&
+      pnpm -C apps/docs storybook -p 6006 --ci"
+    ports:
+      - "6006:6006"

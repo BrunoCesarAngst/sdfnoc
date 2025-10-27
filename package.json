@@ -1,0 +1,32 @@
+{
+  "name": "torqvueapp",
+  "private": true,
+  "packageManager": "pnpm@9.0.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "type": "module",
+  "scripts": {
+    "build": "pnpm -r build",
+    "test": "pnpm -r test",
+    "lint": "eslint .",
+    "prepare": "husky install"
+  },
+  "devDependencies": {
+    "@commitlint/config-conventional": "^20.0.0",
+    "@eslint/js": "^9.38.0",
+    "commitlint": "^20.1.0",
+    "eslint": "^9.38.0",
+    "eslint-plugin-vue": "^10.5.1",
+    "eslint-plugin-vuejs-accessibility": "^2.4.1",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.2.6",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.46.2",
+    "vue-eslint-parser": "10.0.0"
+  },
+  "lint-staged": {
+    "*.{ts,vue,js,json}": "eslint --fix"
+  }
+}
