@@ -1,0 +1,28 @@
+@import "@torq/tokens/theme.css";
+@import "tailwindcss";
+@import "./typography.css";
+
+html,
+body,
+#app {
+  height: 100%;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-fg);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    sans-serif;
+  line-height: var(--line-height-normal);
+}
+
+/* Reset básico */
+* {
+  box-sizing: border-box;
+}
+
+/* Focus styles globais */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}

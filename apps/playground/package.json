@@ -1,0 +1,24 @@
+{
+  "name": "@torq/playground",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@torq/ds": "workspace:*",
+    "@torq/tokens": "workspace:*",
+    "vue": "^3.5.22"
+  },
+  "devDependencies": {
+    "@torq/preset-vite": "workspace:*",
+    "@vitejs/plugin-vue": "^6.0.1",
+    "tailwindcss": "^4.1.16",
+    "typescript": "^5.9.3",
+    "vite": "^7.1.12",
+    "vue-tsc": "^3.1.2"
+  }
+}
