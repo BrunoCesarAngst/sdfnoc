@@ -49,11 +49,12 @@ function handleClear() {
 </script>
 
 <template>
-  <div class="min-h-screen bg-bg">
+  <div class="min-h-screen bg-bg transition-colors duration-300">
     <!-- Header com toggle de tema -->
     <TorqHeader
       title="Configurador de Maquinário"
       subtitle="Configure seu sistema de maquinário industrial com automação e controles"
+      class="animate-fade-in"
       @toggle-theme="toggle"
     >
       <template #toggle-icon>
@@ -89,8 +90,8 @@ function handleClear() {
     </TorqHeader>
 
     <!-- Main Content -->
-    <main class="max-w-7xl mx-auto px-6 py-8">
-      <div class="grid lg:grid-cols-2 gap-8">
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
+      <div class="grid lg:grid-cols-2 gap-6 lg:gap-8 animate-slide-up">
         <!-- Form Section -->
         <div>
           <TorqSection
@@ -102,7 +103,7 @@ function handleClear() {
               title="Dados do Cliente"
               subtitle="Informações básicas para cotação"
               padding="lg"
-              class="mb-6"
+              class="mb-6 hover:shadow-lg transition-all duration-300 hover:-translate-y-1"
             >
               <div class="space-y-4">
                 <div>
@@ -135,7 +136,7 @@ function handleClear() {
               title="Especificações do Maquinário"
               subtitle="Selecione as características desejadas"
               padding="lg"
-              class="mb-6"
+              class="mb-6 hover:shadow-lg transition-all duration-300 hover:-translate-y-1"
             >
               <div class="space-y-6">
                 <div>
@@ -249,8 +250,8 @@ function handleClear() {
             </TorqCard>
 
             <!-- CTA Card -->
-            <TorqCard padding="lg" class="bg-gradient-brand">
-              <div class="text-center">
+            <TorqCard padding="lg" class="bg-gradient-brand hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
+              <div class="text-center animate-pulse-subtle">
                 <div class="ds-text-h2 text-primary font-bold mb-2">
                   Solicite uma Demonstração
                 </div>
@@ -277,7 +278,7 @@ function handleClear() {
               title="Resumo da Configuração"
               subtitle="Dados informados"
               padding="lg"
-              class="mb-6"
+              class="mb-6 hover:shadow-lg transition-all duration-300 hover:-translate-y-1 backdrop-blur-sm"
             >
               <div class="space-y-4">
                 <div class="flex items-center gap-3">
@@ -364,6 +365,7 @@ function handleClear() {
               title="Recursos do Sistema"
               subtitle="Baseado na configuração selecionada"
               padding="lg"
+              class="hover:shadow-lg transition-all duration-300 hover:-translate-y-1"
             >
               <div class="space-y-3">
                 <!-- Recursos Base -->
@@ -461,11 +463,12 @@ function handleClear() {
       </div>
 
       <!-- Alerts -->
-      <div class="mt-8 space-y-4">
+      <div class="mt-8 space-y-4 animate-fade-in">
         <TorqAlert
           v-if="showSuccess"
           variant="success"
           :closable="true"
+          class="animate-slide-down"
           @close="showSuccess = false"
         >
           <strong>Sucesso!</strong> Configuração enviada com sucesso. Nossa
@@ -476,6 +479,7 @@ function handleClear() {
           v-if="showError"
           variant="error"
           :closable="true"
+          class="animate-slide-down"
           @close="showError = false"
         >
           <strong>Erro!</strong> Por favor, preencha todos os campos
@@ -485,3 +489,83 @@ function handleClear() {
     </main>
   </div>
 </template>
+
+<style scoped>
+/* Animações modernas */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-down {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-subtle {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.6s ease-out;
+}
+
+.animate-slide-up {
+  animation: slide-up 0.7s ease-out;
+}
+
+.animate-slide-down {
+  animation: slide-down 0.4s ease-out;
+}
+
+.animate-pulse-subtle {
+  animation: pulse-subtle 3s ease-in-out infinite;
+}
+
+/* Melhorias de hover para inputs */
+:deep(.torq-input:hover) {
+  transform: translateY(-1px);
+  transition: all 0.2s ease;
+}
+
+:deep(.torq-input:focus-within) {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Backdrop blur para cards em hover */
+.backdrop-blur-sm:hover {
+  backdrop-filter: blur(8px);
+}
+</style>
