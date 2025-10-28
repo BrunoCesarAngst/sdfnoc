@@ -17,11 +17,12 @@ const inputValue = ref("");
 </script>
 
 <template>
-  <div class="min-h-screen bg-bg">
+  <div class="min-h-screen bg-bg transition-colors duration-300">
     <!-- Header com toggle de tema -->
     <TorqHeader
       title="Torq Design System"
       subtitle="Sistema de design profissional e escalável"
+      class="animate-fade-in"
       @toggle-theme="toggle"
     >
       <template #toggle-icon>
@@ -57,19 +58,19 @@ const inputValue = ref("");
     </TorqHeader>
 
     <!-- Main Content -->
-    <main class="max-w-7xl mx-auto px-6 py-12">
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
       <!-- Hero Section -->
-      <div class="text-center mb-16">
-        <h1 class="ds-text-display text-fg font-bold mb-4">
+      <div class="text-center mb-12 lg:mb-16 animate-slide-up">
+        <h1 class="ds-text-display text-fg font-bold mb-4 bg-clip-text animate-gradient">
           Biblioteca de Componentes
         </h1>
-        <p class="ds-text-h5 text-fg-secondary max-w-3xl mx-auto mb-8">
+        <p class="ds-text-h5 text-fg-secondary max-w-3xl mx-auto mb-8 animate-fade-in-delay">
           Construa configuradores de produtos sofisticados com nossa coleção
           completa de componentes reutilizáveis e escaláveis
         </p>
-        <div class="flex justify-center gap-4">
-          <TorqBtn variant="primary" size="lg">Começar Agora</TorqBtn>
-          <TorqBtn variant="secondary" size="lg">Ver Exemplos</TorqBtn>
+        <div class="flex flex-wrap justify-center gap-3 lg:gap-4 animate-fade-in-delay-2">
+          <TorqBtn variant="primary" size="lg" class="hover:scale-105 transition-transform duration-200">Começar Agora</TorqBtn>
+          <TorqBtn variant="secondary" size="lg" class="hover:scale-105 transition-transform duration-200">Ver Exemplos</TorqBtn>
         </div>
       </div>
 
@@ -78,11 +79,12 @@ const inputValue = ref("");
         title="Tudo que Você Precisa Para Construir Configuradores"
         description="Recursos poderosos projetados para empresas que precisam de soluções flexíveis"
       >
-        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-6 mb-12">
           <TorqCard
             title="Construtor Visual de Esquemas"
             subtitle="Interface intuitiva"
             padding="lg"
+            class="hover:shadow-xl hover:-translate-y-2 transition-all duration-300 group"
           >
             <p class="ds-text-body-sm text-fg-secondary mb-4">
               Crie configurações complexas de produtos com nossa interface
@@ -95,6 +97,7 @@ const inputValue = ref("");
             title="Geração Dinâmica de Formulários"
             subtitle="Formulários responsivos"
             padding="lg"
+            class="hover:shadow-xl hover:-translate-y-2 transition-all duration-300 group"
           >
             <p class="ds-text-body-sm text-fg-secondary mb-4">
               Gere automaticamente formulários responsivos baseados em seus
@@ -107,6 +110,7 @@ const inputValue = ref("");
             title="Lógica Condicional"
             subtitle="Configuradores inteligentes"
             padding="lg"
+            class="hover:shadow-xl hover:-translate-y-2 transition-all duration-300 group"
           >
             <p class="ds-text-body-sm text-fg-secondary mb-4">
               Construa configuradores inteligentes com campos condicionais que
@@ -119,6 +123,7 @@ const inputValue = ref("");
             title="Visualização em Tempo Real"
             subtitle="Preview instantâneo"
             padding="lg"
+            class="hover:shadow-xl hover:-translate-y-2 transition-all duration-300 group"
           >
             <p class="ds-text-body-sm text-fg-secondary mb-4">
               Veja seu configurador em ação com modo de visualização ao vivo e
@@ -131,6 +136,7 @@ const inputValue = ref("");
             title="Segurança Empresarial"
             subtitle="Proteção de dados"
             padding="lg"
+            class="hover:shadow-xl hover:-translate-y-2 transition-all duration-300 group"
           >
             <p class="ds-text-body-sm text-fg-secondary mb-4">
               Segurança de nível bancário com criptografia SSL, backups
@@ -143,6 +149,7 @@ const inputValue = ref("");
             title="Colaboração em Equipe"
             subtitle="Trabalho conjunto"
             padding="lg"
+            class="hover:shadow-xl hover:-translate-y-2 transition-all duration-300 group"
           >
             <p class="ds-text-body-sm text-fg-secondary mb-4">
               Trabalhe junto com sua equipe para construir e gerenciar
@@ -163,7 +170,7 @@ const inputValue = ref("");
           title="Botões"
           subtitle="Componentes de ação com múltiplas variantes"
           padding="lg"
-          class="mb-8"
+          class="mb-8 hover:shadow-lg transition-all duration-300"
         >
           <div class="space-y-6">
             <div>
@@ -206,7 +213,7 @@ const inputValue = ref("");
           title="Campos de Entrada"
           subtitle="Inputs para formulários com validação"
           padding="lg"
-          class="mb-8"
+          class="mb-8 hover:shadow-lg transition-all duration-300"
         >
           <div class="grid md:grid-cols-2 gap-6">
             <div class="space-y-4">
@@ -241,11 +248,12 @@ const inputValue = ref("");
         </TorqCard>
 
         <!-- Badges and Avatars -->
-        <div class="grid md:grid-cols-2 gap-6 mb-8">
+        <div class="grid md:grid-cols-2 gap-4 lg:gap-6 mb-8">
           <TorqCard
             title="Badges"
             subtitle="Tags e rótulos para status"
             padding="lg"
+            class="hover:shadow-lg transition-all duration-300 hover:-translate-y-1"
           >
             <div class="space-y-3">
               <div>
@@ -276,6 +284,7 @@ const inputValue = ref("");
             title="Avatares"
             subtitle="Fotos de perfil e identificação"
             padding="lg"
+            class="hover:shadow-lg transition-all duration-300 hover:-translate-y-1"
           >
             <div class="space-y-4">
               <div>
@@ -314,6 +323,7 @@ const inputValue = ref("");
           title="Alertas"
           subtitle="Notificações e mensagens para usuários"
           padding="lg"
+          class="hover:shadow-lg transition-all duration-300"
         >
           <div class="space-y-4">
             <TorqAlert variant="info" :closable="true">
@@ -341,8 +351,8 @@ const inputValue = ref("");
         title="Confiado por Líderes da Indústria"
         description="Veja como empresas estão transformando seu processo de vendas"
       >
-        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <TorqCard padding="lg">
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-6">
+          <TorqCard padding="lg" class="hover:shadow-xl hover:-translate-y-2 transition-all duration-300">
             <div class="space-y-4">
               <p class="ds-text-body text-fg-secondary italic">
                 "Esta plataforma de configurador transformou como lidamos com
@@ -366,7 +376,7 @@ const inputValue = ref("");
             </div>
           </TorqCard>
 
-          <TorqCard padding="lg">
+          <TorqCard padding="lg" class="hover:shadow-xl hover:-translate-y-2 transition-all duration-300">
             <div class="space-y-4">
               <p class="ds-text-body text-fg-secondary italic">
                 "Interface intuitiva que nossa equipe de vendas e clientes
@@ -389,7 +399,7 @@ const inputValue = ref("");
             </div>
           </TorqCard>
 
-          <TorqCard padding="lg">
+          <TorqCard padding="lg" class="hover:shadow-xl hover:-translate-y-2 transition-all duration-300">
             <div class="space-y-4">
               <p class="ds-text-body text-fg-secondary italic">
                 "Ferramenta poderosa e flexível. Conseguimos criar configurações
@@ -414,3 +424,99 @@ const inputValue = ref("");
     </main>
   </div>
 </template>
+
+<style scoped>
+/* Animações modernas */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes gradient {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.6s ease-out;
+}
+
+.animate-slide-up {
+  animation: slide-up 0.8s ease-out;
+}
+
+.animate-fade-in-delay {
+  animation: fade-in 0.8s ease-out 0.2s both;
+}
+
+.animate-fade-in-delay-2 {
+  animation: fade-in 0.8s ease-out 0.4s both;
+}
+
+.animate-gradient {
+  background: linear-gradient(
+    90deg,
+    var(--color-fg),
+    var(--color-primary),
+    var(--color-fg)
+  );
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: gradient 8s ease infinite;
+}
+
+/* Efeito de elevação suave para cards */
+.group:hover {
+  z-index: 10;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Transições suaves para botões */
+:deep(.torq-btn) {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+:deep(.torq-btn:active) {
+  transform: scale(0.95);
+}
+
+/* Melhorias visuais para badges com animação */
+:deep(.torq-badge) {
+  transition: all 0.2s ease;
+}
+
+:deep(.torq-badge:hover) {
+  transform: scale(1.05);
+}
+
+/* Responsividade melhorada */
+@media (max-width: 640px) {
+  .ds-text-display {
+    font-size: 2.5rem;
+  }
+}
+</style>
