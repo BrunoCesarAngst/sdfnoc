@@ -9,6 +9,15 @@
   "type": "module",
   "scripts": {
     "build": "pnpm -r build",
+    "build:tokens": "pnpm --filter @torq/tokens build",
+    "build:ds": "pnpm --filter @torq/ds build",
+    "build:packages": "pnpm build:tokens && pnpm build:ds",
+    "dev:docs": "pnpm build:packages && pnpm --filter @torq/docs dev",
+    "dev:playground": "pnpm build:packages && pnpm --filter @torq/playground dev",
+    "dev:ds": "pnpm --filter @torq/ds dev",
+    "dev:tokens": "pnpm --filter @torq/tokens dev",
+    "dev:all": "pnpm build:packages && concurrently \"pnpm dev:tokens\" \"pnpm dev:ds\" \"pnpm dev:docs\"",
+    "postinstall": "pnpm build:packages",
     "test": "pnpm -r test",
     "lint": "eslint .",
     "prepare": "husky install"
@@ -16,7 +25,10 @@
   "devDependencies": {
     "@commitlint/config-conventional": "^20.0.0",
     "@eslint/js": "^9.38.0",
+    "@tailwindcss/vite": "^4.1.16",
+    "@vitejs/plugin-vue": "^6.0.1",
     "commitlint": "^20.1.0",
+    "concurrently": "^9.2.1",
     "eslint": "^9.38.0",
     "eslint-plugin-vue": "^10.5.1",
     "eslint-plugin-vuejs-accessibility": "^2.4.1",
@@ -24,6 +36,9 @@
     "lint-staged": "^16.2.6",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.46.2",
+    "vite": "^7.1.12",
+    "vite-plugin-dts": "^4.5.4",
+    "vue": "^3.5.22",
     "vue-eslint-parser": "10.0.0"
   },
   "lint-staged": {
