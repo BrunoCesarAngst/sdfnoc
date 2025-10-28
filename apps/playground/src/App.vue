@@ -233,6 +233,7 @@ function handleClear() {
                     type="submit"
                     variant="primary"
                     size="lg"
+                    class="shadow-lg hover:shadow-2xl font-bold"
                     @click="handleSubmit"
                   >
                     Enviar Configuração
@@ -241,6 +242,7 @@ function handleClear() {
                     type="button"
                     variant="secondary"
                     size="lg"
+                    class="shadow-md hover:shadow-xl"
                     @click="handleClear"
                   >
                     Limpar
@@ -259,8 +261,13 @@ function handleClear() {
                   Nossa equipe entrará em contato para agendar uma apresentação
                   personalizada
                 </p>
-                <TorqBtn variant="primary" size="lg" block>
-                  Agendar Demonstração
+                <TorqBtn 
+                  variant="primary" 
+                  size="lg" 
+                  block
+                  class="shadow-xl hover:shadow-2xl font-bold text-lg"
+                >
+                  📅 Agendar Demonstração
                 </TorqBtn>
               </div>
             </TorqCard>

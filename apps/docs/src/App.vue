@@ -69,8 +69,20 @@ const inputValue = ref("");
           completa de componentes reutilizáveis e escaláveis
         </p>
         <div class="flex flex-wrap justify-center gap-3 lg:gap-4 animate-fade-in-delay-2">
-          <TorqBtn variant="primary" size="lg" class="hover:scale-105 transition-transform duration-200">Começar Agora</TorqBtn>
-          <TorqBtn variant="secondary" size="lg" class="hover:scale-105 transition-transform duration-200">Ver Exemplos</TorqBtn>
+          <TorqBtn 
+            variant="primary" 
+            size="lg" 
+            class="shadow-xl hover:shadow-2xl font-bold"
+          >
+            🚀 Começar Agora
+          </TorqBtn>
+          <TorqBtn 
+            variant="secondary" 
+            size="lg" 
+            class="shadow-lg hover:shadow-xl"
+          >
+            📚 Ver Exemplos
+          </TorqBtn>
         </div>
       </div>
 
@@ -176,30 +188,30 @@ const inputValue = ref("");
             <div>
               <h4 class="ds-text-body text-fg font-semibold mb-3">Variantes</h4>
               <div class="flex flex-wrap gap-3">
-                <TorqBtn variant="primary">Primário</TorqBtn>
-                <TorqBtn variant="secondary">Secundário</TorqBtn>
+                <TorqBtn variant="primary" class="shadow-lg hover:shadow-xl">Primário</TorqBtn>
+                <TorqBtn variant="secondary" class="shadow-md hover:shadow-lg">Secundário</TorqBtn>
                 <TorqBtn variant="ghost">Ghost</TorqBtn>
-                <TorqBtn variant="success">Sucesso</TorqBtn>
-                <TorqBtn variant="warning">Aviso</TorqBtn>
-                <TorqBtn variant="danger">Perigo</TorqBtn>
-                <TorqBtn variant="info">Info</TorqBtn>
+                <TorqBtn variant="success" class="shadow-lg hover:shadow-xl">Sucesso</TorqBtn>
+                <TorqBtn variant="warning" class="shadow-lg hover:shadow-xl">Aviso</TorqBtn>
+                <TorqBtn variant="danger" class="shadow-lg hover:shadow-xl">Perigo</TorqBtn>
+                <TorqBtn variant="info" class="shadow-lg hover:shadow-xl">Info</TorqBtn>
               </div>
             </div>
 
             <div>
               <h4 class="ds-text-body text-fg font-semibold mb-3">Tamanhos</h4>
               <div class="flex flex-wrap items-center gap-3">
-                <TorqBtn size="sm" variant="primary">Pequeno</TorqBtn>
-                <TorqBtn size="md" variant="primary">Médio</TorqBtn>
-                <TorqBtn size="lg" variant="primary">Grande</TorqBtn>
+                <TorqBtn size="sm" variant="primary" class="shadow-md hover:shadow-lg">Pequeno</TorqBtn>
+                <TorqBtn size="md" variant="primary" class="shadow-lg hover:shadow-xl">Médio</TorqBtn>
+                <TorqBtn size="lg" variant="primary" class="shadow-xl hover:shadow-2xl">Grande</TorqBtn>
               </div>
             </div>
 
             <div>
               <h4 class="ds-text-body text-fg font-semibold mb-3">Estados</h4>
               <div class="flex flex-wrap gap-3">
-                <TorqBtn variant="primary">Normal</TorqBtn>
-                <TorqBtn variant="primary" :loading="true">Carregando</TorqBtn>
+                <TorqBtn variant="primary" class="shadow-lg hover:shadow-xl">Normal</TorqBtn>
+                <TorqBtn variant="primary" :loading="true" class="shadow-lg">Carregando</TorqBtn>
                 <TorqBtn variant="primary" :disabled="true">
                   Desabilitado
                 </TorqBtn>
