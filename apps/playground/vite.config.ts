@@ -1,16 +1,11 @@
 import { defineConfig } from "vite";
 import vue from "@vitejs/plugin-vue";
-import tailwind from "@tailwindcss/vite";
+import { torqPreset } from "@torq/preset-vite";
 
 export default defineConfig({
   plugins: [
     vue(),
-    tailwind({
-      content: [
-        "./src/**/*.{vue,ts}",
-        "./node_modules/@torq/ds/src/**/*.{vue,ts}",
-      ],
-    }),
+    torqPreset(),
   ],
   server: {
     port: 5173,
