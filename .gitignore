@@ -3,6 +3,9 @@ node_modules
 .pnpm-store
 .pnpm-debug.log*
 
+# Node.js compile cache (v22+)
+node-compile-cache
+
 # Build outputs
 dist
 *.local
