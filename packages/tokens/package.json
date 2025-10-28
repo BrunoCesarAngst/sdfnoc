@@ -1,0 +1,14 @@
+{
+  "name": "@torq/tokens",
+  "version": "0.1.0",
+  "private": true,
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    "./theme.css": "./dist/theme.css"
+  },
+  "scripts": {
+    "build": "mkdir dist 2>nul || echo. && copy src\\theme.css dist\\theme.css"
+  }
+}
