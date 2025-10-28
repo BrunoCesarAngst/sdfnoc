@@ -1,0 +1,96 @@
+/* Typography System - Baseado em tokens semânticos */
+
+/* Headings */
+.ds-text-display {
+  font-size: var(--ds-text-display);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+  color: var(--color-fg);
+}
+
+.ds-text-h1 {
+  font-size: var(--ds-text-heading-1);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+  color: var(--color-fg);
+}
+
+.ds-text-h2 {
+  font-size: var(--ds-text-heading-2);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-snug);
+  color: var(--color-fg);
+}
+
+.ds-text-h3 {
+  font-size: var(--ds-text-heading-3);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-snug);
+  color: var(--color-fg);
+}
+
+.ds-text-h4 {
+  font-size: var(--ds-text-heading-4);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-normal);
+  color: var(--color-fg);
+}
+
+.ds-text-h5 {
+  font-size: var(--ds-text-heading-5);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-normal);
+  color: var(--color-fg);
+}
+
+/* Body text */
+.ds-text-body {
+  font-size: var(--ds-text-body);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-normal);
+  color: var(--color-fg);
+}
+
+.ds-text-body-sm {
+  font-size: var(--ds-text-body-sm);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-normal);
+  color: var(--color-fg);
+}
+
+.ds-text-caption {
+  font-size: var(--ds-text-caption);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-normal);
+  color: var(--color-fg-secondary);
+}
+
+/* Text colors */
+.text-fg {
+  color: var(--color-fg);
+}
+
+.text-fg-secondary {
+  color: var(--color-fg-secondary);
+}
+
+.text-fg-tertiary {
+  color: var(--color-fg-tertiary);
+}
+
+/* Utility classes */
+.text-primary {
+  color: var(--color-primary);
+}
+
+.text-success {
+  color: var(--color-success);
+}
+
+.text-warning {
+  color: var(--color-warning);
+}
+
+.text-error {
+  color: var(--color-error);
+}

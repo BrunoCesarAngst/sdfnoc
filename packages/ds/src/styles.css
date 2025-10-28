@@ -1,5 +1,6 @@
 @import "@torq/tokens/theme.css";
 @import "tailwindcss";
+@import "./typography.css";
 
 html,
 body,

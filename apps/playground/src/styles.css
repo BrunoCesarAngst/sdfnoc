@@ -1,0 +1,6 @@
+/*
+ * Estilos para desenvolvimento
+ * Tailwind CSS é importado diretamente aqui para hot reload rápido durante dev.
+ * Em produção, o @torq/ds injeta seus próprios estilos automaticamente.
+ */
+@import "tailwindcss";

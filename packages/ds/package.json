@@ -3,6 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
   "files": [
     "dist"
   ],
@@ -11,23 +14,29 @@
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
-      "import": "./dist/index.js"
+      "import": "./dist/index.js",
+      "style": "./dist/index.css"
     },
-    "./styles.css": "./dist/styles.css"
+    "./style.css": "./dist/index.css",
+    "./preset": "@torq/tokens/preset"
   },
   "scripts": {
-    "build": "vite build && copy src\\styles.css dist\\styles.css",
-    "dev": "vite build --watch"
+    "build": "vite build && node -e \"const fs=require('fs');fs.copyFileSync('src/typography.css','dist/typography.css')\"",
+    "dev": "vite build --watch",
+    "watch": "vite build --watch"
+  },
+  "peerDependencies": {
+    "vue": "^3.4"
   },
   "dependencies": {
-    "@torq/tokens": "workspace:*",
-    "vue": "^3.5.22"
+    "@torq/tokens": "workspace:*"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.1.16",
     "@vitejs/plugin-vue": "^6.0.1",
     "typescript": "^5.9.3",
     "vite": "^7.1.12",
-    "vite-plugin-dts": "^4.5.4"
+    "vite-plugin-dts": "^4.5.4",
+    "vue": "^3.5.22"
   }
 }
