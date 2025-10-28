@@ -1,8 +1,62 @@
+# Dependencies
 node_modules
-pnpm-lock.yaml
+.pnpm-store
+.pnpm-debug.log*
+
+# Build outputs
 dist
+*.local
+
+# Test coverage
 coverage
-.DS_Store
+
+# Storybook
 .storybook-out
 storybook-static
+
+# Vite cache
+.vite
+.cache
+
+# Editor directories and files
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.cursor
+.idea
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Assets temporários
+imgs/
+
+# Logs
+*.log
+logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# TypeScript
+*.tsbuildinfo
+
+# Optional: Documentação de desenvolvimento (descomente se não quiser versionar)
+# DESIGN_SYSTEM_GUIDE.md
+# RESUMO_IMPLEMENTACAO.md
 

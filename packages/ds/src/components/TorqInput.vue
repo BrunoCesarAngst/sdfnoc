@@ -41,13 +41,36 @@ const sizeClasses = {
     :disabled="disabled"
     :class="[
       'w-full rounded-md border transition-colors',
-      'focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2',
+      'focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2',
       'disabled:opacity-50 disabled:pointer-events-none',
       sizeClasses[size],
-      error
-        ? 'border-error focus-visible:ring-error'
-        : 'border-border focus:border-primary',
     ]"
+    :data-error="error || undefined"
     @input="handleInput"
   />
 </template>
+
+<style scoped>
+input {
+  background-color: var(--color-bg);
+  color: var(--color-fg);
+  border-color: var(--color-border);
+}
+
+input:focus {
+  border-color: var(--color-primary);
+  ring-color: var(--color-primary);
+}
+
+input[data-error="true"] {
+  border-color: var(--color-error);
+}
+
+input[data-error="true"]:focus {
+  ring-color: var(--color-error);
+}
+
+input::placeholder {
+  color: var(--color-fg-tertiary);
+}
+</style>

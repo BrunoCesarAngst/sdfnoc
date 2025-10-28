@@ -5,6 +5,7 @@ export function useDarkMode() {
 
   watchEffect(() => {
     const el = document.documentElement;
+
     if (isDark.value) {
       el.setAttribute("data-theme", "dark");
     } else {

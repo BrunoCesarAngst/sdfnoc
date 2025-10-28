@@ -1,4 +1,15 @@
+// CSS auto-injetado - side effect intencional
+import "./style.css";
+
+// Export components
 export { default as TorqBtn } from "./components/TorqBtn.vue";
 export { default as TorqInput } from "./components/TorqInput.vue";
 export { default as TorqAlert } from "./components/TorqAlert.vue";
+export { default as TorqCard } from "./components/TorqCard.vue";
+export { default as TorqHeader } from "./components/TorqHeader.vue";
+export { default as TorqSection } from "./components/TorqSection.vue";
+export { default as TorqBadge } from "./components/TorqBadge.vue";
+export { default as TorqAvatar } from "./components/TorqAvatar.vue";
+
+// Export composables
 export { useDarkMode } from "./composables/useDarkMode";

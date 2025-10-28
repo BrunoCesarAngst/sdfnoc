@@ -4,11 +4,177 @@ Um sistema de design moderno construído com Vue.js 3 e Tailwind CSS v4, utiliza
 
 ## 🚀 Características
 
-- **Tailwind CSS v4**: Plugin oficial do Vite, sem PostCSS local
-- **Tokens Tipados**: Sistema de tokens primitivos e semânticos com `@theme`
+- **Zero Config**: Instale e use, sem configuração adicional necessária
+- **Auto-Injection**: Estilos são injetados automaticamente ao importar componentes
+- **Tailwind CSS v4**: Plugin oficial do Vite com preset customizado
+- **Tokens Tipados**: Sistema de tokens primitivos e semânticos
 - **Tema Dinâmico**: Suporte a tema claro/escuro via `data-theme`
 - **Componentes Vue**: Biblioteca completa de componentes reutilizáveis
-- **Monorepo**: Estrutura organizada com workspaces
+- **Classes Descritivas**: `bg-brand-600`, `text-gray-900`, `text-success-500`
+- **Tree-shaking Otimizado**: CSS protegido com `sideEffects`, JS otimizado
+
+## ⚡ Uso Rápido
+
+### Instalação
+
+```bash
+pnpm add @torq/ds
+```
+
+### Uso Básico
+
+```typescript
+// main.ts
+import { createApp } from "vue";
+import App from "./App.vue";
+
+createApp(App).mount("#app");
+```
+
+```vue
+<!-- App.vue -->
+<script setup lang="ts">
+import { TorqBtn, TorqCard, TorqInput } from "@torq/ds";
+</script>
+
+<template>
+  <div class="p-8 bg-gray-50">
+    <TorqCard title="Meu Card" padding="lg">
+      <p class="text-gray-700 mb-4">Use classes do Tailwind diretamente!</p>
+      <TorqInput placeholder="Digite algo..." class="mb-4" />
+      <TorqBtn variant="primary">Enviar</TorqBtn>
+    </TorqCard>
+  </div>
+</template>
+```
+
+✅ **Pronto!** Todos os estilos e tokens são injetados automaticamente.
+
+---
+
+## 🏗️ Desenvolvimento
+
+### Para Desenvolvedores do DS
+
+Os apps `playground` e `docs` usam Tailwind diretamente para **hot reload rápido** durante o desenvolvimento:
+
+```bash
+pnpm dev:playground  # Hot reload instantâneo
+pnpm dev:docs        # Biblioteca de componentes
+```
+
+**Por quê?**
+
+- ⚡ Hot reload instantâneo (classes Tailwind aplicadas imediatamente)
+- 🎯 Melhor experiência de desenvolvimento (DX)
+- 🔄 Sem necessidade de rebuild do DS a cada mudança
+
+### Para Consumidores do DS (Zero Config)
+
+Após publicar o pacote, consumidores têm **zero configuração**:
+
+```typescript
+// Só importar e usar - CSS vem automaticamente!
+import { TorqBtn, TorqCard } from "@torq/ds";
+```
+
+✅ Estilos injetados automaticamente
+✅ Tree-shaking do JS funciona
+✅ CSS sempre incluído (`sideEffects: ["**/*.css"]`)
+
+### Testar como Consumidor Real
+
+Para testar o comportamento de produção (como o pacote será usado):
+
+```bash
+# 1. Build do pacote
+pnpm build:ds
+
+# 2. Criar app de teste
+mkdir test-app && cd test-app
+pnpm init
+pnpm add ../packages/ds
+
+# 3. Criar main.ts e importar componentes
+# Os estilos devem vir automaticamente!
+```
+
+---
+
+## 🎨 Classes CSS Disponíveis
+
+### Cores
+
+O Design System disponibiliza classes descritivas para todas as cores:
+
+```html
+<!-- Cores da marca (brand) -->
+<div class="bg-brand-50">Fundo muito claro</div>
+<div class="bg-brand-600">Fundo primário</div>
+<div class="text-brand-700">Texto da marca</div>
+
+<!-- Cores neutras (gray) -->
+<div class="bg-gray-50">Fundo cinza claro</div>
+<div class="text-gray-900">Texto escuro</div>
+<div class="border border-gray-200">Borda cinza</div>
+
+<!-- Cores de estado -->
+<div class="bg-success-50 text-success-700">Sucesso</div>
+<div class="bg-warning-50 text-warning-700">Aviso</div>
+<div class="bg-error-50 text-error-700">Erro</div>
+
+<!-- Cores semânticas (adaptam ao tema) -->
+<div class="bg-bg text-fg">Background e foreground adaptativos</div>
+<div class="text-primary">Cor primária do tema</div>
+```
+
+### Espaçamento
+
+```html
+<!-- Padding e Margin -->
+<div class="p-4">Padding 1rem (16px)</div>
+<div class="px-6 py-3">Padding horizontal 1.5rem, vertical 0.75rem</div>
+<div class="m-8">Margin 2rem (32px)</div>
+<div class="space-y-4">Espaço vertical entre filhos</div>
+
+<!-- Gap -->
+<div class="flex gap-4">Espaço entre itens flex</div>
+<div class="grid gap-6">Espaço entre itens grid</div>
+```
+
+### Tipografia
+
+```html
+<!-- Tamanhos de fonte -->
+<p class="text-xs">Texto extra pequeno</p>
+<p class="text-sm">Texto pequeno</p>
+<p class="text-base">Texto base</p>
+<p class="text-lg">Texto grande</p>
+<h1 class="text-5xl">Título grande</h1>
+
+<!-- Font weights -->
+<p class="font-normal">Peso normal (400)</p>
+<p class="font-semibold">Semi-negrito (600)</p>
+<p class="font-bold">Negrito (700)</p>
+```
+
+### Border Radius
+
+```html
+<div class="rounded-sm">Arredondamento pequeno</div>
+<div class="rounded-md">Arredondamento médio</div>
+<div class="rounded-lg">Arredondamento grande</div>
+<div class="rounded-full">Arredondamento completo</div>
+```
+
+### Sombras
+
+```html
+<div class="shadow-sm">Sombra pequena</div>
+<div class="shadow-md">Sombra média</div>
+<div class="shadow-lg">Sombra grande</div>
+<div class="shadow-xl">Sombra extra grande</div>
+```
 
 ## 📦 Estrutura do Projeto
 
