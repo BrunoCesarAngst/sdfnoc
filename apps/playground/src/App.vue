@@ -1,16 +1,28 @@
 <script setup lang="ts">
-import { TorqBtn, TorqInput, TorqAlert, useDarkMode } from "@torq/ds";
+import {
+  TorqBtn,
+  TorqInput,
+  TorqAlert,
+  TorqCard,
+  TorqHeader,
+  TorqSection,
+  TorqBadge,
+  TorqAvatar,
+  useDarkMode,
+} from "@torq/ds";
 import { ref } from "vue";
 
 const { isDark, toggle } = useDarkMode();
 const name = ref("");
 const email = ref("");
-const message = ref("");
+const machineType = ref("");
+const capacity = ref("");
+const automationLevel = ref("manual");
 const showSuccess = ref(false);
 const showError = ref(false);
 
 function handleSubmit() {
-  if (!name.value || !email.value) {
+  if (!name.value || !email.value || !machineType.value || !capacity.value) {
     showError.value = true;
     setTimeout(() => (showError.value = false), 3000);
     return;
@@ -21,162 +33,430 @@ function handleSubmit() {
     showSuccess.value = false;
     name.value = "";
     email.value = "";
-    message.value = "";
+    machineType.value = "";
+    capacity.value = "";
+    automationLevel.value = "manual";
   }, 3000);
+}
+
+function handleClear() {
+  name.value = "";
+  email.value = "";
+  machineType.value = "";
+  capacity.value = "";
+  automationLevel.value = "manual";
 }
 </script>
 
 <template>
-  <div class="min-h-screen bg-bg text-fg">
-    <!-- Header -->
-    <header class="border-b border-border bg-bg-secondary">
-      <div
-        class="max-w-4xl mx-auto px-6 py-4 flex items-center justify-between"
-      >
-        <h1 class="text-2xl font-bold text-primary">Torq Playground</h1>
-        <button
-          @click="toggle"
-          class="p-2 rounded-md hover:bg-bg-tertiary transition-colors"
-          :aria-label="isDark ? 'Ativar tema claro' : 'Ativar tema escuro'"
+  <div class="min-h-screen bg-bg">
+    <!-- Header com toggle de tema -->
+    <TorqHeader
+      title="Configurador de Maquinário"
+      subtitle="Configure seu sistema de maquinário industrial com automação e controles"
+      @toggle-theme="toggle"
+    >
+      <template #toggle-icon>
+        <svg
+          v-if="!isDark"
+          class="w-5 h-5"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
         >
-          <svg
-            v-if="!isDark"
-            class="w-5 h-5"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"
-            />
-          </svg>
-          <svg
-            v-else
-            class="w-5 h-5"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"
-            />
-          </svg>
-        </button>
-      </div>
-    </header>
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"
+          />
+        </svg>
+        <svg
+          v-else
+          class="w-5 h-5"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"
+          />
+        </svg>
+      </template>
+    </TorqHeader>
 
     <!-- Main Content -->
-    <main class="max-w-4xl mx-auto px-6 py-8">
+    <main class="max-w-7xl mx-auto px-6 py-8">
       <div class="grid lg:grid-cols-2 gap-8">
         <!-- Form Section -->
         <div>
-          <h2 class="text-3xl font-bold mb-6">Formulário de Contato</h2>
+          <TorqSection
+            title="Configuração do Sistema"
+            description="Defina os parâmetros do sistema de maquinário"
+          >
+            <!-- Dados do Cliente -->
+            <TorqCard
+              title="Dados do Cliente"
+              subtitle="Informações básicas para cotação"
+              padding="lg"
+              class="mb-6"
+            >
+              <div class="space-y-4">
+                <div>
+                  <label class="block ds-text-body-sm text-fg font-medium mb-2">
+                    Nome Completo *
+                  </label>
+                  <TorqInput
+                    v-model="name"
+                    placeholder="Seu nome completo"
+                    :error="!name && showError"
+                  />
+                </div>
 
-          <form @submit.prevent="handleSubmit" class="space-y-6">
-            <div>
-              <label class="block text-sm font-medium text-fg-secondary mb-2">
-                Nome *
-              </label>
-              <TorqInput
-                v-model="name"
-                placeholder="Seu nome completo"
-                :error="!name && showError"
-              />
-            </div>
+                <div>
+                  <label class="block ds-text-body-sm text-fg font-medium mb-2">
+                    Email Corporativo *
+                  </label>
+                  <TorqInput
+                    v-model="email"
+                    type="email"
+                    placeholder="seu@empresa.com"
+                    :error="!email && showError"
+                  />
+                </div>
+              </div>
+            </TorqCard>
 
-            <div>
-              <label class="block text-sm font-medium text-fg-secondary mb-2">
-                Email *
-              </label>
-              <TorqInput
-                v-model="email"
-                type="email"
-                placeholder="seu@email.com"
-                :error="!email && showError"
-              />
-            </div>
+            <!-- Especificações do Maquinário -->
+            <TorqCard
+              title="Especificações do Maquinário"
+              subtitle="Selecione as características desejadas"
+              padding="lg"
+              class="mb-6"
+            >
+              <div class="space-y-6">
+                <div>
+                  <label class="block ds-text-body-sm text-fg font-medium mb-2">
+                    Tipo de Maquinário *
+                  </label>
+                  <TorqInput
+                    v-model="machineType"
+                    placeholder="Ex: Torno CNC, Fresadora, Prensa"
+                    :error="!machineType && showError"
+                  />
+                  <p class="mt-1 ds-text-caption text-fg-tertiary">
+                    Selecione o tipo de sistema de maquinário
+                  </p>
+                </div>
 
-            <div>
-              <label class="block text-sm font-medium text-fg-secondary mb-2">
-                Mensagem
-              </label>
-              <textarea
-                v-model="message"
-                class="w-full px-4 py-2 text-base rounded-md border border-border bg-bg text-fg placeholder-fg-tertiary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
-                placeholder="Sua mensagem aqui..."
-                rows="4"
-              ></textarea>
-            </div>
+                <div>
+                  <label class="block ds-text-body-sm text-fg font-medium mb-2">
+                    Capacidade de Produção (unidades/hora) *
+                  </label>
+                  <TorqInput
+                    v-model="capacity"
+                    placeholder="Ex: 500"
+                    :error="!capacity && showError"
+                  />
+                  <p class="mt-1 ds-text-caption text-fg-tertiary">
+                    Especifique a capacidade de produção desejada
+                  </p>
+                </div>
 
-            <div class="flex gap-4">
-              <TorqBtn type="submit" variant="primary">
-                Enviar Mensagem
-              </TorqBtn>
-              <TorqBtn
-                type="button"
-                variant="secondary"
-                @click="
-                  () => {
-                    name = '';
-                    email = '';
-                    message = '';
-                  }
-                "
-              >
-                Limpar
-              </TorqBtn>
-            </div>
-          </form>
+                <div>
+                  <label class="block ds-text-body-sm text-fg font-medium mb-3">
+                    Nível de Automação *
+                  </label>
+                  <div class="space-y-3">
+                    <label class="flex items-start gap-3 cursor-pointer">
+                      <input
+                        v-model="automationLevel"
+                        type="radio"
+                        name="automation"
+                        value="manual"
+                        class="mt-1"
+                      />
+                      <div>
+                        <div class="ds-text-body text-fg font-medium">
+                          Manual
+                        </div>
+                        <div class="ds-text-body-sm text-fg-secondary">
+                          Operação totalmente manual
+                        </div>
+                      </div>
+                    </label>
+
+                    <label class="flex items-start gap-3 cursor-pointer">
+                      <input
+                        v-model="automationLevel"
+                        type="radio"
+                        name="automation"
+                        value="semiautomatica"
+                        class="mt-1"
+                      />
+                      <div>
+                        <div class="ds-text-body text-fg font-medium">
+                          Semiautomática
+                        </div>
+                        <div class="ds-text-body-sm text-fg-secondary">
+                          Parte manual, parte automatizada
+                        </div>
+                      </div>
+                    </label>
+
+                    <label class="flex items-start gap-3 cursor-pointer">
+                      <input
+                        v-model="automationLevel"
+                        type="radio"
+                        name="automation"
+                        value="automatica"
+                        class="mt-1"
+                      />
+                      <div>
+                        <div class="ds-text-body text-fg font-medium">
+                          Automática
+                        </div>
+                        <div class="ds-text-body-sm text-fg-secondary">
+                          Totalmente automatizada com controles avançados
+                        </div>
+                      </div>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="flex gap-3 pt-4">
+                  <TorqBtn
+                    type="submit"
+                    variant="primary"
+                    size="lg"
+                    @click="handleSubmit"
+                  >
+                    Enviar Configuração
+                  </TorqBtn>
+                  <TorqBtn
+                    type="button"
+                    variant="secondary"
+                    size="lg"
+                    @click="handleClear"
+                  >
+                    Limpar
+                  </TorqBtn>
+                </div>
+              </div>
+            </TorqCard>
+
+            <!-- CTA Card -->
+            <TorqCard padding="lg" class="bg-gradient-brand">
+              <div class="text-center">
+                <div class="ds-text-h2 text-primary font-bold mb-2">
+                  Solicite uma Demonstração
+                </div>
+                <p class="ds-text-body-sm text-fg-secondary mb-4">
+                  Nossa equipe entrará em contato para agendar uma apresentação
+                  personalizada
+                </p>
+                <TorqBtn variant="primary" size="lg" block>
+                  Agendar Demonstração
+                </TorqBtn>
+              </div>
+            </TorqCard>
+          </TorqSection>
         </div>
 
         <!-- Preview Section -->
         <div>
-          <h2 class="text-3xl font-bold mb-6">Preview</h2>
+          <TorqSection
+            title="Preview da Configuração"
+            description="Visualização em tempo real"
+          >
+            <!-- Resumo -->
+            <TorqCard
+              title="Resumo da Configuração"
+              subtitle="Dados informados"
+              padding="lg"
+              class="mb-6"
+            >
+              <div class="space-y-4">
+                <div class="flex items-center gap-3">
+                  <TorqAvatar
+                    :initials="
+                      name
+                        .split(' ')
+                        .map((n) => n[0])
+                        .join('')
+                        .toUpperCase()
+                        .slice(0, 2) || 'NA'
+                    "
+                    size="md"
+                  />
+                  <div>
+                    <div class="ds-text-body text-fg font-semibold">
+                      {{ name || "Nome não informado" }}
+                    </div>
+                    <div class="ds-text-body-sm text-fg-secondary">
+                      {{ email || "Email não informado" }}
+                    </div>
+                  </div>
+                </div>
 
-          <div class="space-y-6">
-            <!-- Card Preview -->
-            <div class="bg-bg-secondary border border-border rounded-lg p-6">
-              <h3 class="text-xl font-semibold mb-4">Informações do Usuário</h3>
-              <div class="space-y-2 text-sm">
-                <p>
-                  <span class="font-medium">Nome:</span>
-                  {{ name || "Não informado" }}
-                </p>
-                <p>
-                  <span class="font-medium">Email:</span>
-                  {{ email || "Não informado" }}
-                </p>
-                <p>
-                  <span class="font-medium">Mensagem:</span>
-                  {{ message || "Nenhuma mensagem" }}
-                </p>
+                <div class="border-t border-muted pt-4 space-y-3">
+                  <div>
+                    <div
+                      class="ds-text-caption text-fg-secondary uppercase font-medium"
+                    >
+                      Tipo de Maquinário
+                    </div>
+                    <div class="ds-text-body-sm text-fg mt-1">
+                      {{ machineType || "Não selecionado" }}
+                    </div>
+                  </div>
+
+                  <div>
+                    <div
+                      class="ds-text-caption text-fg-secondary uppercase font-medium"
+                    >
+                      Capacidade de Produção
+                    </div>
+                    <div class="ds-text-body-sm text-fg mt-1">
+                      {{
+                        capacity
+                          ? `${capacity} unidades/hora`
+                          : "Não especificado"
+                      }}
+                    </div>
+                  </div>
+
+                  <div>
+                    <div
+                      class="ds-text-caption text-fg-secondary uppercase font-medium"
+                    >
+                      Nível de Automação
+                    </div>
+                    <div class="mt-1">
+                      <TorqBadge
+                        :variant="
+                          automationLevel === 'automatica'
+                            ? 'success'
+                            : automationLevel === 'semiautomatica'
+                              ? 'warning'
+                              : 'default'
+                        "
+                      >
+                        {{
+                          automationLevel === "manual"
+                            ? "Manual"
+                            : automationLevel === "semiautomatica"
+                              ? "Semiautomática"
+                              : "Automática"
+                        }}
+                      </TorqBadge>
+                    </div>
+                  </div>
+                </div>
               </div>
-            </div>
+            </TorqCard>
 
-            <!-- Interactive Elements -->
-            <div class="space-y-4">
-              <h3 class="text-xl font-semibold">Elementos Interativos</h3>
+            <!-- Recursos do Sistema -->
+            <TorqCard
+              title="Recursos do Sistema"
+              subtitle="Baseado na configuração selecionada"
+              padding="lg"
+            >
+              <div class="space-y-3">
+                <!-- Recursos Base -->
+                <div class="flex items-center gap-3">
+                  <div
+                    class="shrink-0 w-8 h-8 bg-brand-100 rounded-full flex items-center justify-center"
+                  >
+                    <span class="text-brand-700 ds-text-body-sm font-semibold">1</span>
+                  </div>
+                  <div>
+                    <div class="ds-text-body text-fg font-medium">
+                      Sistema de Controle
+                    </div>
+                    <div class="ds-text-body-sm text-fg-secondary">
+                      Interface de controle avançada
+                    </div>
+                  </div>
+                </div>
 
-              <div class="flex flex-wrap gap-2">
-                <TorqBtn size="sm" variant="primary">Pequeno</TorqBtn>
-                <TorqBtn size="md" variant="secondary">Médio</TorqBtn>
-                <TorqBtn size="lg" variant="ghost">Grande</TorqBtn>
+                <div class="flex items-center gap-3">
+                  <div
+                    class="shrink-0 w-8 h-8 bg-brand-100 rounded-full flex items-center justify-center"
+                  >
+                    <span class="text-brand-700 ds-text-body-sm font-semibold">2</span>
+                  </div>
+                  <div>
+                    <div class="ds-text-body text-fg font-medium">
+                      Monitoramento em Tempo Real
+                    </div>
+                    <div class="ds-text-body-sm text-fg-secondary">
+                      Dashboard com métricas ao vivo
+                    </div>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-3">
+                  <div
+                    class="shrink-0 w-8 h-8 bg-brand-100 rounded-full flex items-center justify-center"
+                  >
+                    <span class="text-brand-700 ds-text-body-sm font-semibold">3</span>
+                  </div>
+                  <div>
+                    <div class="ds-text-body text-fg font-medium">
+                      Recursos de Segurança
+                    </div>
+                    <div class="ds-text-body-sm text-fg-secondary">
+                      Protocolos de segurança integrados
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Recurso condicional: Automação -->
+                <div
+                  v-if="automationLevel !== 'manual'"
+                  class="flex items-center gap-3"
+                >
+                  <div
+                    class="shrink-0 w-8 h-8 bg-success-50 rounded-full flex items-center justify-center"
+                  >
+                    <span class="text-success-700 ds-text-body-sm font-semibold">+</span>
+                  </div>
+                  <div>
+                    <div class="ds-text-body text-fg font-medium">
+                      Controles de Automação
+                    </div>
+                    <div class="ds-text-body-sm text-fg-secondary">
+                      Sistema automatizado de produção
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Recurso condicional: IA -->
+                <div
+                  v-if="automationLevel === 'automatica'"
+                  class="flex items-center gap-3"
+                >
+                  <div
+                    class="shrink-0 w-8 h-8 bg-success-50 rounded-full flex items-center justify-center"
+                  >
+                    <span class="text-success-700 ds-text-body-sm font-semibold">+</span>
+                  </div>
+                  <div>
+                    <div class="ds-text-body text-fg font-medium">
+                      IA e Machine Learning
+                    </div>
+                    <div class="ds-text-body-sm text-fg-secondary">
+                      Otimização inteligente de processos
+                    </div>
+                  </div>
+                </div>
               </div>
-
-              <div class="flex flex-wrap gap-2">
-                <TorqBtn variant="primary">Primário</TorqBtn>
-                <TorqBtn variant="secondary">Secundário</TorqBtn>
-                <TorqBtn variant="ghost">Ghost</TorqBtn>
-                <TorqBtn variant="danger">Perigo</TorqBtn>
-              </div>
-            </div>
-          </div>
+            </TorqCard>
+          </TorqSection>
         </div>
       </div>
 
@@ -185,20 +465,21 @@ function handleSubmit() {
         <TorqAlert
           v-if="showSuccess"
           variant="success"
-          closable
+          :closable="true"
           @close="showSuccess = false"
         >
-          <strong>Sucesso!</strong> Formulário enviado com sucesso.
+          <strong>Sucesso!</strong> Configuração enviada com sucesso. Nossa
+          equipe entrará em contato em breve.
         </TorqAlert>
 
         <TorqAlert
           v-if="showError"
           variant="error"
-          closable
+          :closable="true"
           @close="showError = false"
         >
           <strong>Erro!</strong> Por favor, preencha todos os campos
-          obrigatórios.
+          obrigatórios marcados com *.
         </TorqAlert>
       </div>
     </main>

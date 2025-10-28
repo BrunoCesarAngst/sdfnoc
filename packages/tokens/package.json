@@ -3,12 +3,14 @@
   "version": "0.1.0",
   "private": true,
   "files": [
-    "dist"
+    "dist",
+    "tailwind.preset.js"
   ],
   "exports": {
-    "./theme.css": "./dist/theme.css"
+    "./theme.css": "./dist/theme.css",
+    "./preset": "./tailwind.preset.js"
   },
   "scripts": {
-    "build": "mkdir dist 2>nul || echo. && copy src\\theme.css dist\\theme.css"
+    "build": "node -e \"const fs=require('fs');fs.mkdirSync('dist',{recursive:true});fs.copyFileSync('src/theme.css','dist/theme.css')\""
   }
 }
