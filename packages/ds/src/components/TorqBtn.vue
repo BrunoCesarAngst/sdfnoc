@@ -37,122 +37,91 @@ const buttonClasses = computed(() => {
     "items-center",
     "justify-center",
     "gap-2",
-    "rounded-xl", // radius maior para destaque
+    "rounded-lg", // cantos arredondados modernos
     "font-semibold",
     "transition-all",
-    "duration-200",
+    "duration-300", // transição mais suave
     "ease-in-out",
     "outline-none",
+    "focus:outline-none",
     "focus:ring-2",
     "focus:ring-offset-2",
-    "border-2", // borda sutil para definição
-    "border-transparent",
+    "active:scale-95", // efeito de "afundar" ao clicar
   ];
 
   const variantClasses = {
     primary: [
-      "bg-brand-600",
+      "bg-blue-600",
       "text-white",
-      "shadow-md", // sombra mais pronunciada
-      "hover:bg-brand-700",
-      "hover:-translate-y-1", // movimento mais evidente
-      "hover:shadow-xl", // sombra maior no hover
-      "hover:shadow-brand-600/30", // sombra colorida
-      "active:translate-y-0",
-      "active:bg-brand-800",
-      "active:shadow-lg",
-      "focus:ring-brand-500",
-      "border-brand-700", // borda para profundidade
+      "shadow", // sombra padrão
+      "hover:bg-blue-700",
+      "focus:ring-blue-400",
+      "border-0", // sem borda
     ],
     secondary: [
-      "bg-white",
-      "text-gray-900",
-      "border-gray-300", // já tem border do base
-      "shadow-md", // sombra mais evidente
-      "hover:bg-gray-50",
-      "hover:border-gray-400",
-      "hover:-translate-y-1",
-      "hover:shadow-lg",
-      "active:translate-y-0",
-      "active:bg-gray-100",
-      "focus:ring-brand-500",
+      "bg-gray-200",
+      "text-gray-700",
+      "shadow",
+      "hover:bg-gray-300",
+      "focus:ring-blue-400",
+      "border-0",
     ],
     ghost: [
+      "border-2",
+      "border-blue-500",
+      "text-blue-500",
       "bg-transparent",
-      "text-brand-600",
       "shadow-none",
-      "border-transparent",
-      "hover:bg-brand-50",
-      "hover:shadow-sm",
-      "hover:-translate-y-0.5",
-      "active:bg-brand-100",
-      "active:translate-y-0",
-      "focus:ring-brand-500",
+      "hover:bg-blue-500",
+      "hover:text-white",
+      "focus:ring-blue-400",
     ],
     danger: [
-      "bg-error-600",
+      "bg-red-500",
       "text-white",
-      "shadow-md",
-      "hover:bg-error-700",
-      "hover:-translate-y-1",
-      "hover:shadow-xl",
-      "hover:shadow-error-600/30",
-      "active:translate-y-0",
-      "active:bg-error-800",
-      "active:shadow-lg",
-      "focus:ring-error-500",
-      "border-error-700",
+      "shadow",
+      "hover:bg-red-600",
+      "focus:ring-red-400",
+      "border-0",
     ],
     success: [
-      "bg-success-600",
+      "bg-green-500",
       "text-white",
-      "shadow-md",
-      "hover:bg-success-700",
-      "hover:-translate-y-1",
-      "hover:shadow-xl",
-      "hover:shadow-success-600/30",
-      "active:translate-y-0",
-      "active:bg-success-800",
-      "focus:ring-success-500",
-      "border-success-700",
+      "shadow",
+      "hover:bg-green-600",
+      "focus:ring-green-400",
+      "border-0",
     ],
     warning: [
-      "bg-warning-600",
+      "bg-yellow-500",
       "text-white",
-      "shadow-md",
-      "hover:bg-warning-700",
-      "hover:-translate-y-1",
-      "hover:shadow-xl",
-      "hover:shadow-warning-600/30",
-      "active:translate-y-0",
-      "active:bg-warning-800",
-      "focus:ring-warning-500",
-      "border-warning-700",
+      "shadow",
+      "hover:bg-yellow-600",
+      "focus:ring-yellow-400",
+      "border-0",
     ],
     info: [
-      "bg-brand-500",
+      "bg-gradient-to-r",
+      "from-purple-400",
+      "via-pink-500",
+      "to-red-500",
       "text-white",
-      "shadow-md",
-      "hover:bg-brand-600",
-      "hover:-translate-y-1",
-      "hover:shadow-xl",
-      "hover:shadow-brand-500/30",
-      "active:translate-y-0",
-      "active:bg-brand-700",
-      "focus:ring-brand-500",
-      "border-brand-600",
+      "shadow",
+      "hover:scale-105",
+      "focus:ring-purple-400",
+      "border-0",
     ],
   };
 
   const sizeClasses = {
-    sm: ["px-5", "py-2.5", "text-sm", "min-h-[36px]"], // padding aumentado
-    md: ["px-7", "py-3.5", "text-base", "min-h-[44px]"], // mais robusto
-    lg: ["px-10", "py-5", "text-lg", "min-h-[56px]"], // bem destacado
+    sm: ["px-3", "py-1.5", "text-sm"],
+    md: ["px-4", "py-2", "text-base"],
+    lg: ["px-6", "py-3", "text-lg"],
   };
 
   const disabledClasses = isDisabled.value
-    ? ["opacity-60", "cursor-not-allowed", "pointer-events-none", "shadow-none"]
-    : ["cursor-pointer", "hover:scale-[1.02]", "active:scale-[0.98]"];
+    ? ["opacity-60", "cursor-not-allowed", "pointer-events-none"]
+    : ["cursor-pointer"];
 
   const blockClasses = btnState.value.isBlock ? ["w-full"] : [];
 
