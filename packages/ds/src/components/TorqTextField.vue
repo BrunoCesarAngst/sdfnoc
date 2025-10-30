@@ -256,12 +256,12 @@ function handleChange(value: string | number | null) {
 }
 
 function handleBlur(event: Event) {
-  state.handleBlur(event);
+  state.handleBlur(event as FocusEvent);
   emit('blur', event);
 }
 
 function handleFocus(event: Event) {
-  state.handleFocus(event);
+  state.handleFocus(event as FocusEvent);
   emit('focus', event);
 }
 
