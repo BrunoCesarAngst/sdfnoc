@@ -17,9 +17,9 @@
 
       <!-- TorqInput Base (Átomo) -->
       <TorqInput
+        :id="state.id"
         ref="inputRef"
         v-model="state.internalValue.value"
-        :id="state.id"
         :type="inputType"
         :placeholder="hint"
         :disabled="state.isDisabled.value"
@@ -154,8 +154,8 @@ const emit = defineEmits<{
   (e: 'alterouCampoRegras', v: string | number | null, atributo: unknown): void;
   (e: 'click', event?: MouseEvent): void;
   (e: 'clear', event?: MouseEvent): void;
-  (e: 'blur', event?: FocusEvent): void;
-  (e: 'focus', event?: FocusEvent): void;
+  (e: 'blur', event?: Event): void;
+  (e: 'focus', event?: Event): void;
   (e: 'validation-error', error: string): void;
   (e: 'validation-success'): void;
 }>();
@@ -166,7 +166,7 @@ const inputRef = ref<InstanceType<typeof TorqInput>>();
 // Headless logic (state management)
 const state = useTorqTextField(
   props,
-  (_event: string, ..._args: unknown[]) => {
+  () => {
     // Eventos já são tratados pelos handlers abaixo
   }
 );
@@ -255,12 +255,12 @@ function handleChange(value: string | number | null) {
   }
 }
 
-function handleBlur(event: FocusEvent) {
+function handleBlur(event: Event) {
   state.handleBlur(event);
   emit('blur', event);
 }
 
-function handleFocus(event: FocusEvent) {
+function handleFocus(event: Event) {
   state.handleFocus(event);
   emit('focus', event);
 }
