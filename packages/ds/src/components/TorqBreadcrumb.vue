@@ -28,8 +28,8 @@ const props = withDefaults(defineProps<TorqBreadcrumbProps>(), {
 const emit = defineEmits<{ 'item-click': [item: BreadcrumbItem, index: number] }>();
 
 const ellipsisMenuOpen = ref(false);
-const ellipsisRef = ref<HTMLElement>();
-const menuRef = ref<HTMLElement>();
+const ellipsisRef = ref<globalThis.HTMLElement | null>(null);
+const menuRef = ref<globalThis.HTMLElement | null>(null);
 const dropdownStyle = ref<Record<string, string>>({});
 
 const showCollapsed = computed(() => props.maxItems < props.items.length && props.items.length > 0);
@@ -69,7 +69,7 @@ const updateDropdownPosition = () => {
 
 const handleClickOutside = (event: MouseEvent) => {
   if (!ellipsisMenuOpen.value) return;
-  const target = event.target as Node;
+  const target = event.target as globalThis.Node;
   if (menuRef.value && !menuRef.value.contains(target) && ellipsisRef.value && !ellipsisRef.value.contains(target)) {
     ellipsisMenuOpen.value = false;
   }
