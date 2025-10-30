@@ -1,6 +1,6 @@
 import { ref, watchEffect, onMounted } from "vue";
 
-export function useDarkMode() {
+export function useTorqDarkMode() {
   // Lê do localStorage ou usa false como padrão
   const isDark = ref(false);
 
@@ -43,3 +43,5 @@ export function useDarkMode() {
     setTheme,
   };
 }
+
+

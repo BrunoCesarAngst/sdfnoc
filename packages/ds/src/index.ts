@@ -23,7 +23,7 @@ export { default as TorqBreadcrumb } from "./components/TorqBreadcrumb.vue";
 export { default as TorqCheckbox } from "./components/TorqCheckbox.vue";
 
 // Export composables
-export { useDarkMode } from "./composables/useDarkMode";
+export { useTorqDarkMode } from "./composables/useTorqDarkMode";
 export { useTorqBtn } from "./composables/useTorqBtn";
 export { useTorqInput } from "./composables/useTorqInput";
 export { useTorqTextField } from "./composables/useTorqTextField";
@@ -33,10 +33,10 @@ export { useTorqDataTable } from "./composables/useTorqDataTable";
 export { useTorqDialog } from "./composables/useTorqDialog";
 export { useTorqFieldPermissions } from "./composables/useTorqFieldPermissions";
 export { useTorqTreeView } from "./composables/useTorqTreeView";
-export { useTreeKeyboard } from "./composables/useTreeKeyboard";
-export { useVirtualScroll } from "./composables/useVirtualScroll";
+export { useTorqTreeKeyboard } from "./composables/useTorqTreeKeyboard";
+export { useTorqVirtualScroll } from "./composables/useTorqVirtualScroll";
 export { useTorqDateField } from "./composables/useTorqDateField";
-export { useBreadcrumb } from "./composables/useBreadcrumb";
+export { useTorqBreadcrumb } from "./composables/useTorqBreadcrumb";
 export { useTorqCheckbox } from "./composables/useTorqCheckbox";
 
 // Export utilities
@@ -44,7 +44,7 @@ export { iconRegistry } from "./utils/icon-registry";
 
 // i18n - Composables e Tipos
 export { useI18n, initI18n } from "./i18n";
-export { useIntl } from "./useIntl";
+export { useTorqIntl } from "./useTorqIntl";
 export type {
   Locale,
   MessageKey,

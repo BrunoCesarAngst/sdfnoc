@@ -33,7 +33,7 @@ export interface UseBreadcrumbReturn {
   current: Ref<BreadcrumbItem | null>;
 }
 
-export function useBreadcrumb(options: UseBreadcrumbOptions = {}): UseBreadcrumbReturn {
+export function useTorqBreadcrumb(options: UseBreadcrumbOptions = {}): UseBreadcrumbReturn {
   const {
     homeLabel = 'Home',
     homeIcon = 'home',
@@ -147,3 +147,5 @@ export function breadcrumbFromNodes(nodes: TreeNode[], options?: UseBreadcrumbOp
   }
   return items;
 }
+
+
