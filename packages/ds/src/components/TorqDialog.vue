@@ -24,6 +24,7 @@ interface Props extends UseTorqDialogProps {
 const props = withDefaults(defineProps<Props>(), {
   titulo: '',
   persistent: false,
+  height: undefined,
   botaoExtra: null,
   textoOk: 'OK',
   simNao: false,
@@ -31,6 +32,8 @@ const props = withDefaults(defineProps<Props>(), {
   somenteCancelar: false,
   disableButtons: false,
   width: '500px',
+  html: '',
+  overlayOpacity: 0.46,
   teleportTo: 'body',
   showActions: true,
 });
@@ -52,7 +55,7 @@ const state = useTorqDialog(props, (event: string, ...args: unknown[]) => {
   if (event === 'close') emit('close');
 });
 
-const dialogEl = ref<HTMLDivElement | null>(null);
+const dialogEl = ref<globalThis.HTMLDivElement | null>(null);
 const titleId = `torq-dialog-title-${Math.random().toString(36).slice(2)}`;
 
 const dialogStyle = computed(() => {

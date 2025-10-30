@@ -7,7 +7,6 @@ import {
 } from '../composables/useTorqTreeView';
 import { useVirtualScroll, flattenTree } from '../composables/useVirtualScroll';
 import { useTreeKeyboard } from '../composables/useTreeKeyboard';
-// @ts-ignore - Vue recursive component
 import TorqTreeNode from './TorqTreeNode.vue';
 
 defineOptions({
@@ -53,7 +52,7 @@ const emit = defineEmits<{
 }>();
 
 // Refs
-const treeContainer = ref<HTMLElement | null>(null);
+const treeContainer = ref<globalThis.HTMLElement | null>(null);
 
 // Headless logic (state management)
 const state = useTorqTreeView(props, (event: string, ...args: unknown[]) => {
