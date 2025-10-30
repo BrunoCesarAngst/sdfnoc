@@ -3,6 +3,7 @@
 # Husky v9+ (sem husky.sh)
 set -euo pipefail
 
+# Determinar o arquivo de mensagem de commit
 MSG_FILE="${1:-.git/COMMIT_EDITMSG}"
 
 # Corrigir caso IDE passe "-" (stdin) em vez de caminho de arquivo
@@ -10,24 +11,23 @@ if [ "$MSG_FILE" = "-" ] || [ ! -f "$MSG_FILE" ]; then
   MSG_FILE=".git/COMMIT_EDITMSG"
 fi
 
-# Se a mensagem estiver vazia (ex.: --allow-empty-message), não roda o commitlint
+# Se a mensagem estiver vazia ou arquivo não existir, não valida
 if [ ! -f "$MSG_FILE" ] || [ ! -s "$MSG_FILE" ]; then
   exit 0
 fi
 
-# Verifica npx
+# Verificar se npx está disponível
 if ! command -v npx >/dev/null 2>&1; then
   exit 1
 fi
 
-# Se commitlint não estiver instalado, não falhe o commit
+# Verificar se commitlint está instalado
 if ! npx --yes --no commitlint --version >/dev/null 2>&1; then
   exit 0
 fi
 
-# Executa commitlint silenciosamente; só mostra erros
-npx --no commitlint --edit "$MSG_FILE" >/dev/null 2>&1 || {
-  npx --no commitlint --edit "$MSG_FILE"
-  exit 1
-}
+# Executar commitlint com fallback: tentar --edit, se falhar tenta stdin
+cat "$MSG_FILE" | npx --no commitlint
 
+# Se chegou aqui, deu certo
+exit 0
