@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import TorqIcon from "./TorqIcon.vue";
+
 const props = withDefaults(
   defineProps<{
     variant?: "info" | "success" | "warning" | "error";
@@ -42,19 +44,7 @@ const variantClasses = {
       aria-label="Fechar"
       @click="handleClose"
     >
-      <svg
-        class="w-4 h-4"
-        fill="none"
-        stroke="currentColor"
-        viewBox="0 0 24 24"
-      >
-        <path
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          stroke-width="2"
-          d="M6 18L18 6M6 6l12 12"
-        />
-      </svg>
+      <TorqIcon icon="close" size="16" aria-hidden="true" />
     </button>
   </div>
 </template>
