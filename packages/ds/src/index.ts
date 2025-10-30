@@ -13,6 +13,14 @@ export { default as TorqSection } from "./components/TorqSection.vue";
 export { default as TorqBadge } from "./components/TorqBadge.vue";
 export { default as TorqAvatar } from "./components/TorqAvatar.vue";
 export { default as TorqIcon } from "./components/TorqIcon.vue";
+export { default as TorqDateField } from "./components/TorqDateField.vue";
+export { default as TorqMoneyField } from "./components/TorqMoneyField.vue";
+export { default as TorqDataTable } from "./components/TorqDataTable.vue";
+export { default as TorqDialog } from "./components/TorqDialog.vue";
+export { default as TorqTreeView } from "./components/TorqTreeView.vue";
+export { default as TorqTreeNode } from "./components/TorqTreeNode.vue";
+export { default as TorqBreadcrumb } from "./components/TorqBreadcrumb.vue";
+export { default as TorqCheckbox } from "./components/TorqCheckbox.vue";
 
 // Export composables
 export { useDarkMode } from "./composables/useDarkMode";
@@ -20,6 +28,16 @@ export { useTorqBtn } from "./composables/useTorqBtn";
 export { useTorqInput } from "./composables/useTorqInput";
 export { useTorqTextField } from "./composables/useTorqTextField";
 export { useTorqComboField } from "./composables/useTorqComboField";
+export { useTorqMoneyField } from "./composables/useTorqMoneyField";
+export { useTorqDataTable } from "./composables/useTorqDataTable";
+export { useTorqDialog } from "./composables/useTorqDialog";
+export { useTorqFieldPermissions } from "./composables/useTorqFieldPermissions";
+export { useTorqTreeView } from "./composables/useTorqTreeView";
+export { useTreeKeyboard } from "./composables/useTreeKeyboard";
+export { useVirtualScroll } from "./composables/useVirtualScroll";
+export { useTorqDateField } from "./composables/useTorqDateField";
+export { useBreadcrumb } from "./composables/useBreadcrumb";
+export { useTorqCheckbox } from "./composables/useTorqCheckbox";
 
 // Export utilities
 export { iconRegistry } from "./utils/icon-registry";

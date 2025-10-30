@@ -74,7 +74,6 @@ export function useIntl() {
     const diffInYears = Math.floor(diffInDays / 365);
 
     try {
-      // @ts-expect-error - API pode não existir em tipos mais antigos
       const rtf = new Intl.RelativeTimeFormat(localeToUse, options);
       if (Math.abs(diffInYears) >= 1) return rtf.format(-diffInYears, 'year');
       if (Math.abs(diffInMonths) >= 1) return rtf.format(-diffInMonths, 'month');
@@ -97,7 +96,6 @@ export function useIntl() {
     const start = startDate instanceof Date ? startDate : new Date(startDate);
     const end = endDate instanceof Date ? endDate : new Date(endDate);
     try {
-      // @ts-expect-error - formatRange pode não estar nos tipos TS antigos
       return new Intl.DateTimeFormat(localeToUse, options).formatRange(start, end);
     } catch (error) {
       console.warn('[useIntl] Erro ao formatar intervalo de datas:', error);
@@ -124,7 +122,6 @@ export function useIntl() {
   ): string => {
     const localeToUse = (options?.locale as string) || intlLocale.value;
     try {
-      // @ts-expect-error - ListFormat pode não estar nos tipos TS antigos
       return new Intl.ListFormat(localeToUse, options).format(items);
     } catch (error) {
       console.warn('[useIntl] Erro ao formatar lista:', error);

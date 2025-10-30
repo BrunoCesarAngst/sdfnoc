@@ -1,0 +1,257 @@
+<script setup lang="ts">
+import { ref, computed } from 'vue';
+import {
+  useTorqTreeView,
+  type UseTorqTreeViewProps,
+  type TorqTreeItem,
+} from '../composables/useTorqTreeView';
+import { useVirtualScroll, flattenTree } from '../composables/useVirtualScroll';
+import { useTreeKeyboard } from '../composables/useTreeKeyboard';
+// @ts-ignore - Vue recursive component
+import TorqTreeNode from './TorqTreeNode.vue';
+
+defineOptions({
+  name: 'TorqTreeView',
+});
+
+interface Props extends UseTorqTreeViewProps {
+  /** Habilitar virtualização para listas grandes */
+  virtual?: boolean;
+  /** Altura do container quando virtual (px) */
+  containerHeight?: number;
+  /** Altura de cada item (px) quando virtual */
+  itemHeight?: number;
+  /** Habilitar drag & drop */
+  draggable?: boolean;
+}
+
+const props = withDefaults(defineProps<Props>(), {
+  itemKey: 'id',
+  itemText: 'name',
+  itemChildren: 'children',
+  open: () => [],
+  openAll: false,
+  search: '',
+  activatable: true,
+  active: () => [],
+  returnObject: false,
+  color: 'blue',
+  dense: false,
+  types: () => ({}),
+  virtual: false,
+  containerHeight: 400,
+  itemHeight: 32,
+  draggable: false,
+  searchDebounce: 300,
+});
+
+const emit = defineEmits<{
+  (e: 'update:open', value: readonly (string | number)[]): void;
+  (e: 'update:active', value: readonly (string | number)[]): void;
+  (e: 'contextmenu', event: MouseEvent, item: TorqTreeItem): void;
+  (e: 'load-error', error: unknown, item: TorqTreeItem): void;
+}>();
+
+// Refs
+const treeContainer = ref<HTMLElement | null>(null);
+
+// Headless logic (state management)
+const state = useTorqTreeView(props, (event: string, ...args: unknown[]) => {
+  if (event === 'update:open') emit('update:open', args[0] as readonly (string | number)[]);
+  if (event === 'update:active') emit('update:active', args[0] as readonly (string | number)[]);
+  if (event === 'contextmenu') emit('contextmenu', args[0] as MouseEvent, args[1] as TorqTreeItem);
+  if (event === 'load-error') emit('load-error', args[0] as unknown, args[1] as TorqTreeItem);
+});
+
+// Keyboard navigation
+const keyboardState = useTreeKeyboard({
+  containerRef: treeContainer,
+  flatNodes: computed(() => props.virtual ? flatNodes.value : flattenTree(
+    state.filteredItems.value,
+    (item) => state.getItemChildren(item),
+    (item) => state.getItemKey(item),
+    state.openItemsSet.value
+  )),
+  getItemKey: state.getItemKey,
+  onToggle: (item) => state.handleToggle(item),
+  onActivate: (item) => state.handleActivate(item),
+  enabled: true,
+});
+
+// Indicador de busca ativa
+const isSearching = computed(() => {
+  return props.search !== state.debouncedSearch.value && props.search !== '';
+});
+
+// Virtualização (quando habilitada)
+const flatNodes = computed(() => {
+  if (!props.virtual) return [];
+
+  return flattenTree(
+    state.filteredItems.value,
+    (item) => state.getItemChildren(item),
+    (item) => state.getItemKey(item),
+    state.openItemsSet.value
+  );
+});
+
+const virtualScroll = useVirtualScroll(flatNodes, {
+  itemHeight: props.itemHeight,
+  containerHeight: props.containerHeight,
+  buffer: 5,
+  enabled: props.virtual,
+});
+
+const visibleItems = computed(() => {
+  return virtualScroll.visibleItems.value.map((node) => node.item);
+});
+
+const totalVirtualHeight = computed(() => virtualScroll.totalHeight.value);
+
+const virtualOffset = computed(() => virtualScroll.offsetTop.value);
+
+function handleScroll(event: Event): void {
+  virtualScroll.handleScroll(event);
+}
+</script>
+
+<template>
+  <div
+    ref="treeContainer"
+    class="w-full select-none relative focus-ring-primary"
+    :class="{ 'overflow-hidden': virtual }"
+    data-testid="torq-treeview"
+    tabindex="0"
+    role="tree"
+    :aria-activedescendant="keyboardState.focusedItem.value ? `tree-item-${state.getItemKey(keyboardState.focusedItem.value)}` : undefined"
+    @keydown="keyboardState.handleKeydown"
+  >
+    <!-- Loading indicator para search debounce -->
+    <div
+      v-if="isSearching"
+      class="px-4 py-2 bg-primary/10 border-l-[3px] border-primary text-[13px] text-primary"
+      data-testid="torq-treeview-search-loading"
+    >
+      <span class="animate-pulse">🔍 Buscando...</span>
+    </div>
+
+    <!-- Normal rendering (sem virtualização) -->
+    <template v-if="!virtual">
+      <TorqTreeNode
+        v-for="(item, index) in state.filteredItems.value"
+        :id="`tree-item-${state.getItemKey(item)}`"
+        :key="state.getItemKey(item, index)"
+        :item="item"
+        :level="0"
+        :item-key="itemKey"
+        :item-text="itemText"
+        :item-children="itemChildren"
+        :open-items="state.openItemsSet.value"
+        :active-items="state.activeItemsSet.value"
+        :types="types"
+        :dense="dense"
+        :activatable="activatable"
+        :color="color"
+        :data-tree-item-key="state.getItemKey(item)"
+        :draggable="draggable"
+        :aria-level="1"
+        :aria-expanded="state.getItemChildren(item)?.length ? (state.openItemsSet.value.has(state.getItemKey(item)) ? 'true' : 'false') : undefined"
+        :aria-selected="state.activeItemsSet.value.has(state.getItemKey(item))"
+        @toggle="state.handleToggle"
+        @activate="state.handleActivate"
+        @contextmenu="state.handleContextMenu"
+      >
+        <template #prepend="slotProps">
+          <slot name="prepend" v-bind="slotProps" />
+        </template>
+        <template #label="slotProps">
+          <slot name="label" v-bind="slotProps" />
+        </template>
+        <template #append="slotProps">
+          <slot name="append" v-bind="slotProps" />
+        </template>
+      </TorqTreeNode>
+    </template>
+
+    <!-- Virtual rendering (com virtualização) -->
+    <template v-else>
+      <div
+        class="relative overflow-y-auto overflow-x-hidden"
+        :style="{ height: `${containerHeight}px` }"
+        @scroll="handleScroll"
+      >
+        <div class="relative w-full" :style="{ height: `${totalVirtualHeight}px` }">
+          <div
+            class="absolute top-0 left-0 right-0 will-change-transform"
+            :style="{ transform: `translateY(${virtualOffset}px)` }"
+          >
+            <TorqTreeNode
+              v-for="(item, index) in visibleItems"
+              :id="`tree-item-${state.getItemKey(item, index)}`"
+              :key="state.getItemKey(item, index)"
+              :item="item"
+              :level="0"
+              :item-key="itemKey"
+              :item-text="itemText"
+              :item-children="itemChildren"
+              :open-items="state.openItemsSet.value"
+              :active-items="state.activeItemsSet.value"
+              :types="types"
+              :dense="dense"
+              :activatable="activatable"
+              :color="color"
+              :data-tree-item-key="state.getItemKey(item)"
+              :draggable="draggable"
+              :aria-level="1"
+              :aria-expanded="state.getItemChildren(item)?.length ? (state.openItemsSet.value.has(state.getItemKey(item)) ? 'true' : 'false') : undefined"
+              :aria-selected="state.activeItemsSet.value.has(state.getItemKey(item))"
+              @toggle="state.handleToggle"
+              @activate="state.handleActivate"
+              @contextmenu="state.handleContextMenu"
+            >
+              <template #prepend="slotProps">
+                <slot name="prepend" v-bind="slotProps" />
+              </template>
+              <template #label="slotProps">
+                <slot name="label" v-bind="slotProps" />
+              </template>
+              <template #append="slotProps">
+                <slot name="append" v-bind="slotProps" />
+              </template>
+            </TorqTreeNode>
+          </div>
+        </div>
+      </div>
+    </template>
+  </div>
+</template>
+
+<style scoped>
+/* Drag & drop styles - Tailwind v4 */
+:deep(.drop-before) {
+  border-top: 2px solid var(--color-primary-600);
+}
+
+:deep(.drop-after) {
+  border-bottom: 2px solid var(--color-primary-600);
+}
+
+:deep(.drop-inside) {
+  background-color: var(--color-primary-50);
+  border: 2px dashed var(--color-primary-600);
+}
+
+/* Dark mode usando classe .dark (Tailwind v4) */
+:global(.dark) :deep(.drop-before) {
+  border-top-color: var(--color-primary-500);
+}
+
+:global(.dark) :deep(.drop-after) {
+  border-bottom-color: var(--color-primary-500);
+}
+
+:global(.dark) :deep(.drop-inside) {
+  background-color: var(--color-primary-950);
+  border-color: var(--color-primary-500);
+}
+</style>
