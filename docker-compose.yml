@@ -42,7 +42,7 @@ services:
       sh -c "pnpm install --no-frozen-lockfile &&
       pnpm --filter @torq/tokens build &&
       pnpm --filter @torq/ds build &&
-      pnpm -C apps/docs dev"
+      pnpm --filter @torq/docs storybook:docker"
     ports:
       - "6006:6006"
 
