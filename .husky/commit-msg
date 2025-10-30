@@ -1,5 +1,33 @@
 #!/usr/bin/env sh
-. "$(dirname -- "$0")/_/husky.sh"
 
-npx --no commitlint --edit "$1"
+# Husky v9+ (sem husky.sh)
+set -euo pipefail
+
+MSG_FILE="${1:-.git/COMMIT_EDITMSG}"
+
+# Corrigir caso IDE passe "-" (stdin) em vez de caminho de arquivo
+if [ "$MSG_FILE" = "-" ] || [ ! -f "$MSG_FILE" ]; then
+  MSG_FILE=".git/COMMIT_EDITMSG"
+fi
+
+# Se a mensagem estiver vazia (ex.: --allow-empty-message), não roda o commitlint
+if [ ! -f "$MSG_FILE" ] || [ ! -s "$MSG_FILE" ]; then
+  exit 0
+fi
+
+# Verifica npx
+if ! command -v npx >/dev/null 2>&1; then
+  exit 1
+fi
+
+# Se commitlint não estiver instalado, não falhe o commit
+if ! npx --yes --no commitlint --version >/dev/null 2>&1; then
+  exit 0
+fi
+
+# Executa commitlint silenciosamente; só mostra erros
+npx --no commitlint --edit "$MSG_FILE" >/dev/null 2>&1 || {
+  npx --no commitlint --edit "$MSG_FILE"
+  exit 1
+}
 

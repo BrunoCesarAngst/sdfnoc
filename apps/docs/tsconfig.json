@@ -13,13 +13,9 @@
     "noUnusedParameters": false,
     "noFallthroughCasesInSwitch": true,
     "skipLibCheck": true,
-    "types": ["vite/client", "vue"],
-    "suppressImplicitAnyIndexErrors": true
+    "types": ["vite/client", "vue"]
   },
-  "vueCompilerOptions": {
-    "experimentalCompatMode": 3,
-    "strictTemplates": false
-  },
+
   "include": ["src/**/*", "src/env.d.ts"],
   "exclude": ["node_modules", "dist"]
 }

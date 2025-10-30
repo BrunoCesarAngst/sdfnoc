@@ -13,15 +13,9 @@
     "noUnusedParameters": false,
     "noFallthroughCasesInSwitch": true,
     "skipLibCheck": true,
-    "types": ["vite/client", "vue"],
-    // Suprimir erros de tipo conhecidos em templates Vue
-    "suppressImplicitAnyIndexErrors": true
+    "types": ["vite/client", "vue"]
   },
-  // Ignorar erros de tipo em arquivos Vue (templates têm falsos positivos)
-  "vueCompilerOptions": {
-    "experimentalCompatMode": 3,
-    "strictTemplates": false
-  },
+
   "include": ["src/**/*.ts", "src/**/*.tsx", "src/**/*.vue", "src/env.d.ts"],
   "files": ["src/env.d.ts"],
   "exclude": ["node_modules", "dist"]
