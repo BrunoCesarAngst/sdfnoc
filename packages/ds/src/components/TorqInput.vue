@@ -1,31 +1,3 @@
-<template>
-  <input
-    :id="id"
-    ref="inputRef"
-    :type="type"
-    :value="state.displayValue.value"
-    :placeholder="placeholder"
-    :disabled="state.isDisabled.value"
-    :readonly="state.isReadonly.value"
-    :required="state.isRequired.value"
-    :maxlength="maxlength"
-    :minlength="minlength"
-    :name="name"
-    :autocomplete="autocomplete"
-    :autofocus="autofocus"
-    :aria-invalid="state.hasError.value"
-    :aria-required="state.isRequired.value"
-    :aria-describedby="state.hasError.value ? `${state.id}-error` : undefined"
-    :class="inputClasses"
-    data-testid="torq-input"
-    @input="state.handleInput"
-    @change="state.handleChange"
-    @blur="state.handleBlur"
-    @focus="state.handleFocus"
-    @click="state.handleClick"
-  />
-</template>
-
 <script setup lang="ts">
 import { ref, computed } from "vue";
 import { useTorqInput, type UseTorqInputProps } from "../composables/useTorqInput";
@@ -120,3 +92,31 @@ defineExpose({
   blur: () => inputRef.value?.blur(),
 });
 </script>
+
+<template>
+  <input
+    :id="id"
+    ref="inputRef"
+    :type="type"
+    :value="state.displayValue.value"
+    :placeholder="placeholder"
+    :disabled="state.isDisabled.value"
+    :readonly="state.isReadonly.value"
+    :required="state.isRequired.value"
+    :maxlength="maxlength"
+    :minlength="minlength"
+    :name="name"
+    :autocomplete="autocomplete"
+    :autofocus="autofocus"
+    :aria-invalid="state.hasError.value"
+    :aria-required="state.isRequired.value"
+    :aria-describedby="state.hasError.value ? `${state.id}-error` : undefined"
+    :class="inputClasses"
+    data-testid="torq-input"
+    @input="state.handleInput"
+    @change="state.handleChange"
+    @blur="state.handleBlur"
+    @focus="state.handleFocus"
+    @click="state.handleClick"
+  />
+</template>

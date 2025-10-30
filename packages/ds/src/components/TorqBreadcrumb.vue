@@ -1,0 +1,216 @@
+<!--
+  TorqBreadcrumb - Navegação Hierárquica
+
+  Mostra o caminho hierárquico até o item atual.
+  Suporta clique para navegação e ícones customizados.
+-->
+<script setup lang="ts">
+import { ref, computed, onMounted, onUnmounted, defineComponent, h } from 'vue';
+import TorqIcon from './TorqIcon.vue';
+import type { TorqBreadcrumbProps, BreadcrumbItem } from './breadcrumb-types';
+
+defineOptions({ name: 'TorqBreadcrumb' });
+
+export type { BreadcrumbItem };
+
+const props = withDefaults(defineProps<TorqBreadcrumbProps>(), {
+  items: () => [],
+  separator: '/',
+  itemLabel: 'label',
+  itemIcon: 'icon',
+  maxItems: Infinity,
+  showIcon: true,
+  iconSize: 16,
+  dense: false,
+  ariaLabel: 'Breadcrumb',
+});
+
+const emit = defineEmits<{ 'item-click': [item: BreadcrumbItem, index: number] }>();
+
+const ellipsisMenuOpen = ref(false);
+const ellipsisRef = ref<HTMLElement>();
+const menuRef = ref<HTMLElement>();
+const dropdownStyle = ref<Record<string, string>>({});
+
+const showCollapsed = computed(() => props.maxItems < props.items.length && props.items.length > 0);
+
+const visibleItems = computed(() => {
+  if (!showCollapsed.value) return { first: null as BreadcrumbItem | null, collapsed: [] as BreadcrumbItem[], last: [] as BreadcrumbItem[] };
+  const items = props.items as BreadcrumbItem[];
+  const max = props.maxItems as number;
+  const first = items[0];
+  const lastCount = Math.floor((max - 1) / 2);
+  const last = items.slice(-lastCount);
+  const collapsed = items.slice(1, items.length - lastCount);
+  return { first, collapsed, last };
+});
+
+const getItemLabel = (item: BreadcrumbItem): string => String((item as any)[props.itemLabel!] || item.label || '');
+const getItemKey = (item: BreadcrumbItem, index: number): string | number => item.id || item.key || index;
+
+const handleItemClick = (item: BreadcrumbItem, index: number) => emit('item-click', item, index);
+
+const handleCollapsedItemClick = (item: BreadcrumbItem, collapsedIndex: number) => {
+  const actualIndex = 1 + collapsedIndex;
+  emit('item-click', item, actualIndex);
+  ellipsisMenuOpen.value = false;
+};
+
+const toggleEllipsisMenu = () => {
+  ellipsisMenuOpen.value = !ellipsisMenuOpen.value;
+  if (ellipsisMenuOpen.value) updateDropdownPosition();
+};
+
+const updateDropdownPosition = () => {
+  if (!ellipsisRef.value) return;
+  const rect = ellipsisRef.value.getBoundingClientRect();
+  dropdownStyle.value = { position: 'fixed', top: `${rect.bottom + 4}px`, left: `${rect.left}px`, zIndex: '1000' };
+};
+
+const handleClickOutside = (event: MouseEvent) => {
+  if (!ellipsisMenuOpen.value) return;
+  const target = event.target as Node;
+  if (menuRef.value && !menuRef.value.contains(target) && ellipsisRef.value && !ellipsisRef.value.contains(target)) {
+    ellipsisMenuOpen.value = false;
+  }
+};
+
+const BreadcrumbItemComponent = defineComponent({
+  name: 'BreadcrumbItem',
+  props: {
+    item: { type: Object as () => BreadcrumbItem, required: true },
+    isLast: { type: Boolean, default: false },
+    separator: { type: String, default: '/' },
+    showIcon: { type: Boolean, default: true },
+    iconSize: { type: Number, default: 16 },
+  },
+  emits: ['click'],
+  setup(props, { emit }) {
+    const handleClick = () => {
+      if (!props.isLast) emit('click');
+    };
+
+    return () => {
+      const isClickable = !props.isLast;
+      const icon = (props.item as any).icon as string | undefined;
+      const label = (props.item as any).label || '';
+
+      return h('div', { class: 'flex items-center gap-2' }, [
+        h(
+          isClickable ? 'button' : 'span',
+          {
+            class: [
+              'inline-flex items-center gap-1.5 px-2 py-1.5 text-sm bg-transparent border-0 rounded-md cursor-default no-underline transition-all whitespace-nowrap',
+              {
+                'font-medium text-gray-900': props.isLast,
+                'cursor-pointer text-blue-500 hover:bg-blue-50 hover:text-blue-600 active:bg-blue-100': isClickable,
+              },
+            ],
+            onClick: isClickable ? handleClick : undefined,
+            'aria-current': props.isLast ? 'page' : undefined,
+            type: isClickable ? 'button' : undefined,
+          },
+          [
+            props.showIcon && icon && h(TorqIcon, { icon, size: props.iconSize, class: 'flex-shrink-0' }),
+            h('span', { class: 'overflow-hidden text-ellipsis' }, label),
+          ]
+        ),
+        !props.isLast && h('span', { class: 'text-gray-300 text-sm select-none', 'aria-hidden': 'true' }, props.separator),
+      ]);
+    };
+  },
+});
+
+onMounted(() => document.addEventListener('click', handleClickOutside));
+onUnmounted(() => document.removeEventListener('click', handleClickOutside));
+</script>
+
+<template>
+  <nav class="flex items-center" :aria-label="ariaLabel" data-testid="torq-breadcrumb">
+    <ol class="flex items-center flex-wrap list-none m-0 p-0 gap-1">
+      <template v-if="showCollapsed">
+        <li v-if="visibleItems.first" class="flex items-center gap-1" data-testid="torq-breadcrumb-item">
+          <BreadcrumbItemComponent
+            :item="visibleItems.first"
+            :is-last="false"
+            :separator="separator"
+            :show-icon="showIcon"
+            :icon-size="iconSize"
+            @click="handleItemClick(visibleItems.first, 0)"
+          />
+        </li>
+
+        <li class="flex items-center gap-1 relative">
+          <button
+            ref="ellipsisRef"
+            class="inline-flex items-center justify-center w-8 h-8 p-0 bg-transparent border-0 rounded-md text-gray-500 cursor-pointer transition-all font-medium hover:bg-gray-100 hover:text-gray-900"
+            :class="dense ? 'w-7 h-7' : 'w-8 h-8'"
+            :aria-label="`Mostrar ${visibleItems.collapsed.length} itens ocultos`"
+            data-testid="torq-breadcrumb-ellipsis"
+            type="button"
+            @click="toggleEllipsisMenu"
+          >
+            <TorqIcon v-if="showIcon" icon="dots-horizontal" :size="iconSize" />
+            <span v-else>...</span>
+          </button>
+
+          <Teleport to="body">
+            <div
+              v-if="ellipsisMenuOpen"
+              ref="menuRef"
+              class="min-w-[200px] max-w-[300px] bg-white border border-gray-200 rounded-lg shadow-[0_10px_15px_-3px_rgba(0,0,0,0.1)] overflow-hidden"
+              :style="dropdownStyle"
+              data-testid="torq-breadcrumb-dropdown"
+            >
+              <div
+                v-for="(collapsedItem, index) in visibleItems.collapsed"
+                :key="getItemKey(collapsedItem, index)"
+                class="flex items-center gap-2 px-4 py-2.5 text-sm text-gray-700 cursor-pointer transition-[background] duration-150 hover:bg-gray-50 active:bg-gray-100"
+                @click="handleCollapsedItemClick(collapsedItem, index)"
+              >
+                <TorqIcon v-if="showIcon && collapsedItem.icon" :icon="collapsedItem.icon" :size="iconSize" class="flex-shrink-0" />
+                <span>{{ getItemLabel(collapsedItem) }}</span>
+              </div>
+            </div>
+          </Teleport>
+
+          <span class="text-gray-300 text-sm select-none" aria-hidden="true">{{ separator }}</span>
+        </li>
+
+        <li
+          v-for="(lastItem, index) in visibleItems.last"
+          :key="getItemKey(lastItem, index)"
+          class="flex items-center gap-1"
+          data-testid="torq-breadcrumb-item"
+        >
+          <BreadcrumbItemComponent
+            :item="lastItem"
+            :is-last="index === visibleItems.last.length - 1"
+            :separator="separator"
+            :show-icon="showIcon"
+            :icon-size="iconSize"
+            @click="handleItemClick(lastItem, items.length - visibleItems.last.length + index)"
+          />
+        </li>
+      </template>
+
+      <template v-else>
+        <li
+          v-for="(breadcrumbItem, index) in items"
+          :key="getItemKey(breadcrumbItem, index)"
+          class="flex items-center gap-1"
+          data-testid="torq-breadcrumb-item"
+        >
+          <BreadcrumbItemComponent
+            :item="breadcrumbItem"
+            :is-last="index === items.length - 1"
+            :separator="separator"
+            :show-icon="showIcon"
+            :icon-size="iconSize"
+            @click="handleItemClick(breadcrumbItem, index)"
+          />
+        </li>
+      </template>
+    </ol>
+  </nav>
+</template>
