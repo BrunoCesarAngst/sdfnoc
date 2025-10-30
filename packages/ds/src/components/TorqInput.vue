@@ -1,76 +1,122 @@
-<script setup lang="ts">
-const props = withDefaults(
-  defineProps<{
-    modelValue?: string;
-    placeholder?: string;
-    disabled?: boolean;
-    error?: boolean;
-    size?: "sm" | "md" | "lg";
-  }>(),
-  {
-    modelValue: "",
-    placeholder: "",
-    disabled: false,
-    error: false,
-    size: "md",
-  }
-);
-
-const { modelValue, placeholder, disabled, error, size } = props;
-
-const emit = defineEmits<{
-  "update:modelValue": [value: string];
-}>();
-
-function handleInput(e: Event) {
-  const target = e.target as HTMLInputElement;
-  emit("update:modelValue", target.value);
-}
-
-const sizeClasses = {
-  sm: "px-3 py-1_5 text-sm",
-  md: "px-4 py-2 text-base",
-  lg: "px-6 py-3 text-lg",
-};
-</script>
-
 <template>
   <input
-    :value="modelValue"
+    :id="id"
+    ref="inputRef"
+    :type="type"
+    :value="state.displayValue.value"
     :placeholder="placeholder"
-    :disabled="disabled"
-    :class="[
-      'w-full rounded-md border transition-colors',
-      'focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2',
-      'disabled:opacity-50 disabled:pointer-events-none',
-      sizeClasses[size],
-    ]"
-    :data-error="error || undefined"
-    @input="handleInput"
+    :disabled="state.isDisabled.value"
+    :readonly="state.isReadonly.value"
+    :required="state.isRequired.value"
+    :maxlength="maxlength"
+    :minlength="minlength"
+    :name="name"
+    :autocomplete="autocomplete"
+    :autofocus="autofocus"
+    :aria-invalid="state.hasError.value"
+    :aria-required="state.isRequired.value"
+    :aria-describedby="state.hasError.value ? `${state.id}-error` : undefined"
+    :class="inputClasses"
+    data-testid="torq-input"
+    @input="state.handleInput"
+    @change="state.handleChange"
+    @blur="state.handleBlur"
+    @focus="state.handleFocus"
+    @click="state.handleClick"
   />
 </template>
 
-<style scoped>
-input {
-  background-color: var(--color-bg);
-  color: var(--color-fg);
-  border-color: var(--color-border);
-}
+<script setup lang="ts">
+import { ref, computed } from "vue";
+import { useTorqInput, type UseTorqInputProps } from "../composables/useTorqInput";
 
-input:focus {
-  border-color: var(--color-primary);
-  ring-color: var(--color-primary);
-}
+defineOptions({
+  name: "TorqInput",
+  inheritAttrs: false,
+});
 
-input[data-error="true"] {
-  border-color: var(--color-error);
-}
+export interface TorqInputProps extends UseTorqInputProps {}
 
-input[data-error="true"]:focus {
-  ring-color: var(--color-error);
-}
+const props = withDefaults(defineProps<TorqInputProps>(), {
+  type: "text",
+  variant: "default",
+  size: "md",
+  disabled: false,
+  readonly: false,
+  required: false,
+  validateOnBlur: true,
+  validateOnInput: false,
+});
 
-input::placeholder {
-  color: var(--color-fg-tertiary);
-}
-</style>
+const emit = defineEmits<{
+  "update:modelValue": [value: string | number | null];
+  input: [value: string | number | null];
+  change: [value: string | number | null];
+  blur: [event: FocusEvent];
+  focus: [event: FocusEvent];
+  click: [event: MouseEvent];
+  clear: [];
+  "validation-error": [error: string];
+  "validation-success": [];
+}>();
+
+// Headless logic
+const state = useTorqInput(props, (event: string, ...args: unknown[]) => {
+  emit(event as any, ...(args as [any]));
+});
+
+// Ref do input
+const inputRef = ref<HTMLInputElement | null>(null);
+
+// ID único se não fornecido
+const id = computed(() => props.id || state.id);
+
+// Classes do input (100% Tailwind)
+const inputClasses = computed(() => {
+  const baseClasses = [
+    "w-full",
+    "rounded-md",
+    "border",
+    "bg-white",
+    "text-gray-900",
+    "placeholder:text-gray-400",
+    "transition-all",
+    "duration-200",
+    "outline-none",
+    "focus:ring-2",
+    "focus:ring-offset-1",
+    "disabled:opacity-50",
+    "disabled:cursor-not-allowed",
+    "readonly:cursor-default",
+  ];
+
+  const sizeClasses = {
+    sm: "px-3 py-1.5 text-sm h-8",
+    md: "px-4 py-2 text-base h-10",
+    lg: "px-6 py-3 text-lg h-12",
+  };
+
+  const variantClasses = {
+    default: ["border-gray-300", "focus:border-primary-500", "focus:ring-primary-300"],
+    success: ["border-success-500", "focus:border-success-500", "focus:ring-success-300"],
+    warning: ["border-warning-500", "focus:border-warning-500", "focus:ring-warning-300"],
+    error: ["border-danger-600", "focus:border-danger-600", "focus:ring-danger-300"],
+  };
+
+  const disabledClasses = state.isDisabled.value ? ["bg-gray-50"] : [];
+
+  return [
+    ...baseClasses,
+    sizeClasses[props.size],
+    ...variantClasses[state.computedVariant.value],
+    ...disabledClasses,
+  ];
+});
+
+// Expose methods
+defineExpose({
+  ...state,
+  focus: () => inputRef.value?.focus(),
+  blur: () => inputRef.value?.blur(),
+});
+</script>
