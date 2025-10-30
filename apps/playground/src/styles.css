@@ -3,4 +3,9 @@
  * O Tailwind CSS é processado automaticamente pelo @torq/preset-vite
  * e o @torq/ds injeta seus próprios estilos automaticamente.
  */
+
+/* Design Tokens (cores, espaçamentos, etc) */
+@import "@torq/tokens/theme.css";
+
+/* Tailwind CSS */
 @import "tailwindcss";

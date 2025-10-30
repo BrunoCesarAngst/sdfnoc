@@ -17,6 +17,9 @@ coverage
 .storybook-out
 storybook-static
 
+# Chromatic
+.chromatic/
+
 # Vite cache
 .vite
 .cache

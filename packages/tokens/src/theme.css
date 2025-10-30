@@ -32,19 +32,59 @@
 
   /* Cores de estado */
   --color-success-50: oklch(0.95 0.02 140);
+  --color-success-100: oklch(0.90 0.04 140);
+  --color-success-200: oklch(0.85 0.06 140);
+  --color-success-300: oklch(0.75 0.08 140);
   --color-success-500: oklch(0.6 0.12 140);
   --color-success-600: oklch(0.55 0.12 140);
   --color-success-700: oklch(0.45 0.1 140);
+  --color-success-800: oklch(0.35 0.08 140);
+  --color-success-900: oklch(0.25 0.06 140);
+  --color-success-950: oklch(0.15 0.04 140);
 
   --color-warning-50: oklch(0.95 0.02 60);
+  --color-warning-100: oklch(0.90 0.04 60);
+  --color-warning-200: oklch(0.85 0.06 60);
+  --color-warning-300: oklch(0.75 0.08 60);
   --color-warning-500: oklch(0.7 0.12 60);
   --color-warning-600: oklch(0.65 0.12 60);
   --color-warning-700: oklch(0.55 0.1 60);
+  --color-warning-800: oklch(0.45 0.08 60);
+  --color-warning-900: oklch(0.35 0.06 60);
+  --color-warning-950: oklch(0.25 0.04 60);
 
   --color-error-50: oklch(0.95 0.02 20);
+  --color-error-100: oklch(0.90 0.04 20);
+  --color-error-200: oklch(0.85 0.04 20);
+  --color-error-300: oklch(0.75 0.06 20);
   --color-error-500: oklch(0.6 0.12 20);
   --color-error-600: oklch(0.55 0.12 20);
   --color-error-700: oklch(0.45 0.1 20);
+  --color-error-800: oklch(0.35 0.08 20);
+  --color-error-900: oklch(0.25 0.06 20);
+  --color-error-950: oklch(0.15 0.04 20);
+
+  --color-danger-50: oklch(0.95 0.02 20);
+  --color-danger-100: oklch(0.90 0.04 20);
+  --color-danger-200: oklch(0.85 0.04 20);
+  --color-danger-300: oklch(0.75 0.06 20);
+  --color-danger-500: oklch(0.6 0.12 20);
+  --color-danger-600: oklch(0.55 0.12 20);
+  --color-danger-700: oklch(0.45 0.1 20);
+  --color-danger-800: oklch(0.35 0.08 20);
+  --color-danger-900: oklch(0.25 0.06 20);
+  --color-danger-950: oklch(0.15 0.04 20);
+
+  --color-info-50: oklch(0.97 0.01 240);
+  --color-info-100: oklch(0.94 0.03 240);
+  --color-info-200: oklch(0.88 0.06 240);
+  --color-info-300: oklch(0.78 0.09 240);
+  --color-info-500: oklch(0.58 0.15 240);
+  --color-info-600: oklch(0.48 0.17 240);
+  --color-info-700: oklch(0.38 0.15 240);
+  --color-info-800: oklch(0.28 0.12 240);
+  --color-info-900: oklch(0.18 0.09 240);
+  --color-info-950: oklch(0.12 0.06 240);
 
   /* Tipografia - escala */
   --text-xs: 0.75rem;
@@ -149,6 +189,8 @@
   --color-success: var(--color-success-600);
   --color-warning: var(--color-warning-600);
   --color-error: var(--color-error-600);
+  --color-danger: var(--color-error-600);
+  --color-info: var(--color-brand-600);
 
   /* Tokens semânticos de tipografia */
   --text-display: var(--text-5xl);
@@ -220,19 +262,59 @@
 
   /* Cores de estado */
   --color-success-50: oklch(0.95 0.02 140);
+  --color-success-100: oklch(0.90 0.04 140);
+  --color-success-200: oklch(0.85 0.06 140);
+  --color-success-300: oklch(0.75 0.08 140);
   --color-success-500: oklch(0.6 0.12 140);
   --color-success-600: oklch(0.55 0.12 140);
   --color-success-700: oklch(0.45 0.1 140);
+  --color-success-800: oklch(0.35 0.08 140);
+  --color-success-900: oklch(0.25 0.06 140);
+  --color-success-950: oklch(0.15 0.04 140);
 
   --color-warning-50: oklch(0.95 0.02 60);
+  --color-warning-100: oklch(0.90 0.04 60);
+  --color-warning-200: oklch(0.85 0.06 60);
+  --color-warning-300: oklch(0.75 0.08 60);
   --color-warning-500: oklch(0.7 0.12 60);
   --color-warning-600: oklch(0.65 0.12 60);
   --color-warning-700: oklch(0.55 0.1 60);
+  --color-warning-800: oklch(0.45 0.08 60);
+  --color-warning-900: oklch(0.35 0.06 60);
+  --color-warning-950: oklch(0.25 0.04 60);
 
   --color-error-50: oklch(0.95 0.02 20);
+  --color-error-100: oklch(0.90 0.04 20);
+  --color-error-200: oklch(0.85 0.04 20);
+  --color-error-300: oklch(0.75 0.06 20);
   --color-error-500: oklch(0.6 0.12 20);
   --color-error-600: oklch(0.55 0.12 20);
   --color-error-700: oklch(0.45 0.1 20);
+  --color-error-800: oklch(0.35 0.08 20);
+  --color-error-900: oklch(0.25 0.06 20);
+  --color-error-950: oklch(0.15 0.04 20);
+
+  --color-danger-50: oklch(0.95 0.02 20);
+  --color-danger-100: oklch(0.90 0.04 20);
+  --color-danger-200: oklch(0.85 0.04 20);
+  --color-danger-300: oklch(0.75 0.06 20);
+  --color-danger-500: oklch(0.6 0.12 20);
+  --color-danger-600: oklch(0.55 0.12 20);
+  --color-danger-700: oklch(0.45 0.1 20);
+  --color-danger-800: oklch(0.35 0.08 20);
+  --color-danger-900: oklch(0.25 0.06 20);
+  --color-danger-950: oklch(0.15 0.04 20);
+
+  --color-info-50: oklch(0.97 0.01 240);
+  --color-info-100: oklch(0.94 0.03 240);
+  --color-info-200: oklch(0.88 0.06 240);
+  --color-info-300: oklch(0.78 0.09 240);
+  --color-info-500: oklch(0.58 0.15 240);
+  --color-info-600: oklch(0.48 0.17 240);
+  --color-info-700: oklch(0.38 0.15 240);
+  --color-info-800: oklch(0.28 0.12 240);
+  --color-info-900: oklch(0.18 0.09 240);
+  --color-info-950: oklch(0.12 0.06 240);
 
   /* Tipografia - escala */
   --text-xs: 0.75rem;
@@ -337,6 +419,8 @@
   --color-success: var(--color-success-600);
   --color-warning: var(--color-warning-600);
   --color-error: var(--color-error-600);
+  --color-danger: var(--color-error-600);
+  --color-info: var(--color-brand-600);
 
   /* Tokens semânticos de tipografia */
   --text-display: var(--text-5xl);
