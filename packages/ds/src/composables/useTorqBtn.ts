@@ -1,14 +1,7 @@
 import { type ComputedRef, computed } from "vue";
 
 export interface UseTorqBtnProps {
-  variant?:
-    | "primary"
-    | "secondary"
-    | "ghost"
-    | "danger"
-    | "success"
-    | "warning"
-    | "info";
+  variant?: "primary" | "secondary" | "ghost" | "danger" | "success" | "warning" | "info";
   size?: "sm" | "md" | "lg";
   disabled?: boolean;
   loading?: boolean;
@@ -36,7 +29,7 @@ export function useTorqBtn(
   props: UseTorqBtnProps,
   emit: (event: string, ...args: unknown[]) => void
 ): UseTorqBtnReturn {
-  const isDisabled = computed(() => props.disabled || props.loading);
+  const isDisabled = computed(() => !!(props.disabled || props.loading));
 
   const handleClick = (event: MouseEvent): void => {
     if (isDisabled.value) {

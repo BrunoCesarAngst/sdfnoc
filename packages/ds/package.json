@@ -23,13 +23,16 @@
   "scripts": {
     "build": "vite build && node -e \"const fs=require('fs');fs.copyFileSync('src/typography.css','dist/typography.css')\"",
     "dev": "vite build --watch",
-    "watch": "vite build --watch"
+    "watch": "vite build --watch",
+    "safelist": "node scripts/generate-tailwind-safelist.js"
   },
   "peerDependencies": {
     "vue": "^3.4"
   },
   "dependencies": {
-    "@torq/tokens": "workspace:*"
+    "@torq/tokens": "workspace:*",
+    "maska": "^3.2.0",
+    "zod": "^4.1.12"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.1.16",

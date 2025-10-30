@@ -21,10 +21,7 @@ const sizeClasses = {
 
 <template>
   <span
-    :class="[
-      'inline-flex items-center rounded-full font-medium',
-      sizeClasses[size],
-    ]"
+    :class="['inline-flex items-center rounded-full font-medium', sizeClasses[size]]"
     :data-variant="variant"
   >
     <slot />

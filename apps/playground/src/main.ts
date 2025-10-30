@@ -12,13 +12,10 @@ createApp(App).mount("#app");
 // Smoke test: verifica se CSS foi carregado
 if (import.meta.env.DEV) {
   setTimeout(() => {
-    const bg = getComputedStyle(document.documentElement).getPropertyValue(
-      "--color-bg"
-    );
-    console.log(
-      bg
-        ? "✅ [DS] CSS carregado com sucesso"
-        : "❌ [DS] CSS não foi carregado!"
-    );
+    const bg = getComputedStyle(document.documentElement).getPropertyValue("--color-bg");
+    if (!bg) {
+      // eslint-disable-next-line no-console
+      console.error("❌ [DS] CSS não foi carregado!");
+    }
   }, 100);
 }

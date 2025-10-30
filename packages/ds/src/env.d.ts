@@ -1,4 +1,5 @@
 /// <reference types="vite/client" />
+/// <reference lib="dom" />
 
 declare module "*.vue" {
   import type { DefineComponent } from "vue";
