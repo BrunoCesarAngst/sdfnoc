@@ -1,9 +1,9 @@
-import { ref, computed, watch, onMounted, type Ref, type ComputedRef } from 'vue';
-import { z, type ZodSchema } from 'zod';
+import { ref, computed, watch, onMounted, type Ref, type ComputedRef } from "vue";
+import { z, type ZodSchema } from "zod";
 
 // ==================== Types ====================
 
-export type TextFieldVariant = 'default' | 'success' | 'warning' | 'danger';
+export type TextFieldVariant = "default" | "success" | "warning" | "danger";
 
 export interface UseTorqTextFieldProps {
   modelValue?: string | number | null;
@@ -38,16 +38,16 @@ export interface UseTorqTextFieldProps {
 }
 
 export interface UseTorqTextFieldEmits {
-  (e: 'update:modelValue', v: string | number | null): void;
-  (e: 'input', v: string | number | null): void;
-  (e: 'change', v: string | number | null): void;
-  (e: 'alterouCampoRegras', v: string | number | null, atributo: unknown): void;
-  (e: 'click', event?: MouseEvent): void;
-  (e: 'clear', event?: MouseEvent): void;
-  (e: 'blur', event?: FocusEvent): void;
-  (e: 'focus', event?: FocusEvent): void;
-  (e: 'validation-error', error: string): void;
-  (e: 'validation-success'): void;
+  (e: "update:modelValue", v: string | number | null): void;
+  (e: "input", v: string | number | null): void;
+  (e: "change", v: string | number | null): void;
+  (e: "alterouCampoRegras", v: string | number | null, atributo: unknown): void;
+  (e: "click", event?: MouseEvent): void;
+  (e: "clear", event?: MouseEvent): void;
+  (e: "blur", event?: FocusEvent): void;
+  (e: "focus", event?: FocusEvent): void;
+  (e: "validation-error", error: string): void;
+  (e: "validation-success"): void;
 }
 
 export interface UseTorqTextFieldState {
@@ -91,10 +91,10 @@ export function useTorqTextField(
   emit: (event: string, ...args: unknown[]) => void
 ): UseTorqTextFieldState {
   // State
-  const internalValue = ref<string | number | null>(props.modelValue ?? props.value ?? '');
-  const initialValue = ref<string | number | null>(props.modelValue ?? props.value ?? '');
-  const error = ref('');
-  const warning = ref('');
+  const internalValue = ref<string | number | null>(props.modelValue ?? props.value ?? "");
+  const initialValue = ref<string | number | null>(props.modelValue ?? props.value ?? "");
+  const error = ref("");
+  const warning = ref("");
   const focused = ref(false);
   const visible = ref(true);
   const editable = ref(false);
@@ -104,10 +104,10 @@ export function useTorqTextField(
   // ==================== Computed ====================
 
   const displayValue = computed(() => {
-    if (typeof internalValue.value === 'number') {
+    if (typeof internalValue.value === "number") {
       return String(internalValue.value);
     }
-    return internalValue.value || '';
+    return internalValue.value || "";
   });
 
   const characterCount = computed(() => {
@@ -140,10 +140,10 @@ export function useTorqTextField(
   // Variant computed
   const computedVariant = computed<TextFieldVariant>(() => {
     if (props.variant) return props.variant;
-    if (error.value) return 'danger';
-    if (warning.value) return 'warning';
-    if (isValid.value && isDirty.value) return 'success';
-    return 'default';
+    if (error.value) return "danger";
+    if (warning.value) return "warning";
+    if (isValid.value && isDirty.value) return "success";
+    return "default";
   });
 
   // Mostrar botão de limpar
@@ -153,53 +153,53 @@ export function useTorqTextField(
 
   // ==================== Permissions ====================
 
-  function checkPermissions(type: 'view' | 'edit'): void {
-    const permissionProp = type === 'view' ? props.visualizar : props.editar;
+  function checkPermissions(type: "view" | "edit"): void {
+    const permissionProp = type === "view" ? props.visualizar : props.editar;
     if (!permissionProp?.trim()) {
-      if (type === 'view') visible.value = true;
-      if (type === 'edit') editable.value = true;
+      if (type === "view") visible.value = true;
+      if (type === "edit") editable.value = true;
       return;
     }
 
-    const userPermissions = localStorage.getItem('permissions');
+    const userPermissions = localStorage.getItem("permissions");
     if (!userPermissions) {
-      if (type === 'view') visible.value = false;
-      if (type === 'edit') editable.value = false;
+      if (type === "view") visible.value = false;
+      if (type === "edit") editable.value = false;
       return;
     }
 
-    const userProfiles = userPermissions.split(',').map((v) => v.trim());
-    const allowedProfiles = permissionProp.split(',').map((v) => v.trim());
+    const userProfiles = userPermissions.split(",").map((v) => v.trim());
+    const allowedProfiles = permissionProp.split(",").map((v) => v.trim());
     const hasPermission = allowedProfiles.some((v) => userProfiles.includes(v));
 
-    if (type === 'view') visible.value = hasPermission;
-    if (type === 'edit') editable.value = hasPermission;
+    if (type === "view") visible.value = hasPermission;
+    if (type === "edit") editable.value = hasPermission;
   }
 
   // ==================== Validation ====================
 
   async function validate(): Promise<boolean> {
-    error.value = '';
-    warning.value = '';
+    error.value = "";
+    warning.value = "";
 
     // Required validation
     if (isRequired.value && !internalValue.value) {
-      error.value = `O campo ${props.label || 'este'} é obrigatório`;
-      emit('validation-error', error.value);
+      error.value = `O campo ${props.label || "este"} é obrigatório`;
+      emit("validation-error", error.value);
       return false;
     }
 
     // Minlength validation
     if (props.minlength && String(displayValue.value).length < props.minlength) {
       error.value = `Mínimo de ${props.minlength} caracteres`;
-      emit('validation-error', error.value);
+      emit("validation-error", error.value);
       return false;
     }
 
     // Maxlength validation
     if (props.maxlength && String(displayValue.value).length > props.maxlength) {
       error.value = `Máximo de ${props.maxlength} caracteres`;
-      emit('validation-error', error.value);
+      emit("validation-error", error.value);
       return false;
     }
 
@@ -209,11 +209,11 @@ export function useTorqTextField(
         await props.zodSchema.parseAsync(internalValue.value);
       } catch (zodError) {
         if (zodError instanceof z.ZodError) {
-          error.value = zodError.issues[0]?.message || 'Erro de validação';
+          error.value = zodError.issues[0]?.message || "Erro de validação";
         } else {
-          error.value = 'Erro de validação';
+          error.value = "Erro de validação";
         }
-        emit('validation-error', error.value);
+        emit("validation-error", error.value);
         return false;
       }
     }
@@ -223,21 +223,21 @@ export function useTorqTextField(
       for (const rule of props.rules) {
         const result = rule(internalValue.value);
         if (result !== true) {
-          error.value = typeof result === 'string' ? result : 'Campo inválido';
-          emit('validation-error', error.value);
+          error.value = typeof result === "string" ? result : "Campo inválido";
+          emit("validation-error", error.value);
           return false;
         }
       }
     }
 
-    emit('validation-success');
+    emit("validation-success");
     return true;
   }
 
   // ==================== Formatters ====================
 
   function formatCPF(value: string): string {
-    const cleaned = value.replace(/\D/g, '');
+    const cleaned = value.replace(/\D/g, "");
     if (cleaned.length <= 3) return cleaned;
     if (cleaned.length <= 6) return `${cleaned.slice(0, 3)}.${cleaned.slice(3)}`;
     if (cleaned.length <= 9)
@@ -246,14 +246,14 @@ export function useTorqTextField(
   }
 
   function formatNumber(value: string): number | null {
-    const cleaned = value.replace(/[^\d.-]/g, '');
+    const cleaned = value.replace(/[^\d.-]/g, "");
     const numValue = Number(cleaned);
     return isNaN(numValue) ? null : numValue;
   }
 
   function formatDecimal(value: string): number | null {
     // Permite números decimais com ponto ou vírgula
-    const cleaned = value.replace(/[^\d.,-]/g, '').replace(',', '.');
+    const cleaned = value.replace(/[^\d.,-]/g, "").replace(",", ".");
     const numValue = parseFloat(cleaned);
     return isNaN(numValue) ? null : numValue;
   }
@@ -278,11 +278,11 @@ export function useTorqTextField(
       internalValue.value = value;
     }
 
-    emit('input', internalValue.value);
-    emit('update:modelValue', internalValue.value);
+    emit("input", internalValue.value);
+    emit("update:modelValue", internalValue.value);
 
     if (props.atributoRegras) {
-      emit('alterouCampoRegras', internalValue.value, props.atributoRegras);
+      emit("alterouCampoRegras", internalValue.value, props.atributoRegras);
     }
 
     // Validate on input if enabled
@@ -292,31 +292,31 @@ export function useTorqTextField(
   }
 
   function handleChange(): void {
-    emit('change', internalValue.value);
+    emit("change", internalValue.value);
     validate();
   }
 
   function handleClear(event?: MouseEvent): void {
-    internalValue.value = '';
+    internalValue.value = "";
     touched.value = true;
-    emit('update:modelValue', '');
-    emit('clear', event);
+    emit("update:modelValue", "");
+    emit("clear", event);
     validate();
   }
 
   function handleClick(event?: MouseEvent): void {
-    emit('click', event);
+    emit("click", event);
   }
 
   function handleFocus(event?: FocusEvent): void {
     focused.value = true;
-    emit('focus', event);
+    emit("focus", event);
   }
 
   function handleBlur(event?: FocusEvent): void {
     focused.value = false;
     touched.value = true;
-    emit('blur', event);
+    emit("blur", event);
 
     // Validate on blur if enabled (default)
     if (props.validateOnBlur !== false) {
@@ -335,17 +335,17 @@ export function useTorqTextField(
   }
 
   function clearError(): void {
-    error.value = '';
+    error.value = "";
   }
 
   function clearWarning(): void {
-    warning.value = '';
+    warning.value = "";
   }
 
   function reset(): void {
     internalValue.value = initialValue.value;
-    error.value = '';
-    warning.value = '';
+    error.value = "";
+    warning.value = "";
     touched.value = false;
     focused.value = false;
   }
@@ -367,8 +367,8 @@ export function useTorqTextField(
       if (!enabled) {
         editable.value = false;
       } else {
-        checkPermissions('view');
-        checkPermissions('edit');
+        checkPermissions("view");
+        checkPermissions("edit");
       }
     }
   );
@@ -376,9 +376,9 @@ export function useTorqTextField(
   // ==================== Lifecycle ====================
 
   onMounted(() => {
-    checkPermissions('view');
+    checkPermissions("view");
     if (props.habilitado) {
-      checkPermissions('edit');
+      checkPermissions("edit");
     }
   });
 
@@ -418,4 +418,3 @@ export function useTorqTextField(
     clearWarning,
   };
 }
-

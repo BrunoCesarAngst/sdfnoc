@@ -4,7 +4,24 @@ import vue from "eslint-plugin-vue";
 
 export default [
   {
-    ignores: ["**/dist/**", "**/node_modules/**", "**/.vite/**", "**/coverage/**"],
+    ignores: [
+      "**/dist/**",
+      "**/node_modules/**",
+      "**/.vite/**",
+      "**/coverage/**",
+      "**/*.temp.js",
+      "**/*.min.js",
+      "**/scripts/**",
+      "**/.vscode/**",
+      "**/*.config.js",
+      "**/*.config.cjs",
+      "**/*.config.ts",
+      "**/tailwind.preset.js",
+      "**/pnpm-workspace.yaml",
+      "**/tsconfig*.json",
+      "**/pnpm-lock.yaml",
+      "**/safelist.temp.js",
+    ],
   },
   js.configs.recommended,
   ...ts.configs.recommended,
@@ -41,6 +58,8 @@ export default [
       },
       globals: {
         MouseEvent: "readonly",
+        KeyboardEvent: "readonly",
+        FocusEvent: "readonly",
         HTMLInputElement: "readonly",
         Event: "readonly",
         setTimeout: "readonly",
@@ -50,6 +69,8 @@ export default [
         console: "readonly",
         document: "readonly",
         window: "readonly",
+        URL: "readonly",
+        process: "readonly",
       },
     },
   },

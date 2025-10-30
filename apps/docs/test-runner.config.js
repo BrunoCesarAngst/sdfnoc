@@ -6,13 +6,13 @@ export default {
   // através de compatibilidade interna
 
   // Configurações básicas
-  url: 'http://localhost:6006',
+  url: "http://localhost:6006",
 
   // Timeout para testes
   timeout: 15000,
 
   // Configurações de teste
-  testMatch: ['**/*.stories.@(js|jsx|ts|tsx)'],
+  testMatch: ["**/*.stories.@(js|jsx|ts|tsx)"],
 
   // Configurações de retry
   retries: 2,
@@ -22,4 +22,3 @@ export default {
     enabled: false, // Desabilitar testes visuais por padrão
   },
 };
-

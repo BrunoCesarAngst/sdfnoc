@@ -1,9 +1,9 @@
-import type { Meta, StoryObj } from '@storybook/vue3';
+import type { Meta, StoryObj } from "@storybook/vue3";
 
 const meta: Meta = {
-  title: 'Foundations/Tokens',
+  title: "Foundations/Tokens",
   parameters: {
-    layout: 'fullscreen',
+    layout: "fullscreen",
     docs: {
       description: {
         component: `
@@ -21,7 +21,7 @@ Os tokens são os valores primitivos que definem a identidade visual do Design S
       },
     },
   },
-  tags: ['autodocs'],
+  tags: ["autodocs"],
 };
 
 export default meta;
@@ -29,33 +29,36 @@ type Story = StoryObj<typeof meta>;
 
 // Cores de fundo
 const backgroundColors = [
-  { name: 'gray', tones: [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950] },
-  { name: 'brand', tones: [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950] },
-  { name: 'primary', tones: [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950] },
-  { name: 'success', tones: [50, 100, 200, 300, 500, 600, 700, 800, 900, 950] },
-  { name: 'warning', tones: [50, 100, 200, 300, 500, 600, 700, 800, 900, 950] },
-  { name: 'danger', tones: [50, 100, 200, 300, 500, 600, 700, 800, 900, 950] },
-  { name: 'error', tones: [50, 100, 200, 300, 500, 600, 700, 800, 900, 950] },
-  { name: 'info', tones: [50, 100, 200, 300, 500, 600, 700, 800, 900, 950] },
+  { name: "gray", tones: [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950] },
+  { name: "brand", tones: [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950] },
+  { name: "primary", tones: [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950] },
+  { name: "success", tones: [50, 100, 200, 300, 500, 600, 700, 800, 900, 950] },
+  { name: "warning", tones: [50, 100, 200, 300, 500, 600, 700, 800, 900, 950] },
+  { name: "danger", tones: [50, 100, 200, 300, 500, 600, 700, 800, 900, 950] },
+  { name: "error", tones: [50, 100, 200, 300, 500, 600, 700, 800, 900, 950] },
+  { name: "info", tones: [50, 100, 200, 300, 500, 600, 700, 800, 900, 950] },
 ];
 
 // Cores de texto
 const textColors = [
-  { name: 'gray', tones: [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950] },
-  { name: 'brand', tones: [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950] },
-  { name: 'primary', tones: [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950] },
-  { name: 'success', tones: [50, 100, 200, 300, 500, 600, 700, 800, 900, 950] },
-  { name: 'warning', tones: [50, 100, 200, 300, 500, 600, 700, 800, 900, 950] },
-  { name: 'danger', tones: [50, 100, 200, 300, 500, 600, 700, 800, 900, 950] },
-  { name: 'error', tones: [50, 100, 200, 300, 500, 600, 700, 800, 900, 950] },
-  { name: 'info', tones: [50, 100, 200, 300, 500, 600, 700, 800, 900, 950] },
+  { name: "gray", tones: [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950] },
+  { name: "brand", tones: [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950] },
+  { name: "primary", tones: [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950] },
+  { name: "success", tones: [50, 100, 200, 300, 500, 600, 700, 800, 900, 950] },
+  { name: "warning", tones: [50, 100, 200, 300, 500, 600, 700, 800, 900, 950] },
+  { name: "danger", tones: [50, 100, 200, 300, 500, 600, 700, 800, 900, 950] },
+  { name: "error", tones: [50, 100, 200, 300, 500, 600, 700, 800, 900, 950] },
+  { name: "info", tones: [50, 100, 200, 300, 500, 600, 700, 800, 900, 950] },
 ];
 
 // Espaçamentos
-const spacing = [0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 16, 20, 24, 28, 32, 36, 40, 44, 48, 52, 56, 60, 64, 72, 80, 96];
+const spacing = [
+  0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 16, 20, 24, 28, 32, 36, 40, 44,
+  48, 52, 56, 60, 64, 72, 80, 96,
+];
 
 // Border radius
-const borderRadius = ['none', 'sm', 'md', 'lg', 'xl', '2xl', '3xl', 'full'];
+const borderRadius = ["none", "sm", "md", "lg", "xl", "2xl", "3xl", "full"];
 
 export const BackgroundColors: Story = {
   render: () => ({
@@ -65,21 +68,29 @@ export const BackgroundColors: Story = {
           <h2 class="text-2xl font-bold mb-4">Cores de Fundo (bg-*)</h2>
           <p class="text-gray-600 mb-6">Todos os tokens de cor de fundo disponíveis no Design System</p>
         </div>
-        ${backgroundColors.map((color) => `
+        ${backgroundColors
+          .map(
+            (color) => `
           <div class="mb-8">
             <h3 class="text-lg font-semibold mb-4 capitalize">${color.name}</h3>
             <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-11 gap-4">
-              ${color.tones.map((tone) => `
+              ${color.tones
+                .map(
+                  (tone) => `
                 <div class="flex flex-col">
                   <div class="bg-${color.name}-${tone} h-20 rounded-lg border border-gray-200 mb-2"></div>
                   <div class="text-xs text-center">
                     <div class="font-mono font-semibold">bg-${color.name}-${tone}</div>
                   </div>
                 </div>
-              `).join('')}
+              `
+                )
+                .join("")}
             </div>
           </div>
-        `).join('')}
+        `
+          )
+          .join("")}
       </div>
     `,
   }),
@@ -93,21 +104,29 @@ export const TextColors: Story = {
           <h2 class="text-2xl font-bold mb-4">Cores de Texto (text-*)</h2>
           <p class="text-gray-600 mb-6">Todos os tokens de cor de texto disponíveis no Design System</p>
         </div>
-        ${textColors.map((color) => `
+        ${textColors
+          .map(
+            (color) => `
           <div class="mb-8">
             <h3 class="text-lg font-semibold mb-4 capitalize">${color.name}</h3>
             <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-11 gap-4">
-              ${color.tones.map((tone) => `
+              ${color.tones
+                .map(
+                  (tone) => `
                 <div class="flex flex-col p-4 bg-gray-50 rounded-lg">
                   <div class="text-${color.name}-${tone} font-semibold mb-2">Texto exemplo</div>
                   <div class="text-xs text-gray-600 text-center">
                     <div class="font-mono">text-${color.name}-${tone}</div>
                   </div>
                 </div>
-              `).join('')}
+              `
+                )
+                .join("")}
             </div>
           </div>
-        `).join('')}
+        `
+          )
+          .join("")}
       </div>
     `,
   }),
@@ -125,7 +144,9 @@ export const Spacing: Story = {
           <div>
             <h3 class="text-lg font-semibold mb-4">Padding (p-*)</h3>
             <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-12 gap-4">
-              ${spacing.map((space) => `
+              ${spacing
+                .map(
+                  (space) => `
                 <div class="flex flex-col">
                   <div class="bg-primary-100 p-${space} rounded-lg border border-gray-200 mb-2">
                     <div class="bg-primary-600 w-full h-4 rounded"></div>
@@ -134,13 +155,18 @@ export const Spacing: Story = {
                     <div class="font-mono font-semibold">p-${space}</div>
                   </div>
                 </div>
-              `).join('')}
+              `
+                )
+                .join("")}
             </div>
           </div>
           <div>
             <h3 class="text-lg font-semibold mb-4">Margin (m-*)</h3>
             <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-12 gap-4">
-              ${spacing.slice(0, 12).map((space) => `
+              ${spacing
+                .slice(0, 12)
+                .map(
+                  (space) => `
                 <div class="flex flex-col">
                   <div class="bg-gray-100 rounded-lg mb-2 relative">
                     <div class="bg-primary-600 m-${space} rounded">
@@ -151,13 +177,18 @@ export const Spacing: Story = {
                     <div class="font-mono font-semibold">m-${space}</div>
                   </div>
                 </div>
-              `).join('')}
+              `
+                )
+                .join("")}
             </div>
           </div>
           <div>
             <h3 class="text-lg font-semibold mb-4">Gap (gap-*)</h3>
             <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-12 gap-4">
-              ${spacing.slice(0, 12).map((space) => `
+              ${spacing
+                .slice(0, 12)
+                .map(
+                  (space) => `
                 <div class="flex flex-col">
                   <div class="bg-gray-100 rounded-lg mb-2 p-2">
                     <div class="flex gap-${space}">
@@ -169,7 +200,9 @@ export const Spacing: Story = {
                     <div class="font-mono font-semibold">gap-${space}</div>
                   </div>
                 </div>
-              `).join('')}
+              `
+                )
+                .join("")}
             </div>
           </div>
         </div>
@@ -187,14 +220,18 @@ export const BorderRadius: Story = {
           <p class="text-gray-600 mb-6">Valores de bordas arredondadas disponíveis</p>
         </div>
         <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-8 gap-6">
-          ${borderRadius.map((radius) => `
+          ${borderRadius
+            .map(
+              (radius) => `
             <div class="flex flex-col items-center">
               <div class="bg-primary-600 w-24 h-24 rounded-${radius} mb-3 border-2 border-gray-200"></div>
               <div class="text-xs text-center">
                 <div class="font-mono font-semibold">rounded-${radius}</div>
               </div>
             </div>
-          `).join('')}
+          `
+            )
+            .join("")}
         </div>
       </div>
     `,
@@ -267,4 +304,3 @@ export const AllTokens: Story = {
     `,
   }),
 };
-

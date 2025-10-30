@@ -60,40 +60,30 @@
         data-testid="torq-textfield-clear"
         @click="handleClear"
       >
-        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-          <path
-            fill-rule="evenodd"
-            d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"
-            clip-rule="evenodd"
-          />
-        </svg>
+        <TorqIcon icon="close" size="16" aria-hidden="true" />
       </button>
     </div>
 
     <!-- Error Message -->
     <div v-if="state.error.value" class="mt-1">
-      <p :id="`${state.id}-error`" class="text-xs text-danger-600 flex items-start gap-1" data-testid="torq-textfield-error">
-        <svg class="w-3.5 h-3.5 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-          <path
-            fill-rule="evenodd"
-            d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z"
-            clip-rule="evenodd"
-          />
-        </svg>
+      <p
+        :id="`${state.id}-error`"
+        class="text-xs text-danger-600 flex items-start gap-1"
+        data-testid="torq-textfield-error"
+      >
+        <TorqIcon icon="error" size="14" class="mt-0.5 flex-shrink-0" aria-hidden="true" />
         <span>{{ state.error.value }}</span>
       </p>
     </div>
 
     <!-- Warning Message -->
     <div v-if="state.warning.value && !state.error.value" class="mt-1">
-      <p :id="`${state.id}-warning`" class="text-xs text-warning-700 flex items-start gap-1" data-testid="torq-textfield-warning">
-        <svg class="w-3.5 h-3.5 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-          <path
-            fill-rule="evenodd"
-            d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z"
-            clip-rule="evenodd"
-          />
-        </svg>
+      <p
+        :id="`${state.id}-warning`"
+        class="text-xs text-warning-700 flex items-start gap-1"
+        data-testid="torq-textfield-warning"
+      >
+        <TorqIcon icon="warning" size="14" class="mt-0.5 flex-shrink-0" aria-hidden="true" />
         <span>{{ state.warning.value }}</span>
       </p>
     </div>
@@ -113,16 +103,17 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue';
-import TorqInput from './TorqInput.vue';
-import { useTorqTextField, type UseTorqTextFieldProps } from '../composables/useTorqTextField';
-import type { InputVariant } from '../composables/useTorqInput';
+import { computed, ref, watch } from "vue";
+import TorqInput from "./TorqInput.vue";
+import TorqIcon from "./TorqIcon.vue";
+import { useTorqTextField, type UseTorqTextFieldProps } from "../composables/useTorqTextField";
+import type { InputVariant } from "../composables/useTorqInput";
 
 export interface TorqTextFieldProps extends UseTorqTextFieldProps {
   /** Tipo do input HTML */
-  type?: 'text' | 'email' | 'tel' | 'url' | 'password' | 'search';
+  type?: "text" | "email" | "tel" | "url" | "password" | "search";
   /** Tamanho do input */
-  size?: 'sm' | 'md' | 'lg';
+  size?: "sm" | "md" | "lg";
   /** Nome do campo */
   name?: string;
   /** ID do campo */
@@ -134,89 +125,86 @@ export interface TorqTextFieldProps extends UseTorqTextFieldProps {
 }
 
 const props = withDefaults(defineProps<TorqTextFieldProps>(), {
-  value: '',
+  value: "",
   habilitado: false,
   readonly: false,
-  label: '',
+  label: "",
   persistentHint: false,
-  type: 'text',
-  size: 'md',
+  type: "text",
+  size: "md",
   validateOnBlur: true,
   validateOnInput: false,
   showDirty: false,
-  variant: 'default',
+  variant: "default",
 });
 
 const emit = defineEmits<{
-  (e: 'update:modelValue', v: string | number | null): void;
-  (e: 'input', v: string | number | null): void;
-  (e: 'change', v: string | number | null): void;
-  (e: 'alterouCampoRegras', v: string | number | null, atributo: unknown): void;
-  (e: 'click', event?: MouseEvent): void;
-  (e: 'clear', event?: MouseEvent): void;
-  (e: 'blur', event?: Event): void;
-  (e: 'focus', event?: Event): void;
-  (e: 'validation-error', error: string): void;
-  (e: 'validation-success'): void;
+  (e: "update:modelValue", v: string | number | null): void;
+  (e: "input", v: string | number | null): void;
+  (e: "change", v: string | number | null): void;
+  (e: "alterouCampoRegras", v: string | number | null, atributo: unknown): void;
+  (e: "click", event?: MouseEvent): void;
+  (e: "clear", event?: MouseEvent): void;
+  (e: "blur", event?: Event): void;
+  (e: "focus", event?: Event): void;
+  (e: "validation-error", error: string): void;
+  (e: "validation-success"): void;
 }>();
 
 // Refs
 const inputRef = ref<InstanceType<typeof TorqInput>>();
 
 // Headless logic (state management)
-const state = useTorqTextField(
-  props,
-  () => {
-    // Eventos já são tratados pelos handlers abaixo
-  }
-);
+const state = useTorqTextField(props, () => {
+  // Eventos já são tratados pelos handlers abaixo
+});
 
 // Computed
 const inputType = computed(() => {
-  if (props.numero || props.decimal) return 'text';
-  return props.type || 'text';
+  if (props.numero || props.decimal) return "text";
+  return props.type || "text";
 });
 
 const inputVariant = computed((): InputVariant => {
-  if (state.error.value) return 'error';
-  if (state.computedVariant.value === 'danger') return 'error';
-  if (state.computedVariant.value === 'warning') return 'warning';
-  if (state.computedVariant.value === 'success') return 'success';
-  return 'default';
+  if (state.error.value) return "error";
+  if (state.computedVariant.value === "danger") return "error";
+  if (state.computedVariant.value === "warning") return "warning";
+  if (state.computedVariant.value === "success") return "success";
+  return "default";
 });
 
 // Container classes (100% Tailwind)
 const containerClasses = computed(() => {
   const baseClasses = [
-    'relative',
-    'flex',
-    'items-center',
-    'rounded-md',
-    'border',
-    'bg-white',
-    'transition-all',
-    'duration-200',
+    "relative",
+    "flex",
+    "items-center",
+    "rounded-md",
+    "border",
+    "bg-white",
+    "transition-all",
+    "duration-200",
   ];
 
   const sizeClasses = {
-    sm: 'h-8',
-    md: 'h-10',
-    lg: 'h-12',
+    sm: "h-8",
+    md: "h-10",
+    lg: "h-12",
   };
 
   const variantClasses: Record<InputVariant, string[]> = {
     default: [
-      'border-gray-300',
-      'focus-within:border-primary-500',
-      'focus-within:ring-2',
-      'focus-within:ring-primary-300',
+      "border-gray-300",
+      "focus-within:border-primary-500",
+      "focus-within:ring-2",
+      "focus-within:ring-primary-300",
     ],
-    success: ['border-success-500', 'ring-2', 'ring-success-300'],
-    warning: ['border-warning-500', 'ring-2', 'ring-warning-300'],
-    error: ['border-danger-600', 'ring-2', 'ring-danger-300'],
+    success: ["border-success-500", "ring-2", "ring-success-300"],
+    warning: ["border-warning-500", "ring-2", "ring-warning-300"],
+    error: ["border-danger-600", "ring-2", "ring-danger-300"],
   };
 
-  const disabledClasses = state.isDisabled.value ? ['bg-gray-50', 'cursor-not-allowed'] : [];
+  const disabledClasses = state.isDisabled.value ? ["bg-gray-50", "cursor-not-allowed"] : [];
 
   return [
     ...baseClasses,
@@ -239,50 +227,50 @@ watch(
 // Handlers
 function handleUpdate(value: string | number | null) {
   state.internalValue.value = value;
-  emit('update:modelValue', value);
+  emit("update:modelValue", value);
 }
 
 function handleInput(value: string | number | null) {
   state.handleInput({ target: { value } } as any);
-  emit('input', value);
+  emit("input", value);
 }
 
 function handleChange(value: string | number | null) {
   state.handleChange();
-  emit('change', value);
+  emit("change", value);
   if (props.atributoRegras) {
-    emit('alterouCampoRegras', value, props.atributoRegras);
+    emit("alterouCampoRegras", value, props.atributoRegras);
   }
 }
 
 function handleBlur(event: Event) {
   state.handleBlur(event as FocusEvent);
-  emit('blur', event);
+  emit("blur", event);
 }
 
 function handleFocus(event: Event) {
   state.handleFocus(event as FocusEvent);
-  emit('focus', event);
+  emit("focus", event);
 }
 
 function handleClick(event: MouseEvent) {
   state.handleClick(event);
-  emit('click', event);
+  emit("click", event);
 }
 
 function handleClear() {
   state.handleClear();
-  emit('clear');
+  emit("clear");
 }
 
 function handleValidationError(error: string) {
   state.setError(error);
-  emit('validation-error', error);
+  emit("validation-error", error);
 }
 
 function handleValidationSuccess() {
   state.clearError();
-  emit('validation-success');
+  emit("validation-success");
 }
 
 // Expose methods

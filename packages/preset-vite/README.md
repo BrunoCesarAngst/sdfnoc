@@ -20,15 +20,12 @@ pnpm add -D @torq/preset-vite
 
 ```typescript
 // vite.config.ts
-import { defineConfig } from 'vite';
-import vue from '@vitejs/plugin-vue';
-import { torqPreset } from '@torq/preset-vite';
+import { defineConfig } from "vite";
+import vue from "@vitejs/plugin-vue";
+import { torqPreset } from "@torq/preset-vite";
 
 export default defineConfig({
-  plugins: [
-    vue(),
-    ...torqPreset(),
-  ],
+  plugins: [vue(), ...torqPreset()],
 });
 ```
 
@@ -40,8 +37,8 @@ Adicione caminhos extras para o Tailwind escanear:
 
 ```typescript
 torqPreset({
-  content: ['./custom/**/*.{vue,ts}'],
-})
+  content: ["./custom/**/*.{vue,ts}"],
+});
 ```
 
 ### `skipDsContent`
@@ -51,7 +48,7 @@ Pule a inclusão automática dos arquivos do DS (útil se você quiser controlar
 ```typescript
 torqPreset({
   skipDsContent: true,
-})
+});
 ```
 
 ## 📝 Caminhos Padrão
@@ -82,10 +79,7 @@ export default defineConfig({
   plugins: [
     vue(),
     tailwind({
-      content: [
-        "./src/**/*.{vue,ts}",
-        "./node_modules/@torq/ds/src/**/*.{vue,ts}",
-      ],
+      content: ["./src/**/*.{vue,ts}", "./node_modules/@torq/ds/src/**/*.{vue,ts}"],
     }),
   ],
 });
@@ -97,12 +91,8 @@ export default defineConfig({
 import { torqPreset } from "@torq/preset-vite";
 
 export default defineConfig({
-  plugins: [
-    vue(),
-    ...torqPreset(),
-  ],
+  plugins: [vue(), ...torqPreset()],
 });
 ```
 
 Muito mais simples! 🎉
-

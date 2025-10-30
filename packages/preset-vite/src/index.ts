@@ -61,4 +61,3 @@ export function torqPreset(options: TorqPresetOptions = {}): Plugin {
 
 // Export default para conveniência
 export default torqPreset;
-

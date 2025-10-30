@@ -6,22 +6,40 @@ services:
     working_dir: /workspace
     volumes:
       - .:/workspace
+      # Volumes nomeados para node_modules (melhor performance)
       - node_modules:/workspace/node_modules
       - ds_node_modules:/workspace/packages/ds/node_modules
       - tokens_node_modules:/workspace/packages/tokens/node_modules
       - playground_node_modules:/workspace/apps/playground/node_modules
       - docs_node_modules:/workspace/apps/docs/node_modules
     environment:
-      # hot reload estável em volume montado
+      # Hot reload estável em volume montado
       CHOKIDAR_USEPOLLING: "1"
       CHOKIDAR_INTERVAL: "100"
+      # Evita avisos ENOENT durante install
+      PNPM_IGNORE_SYMLINKS: "1"
+      NODE_ENV: "development"
+      # Vite config
+      VITE_HOST: "0.0.0.0"
+    # healthcheck para garantir que o servidor está pronto
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5173"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
     command: |
-      sh -c "pnpm install --no-frozen-lockfile &&
+      sh -c "set -e &&
+      echo '📦 Instalando dependências...' &&
+      pnpm install --frozen-lockfile --prefer-frozen-lockfile || pnpm install --no-frozen-lockfile &&
+      echo '🔨 Buildando packages...' &&
       pnpm --filter @torq/tokens build &&
       pnpm --filter @torq/ds build &&
-      pnpm -C apps/playground dev"
+      echo '🚀 Iniciando servidor de desenvolvimento...' &&
+      pnpm --filter @torq/playground dev"
     ports:
       - "5173:5173"
+    restart: unless-stopped
 
   storybook:
     build:
@@ -30,21 +48,38 @@ services:
     working_dir: /workspace
     volumes:
       - .:/workspace
+      # Volumes nomeados para node_modules (melhor performance)
       - node_modules:/workspace/node_modules
       - ds_node_modules:/workspace/packages/ds/node_modules
       - tokens_node_modules:/workspace/packages/tokens/node_modules
       - playground_node_modules:/workspace/apps/playground/node_modules
       - docs_node_modules:/workspace/apps/docs/node_modules
     environment:
+      # Hot reload estável em volume montado
       CHOKIDAR_USEPOLLING: "1"
       CHOKIDAR_INTERVAL: "100"
+      # Evita avisos ENOENT durante install
+      PNPM_IGNORE_SYMLINKS: "1"
+      NODE_ENV: "development"
+    # healthcheck para garantir que o servidor está pronto
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:6006"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
     command: |
-      sh -c "pnpm install --no-frozen-lockfile &&
+      sh -c "set -e &&
+      echo '📦 Instalando dependências...' &&
+      pnpm install --frozen-lockfile --prefer-frozen-lockfile || pnpm install --no-frozen-lockfile &&
+      echo '🔨 Buildando packages...' &&
       pnpm --filter @torq/tokens build &&
       pnpm --filter @torq/ds build &&
+      echo '📚 Iniciando Storybook...' &&
       pnpm --filter @torq/docs storybook:docker"
     ports:
       - "6006:6006"
+    restart: unless-stopped
 
 volumes:
   node_modules:
