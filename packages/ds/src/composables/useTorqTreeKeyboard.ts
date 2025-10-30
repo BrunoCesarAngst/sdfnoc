@@ -178,7 +178,7 @@ export function useTorqTreeKeyboard<T = any>(options: UseTreeKeyboardOptions<T>)
 
       // Ativar item
       case 'Enter':
-      case ' ': 
+      case ' ':
         onActivate(currentNode.item);
         handled = true;
         break;
