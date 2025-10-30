@@ -7,11 +7,11 @@ import {
   TorqAlert,
   TorqCard,
   TorqBadge,
-  useDarkMode,
+  useTorqDarkMode,
 } from "@torq/ds";
 import { ref } from "vue";
 
-const { toggle } = useDarkMode();
+const { toggle } = useTorqDarkMode();
 const currentComponent = ref<"overview" | "components" | "tokens" | "examples">("overview");
 const selectedComponent = ref<
   "button" | "input" | "textfield" | "combofield" | "card" | "alert" | "badge" | ""
