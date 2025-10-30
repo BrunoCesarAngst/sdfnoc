@@ -6,7 +6,7 @@ import { computed } from 'vue';
 import { useI18n } from './i18n';
 import type { NumberFormatOptions, DateFormatOptions, CurrencyFormatOptions } from './types';
 
-export function useIntl() {
+export function useTorqIntl() {
   const { locale } = useI18n();
 
   const intlLocale = computed(() => locale.value);
@@ -141,5 +141,6 @@ export function useIntl() {
     formatList,
   };
 }
+
 
 

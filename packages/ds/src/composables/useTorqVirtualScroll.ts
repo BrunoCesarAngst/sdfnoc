@@ -23,7 +23,7 @@ export interface UseVirtualScrollState {
   scrollToIndex: (index: number) => void;
 }
 
-export function useVirtualScroll<T = any>(
+export function useTorqVirtualScroll<T = any>(
   flatNodes: Ref<FlatTreeNode<T>[]>,
   options: UseVirtualScrollOptions
 ): UseVirtualScrollState {
@@ -110,3 +110,5 @@ export function flattenTree<T = any>(
 
   return result;
 }
+
+

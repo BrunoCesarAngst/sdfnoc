@@ -5,8 +5,8 @@ import {
   type UseTorqTreeViewProps,
   type TorqTreeItem,
 } from '../composables/useTorqTreeView';
-import { useVirtualScroll, flattenTree } from '../composables/useVirtualScroll';
-import { useTreeKeyboard } from '../composables/useTreeKeyboard';
+import { useTorqVirtualScroll, flattenTree } from '../composables/useTorqVirtualScroll';
+import { useTorqTreeKeyboard } from '../composables/useTorqTreeKeyboard';
 import TorqTreeNode from './TorqTreeNode.vue';
 
 defineOptions({
@@ -63,7 +63,7 @@ const state = useTorqTreeView(props, (event: string, ...args: unknown[]) => {
 });
 
 // Keyboard navigation
-const keyboardState = useTreeKeyboard({
+const keyboardState = useTorqTreeKeyboard({
   containerRef: treeContainer,
   flatNodes: computed(() => props.virtual ? flatNodes.value : flattenTree(
     state.filteredItems.value,
@@ -94,7 +94,7 @@ const flatNodes = computed(() => {
   );
 });
 
-const virtualScroll = useVirtualScroll(flatNodes, {
+const virtualScroll = useTorqVirtualScroll(flatNodes, {
   itemHeight: props.itemHeight,
   containerHeight: props.containerHeight,
   buffer: 5,
