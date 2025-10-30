@@ -1,4 +1,5 @@
-module.exports = {
+/* eslint-env node */
+export default {
   // Configuração do test-runner
   // Nota: O test-runner atual requer Storybook 10+
   // Esta configuração funciona mesmo com Storybook 8.6.14
