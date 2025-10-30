@@ -1,5 +1,24 @@
 #!/usr/bin/env sh
-. "$(dirname -- "$0")/_/husky.sh"
 
-pnpm -w lint-staged
+# Husky v9+ (sem husky.sh)
+set -euo pipefail
+
+# Se não há arquivos staged, não há o que checar
+if git diff --cached --quiet --exit-code; then
+  exit 0
+fi
+
+# Executa lint-staged com feedback detalhado em caso de erro
+if command -v pnpm >/dev/null 2>&1; then
+  PNPM_SCRIPT=1 pnpm -w lint-staged --quiet || {
+    echo "[husky] pre-commit: lint-staged falhou via pnpm" 1>&2
+    exit 1
+  }
+else
+  # Fallback para npx, caso pnpm não esteja disponível neste ambiente
+  npx --no lint-staged --quiet || {
+    echo "[husky] pre-commit: lint-staged falhou via npx" 1>&2
+    exit 1
+  }
+fi
 

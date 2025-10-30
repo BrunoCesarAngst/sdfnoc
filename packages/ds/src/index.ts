@@ -23,3 +23,17 @@ export { useTorqComboField } from "./composables/useTorqComboField";
 
 // Export utilities
 export { iconRegistry } from "./utils/icon-registry";
+
+// i18n - Composables e Tipos
+export { useI18n, initI18n } from "./i18n";
+export { useIntl } from "./useIntl";
+export type {
+  Locale,
+  MessageKey,
+  Messages,
+  I18nConfig,
+  NumberFormatOptions,
+  DateFormatOptions,
+  CurrencyFormatOptions,
+} from "./types";
+export { ptBR, enUS } from "./messages";

@@ -58,7 +58,12 @@
     "vue-eslint-parser": "10.0.0"
   },
   "lint-staged": {
-    "*.{ts,vue}": "eslint --fix"
+    "*.{ts,tsx,vue,js,cjs,mjs}": [
+      "eslint --fix --cache --cache-location .eslintcache"
+    ],
+    "*.{json,md,mdx,yml,yaml,css,scss,html}": [
+      "prettier --write"
+    ]
   },
   "volta": {
     "node": "22.21.1"
