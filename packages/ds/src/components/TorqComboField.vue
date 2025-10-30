@@ -1,3 +1,152 @@
+<script setup lang="ts">
+import { ref, watch, nextTick, onMounted, onUnmounted } from "vue";
+import { useTorqComboField, type UseTorqComboFieldProps } from "../composables/useTorqComboField";
+import TorqIcon from "./TorqIcon.vue";
+
+defineOptions({
+  name: "TorqComboField",
+});
+
+type AnyObj = Record<string, unknown>;
+
+export interface TorqComboFieldProps extends UseTorqComboFieldProps<AnyObj> {
+  dense?: boolean;
+  outlined?: boolean;
+  solo?: boolean;
+  flat?: boolean;
+  rounded?: boolean;
+  noResultsText?: string;
+}
+
+const props = withDefaults(defineProps<TorqComboFieldProps>(), {
+  habilitado: false,
+  readonly: false,
+  label: "",
+  visualizar: "",
+  editar: "",
+  clearable: false,
+  persistentHint: false,
+  mostraCodigo: false,
+  obrigatorio: false,
+  dense: false,
+  outlined: false,
+  solo: false,
+  flat: false,
+  rounded: false,
+  itemText: "nome",
+  noResultsText: "Sem resultados",
+  searchDebounce: 300,
+  cacheTimeout: 300000, // 5 minutos
+  returnObject: true,
+});
+
+const emit = defineEmits<{
+  (e: "update:modelValue", v: AnyObj | null): void;
+  (e: "change", v: AnyObj | null): void;
+  (e: "input", v: AnyObj | null): void;
+  (e: "alterouCampoRegras", v: AnyObj | null, atributo: unknown): void;
+  (e: "click", event?: MouseEvent): void;
+  (e: "remote-error", error: Error): void;
+  (e: "remote-success", items: AnyObj[]): void;
+}>();
+
+// Refs
+const inputRef = ref<HTMLInputElement>();
+const dropdownStyle = ref<Record<string, string>>({});
+
+// Headless logic (state management)
+const state = useTorqComboField(props, (event: string, ...args: unknown[]) => {
+  if (event === "update:modelValue") emit("update:modelValue", args[0] as AnyObj | null);
+  if (event === "change") emit("change", args[0] as AnyObj | null);
+  if (event === "input") emit("input", args[0] as AnyObj | null);
+  if (event === "alterouCampoRegras") emit("alterouCampoRegras", args[0] as AnyObj | null, args[1]);
+  if (event === "click") emit("click", args[0] as MouseEvent | undefined);
+  if (event === "remote-error") emit("remote-error", args[0] as Error);
+  if (event === "remote-success") emit("remote-success", args[0] as AnyObj[]);
+});
+
+// ==================== Helpers ====================
+
+function getItemKey(item: AnyObj, index: number): string | number {
+  if (props.itemValue && item[props.itemValue]) {
+    return String(item[props.itemValue]);
+  }
+  return index;
+}
+
+function getItemDisplay(item: AnyObj): string {
+  const textKey = props.itemText || "nome";
+  const codeKey = "codigo";
+  if (props.mostraCodigo && item[codeKey]) {
+    return `${item[codeKey]} - ${item[textKey]}`;
+  }
+  return String(item[textKey] || "");
+}
+
+function isSelected(item: AnyObj): boolean {
+  if (!state.selectedItem.value) return false;
+  const selected = state.selectedItem.value as AnyObj;
+  // Compare por itemValue se definido
+  if (props.itemValue) {
+    return item[props.itemValue] === selected[props.itemValue];
+  }
+  // Compare o objeto completo
+  return JSON.stringify(item) === JSON.stringify(selected);
+}
+
+// ==================== Dropdown Positioning ====================
+
+function updateDropdownPosition(): void {
+  if (!inputRef.value) return;
+  const rect = inputRef.value.getBoundingClientRect();
+  const spaceBelow = window.innerHeight - rect.bottom;
+  const spaceAbove = rect.top;
+  const dropdownMaxHeight = 288; // max-h-72 = 18rem = 288px
+
+  // Decidir se abre para cima ou para baixo
+  const openUpward = spaceBelow < dropdownMaxHeight && spaceAbove > spaceBelow;
+
+  dropdownStyle.value = {
+    position: "fixed",
+    width: `${rect.width}px`,
+    [openUpward ? "bottom" : "top"]: openUpward
+      ? `${window.innerHeight - rect.top + 4}px`
+      : `${rect.bottom + 4}px`,
+    left: `${rect.left}px`,
+  };
+}
+
+// Watch for menu open to update position
+onMounted(() => {
+  // Update position when menu opens
+  watch(
+    () => state.menuOpen.value,
+    (isOpen) => {
+      if (isOpen) {
+        nextTick(() => updateDropdownPosition());
+      }
+    }
+  );
+
+  // Update position on scroll/resize
+  window.addEventListener("scroll", updateDropdownPosition, true);
+  window.addEventListener("resize", updateDropdownPosition);
+});
+
+onUnmounted(() => {
+  window.removeEventListener("scroll", updateDropdownPosition, true);
+  window.removeEventListener("resize", updateDropdownPosition);
+});
+
+// ==================== Expose ====================
+
+defineExpose({
+  validate: state.validate,
+  clearCache: state.clearCache,
+  focus: () => inputRef.value?.focus(),
+  blur: () => inputRef.value?.blur(),
+});
+</script>
 <template>
   <div
     v-if="state.visible.value"
@@ -249,153 +398,3 @@
     </div>
   </div>
 </template>
-
-<script setup lang="ts">
-import { ref, watch, nextTick, onMounted, onUnmounted } from "vue";
-import { useTorqComboField, type UseTorqComboFieldProps } from "../composables/useTorqComboField";
-import TorqIcon from "./TorqIcon.vue";
-
-defineOptions({
-  name: "TorqComboField",
-});
-
-type AnyObj = Record<string, unknown>;
-
-export interface TorqComboFieldProps extends UseTorqComboFieldProps<AnyObj> {
-  dense?: boolean;
-  outlined?: boolean;
-  solo?: boolean;
-  flat?: boolean;
-  rounded?: boolean;
-  noResultsText?: string;
-}
-
-const props = withDefaults(defineProps<TorqComboFieldProps>(), {
-  habilitado: false,
-  readonly: false,
-  label: "",
-  visualizar: "",
-  editar: "",
-  clearable: false,
-  persistentHint: false,
-  mostraCodigo: false,
-  obrigatorio: false,
-  dense: false,
-  outlined: false,
-  solo: false,
-  flat: false,
-  rounded: false,
-  itemText: "nome",
-  noResultsText: "Sem resultados",
-  searchDebounce: 300,
-  cacheTimeout: 300000, // 5 minutos
-  returnObject: true,
-});
-
-const emit = defineEmits<{
-  (e: "update:modelValue", v: AnyObj | null): void;
-  (e: "change", v: AnyObj | null): void;
-  (e: "input", v: AnyObj | null): void;
-  (e: "alterouCampoRegras", v: AnyObj | null, atributo: unknown): void;
-  (e: "click", event?: MouseEvent): void;
-  (e: "remote-error", error: Error): void;
-  (e: "remote-success", items: AnyObj[]): void;
-}>();
-
-// Refs
-const inputRef = ref<HTMLInputElement>();
-const dropdownStyle = ref<Record<string, string>>({});
-
-// Headless logic (state management)
-const state = useTorqComboField(props, (event: string, ...args: unknown[]) => {
-  if (event === "update:modelValue") emit("update:modelValue", args[0] as AnyObj | null);
-  if (event === "change") emit("change", args[0] as AnyObj | null);
-  if (event === "input") emit("input", args[0] as AnyObj | null);
-  if (event === "alterouCampoRegras") emit("alterouCampoRegras", args[0] as AnyObj | null, args[1]);
-  if (event === "click") emit("click", args[0] as MouseEvent | undefined);
-  if (event === "remote-error") emit("remote-error", args[0] as Error);
-  if (event === "remote-success") emit("remote-success", args[0] as AnyObj[]);
-});
-
-// ==================== Helpers ====================
-
-function getItemKey(item: AnyObj, index: number): string | number {
-  if (props.itemValue && item[props.itemValue]) {
-    return String(item[props.itemValue]);
-  }
-  return index;
-}
-
-function getItemDisplay(item: AnyObj): string {
-  const textKey = props.itemText || "nome";
-  const codeKey = "codigo";
-  if (props.mostraCodigo && item[codeKey]) {
-    return `${item[codeKey]} - ${item[textKey]}`;
-  }
-  return String(item[textKey] || "");
-}
-
-function isSelected(item: AnyObj): boolean {
-  if (!state.selectedItem.value) return false;
-  const selected = state.selectedItem.value as AnyObj;
-  // Compare por itemValue se definido
-  if (props.itemValue) {
-    return item[props.itemValue] === selected[props.itemValue];
-  }
-  // Compare o objeto completo
-  return JSON.stringify(item) === JSON.stringify(selected);
-}
-
-// ==================== Dropdown Positioning ====================
-
-function updateDropdownPosition(): void {
-  if (!inputRef.value) return;
-  const rect = inputRef.value.getBoundingClientRect();
-  const spaceBelow = window.innerHeight - rect.bottom;
-  const spaceAbove = rect.top;
-  const dropdownMaxHeight = 288; // max-h-72 = 18rem = 288px
-
-  // Decidir se abre para cima ou para baixo
-  const openUpward = spaceBelow < dropdownMaxHeight && spaceAbove > spaceBelow;
-
-  dropdownStyle.value = {
-    position: "fixed",
-    width: `${rect.width}px`,
-    [openUpward ? "bottom" : "top"]: openUpward
-      ? `${window.innerHeight - rect.top + 4}px`
-      : `${rect.bottom + 4}px`,
-    left: `${rect.left}px`,
-  };
-}
-
-// Watch for menu open to update position
-onMounted(() => {
-  // Update position when menu opens
-  watch(
-    () => state.menuOpen.value,
-    (isOpen) => {
-      if (isOpen) {
-        nextTick(() => updateDropdownPosition());
-      }
-    }
-  );
-
-  // Update position on scroll/resize
-  window.addEventListener("scroll", updateDropdownPosition, true);
-  window.addEventListener("resize", updateDropdownPosition);
-});
-
-onUnmounted(() => {
-  window.removeEventListener("scroll", updateDropdownPosition, true);
-  window.removeEventListener("resize", updateDropdownPosition);
-});
-
-// ==================== Expose ====================
-
-defineExpose({
-  validate: state.validate,
-  clearCache: state.clearCache,
-  focus: () => inputRef.value?.focus(),
-  blur: () => inputRef.value?.blur(),
-});
-</script>

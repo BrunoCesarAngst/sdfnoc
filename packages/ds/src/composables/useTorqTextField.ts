@@ -1,4 +1,5 @@
 import { ref, computed, watch, onMounted, type Ref, type ComputedRef } from "vue";
+import { useTorqFieldPermissions } from "./useTorqFieldPermissions";
 import { z, type ZodSchema } from "zod";
 
 // ==================== Types ====================
@@ -153,28 +154,10 @@ export function useTorqTextField(
 
   // ==================== Permissions ====================
 
-  function checkPermissions(type: "view" | "edit"): void {
-    const permissionProp = type === "view" ? props.visualizar : props.editar;
-    if (!permissionProp?.trim()) {
-      if (type === "view") visible.value = true;
-      if (type === "edit") editable.value = true;
-      return;
-    }
-
-    const userPermissions = localStorage.getItem("permissions");
-    if (!userPermissions) {
-      if (type === "view") visible.value = false;
-      if (type === "edit") editable.value = false;
-      return;
-    }
-
-    const userProfiles = userPermissions.split(",").map((v) => v.trim());
-    const allowedProfiles = permissionProp.split(",").map((v) => v.trim());
-    const hasPermission = allowedProfiles.some((v) => userProfiles.includes(v));
-
-    if (type === "view") visible.value = hasPermission;
-    if (type === "edit") editable.value = hasPermission;
-  }
+  const { visible: permVisible, editable: permEditable } = useTorqFieldPermissions(
+    (props.visualizar as string | undefined),
+    (props.editar as string | undefined)
+  );
 
   // ==================== Validation ====================
 
@@ -367,8 +350,8 @@ export function useTorqTextField(
       if (!enabled) {
         editable.value = false;
       } else {
-        checkPermissions("view");
-        checkPermissions("edit");
+        visible.value = permVisible.value;
+        editable.value = permEditable.value;
       }
     }
   );
@@ -376,10 +359,8 @@ export function useTorqTextField(
   // ==================== Lifecycle ====================
 
   onMounted(() => {
-    checkPermissions("view");
-    if (props.habilitado) {
-      checkPermissions("edit");
-    }
+    visible.value = permVisible.value;
+    if (props.habilitado) editable.value = permEditable.value;
   });
 
   // ==================== Return ====================

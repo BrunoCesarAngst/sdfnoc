@@ -1,107 +1,3 @@
-<template>
-  <div v-if="state.visible.value" class="w-full" data-testid="torq-textfield-wrapper">
-    <!-- Label -->
-    <div class="mb-1">
-      <label v-if="label" :for="state.id" class="block text-sm font-medium text-fg mb-1">
-        {{ label }}
-        <span v-if="state.isRequired.value" class="text-danger-600">*</span>
-      </label>
-    </div>
-
-    <!-- Input Container com Prefix/Suffix/Clear -->
-    <div :class="containerClasses" data-testid="torq-textfield-container">
-      <!-- Prefix -->
-      <span v-if="prefix" class="flex items-center px-2 text-gray-400 text-sm select-none">
-        {{ prefix }}
-      </span>
-
-      <!-- TorqInput Base (Átomo) -->
-      <TorqInput
-        :id="state.id"
-        ref="inputRef"
-        v-model="state.internalValue.value"
-        :type="inputType"
-        :placeholder="hint"
-        :disabled="state.isDisabled.value"
-        :readonly="state.isReadonly.value"
-        :required="state.isRequired.value"
-        :variant="inputVariant"
-        :size="size"
-        :maxlength="maxlength"
-        :minlength="minlength"
-        :autocomplete="autocomplete"
-        :autofocus="autofocus"
-        :name="name"
-        :validate-on-blur="validateOnBlur"
-        :validate-on-input="validateOnInput"
-        class="flex-1 border-none focus:ring-0"
-        data-testid="torq-textfield-input"
-        @update:model-value="handleUpdate"
-        @input="handleInput"
-        @change="handleChange"
-        @blur="handleBlur"
-        @focus="handleFocus"
-        @click="handleClick"
-        @clear="handleClear"
-        @validation-error="handleValidationError"
-        @validation-success="handleValidationSuccess"
-      />
-
-      <!-- Suffix -->
-      <span v-if="suffix" class="flex items-center px-2 text-gray-400 text-sm select-none">
-        {{ suffix }}
-      </span>
-
-      <!-- Clear Button -->
-      <button
-        v-if="state.showClearButton.value"
-        type="button"
-        class="flex items-center justify-center w-6 h-6 mr-2 p-0 border-none rounded bg-transparent text-gray-400 cursor-pointer transition-all hover:bg-gray-100 hover:text-gray-600 active:bg-gray-200"
-        data-testid="torq-textfield-clear"
-        @click="handleClear"
-      >
-        <TorqIcon icon="close" size="16" aria-hidden="true" />
-      </button>
-    </div>
-
-    <!-- Error Message -->
-    <div v-if="state.error.value" class="mt-1">
-      <p
-        :id="`${state.id}-error`"
-        class="text-xs text-danger-600 flex items-start gap-1"
-        data-testid="torq-textfield-error"
-      >
-        <TorqIcon icon="error" size="14" class="mt-0.5 flex-shrink-0" aria-hidden="true" />
-        <span>{{ state.error.value }}</span>
-      </p>
-    </div>
-
-    <!-- Warning Message -->
-    <div v-if="state.warning.value && !state.error.value" class="mt-1">
-      <p
-        :id="`${state.id}-warning`"
-        class="text-xs text-warning-700 flex items-start gap-1"
-        data-testid="torq-textfield-warning"
-      >
-        <TorqIcon icon="warning" size="14" class="mt-0.5 flex-shrink-0" aria-hidden="true" />
-        <span>{{ state.warning.value }}</span>
-      </p>
-    </div>
-
-    <!-- Persistent Hint -->
-    <div v-if="persistentHint && hint && !state.error.value && !state.warning.value" class="mt-1">
-      <p class="text-xs text-gray-500" data-testid="torq-textfield-hint">{{ hint }}</p>
-    </div>
-
-    <!-- Character Count -->
-    <div v-if="state.showCharacterCount.value" class="mt-1 text-right">
-      <span class="text-xs text-gray-500" data-testid="torq-textfield-character-count">
-        {{ state.characterCount.value }} / {{ maxlength }}
-      </span>
-    </div>
-  </div>
-</template>
-
 <script setup lang="ts">
 import { computed, ref, watch } from "vue";
 import TorqInput from "./TorqInput.vue";
@@ -285,3 +181,107 @@ defineExpose({
   blur: () => inputRef.value?.blur(),
 });
 </script>
+
+<template>
+  <div v-if="state.visible.value" class="w-full" data-testid="torq-textfield-wrapper">
+    <!-- Label -->
+    <div class="mb-1">
+      <label v-if="label" :for="state.id" class="block text-sm font-medium text-fg mb-1">
+        {{ label }}
+        <span v-if="state.isRequired.value" class="text-danger-600">*</span>
+      </label>
+    </div>
+
+    <!-- Input Container com Prefix/Suffix/Clear -->
+    <div :class="containerClasses" data-testid="torq-textfield-container">
+      <!-- Prefix -->
+      <span v-if="prefix" class="flex items-center px-2 text-gray-400 text-sm select-none">
+        {{ prefix }}
+      </span>
+
+      <!-- TorqInput Base (Átomo) -->
+      <TorqInput
+        :id="state.id"
+        ref="inputRef"
+        v-model="state.internalValue.value"
+        :type="inputType"
+        :placeholder="hint"
+        :disabled="state.isDisabled.value"
+        :readonly="state.isReadonly.value"
+        :required="state.isRequired.value"
+        :variant="inputVariant"
+        :size="size"
+        :maxlength="maxlength"
+        :minlength="minlength"
+        :autocomplete="autocomplete"
+        :autofocus="autofocus"
+        :name="name"
+        :validate-on-blur="validateOnBlur"
+        :validate-on-input="validateOnInput"
+        class="flex-1 border-none focus:ring-0"
+        data-testid="torq-textfield-input"
+        @update:model-value="handleUpdate"
+        @input="handleInput"
+        @change="handleChange"
+        @blur="handleBlur"
+        @focus="handleFocus"
+        @click="handleClick"
+        @clear="handleClear"
+        @validation-error="handleValidationError"
+        @validation-success="handleValidationSuccess"
+      />
+
+      <!-- Suffix -->
+      <span v-if="suffix" class="flex items-center px-2 text-gray-400 text-sm select-none">
+        {{ suffix }}
+      </span>
+
+      <!-- Clear Button -->
+      <button
+        v-if="state.showClearButton.value"
+        type="button"
+        class="flex items-center justify-center w-6 h-6 mr-2 p-0 border-none rounded bg-transparent text-gray-400 cursor-pointer transition-all hover:bg-gray-100 hover:text-gray-600 active:bg-gray-200"
+        data-testid="torq-textfield-clear"
+        @click="handleClear"
+      >
+        <TorqIcon icon="close" size="16" aria-hidden="true" />
+      </button>
+    </div>
+
+    <!-- Error Message -->
+    <div v-if="state.error.value" class="mt-1">
+      <p
+        :id="`${state.id}-error`"
+        class="text-xs text-danger-600 flex items-start gap-1"
+        data-testid="torq-textfield-error"
+      >
+        <TorqIcon icon="error" size="14" class="mt-0.5 flex-shrink-0" aria-hidden="true" />
+        <span>{{ state.error.value }}</span>
+      </p>
+    </div>
+
+    <!-- Warning Message -->
+    <div v-if="state.warning.value && !state.error.value" class="mt-1">
+      <p
+        :id="`${state.id}-warning`"
+        class="text-xs text-warning-700 flex items-start gap-1"
+        data-testid="torq-textfield-warning"
+      >
+        <TorqIcon icon="warning" size="14" class="mt-0.5 flex-shrink-0" aria-hidden="true" />
+        <span>{{ state.warning.value }}</span>
+      </p>
+    </div>
+
+    <!-- Persistent Hint -->
+    <div v-if="persistentHint && hint && !state.error.value && !state.warning.value" class="mt-1">
+      <p class="text-xs text-gray-500" data-testid="torq-textfield-hint">{{ hint }}</p>
+    </div>
+
+    <!-- Character Count -->
+    <div v-if="state.showCharacterCount.value" class="mt-1 text-right">
+      <span class="text-xs text-gray-500" data-testid="torq-textfield-character-count">
+        {{ state.characterCount.value }} / {{ maxlength }}
+      </span>
+    </div>
+  </div>
+</template>

@@ -1,0 +1,247 @@
+<script setup lang="ts">
+// @ts-nocheck - Recursive component with slot pass-through causes type errors
+defineOptions({
+  name: 'TorqTreeNode',
+});
+
+import { computed } from 'vue';
+import TorqIcon from './TorqIcon.vue';
+import { iconRegistry } from '../utils/icon-registry';
+
+export interface TorqTreeItem {
+  readonly [key: string]: unknown;
+}
+
+export interface TorqTreeItemType {
+  readonly icon?: string;
+  readonly color?: string;
+  readonly class?: string | ((item: TorqTreeItem) => string);
+  readonly muted?: boolean;
+  readonly badge?: (item: TorqTreeItem) => string | number | null;
+}
+
+export interface TorqTreeTypes {
+  readonly [key: string]: TorqTreeItemType;
+}
+
+export interface Props {
+  item: TorqTreeItem;
+  level: number;
+  itemKey: string;
+  itemText: string;
+  itemChildren: string;
+  openItems: Set<string | number>;
+  activeItems: Set<string | number>;
+  types?: TorqTreeTypes;
+  dense?: boolean;
+  activatable?: boolean;
+  color?: string;
+}
+
+const props = withDefaults(defineProps<Props>(), {
+  types: () => ({}),
+  dense: false,
+  activatable: true,
+  color: 'blue',
+});
+
+const emit = defineEmits<{
+  (e: 'toggle', item: TorqTreeItem): void;
+  (e: 'activate', item: TorqTreeItem): void;
+  (e: 'contextmenu', event: MouseEvent, item: TorqTreeItem): void;
+}>();
+
+// Computed
+const children = computed((): readonly TorqTreeItem[] | undefined => {
+  const value = props.item[props.itemChildren];
+  return Array.isArray(value) ? value : undefined;
+});
+
+const hasChildren = computed((): boolean => children.value !== undefined && children.value.length > 0);
+
+const isOpen = computed((): boolean => props.openItems.has(getItemKey(props.item)));
+
+const isActive = computed((): boolean => props.activeItems.has(getItemKey(props.item)));
+
+const currentType = computed((): TorqTreeItemType | undefined => {
+  const typeKey = props.item.type;
+  return typeof typeKey === 'string' && props.types ? props.types[typeKey] : undefined;
+});
+
+const defaultText = computed((): string => {
+  const value = props.item[props.itemText];
+  return typeof value === 'string' ? value : '';
+});
+
+const badgeValue = computed((): string | number | null => {
+  if (!currentType.value?.badge) return null;
+  return typeof currentType.value.badge === 'function' ? currentType.value.badge(props.item) : null;
+});
+
+const activeColorClass = computed((): string => {
+  const colorMap: Readonly<Record<string, string>> = {
+    blue: 'bg-primary/10 text-high font-medium',
+    green: 'bg-success/10 text-high font-medium',
+    red: 'bg-danger/10 text-high font-medium',
+    yellow: 'bg-warning/10 text-high font-medium',
+    purple: 'bg-accent/10 text-high font-medium',
+    gray: 'bg-elevated text-high font-medium',
+  };
+
+  return colorMap[props.color] || colorMap.blue;
+});
+
+// Verifica se o ícone está registrado no iconRegistry
+const isRegisteredIcon = computed((): boolean => {
+  return currentType.value?.icon ? iconRegistry.has(currentType.value.icon) : false;
+});
+
+// Methods (usando CSS variables para cores dinâmicas)
+function getColorValue(color: string): string {
+  const colorMap: Readonly<Record<string, string>> = {
+    blue: 'var(--torq-color-primary)',
+    green: 'var(--torq-color-success)',
+    red: 'var(--torq-color-danger)',
+    yellow: 'var(--torq-color-warning)',
+    purple: 'var(--torq-color-accent)',
+    orange: 'var(--torq-color-warning)',
+    gray: 'var(--torq-text-medium)',
+  };
+
+  return colorMap[color] || color;
+}
+
+function getItemKey(item: TorqTreeItem, index?: number): string | number {
+  const value = item[props.itemKey];
+  if (value !== undefined && (typeof value === 'string' || typeof value === 'number')) {
+    return value;
+  }
+  return index ?? 0;
+}
+
+function handleClick(): void {
+  if (props.activatable) {
+    emit('activate', props.item);
+  }
+}
+</script>
+
+<template>
+  <div class="torq-tree-node" :data-testid="`torq-tree-node-${getItemKey(item)}`">
+    <!-- Node content -->
+    <div
+      :class="[
+        'flex items-center gap-1 px-2 rounded cursor-pointer transition-colors',
+        dense ? 'py-0.5 text-sm' : 'py-1.5',
+        isActive ? activeColorClass : 'hover:bg-elevated',
+        { 'opacity-60': currentType?.muted },
+      ]"
+      :style="{ paddingLeft: `${level * 16 + 8}px` }"
+      @click="handleClick"
+      @contextmenu.prevent="$emit('contextmenu', $event, item)"
+    >
+      <!-- Toggle icon -->
+      <div
+        v-if="hasChildren"
+        class="w-4 h-4 flex items-center justify-center flex-shrink-0 text-low hover:text-high"
+        data-testid="torq-tree-toggle"
+        @click.stop="$emit('toggle', item)"
+      >
+        <svg
+          :class="['w-3 h-3 transition-transform', { 'rotate-90': isOpen }]"
+          fill="currentColor"
+          viewBox="0 0 20 20"
+        >
+          <path
+            fill-rule="evenodd"
+            d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
+            clip-rule="evenodd"
+          />
+        </svg>
+      </div>
+      <div v-else class="w-4" />
+
+      <!-- Prepend slot (icon) -->
+      <div class="flex-shrink-0" data-testid="torq-tree-prepend">
+        <slot name="prepend" :item="item" :type="currentType">
+          <!-- MDI Icon (se registrado no iconRegistry) -->
+          <TorqIcon
+            v-if="currentType?.icon && isRegisteredIcon"
+            :icon="currentType.icon"
+            :size="dense ? 16 : 20"
+            :color="currentType?.color ? getColorValue(currentType.color) : undefined"
+            class="torq-tree-node-icon"
+          />
+          <!-- Emoji/Texto (fallback para compatibilidade) -->
+          <span
+            v-else-if="currentType?.icon"
+            :class="[
+              'text-sm',
+              currentType?.color ? `text-${currentType.color}-600` : 'text-medium',
+            ]"
+          >
+            {{ currentType.icon }}
+          </span>
+        </slot>
+      </div>
+
+      <!-- Label slot -->
+      <div
+        class="flex-1 flex items-center gap-2 min-w-0"
+        :class="typeof currentType?.class === 'function' ? currentType.class(item) : currentType?.class"
+        data-testid="torq-tree-label"
+      >
+        <slot name="label" :item="item" :type="currentType">
+          <span class="truncate text-high">{{ defaultText }}</span>
+        </slot>
+
+        <!-- Badge -->
+        <span
+          v-if="badgeValue"
+          class="ml-auto text-[11px] px-1.5 py-0.5 rounded bg-elevated text-medium flex-shrink-0"
+          data-testid="torq-tree-badge"
+        >
+          {{ badgeValue }}
+        </span>
+      </div>
+
+      <!-- Append slot -->
+      <div v-if="$slots.append" class="flex-shrink-0" data-testid="torq-tree-append">
+        <slot name="append" :item="item" :type="currentType" />
+      </div>
+    </div>
+
+    <!-- Children (recursive) -->
+    <div v-if="hasChildren && isOpen" class="torq-tree-children" data-testid="torq-tree-children">
+      <TorqTreeNode
+        v-for="(child, index) in children"
+        :key="getItemKey(child, index)"
+        :item="child"
+        :level="level + 1"
+        :item-key="itemKey"
+        :item-text="itemText"
+        :item-children="itemChildren"
+        :open-items="openItems"
+        :active-items="activeItems"
+        :types="types"
+        :dense="dense"
+        :activatable="activatable"
+        :color="color"
+        @toggle="$emit('toggle', $event)"
+        @activate="$emit('activate', $event)"
+        @contextmenu="(event, item) => $emit('contextmenu', event, item)"
+      >
+        <!-- Pass through slots recursively -->
+        <template v-if="$slots.prepend" #prepend="childSlotProps">
+          <slot name="prepend" v-bind="childSlotProps" />
+        </template>
+        <template v-if="$slots.label" #label="childSlotProps">
+          <slot name="label" v-bind="childSlotProps" />
+        </template>
+        <template v-if="$slots.append" #append="childSlotProps">
+          <slot name="append" v-bind="childSlotProps" />
+        </template>
+      </TorqTreeNode>
+    </div>
+  </div>
+</template>
