@@ -2,577 +2,486 @@
 import {
   TorqBtn,
   TorqInput,
+  TorqTextField,
   TorqAlert,
   TorqCard,
   TorqHeader,
-  TorqSection,
   TorqBadge,
-  TorqAvatar,
+  TorqSection,
   useDarkMode,
 } from "@torq/ds";
 import { ref } from "vue";
 
-const { isDark, toggle } = useDarkMode();
+const { toggle } = useDarkMode();
+const currentComponent = ref<'overview' | 'components' | 'tokens' | 'examples'>('overview');
+const selectedComponent = ref<'button' | 'input' | 'textfield' | 'card' | 'alert' | 'badge' | ''>('');
+
 const name = ref("");
 const email = ref("");
-const machineType = ref("");
-const capacity = ref("");
-const automationLevel = ref("manual");
+const cpf = ref("");
+const phone = ref("");
 const showSuccess = ref(false);
 const showError = ref(false);
 
 function handleSubmit() {
-  if (!name.value || !email.value || !machineType.value || !capacity.value) {
+  if (!name.value || !email.value) {
     showError.value = true;
     setTimeout(() => (showError.value = false), 3000);
     return;
   }
-
   showSuccess.value = true;
   setTimeout(() => {
     showSuccess.value = false;
     name.value = "";
     email.value = "";
-    machineType.value = "";
-    capacity.value = "";
-    automationLevel.value = "manual";
   }, 3000);
 }
 
 function handleClear() {
   name.value = "";
   email.value = "";
-  machineType.value = "";
-  capacity.value = "";
-  automationLevel.value = "manual";
+  cpf.value = "";
+  phone.value = "";
 }
 </script>
 
 <template>
-  <div class="min-h-screen bg-bg transition-colors duration-300">
-    <!-- Header com toggle de tema -->
+  <div class="min-h-screen bg-bg">
     <TorqHeader
-      title="Configurador de Maquinário"
-      subtitle="Configure seu sistema de maquinário industrial com automação e controles"
-      class="animate-fade-in"
+      title="Torq Design System"
+      subtitle="Construa interfaces bonitas e acessíveis com componentes prontos para produção"
       @toggle-theme="toggle"
-    >
-      <template #toggle-icon>
-        <svg
-          v-if="!isDark"
-          class="w-5 h-5"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-        >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"
-          />
-        </svg>
-        <svg
-          v-else
-          class="w-5 h-5"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-        >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"
-          />
-        </svg>
-      </template>
-    </TorqHeader>
+    />
 
-    <!-- Main Content -->
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
-      <div class="grid lg:grid-cols-2 gap-6 lg:gap-8 animate-slide-up">
-        <!-- Form Section -->
-        <div>
-          <TorqSection
-            title="Configuração do Sistema"
-            description="Defina os parâmetros do sistema de maquinário"
-          >
-            <!-- Dados do Cliente -->
-            <TorqCard
-              title="Dados do Cliente"
-              subtitle="Informações básicas para cotação"
-              padding="lg"
-              class="mb-6 hover:shadow-lg transition-all duration-300 hover:-translate-y-1"
-            >
-              <div class="space-y-4">
-                <div>
-                  <label class="block ds-text-body-sm text-fg font-medium mb-2">
-                    Nome Completo *
-                  </label>
-                  <TorqInput
-                    v-model="name"
-                    placeholder="Seu nome completo"
-                    :error="!name && showError"
-                  />
-                </div>
-
-                <div>
-                  <label class="block ds-text-body-sm text-fg font-medium mb-2">
-                    Email Corporativo *
-                  </label>
-                  <TorqInput
-                    v-model="email"
-                    type="email"
-                    placeholder="seu@empresa.com"
-                    :error="!email && showError"
-                  />
-                </div>
-              </div>
-            </TorqCard>
-
-            <!-- Especificações do Maquinário -->
-            <TorqCard
-              title="Especificações do Maquinário"
-              subtitle="Selecione as características desejadas"
-              padding="lg"
-              class="mb-6 hover:shadow-lg transition-all duration-300 hover:-translate-y-1"
-            >
-              <div class="space-y-6">
-                <div>
-                  <label class="block ds-text-body-sm text-fg font-medium mb-2">
-                    Tipo de Maquinário *
-                  </label>
-                  <TorqInput
-                    v-model="machineType"
-                    placeholder="Ex: Torno CNC, Fresadora, Prensa"
-                    :error="!machineType && showError"
-                  />
-                  <p class="mt-1 ds-text-caption text-fg-tertiary">
-                    Selecione o tipo de sistema de maquinário
-                  </p>
-                </div>
-
-                <div>
-                  <label class="block ds-text-body-sm text-fg font-medium mb-2">
-                    Capacidade de Produção (unidades/hora) *
-                  </label>
-                  <TorqInput
-                    v-model="capacity"
-                    placeholder="Ex: 500"
-                    :error="!capacity && showError"
-                  />
-                  <p class="mt-1 ds-text-caption text-fg-tertiary">
-                    Especifique a capacidade de produção desejada
-                  </p>
-                </div>
-
-                <div>
-                  <label class="block ds-text-body-sm text-fg font-medium mb-3">
-                    Nível de Automação *
-                  </label>
-                  <div class="space-y-3">
-                    <label class="flex items-start gap-3 cursor-pointer">
-                      <input
-                        v-model="automationLevel"
-                        type="radio"
-                        name="automation"
-                        value="manual"
-                        class="mt-1"
-                      />
-                      <div>
-                        <div class="ds-text-body text-fg font-medium">
-                          Manual
-                        </div>
-                        <div class="ds-text-body-sm text-fg-secondary">
-                          Operação totalmente manual
-                        </div>
-                      </div>
-                    </label>
-
-                    <label class="flex items-start gap-3 cursor-pointer">
-                      <input
-                        v-model="automationLevel"
-                        type="radio"
-                        name="automation"
-                        value="semiautomatica"
-                        class="mt-1"
-                      />
-                      <div>
-                        <div class="ds-text-body text-fg font-medium">
-                          Semiautomática
-                        </div>
-                        <div class="ds-text-body-sm text-fg-secondary">
-                          Parte manual, parte automatizada
-                        </div>
-                      </div>
-                    </label>
-
-                    <label class="flex items-start gap-3 cursor-pointer">
-                      <input
-                        v-model="automationLevel"
-                        type="radio"
-                        name="automation"
-                        value="automatica"
-                        class="mt-1"
-                      />
-                      <div>
-                        <div class="ds-text-body text-fg font-medium">
-                          Automática
-                        </div>
-                        <div class="ds-text-body-sm text-fg-secondary">
-                          Totalmente automatizada com controles avançados
-                        </div>
-                      </div>
-                    </label>
-                  </div>
-                </div>
-
-                <div class="flex gap-3 pt-4">
-                  <TorqBtn
-                    type="submit"
-                    variant="primary"
-                    size="lg"
-                    class="shadow-lg hover:shadow-2xl font-bold"
-                    @click="handleSubmit"
-                  >
-                    Enviar Configuração
-                  </TorqBtn>
-                  <TorqBtn
-                    type="button"
-                    variant="secondary"
-                    size="lg"
-                    class="shadow-md hover:shadow-xl"
-                    @click="handleClear"
-                  >
-                    Limpar
-                  </TorqBtn>
-                </div>
-              </div>
-            </TorqCard>
-
-            <!-- CTA Card -->
-            <TorqCard padding="lg" class="bg-gradient-brand hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
-              <div class="text-center animate-pulse-subtle">
-                <div class="ds-text-h2 text-primary font-bold mb-2">
-                  Solicite uma Demonstração
-                </div>
-                <p class="ds-text-body-sm text-fg-secondary mb-4">
-                  Nossa equipe entrará em contato para agendar uma apresentação
-                  personalizada
-                </p>
-                <TorqBtn 
-                  variant="primary" 
-                  size="lg" 
-                  block
-                  class="shadow-xl hover:shadow-2xl font-bold text-lg"
-                >
-                  📅 Agendar Demonstração
-                </TorqBtn>
-              </div>
-            </TorqCard>
-          </TorqSection>
+    <TorqSection>
+      <!-- Hero Section -->
+      <div v-if="currentComponent === 'overview'" class="mb-16">
+        <div class="text-center mb-16">
+          <h1 class="text-5xl font-bold text-fg mb-4">Design System</h1>
+          <p class="text-xl text-fg-secondary max-w-2xl mx-auto mb-8">
+            Um sistema de design completo com componentes prontos para produção,
+            construído com Vue 3 e padrões web modernos.
+          </p>
+          <div class="flex gap-4 justify-center">
+            <TorqBtn variant="primary" size="lg" @click="currentComponent = 'components'">
+              Ver Componentes
+            </TorqBtn>
+            <TorqBtn variant="secondary" size="lg" @click="currentComponent = 'examples'">
+              Ver Exemplos
+            </TorqBtn>
+          </div>
         </div>
 
-        <!-- Preview Section -->
-        <div>
-          <TorqSection
-            title="Preview da Configuração"
-            description="Visualização em tempo real"
-          >
-            <!-- Resumo -->
-            <TorqCard
-              title="Resumo da Configuração"
-              subtitle="Dados informados"
-              padding="lg"
-              class="mb-6 hover:shadow-lg transition-all duration-300 hover:-translate-y-1 backdrop-blur-sm"
-            >
-              <div class="space-y-4">
-                <div class="flex items-center gap-3">
-                  <TorqAvatar
-                    :initials="
-                      name
-                        .split(' ')
-                        .map((n) => n[0])
-                        .join('')
-                        .toUpperCase()
-                        .slice(0, 2) || 'NA'
-                    "
-                    size="md"
-                  />
-                  <div>
-                    <div class="ds-text-body text-fg font-semibold">
-                      {{ name || "Nome não informado" }}
-                    </div>
-                    <div class="ds-text-body-sm text-fg-secondary">
-                      {{ email || "Email não informado" }}
-                    </div>
-                  </div>
-                </div>
+        <!-- Feature Grid -->
+        <div class="grid md:grid-cols-3 gap-6 mb-16">
+          <TorqCard padding="lg">
+            <h3 class="text-lg font-semibold text-fg mb-2">Pronto para Produção</h3>
+            <p class="text-fg-secondary text-sm">
+              Construído com acessibilidade em mente, seguindo os padrões WCAG 2.1 AA.
+            </p>
+          </TorqCard>
 
-                <div class="border-t border-muted pt-4 space-y-3">
-                  <div>
-                    <div
-                      class="ds-text-caption text-fg-secondary uppercase font-medium"
-                    >
-                      Tipo de Maquinário
-                    </div>
-                    <div class="ds-text-body-sm text-fg mt-1">
-                      {{ machineType || "Não selecionado" }}
-                    </div>
-                  </div>
+          <TorqCard padding="lg">
+            <h3 class="text-lg font-semibold text-fg mb-2">Totalmente Customizável</h3>
+            <p class="text-fg-secondary text-sm">
+              Alimentado por variáveis CSS e Tailwind CSS para controle total.
+            </p>
+          </TorqCard>
 
-                  <div>
-                    <div
-                      class="ds-text-caption text-fg-secondary uppercase font-medium"
-                    >
-                      Capacidade de Produção
-                    </div>
-                    <div class="ds-text-body-sm text-fg mt-1">
-                      {{
-                        capacity
-                          ? `${capacity} unidades/hora`
-                          : "Não especificado"
-                      }}
-                    </div>
-                  </div>
+          <TorqCard padding="lg">
+            <h3 class="text-lg font-semibold text-fg mb-2">Type Safe</h3>
+            <p class="text-fg-secondary text-sm">
+              Suporte completo a TypeScript com definições de tipos abrangentes.
+            </p>
+          </TorqCard>
+        </div>
 
-                  <div>
-                    <div
-                      class="ds-text-caption text-fg-secondary uppercase font-medium"
-                    >
-                      Nível de Automação
-                    </div>
-                    <div class="mt-1">
-                      <TorqBadge
-                        :variant="
-                          automationLevel === 'automatica'
-                            ? 'success'
-                            : automationLevel === 'semiautomatica'
-                              ? 'warning'
-                              : 'default'
-                        "
-                      >
-                        {{
-                          automationLevel === "manual"
-                            ? "Manual"
-                            : automationLevel === "semiautomatica"
-                              ? "Semiautomática"
-                              : "Automática"
-                        }}
-                      </TorqBadge>
-                    </div>
-                  </div>
-                </div>
+        <!-- Quick Stats -->
+        <TorqCard padding="lg" class="mb-16">
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+            <div>
+              <div class="text-3xl font-bold text-primary mb-2">7+</div>
+              <div class="text-sm text-fg-secondary">Componentes</div>
+            </div>
+            <div>
+              <div class="text-3xl font-bold text-primary mb-2">100%</div>
+              <div class="text-sm text-fg-secondary">Acessível</div>
+            </div>
+            <div>
+              <div class="text-3xl font-bold text-primary mb-2">WCAG AA</div>
+              <div class="text-sm text-fg-secondary">Compatível</div>
+            </div>
+            <div>
+              <div class="text-3xl font-bold text-primary mb-2">Vue 3</div>
+              <div class="text-sm text-fg-secondary">Stack Moderna</div>
+            </div>
+          </div>
+        </TorqCard>
+
+        <!-- Component Showcase -->
+        <div class="mb-16">
+          <h2 class="text-2xl font-bold text-fg mb-6">Componentes</h2>
+          <div class="grid md:grid-cols-2 gap-6">
+            <TorqCard padding="lg" class="cursor-pointer hover:shadow-lg transition-shadow" @click="currentComponent = 'components'; selectedComponent = 'button'">
+              <div class="flex items-start justify-between mb-4">
+                <h3 class="text-lg font-semibold text-fg">Botão</h3>
+                <TorqBadge variant="primary">Disponível</TorqBadge>
+              </div>
+              <p class="text-fg-secondary text-sm mb-4">
+                Componente de botão versátil com 7 variantes, estados de carregamento e suporte completo à acessibilidade.
+              </p>
+              <div class="flex gap-2">
+                <TorqBtn size="sm" variant="primary">Primary</TorqBtn>
+                <TorqBtn size="sm" variant="secondary">Secondary</TorqBtn>
+                <TorqBtn size="sm" variant="ghost">Ghost</TorqBtn>
               </div>
             </TorqCard>
 
-            <!-- Recursos do Sistema -->
-            <TorqCard
-              title="Recursos do Sistema"
-              subtitle="Baseado na configuração selecionada"
-              padding="lg"
-              class="hover:shadow-lg transition-all duration-300 hover:-translate-y-1"
-            >
-              <div class="space-y-3">
-                <!-- Recursos Base -->
-                <div class="flex items-center gap-3">
-                  <div
-                    class="shrink-0 w-8 h-8 bg-brand-100 rounded-full flex items-center justify-center"
-                  >
-                    <span class="text-brand-700 ds-text-body-sm font-semibold">1</span>
-                  </div>
-                  <div>
-                    <div class="ds-text-body text-fg font-medium">
-                      Sistema de Controle
-                    </div>
-                    <div class="ds-text-body-sm text-fg-secondary">
-                      Interface de controle avançada
-                    </div>
-                  </div>
-                </div>
+            <TorqCard padding="lg" class="cursor-pointer hover:shadow-lg transition-shadow" @click="currentComponent = 'components'; selectedComponent = 'input'">
+              <div class="flex items-start justify-between mb-4">
+                <h3 class="text-lg font-semibold text-fg">Input</h3>
+                <TorqBadge variant="primary">Disponível</TorqBadge>
+              </div>
+              <p class="text-fg-secondary text-sm mb-4">
+                Input de formulário com validação, estados de erro e recursos de acessibilidade integrados.
+              </p>
+              <TorqInput label="Email" placeholder="exemplo@email.com" type="email" :clearable="true" />
+            </TorqCard>
 
-                <div class="flex items-center gap-3">
-                  <div
-                    class="shrink-0 w-8 h-8 bg-brand-100 rounded-full flex items-center justify-center"
-                  >
-                    <span class="text-brand-700 ds-text-body-sm font-semibold">2</span>
-                  </div>
-                  <div>
-                    <div class="ds-text-body text-fg font-medium">
-                      Monitoramento em Tempo Real
-                    </div>
-                    <div class="ds-text-body-sm text-fg-secondary">
-                      Dashboard com métricas ao vivo
-                    </div>
-                  </div>
-                </div>
-
-                <div class="flex items-center gap-3">
-                  <div
-                    class="shrink-0 w-8 h-8 bg-brand-100 rounded-full flex items-center justify-center"
-                  >
-                    <span class="text-brand-700 ds-text-body-sm font-semibold">3</span>
-                  </div>
-                  <div>
-                    <div class="ds-text-body text-fg font-medium">
-                      Recursos de Segurança
-                    </div>
-                    <div class="ds-text-body-sm text-fg-secondary">
-                      Protocolos de segurança integrados
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Recurso condicional: Automação -->
-                <div
-                  v-if="automationLevel !== 'manual'"
-                  class="flex items-center gap-3"
-                >
-                  <div
-                    class="shrink-0 w-8 h-8 bg-success-50 rounded-full flex items-center justify-center"
-                  >
-                    <span class="text-success-700 ds-text-body-sm font-semibold">+</span>
-                  </div>
-                  <div>
-                    <div class="ds-text-body text-fg font-medium">
-                      Controles de Automação
-                    </div>
-                    <div class="ds-text-body-sm text-fg-secondary">
-                      Sistema automatizado de produção
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Recurso condicional: IA -->
-                <div
-                  v-if="automationLevel === 'automatica'"
-                  class="flex items-center gap-3"
-                >
-                  <div
-                    class="shrink-0 w-8 h-8 bg-success-50 rounded-full flex items-center justify-center"
-                  >
-                    <span class="text-success-700 ds-text-body-sm font-semibold">+</span>
-                  </div>
-                  <div>
-                    <div class="ds-text-body text-fg font-medium">
-                      IA e Machine Learning
-                    </div>
-                    <div class="ds-text-body-sm text-fg-secondary">
-                      Otimização inteligente de processos
-                    </div>
-                  </div>
-                </div>
+            <TorqCard padding="lg" class="cursor-pointer hover:shadow-lg transition-shadow" @click="currentComponent = 'components'; selectedComponent = 'card'">
+              <div class="flex items-start justify-between mb-4">
+                <h3 class="text-lg font-semibold text-fg">Card</h3>
+                <TorqBadge variant="primary">Disponível</TorqBadge>
+              </div>
+              <p class="text-fg-secondary text-sm mb-4">
+                Componente de container flexível com padding configurável e estrutura semântica.
+              </p>
+              <div class="p-4 bg-bg-tertiary rounded-lg border border-border">
+                <p class="text-sm text-fg-secondary">Pré-visualização do conteúdo do card</p>
               </div>
             </TorqCard>
-          </TorqSection>
+
+            <TorqCard padding="lg" class="cursor-pointer hover:shadow-lg transition-shadow" @click="currentComponent = 'components'; selectedComponent = 'alert'">
+              <div class="flex items-start justify-between mb-4">
+                <h3 class="text-lg font-semibold text-fg">Alert</h3>
+                <TorqBadge variant="primary">Disponível</TorqBadge>
+              </div>
+              <p class="text-fg-secondary text-sm mb-4">
+                Mensagens de feedback contextual com múltiplas variantes e opção de descartar.
+              </p>
+              <TorqAlert variant="info">Mensagem de alerta de pré-visualização</TorqAlert>
+            </TorqCard>
+          </div>
         </div>
       </div>
 
-      <!-- Alerts -->
-      <div class="mt-8 space-y-4 animate-fade-in">
-        <TorqAlert
-          v-if="showSuccess"
-          variant="success"
-          :closable="true"
-          class="animate-slide-down"
-          @close="showSuccess = false"
-        >
-          <strong>Sucesso!</strong> Configuração enviada com sucesso. Nossa
-          equipe entrará em contato em breve.
-        </TorqAlert>
+      <!-- Components Detail -->
+      <div v-else-if="currentComponent === 'components'" class="mb-16">
+        <!-- Navigation -->
+          <TorqCard padding="md" class="mb-8">
+          <div class="flex gap-2 flex-wrap">
+            <TorqBtn variant="secondary" size="sm" @click="currentComponent = 'overview'">
+              ← Voltar
+            </TorqBtn>
+            <TorqBtn
+              :variant="selectedComponent === 'button' ? 'primary' : 'secondary'"
+              size="sm"
+              @click="selectedComponent = 'button'"
+            >
+              Botão
+            </TorqBtn>
+            <TorqBtn
+              :variant="selectedComponent === 'input' ? 'primary' : 'secondary'"
+              size="sm"
+              @click="selectedComponent = 'input'"
+            >
+              Input
+            </TorqBtn>
+            <TorqBtn
+              :variant="selectedComponent === 'textfield' ? 'primary' : 'secondary'"
+              size="sm"
+              @click="selectedComponent = 'textfield'"
+            >
+              TextField
+            </TorqBtn>
+            <TorqBtn
+              :variant="selectedComponent === 'card' ? 'primary' : 'secondary'"
+              size="sm"
+              @click="selectedComponent = 'card'"
+            >
+              Card
+            </TorqBtn>
+            <TorqBtn
+              :variant="selectedComponent === 'alert' ? 'primary' : 'secondary'"
+              size="sm"
+              @click="selectedComponent = 'alert'"
+            >
+              Alert
+            </TorqBtn>
+            <TorqBtn
+              :variant="selectedComponent === 'badge' ? 'primary' : 'secondary'"
+              size="sm"
+              @click="selectedComponent = 'badge'"
+            >
+              Badge
+            </TorqBtn>
+          </div>
+        </TorqCard>
 
-        <TorqAlert
-          v-if="showError"
-          variant="error"
-          :closable="true"
-          class="animate-slide-down"
-          @close="showError = false"
-        >
-          <strong>Erro!</strong> Por favor, preencha todos os campos
-          obrigatórios marcados com *.
-        </TorqAlert>
+          <!-- Button Detail -->
+        <div v-if="selectedComponent === 'button'">
+          <TorqCard title="Componente Botão" subtitle="Botão interativo com múltiplas variantes" padding="lg" class="mb-8">
+            <div class="space-y-8">
+              <div>
+                <h3 class="text-lg font-semibold text-fg mb-4">Variantes</h3>
+                <div class="space-y-4">
+                  <div>
+                    <div class="flex gap-2 mb-2">
+                      <TorqBtn variant="primary">Primary</TorqBtn>
+                      <TorqBtn variant="primary" :loading="true">Loading</TorqBtn>
+                      <TorqBtn variant="primary" :disabled="true">Disabled</TorqBtn>
+                    </div>
+                    <p class="text-xs text-fg-secondary">Para ações principais</p>
+                  </div>
+
+                  <div>
+                    <div class="flex gap-2 mb-2">
+                      <TorqBtn variant="secondary">Secundário</TorqBtn>
+                      <TorqBtn variant="secondary" :loading="true">Carregando</TorqBtn>
+                      <TorqBtn variant="secondary" :disabled="true">Desabilitado</TorqBtn>
+                    </div>
+                    <p class="text-xs text-fg-secondary">Para ações secundárias</p>
+                  </div>
+
+                  <div>
+                    <div class="flex gap-2 mb-2">
+                      <TorqBtn variant="ghost">Ghost</TorqBtn>
+                      <TorqBtn variant="ghost" :loading="true">Carregando</TorqBtn>
+                      <TorqBtn variant="ghost" :disabled="true">Desabilitado</TorqBtn>
+                    </div>
+                    <p class="text-xs text-fg-secondary">Para ações sutis</p>
+                  </div>
+
+                  <div>
+                    <div class="grid grid-cols-2 gap-2 mb-2">
+                      <TorqBtn variant="success" block>Sucesso</TorqBtn>
+                      <TorqBtn variant="warning" block>Atenção</TorqBtn>
+                      <TorqBtn variant="danger" block>Perigo</TorqBtn>
+                      <TorqBtn variant="info" block>Info</TorqBtn>
+                    </div>
+                    <p class="text-xs text-fg-secondary">Para ações específicas de status</p>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <h3 class="text-lg font-semibold text-fg mb-4">Tamanhos</h3>
+                <div class="flex gap-2 items-center">
+                  <TorqBtn size="sm">Pequeno</TorqBtn>
+                  <TorqBtn size="md">Médio</TorqBtn>
+                  <TorqBtn size="lg">Grande</TorqBtn>
+                </div>
+              </div>
+
+              <div>
+                <h3 class="text-lg font-semibold text-fg mb-4">Block</h3>
+                <div class="space-y-2">
+                  <TorqBtn block>Botão Block</TorqBtn>
+                  <TorqBtn variant="primary" block>Block Principal</TorqBtn>
+                </div>
+              </div>
+            </div>
+          </TorqCard>
+
+          <TorqCard title="Uso" padding="lg">
+            <div class="space-y-4">
+              <div>
+                <h4 class="font-mono text-sm text-fg mb-2">Basic</h4>
+                <div class="p-4 bg-bg-tertiary rounded-lg border border-border">
+                  <code class="text-xs text-fg-secondary">&lt;TorqBtn&gt;Click me&lt;/TorqBtn&gt;</code>
+                </div>
+              </div>
+
+              <div>
+                <h4 class="font-mono text-sm text-fg mb-2">With Variant</h4>
+                <div class="p-4 bg-bg-tertiary rounded-lg border border-border">
+                  <code class="text-xs text-fg-secondary">&lt;TorqBtn variant="primary"&gt;Primary&lt;/TorqBtn&gt;</code>
+                </div>
+              </div>
+
+              <div>
+                <h4 class="font-mono text-sm text-fg mb-2">With State</h4>
+                <div class="p-4 bg-bg-tertiary rounded-lg border border-border">
+                  <code class="text-xs text-fg-secondary">&lt;TorqBtn :loading="true"&gt;Loading&lt;/TorqBtn&gt;</code>
+                </div>
+              </div>
+            </div>
+          </TorqCard>
+        </div>
+
+        <!-- TextField Detail -->
+        <div v-else-if="selectedComponent === 'textfield'">
+          <TorqCard title="Componente TextField" subtitle="Campo de texto avançado com formatação e validação" padding="lg" class="mb-8">
+            <div class="space-y-8">
+              <div>
+                <h3 class="text-lg font-semibold text-fg mb-4">Exemplos Básicos</h3>
+                <div class="space-y-4">
+                  <TorqTextField label="Nome" hint="Digite seu nome" :habilitado="true" />
+                  <TorqTextField label="CPF" hint="Digite o CPF" cpf :habilitado="true" :clearable="true" />
+                  <TorqTextField label="Telefone" hint="Digite o telefone" :habilitado="true" :clearable="true" />
+                </div>
+              </div>
+
+              <div>
+                <h3 class="text-lg font-semibold text-fg mb-4">Estados</h3>
+                <div class="space-y-4">
+                  <TorqTextField label="Campo Normal" hint="Campo habilitado" :habilitado="true" />
+                  <TorqTextField label="Campo Desabilitado" hint="Campo desabilitado" :habilitado="false" />
+                  <TorqTextField label="Campo Obrigatório" hint="Campo obrigatório" :obrigatorio="true" :habilitado="true" />
+                </div>
+              </div>
+
+              <div>
+                <h3 class="text-lg font-semibold text-fg mb-4">Com Clear</h3>
+                <div class="space-y-4">
+                  <TorqTextField label="Campo com Limpar" hint="Use o botão para limpar" :habilitado="true" :clearable="true" />
+                </div>
+              </div>
+            </div>
+          </TorqCard>
+
+          <TorqCard title="Uso" padding="lg">
+            <div class="space-y-4">
+              <div>
+                <h4 class="font-mono text-sm text-fg mb-2">Básico</h4>
+                <div class="p-4 bg-bg-tertiary rounded-lg border border-border">
+                  <code class="text-xs text-fg-secondary">&lt;TorqTextField label="Nome" :habilitado="true" /&gt;</code>
+                </div>
+              </div>
+
+              <div>
+                <h4 class="font-mono text-sm text-fg mb-2">Com CPF</h4>
+                <div class="p-4 bg-bg-tertiary rounded-lg border border-border">
+                  <code class="text-xs text-fg-secondary">&lt;TorqTextField label="CPF" cpf :habilitado="true" :clearable="true" /&gt;</code>
+                </div>
+              </div>
+
+              <div>
+                <h4 class="font-mono text-sm text-fg mb-2">Com Validação</h4>
+                <div class="p-4 bg-bg-tertiary rounded-lg border border-border">
+                  <code class="text-xs text-fg-secondary">&lt;TorqTextField label="Email" type="email" :obrigatorio="true" :habilitado="true" /&gt;</code>
+                </div>
+              </div>
+            </div>
+          </TorqCard>
+        </div>
+
+        <!-- Other components placeholder -->
+        <div v-else-if="selectedComponent">
+          <TorqCard title="Em Breve" padding="lg">
+            <p class="text-fg-secondary">Documentação detalhada para {{ selectedComponent }} estará disponível em breve.</p>
+          </TorqCard>
+        </div>
       </div>
-    </main>
+
+      <!-- Examples -->
+      <div v-else-if="currentComponent === 'examples'">
+        <TorqCard padding="md" class="mb-8">
+          <div class="flex gap-2">
+            <TorqBtn variant="secondary" size="sm" @click="currentComponent = 'overview'">
+              ← Voltar
+            </TorqBtn>
+          </div>
+        </TorqCard>
+
+        <TorqCard title="Exemplo: Formulário de Contato" subtitle="Exemplo de uso em situações reais" padding="lg" class="mb-8">
+          <div class="grid md:grid-cols-2 gap-8">
+            <div class="space-y-4">
+              <h3 class="text-lg font-semibold text-fg">Form</h3>
+
+              <TorqInput
+                v-model="name"
+                label="Nome"
+                placeholder="Digite seu nome completo"
+                :required="true"
+                :showDirty="true"
+              />
+
+              <TorqInput
+                v-model="email"
+                label="Email"
+                type="email"
+                placeholder="seu@email.com"
+                :required="true"
+                :showDirty="true"
+              />
+
+              <TorqTextField
+                v-model="cpf"
+                label="CPF"
+                hint="Digite o CPF"
+                cpf
+                :habilitado="true"
+                :clearable="true"
+                showDirty
+              />
+
+              <TorqTextField
+                v-model="phone"
+                label="Telefone"
+                hint="Digite o telefone com DDD"
+                :habilitado="true"
+                :clearable="true"
+                showDirty
+              />
+
+              <div class="flex gap-3">
+                <TorqBtn variant="primary" block @click="handleSubmit">Enviar</TorqBtn>
+                <TorqBtn variant="secondary" @click="handleClear">Limpar</TorqBtn>
+              </div>
+            </div>
+
+            <div class="space-y-4">
+              <h3 class="text-lg font-semibold text-fg">Preview</h3>
+              <div class="p-6 bg-bg-tertiary rounded-lg border border-border">
+                <div class="space-y-3">
+                  <div>
+                    <div class="text-sm text-fg-secondary mb-1">Nome:</div>
+                    <div class="font-medium text-fg">{{ name || "Não fornecido" }}</div>
+                  </div>
+                  <div>
+                    <div class="text-sm text-fg-secondary mb-1">Email:</div>
+                    <div class="font-medium text-fg">{{ email || "Não fornecido" }}</div>
+                  </div>
+                  <div>
+                    <div class="text-sm text-fg-secondary mb-1">CPF:</div>
+                    <div class="font-medium text-fg">{{ cpf || "Não fornecido" }}</div>
+                  </div>
+                  <div>
+                    <div class="text-sm text-fg-secondary mb-1">Telefone:</div>
+                    <div class="font-medium text-fg">{{ phone || "Não fornecido" }}</div>
+                  </div>
+                  <div class="pt-3 border-t border-border">
+                    <TorqBadge :variant="name && email ? 'success' : 'default'">
+                      {{ name && email ? 'Completo' : 'Incompleto' }}
+                    </TorqBadge>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 space-y-3">
+            <TorqAlert v-if="showSuccess" variant="success" :closable="true" @close="showSuccess = false">
+              Formulário enviado com sucesso!
+            </TorqAlert>
+
+            <TorqAlert v-if="showError" variant="error" :closable="true" @close="showError = false">
+              Por favor, preencha todos os campos obrigatórios.
+            </TorqAlert>
+          </div>
+        </TorqCard>
+      </div>
+    </TorqSection>
   </div>
 </template>
-
-<style scoped>
-/* Animações modernas */
-@keyframes fade-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes slide-up {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes slide-down {
-  from {
-    opacity: 0;
-    transform: translateY(-10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes pulse-subtle {
-  0%, 100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.95;
-  }
-}
-
-.animate-fade-in {
-  animation: fade-in 0.6s ease-out;
-}
-
-.animate-slide-up {
-  animation: slide-up 0.7s ease-out;
-}
-
-.animate-slide-down {
-  animation: slide-down 0.4s ease-out;
-}
-
-.animate-pulse-subtle {
-  animation: pulse-subtle 3s ease-in-out infinite;
-}
-
-/* Melhorias de hover para inputs */
-:deep(.torq-input:hover) {
-  transform: translateY(-1px);
-  transition: all 0.2s ease;
-}
-
-:deep(.torq-input:focus-within) {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-}
-
-/* Smooth scrolling */
-html {
-  scroll-behavior: smooth;
-}
-
-/* Backdrop blur para cards em hover */
-.backdrop-blur-sm:hover {
-  backdrop-filter: blur(8px);
-}
-</style>

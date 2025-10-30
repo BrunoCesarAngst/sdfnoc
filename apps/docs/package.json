@@ -4,9 +4,22 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview"
+    "storybook": "storybook dev -p 6006 --host 0.0.0.0",
+    "storybook:docker": "storybook dev -p 6006 --host 0.0.0.0 --no-open",
+    "storybook:local": "storybook dev -p 6006 --open",
+    "build-storybook": "storybook build",
+    "test-storybook": "test-storybook",
+    "test-storybook:ci": "test-storybook --ci",
+    "chromatic": "chromatic --project-token=$env:CHROMATIC_PROJECT_TOKEN --build-script-name=build-storybook",
+    "chromatic:ci": "chromatic --project-token=$env:CHROMATIC_PROJECT_TOKEN --exit-zero-on-changes --build-script-name=build-storybook",
+    "chromatic:accept": "chromatic --project-token=$env:CHROMATIC_PROJECT_TOKEN --auto-accept-changes --build-script-name=build-storybook",
+    "chromatic:token": "chromatic --project-token=chpt_78218fe1c478c58 --build-script-name=build-storybook",
+    "test": "vitest",
+    "test:ui": "vitest --ui",
+    "test:run": "vitest run",
+    "test:snapshot": "vitest run --update",
+    "test:coverage": "vitest run --coverage",
+    "test:coverage:ui": "vitest --ui --coverage"
   },
   "dependencies": {
     "@torq/ds": "workspace:*",
@@ -14,11 +27,31 @@
     "vue": "^3.5.22"
   },
   "devDependencies": {
+    "@chromatic-com/storybook": "^4.1.2",
+    "@storybook/addon-a11y": "8.6.14",
+    "@storybook/addon-coverage": "^2.0.0",
+    "@storybook/addon-essentials": "8.6.14",
+    "@storybook/addon-interactions": "8.6.14",
+    "@storybook/test": "8.6.14",
+    "@storybook/test-runner": "^0.24.1",
+    "@storybook/vue3": "8.6.14",
+    "@storybook/vue3-vite": "8.6.14",
     "@torq/preset-vite": "workspace:*",
     "@vitejs/plugin-vue": "^6.0.1",
+    "@vitest/browser": "^4.0.5",
+    "@vitest/browser-playwright": "^4.0.5",
+    "@vitest/coverage-v8": "^4.0.5",
+    "@vitest/ui": "^4.0.5",
+    "@vue/test-utils": "^2.4.6",
+    "axe-playwright": "^2.2.2",
+    "chromatic": "^13.3.2",
+    "happy-dom": "^20.0.10",
+    "playwright": "^1.56.1",
+    "storybook": "8.6.14",
     "tailwindcss": "^4.1.16",
     "typescript": "^5.9.3",
     "vite": "^7.1.12",
+    "vitest": "^4.0.5",
     "vue-tsc": "^3.1.2"
   }
 }
