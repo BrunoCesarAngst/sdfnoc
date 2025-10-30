@@ -15,7 +15,7 @@ declare global {
   }
 }
 
-declare module '@vue/runtime-core' {
+declare module "@vue/runtime-core" {
   export interface ComponentCustomProperties {
     // Propriedades customizadas podem ser adicionadas aqui
   }

@@ -19,6 +19,7 @@ pnpm dev
 ```
 
 Isso irá:
+
 - ✅ Verificar dependências
 - ✅ Instalar pacotes
 - ✅ Buildar @torq/tokens e @torq/ds
@@ -26,22 +27,24 @@ Isso irá:
 - ✅ Iniciar containers Docker
 
 **Acesse:**
+
 - 📍 Playground: http://localhost:5173
 - 📍 Storybook: http://localhost:6006
 
 ## 📦 Packages
 
-| Package | Descrição |
-|---------|-----------|
-| `@torq/tokens` | Design tokens (cores, espaçamentos, tipografia) |
-| `@torq/ds` | Componentes Vue reutilizáveis |
-| `@torq/preset-vite` | Configuração Vite + Tailwind |
-| `@torq/playground` | Aplicação demo |
-| `@torq/docs` | Storybook |
+| Package             | Descrição                                       |
+| ------------------- | ----------------------------------------------- |
+| `@torq/tokens`      | Design tokens (cores, espaçamentos, tipografia) |
+| `@torq/ds`          | Componentes Vue reutilizáveis                   |
+| `@torq/preset-vite` | Configuração Vite + Tailwind                    |
+| `@torq/playground`  | Aplicação demo                                  |
+| `@torq/docs`        | Storybook                                       |
 
 ## 🔧 Comandos Úteis
 
 ### Desenvolvimento
+
 ```bash
 pnpm dev                    # Iniciar tudo
 pnpm dev:docker             # Reiniciar containers
@@ -50,12 +53,14 @@ pnpm safelist               # Gerar safelist Tailwind
 ```
 
 ### Build
+
 ```bash
 pnpm build:all              # Buildar tudo
 pnpm build:packages         # Buildar apenas packages
 ```
 
 ### Limpeza
+
 ```bash
 pnpm clean                  # Limpar build artifacts
 pnpm clean:full             # Limpeza completa

@@ -1,14 +1,7 @@
 import { type ComputedRef, computed } from "vue";
 
 export interface UseTorqBtnProps {
-  variant?:
-    | "primary"
-    | "secondary"
-    | "ghost"
-    | "danger"
-    | "success"
-    | "warning"
-    | "info";
+  variant?: "primary" | "secondary" | "ghost" | "danger" | "success" | "warning" | "info";
   size?: "sm" | "md" | "lg";
   disabled?: boolean;
   loading?: boolean;

@@ -1,13 +1,13 @@
-import { expect, userEvent, within } from '@storybook/test';
-import type { Meta, StoryObj } from '@storybook/vue3';
-import { ref } from 'vue';
-import { TorqBtn } from '@torq/ds';
+import { expect, userEvent, within } from "@storybook/test";
+import type { Meta, StoryObj } from "@storybook/vue3";
+import { ref } from "vue";
+import { TorqBtn } from "@torq/ds";
 
 const meta: Meta<typeof TorqBtn> = {
-  title: 'Components/TorqBtn',
+  title: "Components/TorqBtn",
   component: TorqBtn,
   parameters: {
-    layout: 'centered',
+    layout: "centered",
     docs: {
       description: {
         component: `
@@ -36,57 +36,57 @@ Botão padronizado do Design System Torq com variações de estilo e estados.
   },
   argTypes: {
     variant: {
-      control: { type: 'select' },
-      options: ['primary', 'secondary', 'ghost', 'danger', 'success', 'warning', 'info'],
-      description: 'Variação visual do botão',
+      control: { type: "select" },
+      options: ["primary", "secondary", "ghost", "danger", "success", "warning", "info"],
+      description: "Variação visual do botão",
       table: {
-        type: { summary: 'string' },
-        defaultValue: { summary: 'primary' },
+        type: { summary: "string" },
+        defaultValue: { summary: "primary" },
       },
     },
     size: {
-      control: { type: 'select' },
-      options: ['sm', 'md', 'lg'],
-      description: 'Tamanho do botão',
+      control: { type: "select" },
+      options: ["sm", "md", "lg"],
+      description: "Tamanho do botão",
       table: {
-        type: { summary: 'string' },
-        defaultValue: { summary: 'md' },
+        type: { summary: "string" },
+        defaultValue: { summary: "md" },
       },
     },
     disabled: {
-      control: { type: 'boolean' },
-      description: 'Estado desabilitado do botão',
+      control: { type: "boolean" },
+      description: "Estado desabilitado do botão",
       table: {
-        type: { summary: 'boolean' },
-        defaultValue: { summary: 'false' },
+        type: { summary: "boolean" },
+        defaultValue: { summary: "false" },
       },
     },
     loading: {
-      control: { type: 'boolean' },
-      description: 'Estado de carregamento do botão',
+      control: { type: "boolean" },
+      description: "Estado de carregamento do botão",
       table: {
-        type: { summary: 'boolean' },
-        defaultValue: { summary: 'false' },
+        type: { summary: "boolean" },
+        defaultValue: { summary: "false" },
       },
     },
     block: {
-      control: { type: 'boolean' },
-      description: 'Botão ocupa largura total',
+      control: { type: "boolean" },
+      description: "Botão ocupa largura total",
       table: {
-        type: { summary: 'boolean' },
-        defaultValue: { summary: 'false' },
+        type: { summary: "boolean" },
+        defaultValue: { summary: "false" },
       },
     },
     onClick: {
-      action: 'clicked',
-      description: 'Evento disparado quando o botão é clicado',
+      action: "clicked",
+      description: "Evento disparado quando o botão é clicado",
       table: {
-        type: { summary: 'function' },
-        category: 'events',
+        type: { summary: "function" },
+        category: "events",
       },
     },
   },
-  tags: ['autodocs'],
+  tags: ["autodocs"],
 };
 
 export default meta;
@@ -95,7 +95,7 @@ type Story = StoryObj<typeof meta>;
 // Story básica com testes completos
 export const Default: Story = {
   args: {
-    variant: 'primary',
+    variant: "primary",
     disabled: false,
     loading: false,
   },
@@ -114,34 +114,34 @@ export const Default: Story = {
     const canvas = within(canvasElement);
 
     // 1. Verificar que o botão existe e está visível
-    const button = canvas.getByTestId('torq-btn');
+    const button = canvas.getByTestId("torq-btn");
     await expect(button).toBeInTheDocument();
     await expect(button).toBeVisible();
 
     // 2. Verificar props iniciais via attributes
-    await expect(button).toHaveAttribute('data-variant', args.variant || 'primary');
-    await expect(button).toHaveAttribute('data-loading', 'false');
+    await expect(button).toHaveAttribute("data-variant", args.variant || "primary");
+    await expect(button).toHaveAttribute("data-loading", "false");
 
     // 3. Verificar estado inicial (habilitado)
     await expect(button).toBeEnabled();
-    await expect(button).not.toHaveAttribute('aria-disabled', 'true');
+    await expect(button).not.toHaveAttribute("aria-disabled", "true");
 
     // 4. Verificar texto do botão
-    await expect(button).toHaveTextContent('Botão Padrão');
+    await expect(button).toHaveTextContent("Botão Padrão");
 
     // 5. Simular clique e verificar evento
     await userEvent.click(button);
 
     // 6. Verificar acessibilidade básica
-    await expect(button).toHaveAttribute('role', 'button');
-    await expect(button).toHaveAttribute('tabindex', '0');
+    await expect(button).toHaveAttribute("role", "button");
+    await expect(button).toHaveAttribute("tabindex", "0");
   },
 };
 
 // Variação Primary
 export const Primary: Story = {
   args: {
-    variant: 'primary',
+    variant: "primary",
   },
   render: (args) => ({
     components: { TorqBtn },
@@ -155,7 +155,7 @@ export const Primary: Story = {
 // Variação Secondary
 export const Secondary: Story = {
   args: {
-    variant: 'secondary',
+    variant: "secondary",
   },
   render: (args) => ({
     components: { TorqBtn },
@@ -169,7 +169,7 @@ export const Secondary: Story = {
 // Variação Ghost
 export const Ghost: Story = {
   args: {
-    variant: 'ghost',
+    variant: "ghost",
   },
   render: (args) => ({
     components: { TorqBtn },
@@ -183,7 +183,7 @@ export const Ghost: Story = {
 // Variação Danger
 export const Danger: Story = {
   args: {
-    variant: 'danger',
+    variant: "danger",
   },
   render: (args) => ({
     components: { TorqBtn },
@@ -197,7 +197,7 @@ export const Danger: Story = {
 // Variação Success
 export const Success: Story = {
   args: {
-    variant: 'success',
+    variant: "success",
   },
   render: (args) => ({
     components: { TorqBtn },
@@ -211,7 +211,7 @@ export const Success: Story = {
 // Variação Warning
 export const Warning: Story = {
   args: {
-    variant: 'warning',
+    variant: "warning",
   },
   render: (args) => ({
     components: { TorqBtn },
@@ -225,7 +225,7 @@ export const Warning: Story = {
 // Variação Info
 export const Info: Story = {
   args: {
-    variant: 'info',
+    variant: "info",
   },
   render: (args) => ({
     components: { TorqBtn },
@@ -239,7 +239,7 @@ export const Info: Story = {
 // Estado Disabled com testes completos
 export const Disabled: Story = {
   args: {
-    variant: 'primary',
+    variant: "primary",
     disabled: true,
   },
   render: (args) => ({
@@ -255,14 +255,14 @@ export const Disabled: Story = {
   }),
   play: async ({ canvasElement, args }) => {
     const canvas = within(canvasElement);
-    const button = canvas.getByTestId('torq-btn');
+    const button = canvas.getByTestId("torq-btn");
 
     // Verificar que está desabilitado
     await expect(button).toBeDisabled();
-    await expect(button).toHaveAttribute('aria-disabled', 'true');
+    await expect(button).toHaveAttribute("aria-disabled", "true");
 
     // Verificar que variant ainda está presente
-    await expect(button).toHaveAttribute('data-variant', args.variant || 'primary');
+    await expect(button).toHaveAttribute("data-variant", args.variant || "primary");
 
     // Tentar clicar (não deve funcionar quando disabled)
     await userEvent.click(button);
@@ -275,7 +275,7 @@ export const Disabled: Story = {
 // Estado Loading com testes
 export const Loading: Story = {
   args: {
-    variant: 'primary',
+    variant: "primary",
     loading: true,
   },
   render: (args) => ({
@@ -287,17 +287,17 @@ export const Loading: Story = {
   }),
   play: async ({ canvasElement, args }) => {
     const canvas = within(canvasElement);
-    const button = canvas.getByTestId('torq-btn');
+    const button = canvas.getByTestId("torq-btn");
 
     // Verificar que está em estado de loading
-    await expect(button).toHaveAttribute('data-loading', 'true');
-    await expect(button).toHaveAttribute('aria-busy', 'true');
+    await expect(button).toHaveAttribute("data-loading", "true");
+    await expect(button).toHaveAttribute("aria-busy", "true");
 
     // Verificar que está desabilitado durante loading
     await expect(button).toBeDisabled();
 
     // Verificar variant mesmo em loading
-    await expect(button).toHaveAttribute('data-variant', args.variant || 'primary');
+    await expect(button).toHaveAttribute("data-variant", args.variant || "primary");
   },
 };
 
@@ -321,31 +321,31 @@ export const AllVariants: Story = {
   }),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const buttons = canvas.getAllByTestId('torq-btn');
+    const buttons = canvas.getAllByTestId("torq-btn");
 
     // Verificar que temos 9 botões
     await expect(buttons).toHaveLength(9);
 
     // Verificar variantes
-    await expect(buttons[0]).toHaveAttribute('data-variant', 'primary');
-    await expect(buttons[1]).toHaveAttribute('data-variant', 'secondary');
-    await expect(buttons[2]).toHaveAttribute('data-variant', 'ghost');
-    await expect(buttons[3]).toHaveAttribute('data-variant', 'danger');
-    await expect(buttons[4]).toHaveAttribute('data-variant', 'success');
-    await expect(buttons[5]).toHaveAttribute('data-variant', 'warning');
-    await expect(buttons[6]).toHaveAttribute('data-variant', 'info');
+    await expect(buttons[0]).toHaveAttribute("data-variant", "primary");
+    await expect(buttons[1]).toHaveAttribute("data-variant", "secondary");
+    await expect(buttons[2]).toHaveAttribute("data-variant", "ghost");
+    await expect(buttons[3]).toHaveAttribute("data-variant", "danger");
+    await expect(buttons[4]).toHaveAttribute("data-variant", "success");
+    await expect(buttons[5]).toHaveAttribute("data-variant", "warning");
+    await expect(buttons[6]).toHaveAttribute("data-variant", "info");
 
     // Verificar estados especiais
     await expect(buttons[7]).toBeDisabled();
-    await expect(buttons[8]).toHaveAttribute('data-loading', 'true');
+    await expect(buttons[8]).toHaveAttribute("data-loading", "true");
   },
 };
 
 // Story completa de testes: Props + Clique + Evento
 export const CompleteTestStory: Story = {
   args: {
-    variant: 'primary',
-    size: 'md',
+    variant: "primary",
+    size: "md",
     disabled: false,
     loading: false,
     block: false,
@@ -374,25 +374,25 @@ export const CompleteTestStory: Story = {
     const canvas = within(canvasElement);
 
     // 1. Verificar existência e visibilidade
-    const button = canvas.getByTestId('torq-btn');
+    const button = canvas.getByTestId("torq-btn");
     await expect(button).toBeInTheDocument();
     await expect(button).toBeVisible();
 
     // 2. Verificar props iniciais via data attributes
-    await expect(button).toHaveAttribute('data-variant', args.variant || 'primary');
-    await expect(button).toHaveAttribute('data-size', args.size || 'md');
-    await expect(button).toHaveAttribute('data-loading', String(args.loading || false));
+    await expect(button).toHaveAttribute("data-variant", args.variant || "primary");
+    await expect(button).toHaveAttribute("data-size", args.size || "md");
+    await expect(button).toHaveAttribute("data-loading", String(args.loading || false));
 
     // 3. Verificar estado inicial
     await expect(button).toBeEnabled();
-    await expect(button).not.toHaveAttribute('aria-disabled', 'true');
+    await expect(button).not.toHaveAttribute("aria-disabled", "true");
 
     // 4. Verificar conteúdo textual
-    await expect(button).toHaveTextContent('Clique para Testar');
+    await expect(button).toHaveTextContent("Clique para Testar");
 
     // 5. Verificar acessibilidade
-    await expect(button).toHaveAttribute('role', 'button');
-    await expect(button).toHaveAttribute('tabindex', '0');
+    await expect(button).toHaveAttribute("role", "button");
+    await expect(button).toHaveAttribute("tabindex", "0");
 
     // 6. Simular múltiplos cliques
     await userEvent.click(button);
@@ -403,7 +403,7 @@ export const CompleteTestStory: Story = {
     await expect(button).toBeEnabled();
 
     // 8. Verificar variantes alternativas via args
-    if (args.variant === 'primary') {
+    if (args.variant === "primary") {
       await expect(button).toHaveClass(/bg-primary/);
     }
   },
@@ -468,7 +468,7 @@ export const LoginFormExample: Story = {
         isLoading.value = true;
         await new Promise((resolve) => setTimeout(resolve, 2000));
         isLoading.value = false;
-        alert('Login realizado com sucesso!');
+        alert("Login realizado com sucesso!");
       };
       return { isLoading, handleLogin };
     },
@@ -512,7 +512,7 @@ export const LoginFormExample: Story = {
   }),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const buttons = canvas.getAllByTestId('torq-btn');
+    const buttons = canvas.getAllByTestId("torq-btn");
     await expect(buttons).toHaveLength(2);
 
     const loginButton = buttons[0]!; // Non-null assertion após verificar length
@@ -620,4 +620,3 @@ it('deve encontrar botão por data-testid', () => {
     `,
   }),
 };
-

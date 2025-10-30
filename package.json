@@ -58,7 +58,7 @@
     "vue-eslint-parser": "10.0.0"
   },
   "lint-staged": {
-    "*.{ts,vue,js,json}": "eslint"
+    "*.{ts,vue}": "eslint --fix"
   },
   "volta": {
     "node": "22.21.1"
