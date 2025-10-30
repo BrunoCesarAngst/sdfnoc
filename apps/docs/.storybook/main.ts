@@ -17,7 +17,7 @@ const config: StorybookConfig = {
   },
   // 📚 Docs configuration
   docs: {
-    defaultName: 'Documentação',
+    defaultName: "Documentação",
   },
   async viteFinal(config) {
     // Incluir o Tailwind CSS diretamente
@@ -26,21 +26,19 @@ const config: StorybookConfig = {
     }
 
     // Adicionar o plugin Tailwind se ainda não estiver presente
-    const hasTailwindPlugin = config.plugins?.some(
-      (plugin) => {
-        if (!plugin || typeof plugin !== "object") return false;
-        // Verificar por nome ou função
-        if ("name" in plugin) {
-          return plugin.name === "vite:tailwindcss" || plugin.name === "tailwindcss";
-        }
-        return false;
+    const hasTailwindPlugin = config.plugins?.some((plugin) => {
+      if (!plugin || typeof plugin !== "object") return false;
+      // Verificar por nome ou função
+      if ("name" in plugin) {
+        return plugin.name === "vite:tailwindcss" || plugin.name === "tailwindcss";
       }
-    );
+      return false;
+    });
 
     if (!hasTailwindPlugin) {
       config.plugins = [
         tailwindcss({
-          config: './tailwind.config.js',
+          config: "./tailwind.config.js",
         }),
         ...(config.plugins || []),
       ];
@@ -51,4 +49,3 @@ const config: StorybookConfig = {
 };
 
 export default config;
-

@@ -27,20 +27,20 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed } from 'vue';
-import { useTorqInput, type UseTorqInputProps } from '../composables/useTorqInput';
+import { ref, computed } from "vue";
+import { useTorqInput, type UseTorqInputProps } from "../composables/useTorqInput";
 
 defineOptions({
-  name: 'TorqInput',
+  name: "TorqInput",
   inheritAttrs: false,
 });
 
 export interface TorqInputProps extends UseTorqInputProps {}
 
 const props = withDefaults(defineProps<TorqInputProps>(), {
-  type: 'text',
-  variant: 'default',
-  size: 'md',
+  type: "text",
+  variant: "default",
+  size: "md",
   disabled: false,
   readonly: false,
   required: false,
@@ -49,15 +49,15 @@ const props = withDefaults(defineProps<TorqInputProps>(), {
 });
 
 const emit = defineEmits<{
-  'update:modelValue': [value: string | number | null];
+  "update:modelValue": [value: string | number | null];
   input: [value: string | number | null];
   change: [value: string | number | null];
   blur: [event: FocusEvent];
   focus: [event: FocusEvent];
   click: [event: MouseEvent];
   clear: [];
-  'validation-error': [error: string];
-  'validation-success': [];
+  "validation-error": [error: string];
+  "validation-success": [];
 }>();
 
 // Headless logic
@@ -74,52 +74,36 @@ const id = computed(() => props.id || state.id);
 // Classes do input (100% Tailwind)
 const inputClasses = computed(() => {
   const baseClasses = [
-    'w-full',
-    'rounded-md',
-    'border',
-    'bg-white',
-    'text-gray-900',
-    'placeholder:text-gray-400',
-    'transition-all',
-    'duration-200',
-    'outline-none',
-    'focus:ring-2',
-    'focus:ring-offset-1',
-    'disabled:opacity-50',
-    'disabled:cursor-not-allowed',
-    'readonly:cursor-default',
+    "w-full",
+    "rounded-md",
+    "border",
+    "bg-white",
+    "text-gray-900",
+    "placeholder:text-gray-400",
+    "transition-all",
+    "duration-200",
+    "outline-none",
+    "focus:ring-2",
+    "focus:ring-offset-1",
+    "disabled:opacity-50",
+    "disabled:cursor-not-allowed",
+    "readonly:cursor-default",
   ];
 
   const sizeClasses = {
-    sm: 'px-3 py-1.5 text-sm h-8',
-    md: 'px-4 py-2 text-base h-10',
-    lg: 'px-6 py-3 text-lg h-12',
+    sm: "px-3 py-1.5 text-sm h-8",
+    md: "px-4 py-2 text-base h-10",
+    lg: "px-6 py-3 text-lg h-12",
   };
 
   const variantClasses = {
-    default: [
-      'border-gray-300',
-      'focus:border-primary-500',
-      'focus:ring-primary-300',
-    ],
-    success: [
-      'border-success-500',
-      'focus:border-success-500',
-      'focus:ring-success-300',
-    ],
-    warning: [
-      'border-warning-500',
-      'focus:border-warning-500',
-      'focus:ring-warning-300',
-    ],
-    error: [
-      'border-danger-600',
-      'focus:border-danger-600',
-      'focus:ring-danger-300',
-    ],
+    default: ["border-gray-300", "focus:border-primary-500", "focus:ring-primary-300"],
+    success: ["border-success-500", "focus:border-success-500", "focus:ring-success-300"],
+    warning: ["border-warning-500", "focus:border-warning-500", "focus:ring-warning-300"],
+    error: ["border-danger-600", "focus:border-danger-600", "focus:ring-danger-300"],
   };
 
-  const disabledClasses = state.isDisabled.value ? ['bg-gray-50'] : [];
+  const disabledClasses = state.isDisabled.value ? ["bg-gray-50"] : [];
 
   return [
     ...baseClasses,

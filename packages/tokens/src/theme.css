@@ -32,7 +32,7 @@
 
   /* Cores de estado */
   --color-success-50: oklch(0.95 0.02 140);
-  --color-success-100: oklch(0.90 0.04 140);
+  --color-success-100: oklch(0.9 0.04 140);
   --color-success-200: oklch(0.85 0.06 140);
   --color-success-300: oklch(0.75 0.08 140);
   --color-success-500: oklch(0.6 0.12 140);
@@ -43,7 +43,7 @@
   --color-success-950: oklch(0.15 0.04 140);
 
   --color-warning-50: oklch(0.95 0.02 60);
-  --color-warning-100: oklch(0.90 0.04 60);
+  --color-warning-100: oklch(0.9 0.04 60);
   --color-warning-200: oklch(0.85 0.06 60);
   --color-warning-300: oklch(0.75 0.08 60);
   --color-warning-500: oklch(0.7 0.12 60);
@@ -54,7 +54,7 @@
   --color-warning-950: oklch(0.25 0.04 60);
 
   --color-error-50: oklch(0.95 0.02 20);
-  --color-error-100: oklch(0.90 0.04 20);
+  --color-error-100: oklch(0.9 0.04 20);
   --color-error-200: oklch(0.85 0.04 20);
   --color-error-300: oklch(0.75 0.06 20);
   --color-error-500: oklch(0.6 0.12 20);
@@ -65,7 +65,7 @@
   --color-error-950: oklch(0.15 0.04 20);
 
   --color-danger-50: oklch(0.95 0.02 20);
-  --color-danger-100: oklch(0.90 0.04 20);
+  --color-danger-100: oklch(0.9 0.04 20);
   --color-danger-200: oklch(0.85 0.04 20);
   --color-danger-300: oklch(0.75 0.06 20);
   --color-danger-500: oklch(0.6 0.12 20);
@@ -166,10 +166,8 @@
   /* Sombras */
   --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.1);
   --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
-  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1),
-    0 4px 6px -4px rgb(0 0 0 / 0.1);
-  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1),
-    0 8px 10px -6px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
   --shadow-2xl: 0 25px 50px -12px rgb(0 0 0 / 0.25);
   --shadow-inner: inset 0 2px 4px 0 rgb(0 0 0 / 0.05);
 
@@ -262,7 +260,7 @@
 
   /* Cores de estado */
   --color-success-50: oklch(0.95 0.02 140);
-  --color-success-100: oklch(0.90 0.04 140);
+  --color-success-100: oklch(0.9 0.04 140);
   --color-success-200: oklch(0.85 0.06 140);
   --color-success-300: oklch(0.75 0.08 140);
   --color-success-500: oklch(0.6 0.12 140);
@@ -273,7 +271,7 @@
   --color-success-950: oklch(0.15 0.04 140);
 
   --color-warning-50: oklch(0.95 0.02 60);
-  --color-warning-100: oklch(0.90 0.04 60);
+  --color-warning-100: oklch(0.9 0.04 60);
   --color-warning-200: oklch(0.85 0.06 60);
   --color-warning-300: oklch(0.75 0.08 60);
   --color-warning-500: oklch(0.7 0.12 60);
@@ -284,7 +282,7 @@
   --color-warning-950: oklch(0.25 0.04 60);
 
   --color-error-50: oklch(0.95 0.02 20);
-  --color-error-100: oklch(0.90 0.04 20);
+  --color-error-100: oklch(0.9 0.04 20);
   --color-error-200: oklch(0.85 0.04 20);
   --color-error-300: oklch(0.75 0.06 20);
   --color-error-500: oklch(0.6 0.12 20);
@@ -295,7 +293,7 @@
   --color-error-950: oklch(0.15 0.04 20);
 
   --color-danger-50: oklch(0.95 0.02 20);
-  --color-danger-100: oklch(0.90 0.04 20);
+  --color-danger-100: oklch(0.9 0.04 20);
   --color-danger-200: oklch(0.85 0.04 20);
   --color-danger-300: oklch(0.75 0.06 20);
   --color-danger-500: oklch(0.6 0.12 20);
@@ -396,10 +394,8 @@
   /* Sombras */
   --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.1);
   --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
-  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1),
-    0 4px 6px -4px rgb(0 0 0 / 0.1);
-  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1),
-    0 8px 10px -6px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
   --shadow-2xl: 0 25px 50px -12px rgb(0 0 0 / 0.25);
   --shadow-inner: inset 0 2px 4px 0 rgb(0 0 0 / 0.05);
 

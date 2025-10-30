@@ -22,6 +22,7 @@
     "experimentalCompatMode": 3,
     "strictTemplates": false
   },
-  "include": ["src/**/*", "src/env.d.ts"],
+  "include": ["src/**/*.ts", "src/**/*.tsx", "src/**/*.vue", "src/env.d.ts"],
+  "files": ["src/env.d.ts"],
   "exclude": ["node_modules", "dist"]
 }

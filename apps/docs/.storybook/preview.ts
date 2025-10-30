@@ -5,32 +5,32 @@ import "@torq/tokens/theme.css";
 
 const preview: Preview = {
   // 👇 Enables auto-generated documentation for all stories
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   parameters: {
     // 📚 Docs configuration with table of contents
     docs: {
       // Enable table of contents
       toc: {
-        contentsSelector: '.sbdocs-content',
-        headingSelector: 'h1, h2, h3',
-        ignoreSelector: '.docs-story h2',
-        title: 'Índice',
+        contentsSelector: ".sbdocs-content",
+        headingSelector: "h1, h2, h3",
+        ignoreSelector: ".docs-story h2",
+        title: "Índice",
         disable: false,
       },
       // Customize documentation page name
-      defaultName: 'Documentação',
+      defaultName: "Documentação",
     },
     // 🎛️ Configuração completa do Controls addon
     controls: {
       // Matchers automáticos para tipos específicos
       matchers: {
-        color: /(background|color)$/i,  // Color picker para props com "color" ou "background"
-        date: /Date$/i,                  // Date picker para props terminando em "Date"
+        color: /(background|color)$/i, // Color picker para props com "color" ou "background"
+        date: /Date$/i, // Date picker para props terminando em "Date"
       },
       // Expandir documentação de cada propriedade
       expanded: true,
       // Ordenar controles (none, alpha, requiredFirst)
-      sort: 'requiredFirst',
+      sort: "requiredFirst",
       // Preset colors para color picker (opcional)
       // presetColors: [
       //   { color: '#ff4785', title: 'Coral' },
@@ -51,11 +51,11 @@ const preview: Preview = {
       // Opções do addon
       options: {
         // Mostrar apenas erros reais (não warnings)
-        impact: ['serious', 'critical'],
+        impact: ["serious", "critical"],
         // Desabilitar verificação de contraste para elementos com text-inherit
         runOnly: {
-          type: 'tag',
-          values: ['wcag2aa', 'wcag21aa'],
+          type: "tag",
+          values: ["wcag2aa", "wcag21aa"],
         },
       },
     },
@@ -66,9 +66,9 @@ const preview: Preview = {
       // Delay antes de capturar (para aguardar animações)
       delay: 100,
       // Modo de captura
-      mode: 'auto', // 'auto', 'light', 'dark'
+      mode: "auto", // 'auto', 'light', 'dark'
       // Atrasar animações
-      animations: 'enabled', // 'enabled', 'disabled'
+      animations: "enabled", // 'enabled', 'disabled'
       // Pular stories específicas (se necessário)
       // skip: false,
     },
@@ -76,22 +76,22 @@ const preview: Preview = {
     coverage: {
       // Incluir arquivos do design system
       include: [
-        'src/**/*.{vue,ts,js}',
-        '../../packages/ds/src/components/TorqBtn.vue',
-        '../../packages/ds/src/composables/useTorqBtn.ts',
+        "src/**/*.{vue,ts,js}",
+        "../../packages/ds/src/components/TorqBtn.vue",
+        "../../packages/ds/src/composables/useTorqBtn.ts",
       ],
       // Excluir arquivos de teste e configuração
       exclude: [
-        'node_modules/',
-        'dist/',
-        '**/*.d.ts',
-        '**/*.config.*',
-        '**/__snapshots__/',
-        '**/*.stories.*',
-        '**/*.spec.*',
-        '**/*.test.*',
-        '.storybook/',
-        'storybook-static/',
+        "node_modules/",
+        "dist/",
+        "**/*.d.ts",
+        "**/*.config.*",
+        "**/__snapshots__/",
+        "**/*.stories.*",
+        "**/*.spec.*",
+        "**/*.test.*",
+        ".storybook/",
+        "storybook-static/",
       ],
       // Watermarks personalizadas (thresholds visuais)
       watermarks: {
@@ -105,4 +105,3 @@ const preview: Preview = {
 };
 
 export default preview;
-

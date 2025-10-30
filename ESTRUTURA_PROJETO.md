@@ -123,6 +123,7 @@ apps/docs/
 ```
 
 **Funcionalidades Implementadas**:
+
 - ✅ Storybook 8.6.14 com addons (a11y, interactions, coverage)
 - ✅ Testes de snapshot com Vitest
 - ✅ Cobertura de testes (v8 provider)
@@ -206,6 +207,7 @@ packages/ds/
 ```
 
 **Componente Principal**:
+
 - ✅ `TorqBtn.vue` - Botão com 7 variantes, estados, acessibilidade completa
 
 ---
@@ -229,6 +231,7 @@ packages/tokens/
 ```
 
 **Tokens Disponíveis**:
+
 - Cores (primary, secondary, danger, success, warning, info)
 - Variantes (50, 100, 200, 300, 500, 600, 700, 800, 900, 950)
 - Espaçamentos, bordas, tipografia
@@ -261,35 +264,43 @@ packages/preset-vite/
 ## 🔧 Arquivos de Configuração Principais
 
 ### TypeScript
+
 - `tsconfig.base.json` - Configuração base compartilhada
 - `apps/*/tsconfig.json` - Configs específicas por app
 - `packages/*/tsconfig.json` - Configs específicas por package
 
 ### Vite
+
 - `apps/*/vite.config.ts` - Configs Vite por app
 - `packages/*/vite.config.ts` - Configs de build por package
 
 ### ESLint
+
 - `eslint.config.js` - Configuração global
 
 ### Commitlint
+
 - `commitlint.config.cjs` - Padrões de commit
 
 ### Docker
+
 - `docker-compose.yml` - Orquestração Docker
 - `docker/Dockerfile.dev` - Imagem de desenvolvimento
 
 ### Testing
+
 - `apps/docs/vitest.config.ts` - ✅ Config Vitest + Coverage
 - `apps/docs/vitest.setup.ts` - ✅ Setup dos testes
 - `apps/docs/test-runner.config.js` - Storybook Test Runner
 
 ### Storybook
+
 - `apps/docs/.storybook/main.ts` - ✅ Config principal (addons)
 - `apps/docs/.storybook/preview.ts` - ✅ Preview (coverage params)
 - `apps/docs/.storybook/style.css` - Estilos globais
 
 ### Chromatic
+
 - `apps/docs/chromatic.config.js` - ✅ Config Chromatic
 - `apps/docs/.chromaticrc.json` - ✅ Token Chromatic
 
@@ -298,6 +309,7 @@ packages/preset-vite/
 ## 📊 Resumo de Funcionalidades Implementadas
 
 ### ✅ Design System (`packages/ds`)
+
 - [x] 8 componentes Vue
 - [x] 2 composables
 - [x] Estilos com Tailwind CSS
@@ -305,6 +317,7 @@ packages/preset-vite/
 - [x] Build otimizado (ES + UMD)
 
 ### ✅ Documentação (`apps/docs`)
+
 - [x] Storybook 8.6.14 configurado
 - [x] Stories interativas
 - [x] Addons (a11y, interactions, coverage)
@@ -312,6 +325,7 @@ packages/preset-vite/
 - [x] Test Runner do Storybook
 
 ### ✅ Testes
+
 - [x] Snapshot tests (Vitest)
 - [x] Coverage reports (v8 provider)
 - [x] Watermarks personalizadas (70%/90%)
@@ -319,11 +333,13 @@ packages/preset-vite/
 - [x] Relatórios HTML/JSON/LCOV
 
 ### ✅ CI/CD
+
 - [x] Chromatic configurado
 - [x] GitHub Actions ready
 - [x] Scripts de build e teste
 
 ### ✅ Desenvolvimento
+
 - [x] Monorepo com pnpm workspaces
 - [x] Hot reload (Vite)
 - [x] TypeScript strict mode
@@ -365,4 +381,3 @@ torqvueapp (root)
 ---
 
 **Última atualização**: Documentação completa da estrutura do projeto
-

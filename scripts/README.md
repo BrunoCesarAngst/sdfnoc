@@ -7,7 +7,9 @@ Scripts inteligentes para facilitar o desenvolvimento do Torq Design System.
 ### 🛠️ Desenvolvimento
 
 #### `pnpm dev`
+
 Inicia o ambiente de desenvolvimento completo.
+
 - ✅ Verifica dependências (pnpm)
 - ✅ Instala dependências se necessário
 - ✅ Builda packages obrigatórios (@torq/tokens, @torq/ds)
@@ -17,19 +19,25 @@ Inicia o ambiente de desenvolvimento completo.
 - 📍 **Storybook:** http://localhost:6006
 
 #### `pnpm dev:setup`
+
 Setup inicial do projeto (primeira vez).
+
 ```bash
 pnpm dev:setup
 ```
 
 #### `pnpm dev:docker`
+
 Reinicia containers Docker.
+
 ```bash
 pnpm dev:docker
 ```
 
 #### `pnpm dev:docker:logs`
+
 Visualiza logs dos containers.
+
 ```bash
 pnpm dev:docker:logs
 ```
@@ -37,22 +45,28 @@ pnpm dev:docker:logs
 ### 🏗️ Build
 
 #### `pnpm build:all`
+
 Builda todos os packages na ordem correta.
+
 - 1. @torq/tokens (base)
 - 2. Safelist do Tailwind
 - 3. @torq/ds (componentes)
 - 4. @torq/preset-vite
 
 #### `pnpm build:packages`
+
 Builda apenas os packages essenciais (mais rápido).
 
 ### 🧹 Limpeza
 
 #### `pnpm clean`
+
 Limpa artifacts de build e containers Docker.
 
 #### `pnpm clean:full`
+
 Limpeza completa incluindo node_modules.
+
 ```bash
 pnpm clean:full
 ```
@@ -60,8 +74,10 @@ pnpm clean:full
 ### 📝 Componentes
 
 #### `pnpm safelist`
+
 Gera safelist do Tailwind a partir dos componentes.
 Execute sempre que criar/atualizar um componente:
+
 ```bash
 pnpm safelist
 ```
@@ -69,6 +85,7 @@ pnpm safelist
 ## 🔄 Fluxo de Trabalho Recomendado
 
 ### Primeira vez
+
 ```bash
 # 1. Setup inicial
 pnpm dev:setup
@@ -78,6 +95,7 @@ pnpm dev
 ```
 
 ### Criar/Atualizar Componente
+
 ```bash
 # 1. Criar componente em packages/ds/src/components/TorqMeuComponent.vue
 
@@ -92,6 +110,7 @@ pnpm dev:docker
 ```
 
 ### Desenvolvimento Diário
+
 ```bash
 # Iniciar tudo de uma vez
 pnpm dev
@@ -103,6 +122,7 @@ pnpm safelist && pnpm build:packages && pnpm dev:docker
 ## 🐛 Troubleshooting
 
 ### Container não inicia
+
 ```bash
 # Limpar tudo e começar de novo
 pnpm clean
@@ -110,6 +130,7 @@ pnpm dev
 ```
 
 ### Mudanças não aparecem
+
 ```bash
 # 1. Gerar safelist
 pnpm safelist
@@ -124,6 +145,7 @@ pnpm dev:docker
 ```
 
 ### Portas já em uso
+
 ```bash
 # Verificar o que está usando a porta
 netstat -ano | findstr :5173
@@ -138,4 +160,3 @@ docker-compose down
 - **Safelist é gerada automaticamente** em `build:packages`
 - **Hot reload** funciona para mudanças em componentes (via Docker)
 - **Hard refresh** (Ctrl+Shift+R) pode ser necessário após mudanças grandes
-

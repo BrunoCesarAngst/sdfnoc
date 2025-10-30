@@ -5,9 +5,5 @@
     "dbaeumer.vscode-eslint",
     "bradlc.vscode-tailwindcss"
   ],
-  "unwantedRecommendations": [
-    "octref.vetur",
-    "zardoy.vetur-extended",
-    "vue.vscode-vue"
-  ]
+  "unwantedRecommendations": ["octref.vetur", "zardoy.vetur-extended", "vue.vscode-vue"]
 }

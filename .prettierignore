@@ -4,4 +4,5 @@ coverage
 .vite
 *.min.js
 pnpm-lock.yaml
+*.temp.js
 

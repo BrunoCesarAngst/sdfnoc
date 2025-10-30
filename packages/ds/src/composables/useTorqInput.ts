@@ -4,14 +4,14 @@
  * Lógica reutilizável para inputs de formulário.
  * Gerencia estado, validação, eventos e acessibilidade.
  */
-import { ref, computed, watch, type Ref, type ComputedRef } from 'vue';
-import { z, type ZodSchema } from 'zod';
+import { ref, computed, watch, type Ref, type ComputedRef } from "vue";
+import { z, type ZodSchema } from "zod";
 
 // ==================== Types ====================
 
-export type InputVariant = 'default' | 'success' | 'warning' | 'error';
-export type InputSize = 'sm' | 'md' | 'lg';
-export type InputType = 'text' | 'email' | 'password' | 'number' | 'tel' | 'url' | 'search';
+export type InputVariant = "default" | "success" | "warning" | "error";
+export type InputSize = "sm" | "md" | "lg";
+export type InputType = "text" | "email" | "password" | "number" | "tel" | "url" | "search";
 
 export interface UseTorqInputProps {
   /** Valor do input (v-model) */
@@ -63,15 +63,15 @@ export interface UseTorqInputProps {
 }
 
 export interface UseTorqInputEmits {
-  (e: 'update:modelValue', value: string | number | null): void;
-  (e: 'input', value: string | number | null): void;
-  (e: 'change', value: string | number | null): void;
-  (e: 'blur', event: FocusEvent): void;
-  (e: 'focus', event: FocusEvent): void;
-  (e: 'click', event: MouseEvent): void;
-  (e: 'clear'): void;
-  (e: 'validation-error', error: string): void;
-  (e: 'validation-success'): void;
+  (e: "update:modelValue", value: string | number | null): void;
+  (e: "input", value: string | number | null): void;
+  (e: "change", value: string | number | null): void;
+  (e: "blur", event: FocusEvent): void;
+  (e: "focus", event: FocusEvent): void;
+  (e: "click", event: MouseEvent): void;
+  (e: "clear"): void;
+  (e: "validation-error", error: string): void;
+  (e: "validation-success"): void;
 }
 
 export interface UseTorqInputState {
@@ -127,7 +127,7 @@ export function useTorqInput(
   // Valor para exibição
   const displayValue = computed(() => {
     if (internalValue.value === null || internalValue.value === undefined) {
-      return '';
+      return "";
     }
     return String(internalValue.value);
   });
@@ -160,8 +160,8 @@ export function useTorqInput(
 
   // Variante computada
   const computedVariant = computed<InputVariant>(() => {
-    if (error.value) return 'error';
-    return props.variant ?? 'default';
+    if (error.value) return "error";
+    return props.variant ?? "default";
   });
 
   // Contagem de caracteres
@@ -181,15 +181,15 @@ export function useTorqInput(
 
     // Validação de obrigatoriedade
     if (isRequired.value && !internalValue.value) {
-      error.value = 'Campo obrigatório';
-      emit('validation-error', error.value);
+      error.value = "Campo obrigatório";
+      emit("validation-error", error.value);
       return false;
     }
 
     // Validação de comprimento mínimo
     if (props.minlength && displayValue.value.length < props.minlength) {
       error.value = `Mínimo de ${props.minlength} caracteres`;
-      emit('validation-error', error.value);
+      emit("validation-error", error.value);
       return false;
     }
 
@@ -197,18 +197,18 @@ export function useTorqInput(
     if (props.zodSchema) {
       try {
         await props.zodSchema.parseAsync(internalValue.value);
-        emit('validation-success');
+        emit("validation-success");
         return true;
       } catch (err) {
         if (err instanceof z.ZodError) {
-          error.value = err.issues[0]?.message ?? 'Erro de validação';
-          emit('validation-error', error.value);
+          error.value = err.issues[0]?.message ?? "Erro de validação";
+          emit("validation-error", error.value);
           return false;
         }
       }
     }
 
-    emit('validation-success');
+    emit("validation-success");
     return true;
   }
 
@@ -217,14 +217,14 @@ export function useTorqInput(
     internalValue.value = initialValue.value;
     error.value = null;
     focused.value = false;
-    emit('update:modelValue', internalValue.value);
+    emit("update:modelValue", internalValue.value);
   }
 
   // Definir erro manualmente
   function setError(message: string | null): void {
     error.value = message;
     if (message) {
-      emit('validation-error', message);
+      emit("validation-error", message);
     }
   }
 
@@ -239,7 +239,7 @@ export function useTorqInput(
     let value: string | number | null = target.value;
 
     // Converter para número se tipo = number
-    if (props.type === 'number' && value) {
+    if (props.type === "number" && value) {
       value = Number(value);
     }
 
@@ -247,8 +247,8 @@ export function useTorqInput(
     internalValue.value = value;
 
     // Emitir eventos
-    emit('update:modelValue', value);
-    emit('input', value);
+    emit("update:modelValue", value);
+    emit("input", value);
 
     // Validar se configurado
     if (props.validateOnInput) {
@@ -261,17 +261,17 @@ export function useTorqInput(
     const target = event.target as HTMLInputElement;
     let value: string | number | null = target.value;
 
-    if (props.type === 'number' && value) {
+    if (props.type === "number" && value) {
       value = Number(value);
     }
 
-    emit('change', value);
+    emit("change", value);
   }
 
   // Handler: Blur
   function handleBlur(event: FocusEvent): void {
     focused.value = false;
-    emit('blur', event);
+    emit("blur", event);
 
     // Validar se configurado
     if (props.validateOnBlur) {
@@ -282,20 +282,20 @@ export function useTorqInput(
   // Handler: Focus
   function handleFocus(event: FocusEvent): void {
     focused.value = true;
-    emit('focus', event);
+    emit("focus", event);
   }
 
   // Handler: Click
   function handleClick(event: MouseEvent): void {
-    emit('click', event);
+    emit("click", event);
   }
 
   // Handler: Clear
   function handleClear(): void {
     internalValue.value = null;
     error.value = null;
-    emit('update:modelValue', null);
-    emit('clear');
+    emit("update:modelValue", null);
+    emit("clear");
   }
 
   // ===== Watchers =====
@@ -347,4 +347,3 @@ export function useTorqInput(
     clearError,
   };
 }
-
