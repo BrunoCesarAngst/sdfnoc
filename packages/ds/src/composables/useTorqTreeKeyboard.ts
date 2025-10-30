@@ -46,7 +46,7 @@ export interface TreeKeyboardState {
   getItemAttrs: (item: any, index: number) => Record<string, any>;
 }
 
-export function useTreeKeyboard<T = any>(options: UseTreeKeyboardOptions<T>): TreeKeyboardState {
+export function useTorqTreeKeyboard<T = any>(options: UseTreeKeyboardOptions<T>): TreeKeyboardState {
   const { flatNodes, onToggle, onActivate, getItemKey, enabled = true, containerRef } = options;
 
   // State
@@ -178,7 +178,7 @@ export function useTreeKeyboard<T = any>(options: UseTreeKeyboardOptions<T>): Tr
 
       // Ativar item
       case 'Enter':
-      case ' ':
+      case ' ': 
         onActivate(currentNode.item);
         handled = true;
         break;
@@ -328,3 +328,5 @@ export function useTreeKeyboard<T = any>(options: UseTreeKeyboardOptions<T>): Tr
     getItemAttrs,
   };
 }
+
+
