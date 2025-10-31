@@ -1,5 +1,6 @@
 <script setup lang="ts">
-// @ts-nocheck - Recursive component with slot pass-through causes type errors
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+// @ts-ignore - Recursive component with slot pass-through causes type errors
 defineOptions({
   name: 'TorqTreeNode',
 });
@@ -99,13 +100,13 @@ const isRegisteredIcon = computed((): boolean => {
 // Methods (usando CSS variables para cores dinâmicas)
 function getColorValue(color: string): string {
   const colorMap: Readonly<Record<string, string>> = {
-    blue: 'var(--torq-color-primary)',
-    green: 'var(--torq-color-success)',
-    red: 'var(--torq-color-danger)',
-    yellow: 'var(--torq-color-warning)',
-    purple: 'var(--torq-color-accent)',
-    orange: 'var(--torq-color-warning)',
-    gray: 'var(--torq-text-medium)',
+    blue: 'var(--color-primary)',
+    green: 'var(--color-success)',
+    red: 'var(--color-danger)',
+    yellow: 'var(--color-warning)',
+    purple: 'var(--color-primary)', // accent não existe, usando primary
+    orange: 'var(--color-warning)',
+    gray: 'var(--color-fg-secondary)', // text-medium não existe, usando fg-secondary
   };
 
   return colorMap[color] || color;

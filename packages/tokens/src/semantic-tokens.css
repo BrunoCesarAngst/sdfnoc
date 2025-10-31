@@ -1,0 +1,99 @@
+/* stylelint-disable */
+/* @tailwindcss/no-custom-classname: off */
+
+/**
+ * Tokens Semânticos - Mapeamento de intenção para primitivos
+ *
+ * Este arquivo traduz intenção de UI ("bg", "primary", "hover") para valores primitivos.
+ * Contém temas claro/escuro via data-theme.
+ *
+ * Paleta de cores moderna e profissional:
+ * - Primária: Azul Real (#2563EB) - tecnologia e confiança
+ * - Neutra: Cinza Carvão (#1E1E1E) / Branco Gelo (#F9FAFB)
+ * - Sucesso: Verde Esmeralda (#10B981)
+ * - Aviso: Âmbar Quente (#F59E0B)
+ *
+ * Responsável por:
+ * - Definir tokens semânticos (--color-bg, --color-primary, etc)
+ * - Gerenciar temas light/dark
+ * - Tokens de tipografia semântica
+ */
+
+/* Importa primitivos (necessário para referenciar via var()) */
+@import "./primitives.css";
+
+/* Tema CLARO - padrão */
+:root {
+  /* Backgrounds */
+  --color-bg: var(--color-gray-50); /* Branco Gelo (#F9FAFB) */
+  --color-bg-secondary: var(--color-gray-100);
+  --color-bg-tertiary: var(--color-gray-200);
+
+  /* Textos */
+  --color-fg: var(--color-gray-900);
+  --color-fg-secondary: var(--color-gray-600);
+  --color-fg-tertiary: var(--color-gray-500);
+
+  /* Bordas */
+  --color-muted: var(--color-gray-200);
+  --color-border: var(--color-gray-200);
+  --color-border-secondary: var(--color-gray-300);
+
+  /* Ações primárias */
+  --color-primary: var(--color-brand-600);
+  --color-primary-hover: var(--color-brand-700);
+  --color-primary-active: var(--color-brand-800);
+
+  /* Estados */
+  --color-success: var(--color-success-600);
+  --color-warning: var(--color-warning-600);
+  --color-error: var(--color-error-600);
+  --color-danger: var(--color-error-600);
+  --color-info: var(--color-brand-600);
+
+  /* Tokens semânticos de tipografia */
+  --text-display: var(--text-5xl);
+  --text-h1: var(--text-4xl);
+  --text-h2: var(--text-3xl);
+  --text-h3: var(--text-2xl);
+  --text-h4: var(--text-xl);
+  --text-h5: var(--text-lg);
+  --text-h6: var(--text-base);
+  --text-body: var(--text-base);
+  --text-body-sm: var(--text-sm);
+  --text-caption: var(--text-xs);
+
+  /* Classes customizadas DS */
+  --ds-text-display: var(--text-5xl);
+  --ds-text-heading-1: var(--text-4xl);
+  --ds-text-heading-2: var(--text-3xl);
+  --ds-text-heading-3: var(--text-2xl);
+  --ds-text-heading-4: var(--text-xl);
+  --ds-text-heading-5: var(--text-lg);
+  --ds-text-body: var(--text-base);
+  --ds-text-body-sm: var(--text-sm);
+  --ds-text-caption: var(--text-xs);
+}
+
+/* Tema ESCURO via data-attribute */
+:root[data-theme="dark"] {
+  /* Backgrounds */
+  --color-bg: var(--color-gray-900);
+  --color-bg-secondary: var(--color-gray-800);
+  --color-bg-tertiary: var(--color-gray-700);
+
+  /* Textos */
+  --color-fg: var(--color-gray-50);
+  --color-fg-secondary: var(--color-gray-300);
+  --color-fg-tertiary: var(--color-gray-400);
+
+  /* Bordas */
+  --color-muted: var(--color-gray-700);
+  --color-border: var(--color-gray-700);
+  --color-border-secondary: var(--color-gray-600);
+
+  /* Ações primárias */
+  --color-primary: var(--color-brand-500);
+  --color-primary-hover: var(--color-brand-400);
+  --color-primary-active: var(--color-brand-300);
+}

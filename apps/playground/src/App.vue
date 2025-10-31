@@ -7,14 +7,37 @@ import {
   TorqAlert,
   TorqCard,
   TorqBadge,
+  TorqCheckbox,
+  TorqDialog,
+  TorqDateField,
+  TorqMoneyField,
+  TorqAvatar,
+  TorqBreadcrumb,
+  TorqDataTable,
+  TorqTreeView,
   useTorqDarkMode,
 } from "@torq/ds";
 import { ref } from "vue";
 
-const { toggle } = useTorqDarkMode();
-const currentComponent = ref<"overview" | "components" | "tokens" | "examples">("overview");
+const { toggle, isDark } = useTorqDarkMode();
+const currentComponent = ref<"overview" | "components" | "tokens" | "examples" | "validation">("overview");
 const selectedComponent = ref<
-  "button" | "input" | "textfield" | "combofield" | "card" | "alert" | "badge" | ""
+  | "button"
+  | "input"
+  | "textfield"
+  | "combofield"
+  | "card"
+  | "alert"
+  | "badge"
+  | "checkbox"
+  | "dialog"
+  | "datefield"
+  | "moneyfield"
+  | "avatar"
+  | "breadcrumb"
+  | "datatable"
+  | "treeview"
+  | ""
 >("");
 
 const name = ref("");
@@ -24,6 +47,69 @@ const phone = ref("");
 const selectedCity = ref<{ id: number; nome: string; estado: string } | null>(null);
 const showSuccess = ref(false);
 const showError = ref(false);
+const showDialog = ref(false);
+const checkboxValue = ref(false);
+const dateValue = ref("");
+const moneyValue = ref("");
+
+// Dados para TorqDataTable
+const tableData = ref([
+  { id: 1, nome: "João Silva", email: "joao@example.com", idade: 28, cargo: "Desenvolvedor", salario: 8500, ativo: true },
+  { id: 2, nome: "Maria Santos", email: "maria@example.com", idade: 32, cargo: "Designer", salario: 7200, ativo: true },
+  { id: 3, nome: "Pedro Costa", email: "pedro@example.com", idade: 25, cargo: "Analista", salario: 6500, ativo: false },
+  { id: 4, nome: "Ana Oliveira", email: "ana@example.com", idade: 29, cargo: "Gerente", salario: 12000, ativo: true },
+  { id: 5, nome: "Carlos Souza", email: "carlos@example.com", idade: 35, cargo: "Desenvolvedor", salario: 9500, ativo: true },
+  { id: 6, nome: "Julia Pereira", email: "julia@example.com", idade: 27, cargo: "Designer", salario: 6800, ativo: true },
+  { id: 7, nome: "Lucas Ferreira", email: "lucas@example.com", idade: 31, cargo: "Analista", salario: 7800, ativo: false },
+  { id: 8, nome: "Fernanda Lima", email: "fernanda@example.com", idade: 26, cargo: "Desenvolvedor", salario: 8200, ativo: true },
+  { id: 9, nome: "Ricardo Alves", email: "ricardo@example.com", idade: 33, cargo: "Gerente", salario: 13500, ativo: true },
+  { id: 10, nome: "Beatriz Rocha", email: "beatriz@example.com", idade: 30, cargo: "Designer", salario: 7500, ativo: true },
+]);
+
+const tableColumns = [
+  { key: "nome", label: "Nome", sortable: true, width: "200px" },
+  { key: "email", label: "E-mail", sortable: true, width: "250px" },
+  { key: "idade", label: "Idade", sortable: true, width: "100px" },
+  { key: "cargo", label: "Cargo", sortable: true, width: "150px" },
+  {
+    key: "salario",
+    label: "Salário",
+    sortable: true,
+    width: "150px",
+    format: (value: number) => `R$ ${value.toLocaleString("pt-BR")}`,
+  },
+  {
+    key: "ativo",
+    label: "Status",
+    sortable: true,
+    width: "120px",
+    format: (value: boolean) => (value ? "Ativo" : "Inativo"),
+  },
+];
+
+const editableColumns = [
+  { key: "nome", label: "Nome", sortable: true, editable: true, width: "200px" },
+  { key: "email", label: "E-mail", sortable: true, editable: true, width: "250px" },
+  { key: "idade", label: "Idade", sortable: true, editable: true, width: "100px" },
+  { key: "cargo", label: "Cargo", sortable: true, editable: true, width: "150px" },
+];
+
+const isTableLoading = ref(false);
+const selectedRows = ref<unknown[]>([]);
+
+function handleTableSelect(rows: readonly unknown[]) {
+  selectedRows.value = [...rows];
+}
+
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+function handleTableEdit(_row: unknown, _column: string, _value: unknown) {
+  // Aqui você atualizaria os dados reais
+  // Exemplo: atualizar o registro no banco de dados ou no estado
+}
+
+function toggleTableLoading() {
+  isTableLoading.value = !isTableLoading.value;
+}
 
 // Dados para TorqComboField
 const cities = [
@@ -100,7 +186,13 @@ function handleClear() {
               <a
                 href="#"
                 class="px-4 py-2 text-sm font-medium text-fg-secondary transition-colors hover:text-fg"
+                @click.prevent="currentComponent = 'examples'"
                 >Exemplos</a>
+              <a
+                href="#"
+                class="px-4 py-2 text-sm font-medium text-fg-secondary transition-colors hover:text-fg"
+                @click.prevent="currentComponent = 'validation'"
+                >Validação</a>
             </nav>
             <button
               class="rounded-xl p-2.5 transition-all hover:bg-muted hover:shadow-md"
@@ -125,31 +217,30 @@ function handleClear() {
     <main class="mx-auto max-w-7xl px-6 py-12">
       <!-- Hero Section Modernizado -->
       <div v-if="currentComponent === 'overview'" class="mb-32 space-y-24">
-        <!-- Hero Banner com gradiente e efeitos -->
         <div
-          class="relative overflow-hidden rounded-3xl border-2 border-primary-200/50 bg-gradient-to-br from-primary-600 via-brand-700 to-primary-800 shadow-2xl"
+          class="relative overflow-hidden rounded-3xl border-2 border-primary-200/50 dark:border-primary-700/50 bg-gradient-to-br from-primary-100 via-success-50 to-primary-200 dark:from-primary-900 dark:via-success-900 dark:to-primary-800 shadow-2xl transition-all duration-500"
         >
           <div
-            class="absolute inset-0 bg-grid-white/10 [mask-image:linear-gradient(0deg,white,transparent)]"
+            class="absolute inset-0 bg-grid-primary-200/20 dark:bg-grid-primary-700/20 [mask-image:linear-gradient(0deg,transparent,white)]"
           ></div>
           <!-- Pattern decorativo -->
-          <div class="absolute top-0 right-0 h-96 w-96 rounded-full bg-white/10 blur-3xl"></div>
-          <div class="absolute bottom-0 left-0 h-96 w-96 rounded-full bg-white/10 blur-3xl"></div>
+          <div class="absolute top-0 right-0 h-96 w-96 rounded-full bg-primary-300/30 dark:bg-primary-700/30 blur-3xl transition-all duration-500"></div>
+          <div class="absolute bottom-0 left-0 h-96 w-96 rounded-full bg-success-200/40 dark:bg-success-800/40 blur-3xl transition-all duration-500"></div>
 
           <div class="relative px-10 py-24 text-center">
             <div
-              class="mb-6 inline-flex items-center gap-2.5 rounded-full border border-white/20 bg-white/10 px-5 py-2.5 backdrop-blur-md"
+              class="mb-6 inline-flex items-center gap-2.5 rounded-full border border-primary-300/50 dark:border-primary-600/50 bg-primary-50/80 dark:bg-primary-900/80 px-5 py-2.5 backdrop-blur-md transition-all duration-300"
             >
-              <TorqBadge variant="success" class="!bg-success-400 !text-white">Novo</TorqBadge>
-              <span class="text-sm font-semibold text-white">Design System v1.0</span>
+              <TorqBadge variant="success" class="!bg-success-400 dark:!bg-success-500 !text-white">Novo</TorqBadge>
+              <span class="text-sm font-semibold text-primary-700 dark:text-primary-200 transition-colors">Design System v1.0</span>
             </div>
-            <h1 class="mb-6 text-6xl font-extrabold leading-tight text-white drop-shadow-xl">
+            <h1 class="mb-6 text-6xl font-extrabold leading-tight text-primary-900 dark:text-primary-50 drop-shadow-lg transition-colors duration-300">
               Design System
-              <span class="block pt-2 text-5xl font-black text-primary-200">Torq</span>
+              <span class="block pt-2 text-5xl font-black text-primary-600 dark:text-success-400 transition-colors duration-300">Torq</span>
             </h1>
-            <p class="mx-auto mb-12 max-w-2xl text-xl leading-relaxed text-primary-100">
+            <p class="mx-auto mb-12 max-w-2xl text-xl leading-relaxed text-primary-700 dark:text-primary-200 transition-colors duration-300">
               Um sistema de design completo com componentes prontos para produção, construído com
-              <span class="font-bold text-white">Vue 3</span> e padrões web modernos.
+              <span class="font-bold text-primary-900 dark:text-primary-100">Vue 3</span> e padrões web modernos.
             </p>
             <div class="flex flex-wrap justify-center gap-4">
               <TorqBtn
@@ -163,7 +254,7 @@ function handleClear() {
               <TorqBtn
                 variant="secondary"
                 size="lg"
-                class="border-2 border-white/30 bg-white/10 text-white backdrop-blur-md transition-all duration-300 hover:scale-105 hover:bg-white/20 hover:shadow-xl"
+                class="border-2 border-primary-300 dark:border-primary-600 bg-primary-50 dark:bg-primary-800 text-primary-700 dark:text-primary-200 backdrop-blur-md transition-all duration-300 hover:scale-105 hover:bg-primary-100 dark:hover:bg-primary-700 hover:shadow-xl"
                 @click="currentComponent = 'examples'"
               >
                 Ver Exemplos Práticos
@@ -544,6 +635,70 @@ function handleClear() {
             >
               Badge
             </TorqBtn>
+            <TorqBtn
+              :variant="selectedComponent === 'checkbox' ? 'primary' : 'secondary'"
+              size="sm"
+              class="transition-all hover:scale-105"
+              @click="selectedComponent = 'checkbox'"
+            >
+              Checkbox
+            </TorqBtn>
+            <TorqBtn
+              :variant="selectedComponent === 'dialog' ? 'primary' : 'secondary'"
+              size="sm"
+              class="transition-all hover:scale-105"
+              @click="selectedComponent = 'dialog'"
+            >
+              Dialog
+            </TorqBtn>
+            <TorqBtn
+              :variant="selectedComponent === 'datefield' ? 'primary' : 'secondary'"
+              size="sm"
+              class="transition-all hover:scale-105"
+              @click="selectedComponent = 'datefield'"
+            >
+              DateField
+            </TorqBtn>
+            <TorqBtn
+              :variant="selectedComponent === 'moneyfield' ? 'primary' : 'secondary'"
+              size="sm"
+              class="transition-all hover:scale-105"
+              @click="selectedComponent = 'moneyfield'"
+            >
+              MoneyField
+            </TorqBtn>
+            <TorqBtn
+              :variant="selectedComponent === 'avatar' ? 'primary' : 'secondary'"
+              size="sm"
+              class="transition-all hover:scale-105"
+              @click="selectedComponent = 'avatar'"
+            >
+              Avatar
+            </TorqBtn>
+            <TorqBtn
+              :variant="selectedComponent === 'breadcrumb' ? 'primary' : 'secondary'"
+              size="sm"
+              class="transition-all hover:scale-105"
+              @click="selectedComponent = 'breadcrumb'"
+            >
+              Breadcrumb
+            </TorqBtn>
+            <TorqBtn
+              :variant="selectedComponent === 'datatable' ? 'primary' : 'secondary'"
+              size="sm"
+              class="transition-all hover:scale-105"
+              @click="selectedComponent = 'datatable'"
+            >
+              DataTable
+            </TorqBtn>
+            <TorqBtn
+              :variant="selectedComponent === 'treeview' ? 'primary' : 'secondary'"
+              size="sm"
+              class="transition-all hover:scale-105"
+              @click="selectedComponent = 'treeview'"
+            >
+              TreeView
+            </TorqBtn>
           </div>
         </TorqCard>
 
@@ -901,12 +1056,329 @@ function handleClear() {
           </TorqCard>
         </div>
 
-        <!-- Other components placeholder -->
-        <div v-else-if="selectedComponent">
-          <TorqCard title="Em Breve" padding="xl" class="shadow-xl">
-            <p class="text-lg text-fg-secondary">
-              Documentação detalhada para {{ selectedComponent }} estará disponível em breve.
-            </p>
+        <!-- Checkbox Detail -->
+        <div v-else-if="selectedComponent === 'checkbox'">
+          <TorqCard
+            title="Componente Checkbox"
+            subtitle="Caixa de seleção com suporte a estados indeterminados"
+            padding="lg"
+            class="shadow-xl"
+          >
+            <div class="space-y-12">
+              <div>
+                <h3 class="mb-8 inline-flex items-center gap-4 text-2xl font-bold text-fg">
+                  <div
+                    class="h-1.5 w-16 rounded-full bg-gradient-to-r from-primary-600 to-success-600"
+                  ></div>
+                  Estados
+                </h3>
+                <div class="space-y-6">
+                  <TorqCheckbox label="Checkbox Normal" />
+                  <TorqCheckbox v-model="checkboxValue" label="Checkbox Marcado" />
+                  <TorqCheckbox label="Checkbox Desabilitado" :disabled="true" />
+                  <TorqCheckbox label="Checkbox Indeterminado" :indeterminate="true" />
+                  <TorqCheckbox label="Checkbox Obrigatório" :required="true" />
+                </div>
+              </div>
+            </div>
+          </TorqCard>
+        </div>
+
+        <!-- Dialog Detail -->
+        <div v-else-if="selectedComponent === 'dialog'">
+          <TorqCard
+            title="Componente Dialog"
+            subtitle="Modal/Dialog para confirmações e informações"
+            padding="lg"
+            class="shadow-xl"
+          >
+            <div class="space-y-6">
+              <div>
+                <h3 class="mb-4 text-xl font-bold text-fg">Dialog Simples</h3>
+                <TorqBtn variant="primary" @click="showDialog = true">Abrir Dialog</TorqBtn>
+                <TorqDialog
+                  v-model="showDialog"
+                  titulo="Confirmação"
+                  texto-ok="Confirmar"
+                  html="<p>Esta é uma mensagem de confirmação. Deseja continuar?</p>"
+                />
+              </div>
+            </div>
+          </TorqCard>
+        </div>
+
+        <!-- DateField Detail -->
+        <div v-else-if="selectedComponent === 'datefield'">
+          <TorqCard
+            title="Componente DateField"
+            subtitle="Campo de data com seletor visual"
+            padding="lg"
+            class="shadow-xl"
+          >
+            <div class="space-y-6">
+              <TorqDateField v-model="dateValue" label="Data" :habilitado="true" :clearable="true" />
+              <TorqDateField label="Data Obrigatória" :habilitado="true" :obrigatorio="true" />
+              <TorqDateField label="Data Desabilitada" :habilitado="false" />
+            </div>
+          </TorqCard>
+        </div>
+
+        <!-- MoneyField Detail -->
+        <div v-else-if="selectedComponent === 'moneyfield'">
+          <TorqCard
+            title="Componente MoneyField"
+            subtitle="Campo de entrada para valores monetários"
+            padding="lg"
+            class="shadow-xl"
+          >
+            <div class="space-y-6">
+              <TorqMoneyField v-model="moneyValue" label="Valor" :habilitado="true" :clearable="true" />
+              <TorqMoneyField label="Valor Obrigatório" :habilitado="true" :obrigatorio="true" />
+            </div>
+          </TorqCard>
+        </div>
+
+        <!-- Avatar Detail -->
+        <div v-else-if="selectedComponent === 'avatar'">
+          <TorqCard
+            title="Componente Avatar"
+            subtitle="Representação visual de usuário"
+            padding="lg"
+            class="shadow-xl"
+          >
+            <div class="space-y-8">
+              <div>
+                <h3 class="mb-4 text-xl font-bold text-fg">Tamanhos</h3>
+                <div class="flex gap-4 items-center">
+                  <TorqAvatar initials="JS" size="sm" />
+                  <TorqAvatar initials="MS" size="md" />
+                  <TorqAvatar initials="PC" size="lg" />
+                  <TorqAvatar initials="AS" size="xl" />
+                </div>
+              </div>
+              <div>
+                <h3 class="mb-4 text-xl font-bold text-fg">Com Imagem</h3>
+                <div class="flex gap-4 items-center">
+                  <TorqAvatar
+                    src="https://i.pravatar.cc/150?img=12"
+                    alt="Avatar com imagem"
+                    size="lg"
+                  />
+                </div>
+              </div>
+            </div>
+          </TorqCard>
+        </div>
+
+        <!-- Breadcrumb Detail -->
+        <div v-else-if="selectedComponent === 'breadcrumb'">
+          <TorqCard
+            title="Componente Breadcrumb"
+            subtitle="Navegação hierárquica"
+            padding="lg"
+            class="shadow-xl"
+          >
+            <div class="space-y-6">
+              <TorqBreadcrumb
+                :items="[
+                  { label: 'Home', to: '/' },
+                  { label: 'Componentes', to: '/components' },
+                  { label: 'Breadcrumb', to: null },
+                ]"
+              />
+            </div>
+          </TorqCard>
+        </div>
+
+        <!-- DataTable Detail -->
+        <div v-else-if="selectedComponent === 'datatable'">
+          <TorqCard
+            title="Componente DataTable"
+            subtitle="Tabela de dados avançada com ordenação, busca, paginação e edição inline"
+            padding="lg"
+            class="shadow-xl"
+          >
+            <div class="space-y-12">
+              <!-- Tabela Básica -->
+              <div>
+                <h3 class="mb-8 inline-flex items-center gap-4 text-2xl font-bold text-fg">
+                  <div
+                    class="h-1.5 w-16 rounded-full bg-gradient-to-r from-primary-600 to-success-600"
+                  ></div>
+                  Tabela Básica
+                </h3>
+                <TorqDataTable
+                  :data="tableData"
+                  :columns="tableColumns"
+                  :height="400"
+                  :items-per-page="5"
+                />
+              </div>
+
+              <!-- Tabela com Seleção -->
+              <div>
+                <h3 class="mb-8 inline-flex items-center gap-4 text-2xl font-bold text-fg">
+                  <div
+                    class="h-1.5 w-16 rounded-full bg-gradient-to-r from-primary-600 to-success-600"
+                  ></div>
+                  Com Seleção de Linhas
+                </h3>
+                <div class="mb-4">
+                  <TorqBadge v-if="selectedRows.length > 0" variant="primary">
+                    {{ selectedRows.length }} linha(s) selecionada(s)
+                  </TorqBadge>
+                </div>
+                <TorqDataTable
+                  :data="tableData"
+                  :columns="tableColumns"
+                  :height="300"
+                  :selectable="true"
+                  :items-per-page="5"
+                  @select="handleTableSelect"
+                />
+              </div>
+
+              <!-- Tabela com Edição Inline -->
+              <div>
+                <h3 class="mb-8 inline-flex items-center gap-4 text-2xl font-bold text-fg">
+                  <div
+                    class="h-1.5 w-16 rounded-full bg-gradient-to-r from-primary-600 to-success-600"
+                  ></div>
+                  Edição Inline
+                </h3>
+                <p class="mb-4 text-sm text-fg-secondary">
+                  Dê duplo clique em uma célula para editar (funcionalidade em desenvolvimento)
+                </p>
+                <TorqDataTable
+                  :data="tableData.slice(0, 5)"
+                  :columns="editableColumns"
+                  :height="300"
+                  :items-per-page="10"
+                  @edit="handleTableEdit"
+                />
+              </div>
+
+              <!-- Tabela com Loading -->
+              <div>
+                <h3 class="mb-8 inline-flex items-center gap-4 text-2xl font-bold text-fg">
+                  <div
+                    class="h-1.5 w-16 rounded-full bg-gradient-to-r from-primary-600 to-success-600"
+                  ></div>
+                  Estado de Carregamento
+                </h3>
+                <div class="mb-4">
+                  <TorqBtn variant="secondary" size="sm" @click="toggleTableLoading">
+                    {{ isTableLoading ? "Parar" : "Simular" }} Carregamento
+                  </TorqBtn>
+                </div>
+                <TorqDataTable
+                  :data="tableData"
+                  :columns="tableColumns"
+                  :height="300"
+                  :loading="isTableLoading"
+                  :items-per-page="5"
+                />
+              </div>
+
+              <!-- Tabela Sem Ferramentas -->
+              <div>
+                <h3 class="mb-8 inline-flex items-center gap-4 text-2xl font-bold text-fg">
+                  <div
+                    class="h-1.5 w-16 rounded-full bg-gradient-to-r from-primary-600 to-success-600"
+                  ></div>
+                  Sem Barra de Ferramentas
+                </h3>
+                <TorqDataTable
+                  :data="tableData.slice(0, 5)"
+                  :columns="tableColumns"
+                  :height="300"
+                  :hide-toolbar="true"
+                  :hide-footer="true"
+                  :items-per-page="10"
+                />
+              </div>
+
+              <!-- Recursos -->
+              <div>
+                <h3 class="mb-8 inline-flex items-center gap-4 text-2xl font-bold text-fg">
+                  <div
+                    class="h-1.5 w-16 rounded-full bg-gradient-to-r from-primary-600 to-success-600"
+                  ></div>
+                  Recursos Disponíveis
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <TorqCard padding="md" class="bg-primary-50/50 dark:bg-primary-900/20">
+                    <h4 class="font-semibold text-fg mb-2">Ordenação</h4>
+                    <p class="text-sm text-fg-secondary">
+                      Clique nos cabeçalhos das colunas para ordenar (ascendente/descendente)
+                    </p>
+                  </TorqCard>
+                  <TorqCard padding="md" class="bg-success-50/50 dark:bg-success-900/20">
+                    <h4 class="font-semibold text-fg mb-2">Busca</h4>
+                    <p class="text-sm text-fg-secondary">
+                      Use a barra de busca para filtrar dados em tempo real
+                    </p>
+                  </TorqCard>
+                  <TorqCard padding="md" class="bg-warning-50/50 dark:bg-warning-900/20">
+                    <h4 class="font-semibold text-fg mb-2">Paginação</h4>
+                    <p class="text-sm text-fg-secondary">
+                      Controle de itens por página e navegação entre páginas
+                    </p>
+                  </TorqCard>
+                  <TorqCard padding="md" class="bg-primary-50/50 dark:bg-primary-900/20">
+                    <h4 class="font-semibold text-fg mb-2">Seleção</h4>
+                    <p class="text-sm text-fg-secondary">
+                      Seleção múltipla de linhas com checkbox individual e seleção total
+                    </p>
+                  </TorqCard>
+                  <TorqCard padding="md" class="bg-success-50/50 dark:bg-success-900/20">
+                    <h4 class="font-semibold text-fg mb-2">Edição Inline</h4>
+                    <p class="text-sm text-fg-secondary">
+                      Edite células diretamente com duplo clique (quando habilitado)
+                    </p>
+                  </TorqCard>
+                  <TorqCard padding="md" class="bg-warning-50/50 dark:bg-warning-900/20">
+                    <h4 class="font-semibold text-fg mb-2">Virtualização</h4>
+                    <p class="text-sm text-fg-secondary">
+                      Renderização otimizada para grandes volumes de dados
+                    </p>
+                  </TorqCard>
+                </div>
+              </div>
+            </div>
+          </TorqCard>
+        </div>
+
+        <!-- TreeView Detail -->
+        <div v-else-if="selectedComponent === 'treeview'">
+          <TorqCard
+            title="Componente TreeView"
+            subtitle="Árvore hierárquica expansível"
+            padding="lg"
+            class="shadow-xl"
+          >
+            <div class="space-y-6">
+              <TorqTreeView
+                :items="[
+                  {
+                    id: 1,
+                    name: 'Documentos',
+                    children: [
+                      { id: 2, name: 'Arquivo1.pdf' },
+                      { id: 3, name: 'Arquivo2.doc' },
+                    ],
+                  },
+                  {
+                    id: 4,
+                    name: 'Imagens',
+                    children: [{ id: 5, name: 'Foto1.jpg' }, { id: 6, name: 'Foto2.png' }],
+                  },
+                ]"
+                item-key="id"
+                item-text="name"
+                item-children="children"
+              />
+            </div>
           </TorqCard>
         </div>
       </div>
@@ -1104,6 +1576,599 @@ Limpar
             </div>
           </TorqCard>
         </div>
+      </div>
+
+      <!-- Validation Page -->
+      <div v-else-if="currentComponent === 'validation'" class="mb-16 space-y-12">
+        <TorqCard
+          padding="md"
+          class="border-2 border-primary-100 bg-gradient-to-r from-primary-50/50 via-white to-transparent"
+        >
+          <div class="flex gap-3">
+            <TorqBtn
+              variant="secondary"
+              size="sm"
+              class="transition-all hover:scale-105"
+              @click="currentComponent = 'overview'"
+            >
+              ← Voltar
+            </TorqBtn>
+            <TorqBadge :variant="isDark ? 'info' : 'success'" class="ml-auto">
+              Tema: {{ isDark ? "Escuro" : "Claro" }}
+            </TorqBadge>
+          </div>
+        </TorqCard>
+
+        <!-- Validação de Tokens CSS -->
+        <TorqCard title="✅ Validação de Tokens CSS" padding="xl" class="shadow-xl">
+          <div class="space-y-12">
+            <!-- Nova Paleta de Cores Moderna -->
+            <div>
+              <h3 class="mb-6 text-2xl font-bold text-fg">🎨 Paleta de Cores Moderna e Profissional</h3>
+              <p class="mb-6 text-base leading-relaxed text-fg-secondary">
+                Paleta de 5 cores usada em SaaS e design systems de alto padrão, compatível com WCAG 2.1 AA.
+              </p>
+              <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-5">
+                <!-- Azul Real - Primária -->
+                <div class="rounded-xl border-2 border-border bg-bg p-6 shadow-lg transition-all hover:scale-105 hover:shadow-xl">
+                  <div class="mb-4 h-24 w-full rounded-lg bg-primary-600 shadow-md"></div>
+                  <h4 class="mb-2 text-lg font-bold text-fg">Azul Real</h4>
+                  <code class="mb-2 block text-sm font-mono text-primary-600">#2563EB</code>
+                  <code class="mb-2 block text-xs font-mono text-fg-tertiary">brand-600</code>
+                  <p class="text-xs leading-relaxed text-fg-secondary">
+                    Tecnologia, confiança e estabilidade. Cor primária.
+                  </p>
+                </div>
+
+                <!-- Cinza Carvão - Neutro Escuro -->
+                <div class="rounded-xl border-2 border-border bg-bg p-6 shadow-lg transition-all hover:scale-105 hover:shadow-xl">
+                  <div class="mb-4 h-24 w-full rounded-lg bg-gray-900 shadow-md"></div>
+                  <h4 class="mb-2 text-lg font-bold text-fg">Cinza Carvão</h4>
+                  <code class="mb-2 block text-sm font-mono text-gray-600">#1E1E1E</code>
+                  <code class="mb-2 block text-xs font-mono text-fg-tertiary">gray-900</code>
+                  <p class="text-xs leading-relaxed text-fg-secondary">
+                    Fundo escuro neutro para dark mode.
+                  </p>
+                </div>
+
+                <!-- Branco Gelo - Neutro Claro -->
+                <div class="rounded-xl border-2 border-border bg-bg p-6 shadow-lg transition-all hover:scale-105 hover:shadow-xl">
+                  <div class="mb-4 h-24 w-full rounded-lg bg-gray-50 border-2 border-gray-200 shadow-md"></div>
+                  <h4 class="mb-2 text-lg font-bold text-fg">Branco Gelo</h4>
+                  <code class="mb-2 block text-sm font-mono text-gray-600">#F9FAFB</code>
+                  <code class="mb-2 block text-xs font-mono text-fg-tertiary">gray-50</code>
+                  <p class="text-xs leading-relaxed text-fg-secondary">
+                    Clareza visual e contraste suave.
+                  </p>
+                </div>
+
+                <!-- Verde Esmeralda - Sucesso -->
+                <div class="rounded-xl border-2 border-border bg-bg p-6 shadow-lg transition-all hover:scale-105 hover:shadow-xl">
+                  <div class="mb-4 h-24 w-full rounded-lg bg-success-600 shadow-md"></div>
+                  <h4 class="mb-2 text-lg font-bold text-fg">Verde Esmeralda</h4>
+                  <code class="mb-2 block text-sm font-mono text-success-600">#10B981</code>
+                  <code class="mb-2 block text-xs font-mono text-fg-tertiary">success-600</code>
+                  <p class="text-xs leading-relaxed text-fg-secondary">
+                    Eficiência e sustentabilidade.
+                  </p>
+                </div>
+
+                <!-- Âmbar Quente - Aviso -->
+                <div class="rounded-xl border-2 border-border bg-bg p-6 shadow-lg transition-all hover:scale-105 hover:shadow-xl">
+                  <div class="mb-4 h-24 w-full rounded-lg bg-warning-600 shadow-md"></div>
+                  <h4 class="mb-2 text-lg font-bold text-fg">Âmbar Quente</h4>
+                  <code class="mb-2 block text-sm font-mono text-warning-600">#F59E0B</code>
+                  <code class="mb-2 block text-xs font-mono text-fg-tertiary">warning-600</code>
+                  <p class="text-xs leading-relaxed text-fg-secondary">
+                    Avisos sem agressividade.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Cores Semânticas -->
+            <div>
+              <h3 class="mb-6 text-2xl font-bold text-fg">Cores Semânticas (via CSS Variables)</h3>
+              <p class="mb-6 text-base leading-relaxed text-fg-secondary">
+                Tokens semânticos que mapeiam intenção para valores primitivos, adaptando-se automaticamente ao tema claro/escuro.
+              </p>
+
+              <!-- Backgrounds -->
+              <div class="mb-8">
+                <h4 class="mb-4 text-lg font-semibold text-fg">Backgrounds</h4>
+                <div class="grid gap-4 md:grid-cols-3">
+                  <div class="rounded-lg border border-border p-4">
+                    <div class="mb-2 h-16 w-full rounded border border-border bg-bg"></div>
+                    <code class="text-xs text-fg-secondary">bg-bg</code>
+                    <div class="mt-1 text-xs font-mono text-fg-tertiary">
+                      var(--color-bg)
+                    </div>
+                    <p class="mt-1 text-xs text-fg-tertiary">Branco Gelo (light) / Cinza Carvão (dark)</p>
+                  </div>
+                  <div class="rounded-lg border border-border p-4">
+                    <div class="mb-2 h-16 w-full rounded bg-bg-secondary"></div>
+                    <code class="text-xs text-fg-secondary">bg-bg-secondary</code>
+                    <div class="mt-1 text-xs font-mono text-fg-tertiary">
+                      var(--color-bg-secondary)
+                    </div>
+                  </div>
+                  <div class="rounded-lg border border-border p-4">
+                    <div class="mb-2 h-16 w-full rounded bg-bg-tertiary"></div>
+                    <code class="text-xs text-fg-secondary">bg-bg-tertiary</code>
+                    <div class="mt-1 text-xs font-mono text-fg-tertiary">
+                      var(--color-bg-tertiary)
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Textos -->
+              <div class="mb-8">
+                <h4 class="mb-4 text-lg font-semibold text-fg">Textos</h4>
+                <div class="grid gap-4 md:grid-cols-3">
+                  <div class="rounded-lg border border-border p-4">
+                    <div class="mb-2 h-16 w-full rounded text-fg flex items-center justify-center font-medium">
+                      Texto Principal
+                    </div>
+                    <code class="text-xs text-fg-secondary">text-fg</code>
+                    <div class="mt-1 text-xs font-mono text-fg-tertiary">
+                      var(--color-fg)
+                    </div>
+                  </div>
+                  <div class="rounded-lg border border-border p-4">
+                    <div class="mb-2 h-16 w-full rounded text-fg-secondary flex items-center justify-center font-medium">
+                      Texto Secundário
+                    </div>
+                    <code class="text-xs text-fg-secondary">text-fg-secondary</code>
+                    <div class="mt-1 text-xs font-mono text-fg-tertiary">
+                      var(--color-fg-secondary)
+                    </div>
+                  </div>
+                  <div class="rounded-lg border border-border p-4">
+                    <div class="mb-2 h-16 w-full rounded text-fg-tertiary flex items-center justify-center font-medium">
+                      Texto Terciário
+                    </div>
+                    <code class="text-xs text-fg-secondary">text-fg-tertiary</code>
+                    <div class="mt-1 text-xs font-mono text-fg-tertiary">
+                      var(--color-fg-tertiary)
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Bordas e Estados -->
+              <div class="mb-8">
+                <h4 class="mb-4 text-lg font-semibold text-fg">Bordas e Estados</h4>
+                <div class="grid gap-4 md:grid-cols-3">
+                  <div class="rounded-lg border border-border p-4">
+                    <div class="mb-2 h-16 w-full rounded border-2 border-border"></div>
+                    <code class="text-xs text-fg-secondary">border-border</code>
+                    <div class="mt-1 text-xs font-mono text-fg-tertiary">
+                      var(--color-border)
+                    </div>
+                  </div>
+                  <div class="rounded-lg border border-border p-4">
+                    <div class="mb-2 h-16 w-full rounded bg-muted"></div>
+                    <code class="text-xs text-fg-secondary">bg-muted</code>
+                    <div class="mt-1 text-xs font-mono text-fg-tertiary">
+                      var(--color-muted)
+                    </div>
+                  </div>
+                  <div class="rounded-lg border border-border p-4">
+                    <div class="mb-2 h-16 w-full rounded border-2 border-border-secondary"></div>
+                    <code class="text-xs text-fg-secondary">border-border-secondary</code>
+                    <div class="mt-1 text-xs font-mono text-fg-tertiary">
+                      var(--color-border-secondary)
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Ações e Estados -->
+              <div>
+                <h4 class="mb-4 text-lg font-semibold text-fg">Ações e Estados</h4>
+                <div class="grid gap-4 md:grid-cols-3 lg:grid-cols-5">
+                  <div class="rounded-lg border border-border p-4">
+                    <div class="mb-2 h-16 w-full rounded bg-primary flex items-center justify-center text-white font-medium">
+                      Primary
+                    </div>
+                    <code class="text-xs text-fg-secondary">bg-primary</code>
+                    <div class="mt-1 text-xs font-mono text-fg-tertiary">
+                      var(--color-primary)
+                    </div>
+                    <p class="mt-1 text-xs text-fg-tertiary">Azul Real (#2563EB)</p>
+                  </div>
+                  <div class="rounded-lg border border-border p-4">
+                    <div class="mb-2 h-16 w-full rounded bg-success flex items-center justify-center text-white font-medium">
+                      Success
+                    </div>
+                    <code class="text-xs text-fg-secondary">bg-success</code>
+                    <div class="mt-1 text-xs font-mono text-fg-tertiary">
+                      var(--color-success)
+                    </div>
+                    <p class="mt-1 text-xs text-fg-tertiary">Verde Esmeralda (#10B981)</p>
+                  </div>
+                  <div class="rounded-lg border border-border p-4">
+                    <div class="mb-2 h-16 w-full rounded bg-warning flex items-center justify-center text-white font-medium">
+                      Warning
+                    </div>
+                    <code class="text-xs text-fg-secondary">bg-warning</code>
+                    <div class="mt-1 text-xs font-mono text-fg-tertiary">
+                      var(--color-warning)
+                    </div>
+                    <p class="mt-1 text-xs text-fg-tertiary">Âmbar Quente (#F59E0B)</p>
+                  </div>
+                  <div class="rounded-lg border border-border p-4">
+                    <div class="mb-2 h-16 w-full rounded bg-error flex items-center justify-center text-white font-medium">
+                      Error
+                    </div>
+                    <code class="text-xs text-fg-secondary">bg-error</code>
+                    <div class="mt-1 text-xs font-mono text-fg-tertiary">
+                      var(--color-error)
+                    </div>
+                  </div>
+                  <div class="rounded-lg border border-border p-4">
+                    <div class="mb-2 h-16 w-full rounded bg-info flex items-center justify-center text-white font-medium">
+                      Info
+                    </div>
+                    <code class="text-xs text-fg-secondary">bg-info</code>
+                    <div class="mt-1 text-xs font-mono text-fg-tertiary">
+                      var(--color-info)
+                    </div>
+                    <p class="mt-1 text-xs text-fg-tertiary">Azul Real</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Cores de Estado -->
+            <div>
+              <h3 class="mb-6 text-2xl font-bold text-fg">Cores de Estado (Tailwind Classes)</h3>
+              <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+                <div class="rounded-lg border border-border p-4">
+                  <div class="mb-2 flex gap-2">
+                    <div class="h-12 flex-1 rounded bg-primary-600" title="#2563EB - Azul Real"></div>
+                    <div class="h-12 flex-1 rounded bg-primary-500"></div>
+                    <div class="h-12 flex-1 rounded bg-primary-400"></div>
+                  </div>
+                  <code class="text-xs text-fg-secondary">primary-*</code>
+                  <div class="mt-1 text-xs font-mono text-fg-tertiary">
+                    Azul Real (#2563EB)
+                  </div>
+                </div>
+                <div class="rounded-lg border border-border p-4">
+                  <div class="mb-2 flex gap-2">
+                    <div class="h-12 flex-1 rounded bg-success-600" title="#10B981 - Verde Esmeralda"></div>
+                    <div class="h-12 flex-1 rounded bg-success-500"></div>
+                    <div class="h-12 flex-1 rounded bg-success-400"></div>
+                  </div>
+                  <code class="text-xs text-fg-secondary">success-*</code>
+                  <div class="mt-1 text-xs font-mono text-fg-tertiary">
+                    Verde Esmeralda (#10B981)
+                  </div>
+                </div>
+                <div class="rounded-lg border border-border p-4">
+                  <div class="mb-2 flex gap-2">
+                    <div class="h-12 flex-1 rounded bg-warning-600" title="#F59E0B - Âmbar Quente"></div>
+                    <div class="h-12 flex-1 rounded bg-warning-500"></div>
+                    <div class="h-12 flex-1 rounded bg-warning-400"></div>
+                  </div>
+                  <code class="text-xs text-fg-secondary">warning-*</code>
+                  <div class="mt-1 text-xs font-mono text-fg-tertiary">
+                    Âmbar Quente (#F59E0B)
+                  </div>
+                </div>
+                <div class="rounded-lg border border-border p-4">
+                  <div class="mb-2 flex gap-2">
+                    <div class="h-12 flex-1 rounded bg-danger-600"></div>
+                    <div class="h-12 flex-1 rounded bg-danger-500"></div>
+                    <div class="h-12 flex-1 rounded bg-danger-400"></div>
+                  </div>
+                  <code class="text-xs text-fg-secondary">danger-*</code>
+                  <div class="mt-1 text-sm font-mono text-fg-tertiary">
+                    var(--color-danger-*)
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tipografia -->
+            <div>
+              <h3 class="mb-6 text-2xl font-bold text-fg">Tipografia (Classes DS)</h3>
+              <div class="space-y-4 rounded-lg border border-border p-6">
+                <div>
+                  <p class="ds-text-h1 text-fg">Heading 1 - ds-text-h1</p>
+                  <code class="text-xs text-fg-secondary">var(--ds-text-h1)</code>
+                </div>
+                <div>
+                  <p class="ds-text-h2 text-fg">Heading 2 - ds-text-h2</p>
+                  <code class="text-xs text-fg-secondary">var(--ds-text-h2)</code>
+                </div>
+                <div>
+                  <p class="ds-text-h3 text-fg">Heading 3 - ds-text-h3</p>
+                  <code class="text-xs text-fg-secondary">var(--ds-text-h3)</code>
+                </div>
+                <div>
+                  <p class="ds-text-body text-fg">Body - ds-text-body</p>
+                  <code class="text-xs text-fg-secondary">var(--ds-text-body)</code>
+                </div>
+                <div>
+                  <p class="ds-text-body-sm text-fg">Body Small - ds-text-body-sm</p>
+                  <code class="text-xs text-fg-secondary">var(--ds-text-body-sm)</code>
+                </div>
+                <div>
+                  <p class="ds-text-caption text-fg">Caption - ds-text-caption</p>
+                  <code class="text-xs text-fg-secondary">var(--ds-text-caption)</code>
+                </div>
+              </div>
+            </div>
+
+            <!-- Espaçamentos -->
+            <div>
+              <h3 class="mb-6 text-2xl font-bold text-fg">Espaçamentos (Tailwind)</h3>
+              <div class="space-y-4 rounded-lg border border-border p-6">
+                <div class="flex items-center gap-4">
+                  <div class="bg-primary-200 rounded" style="padding: var(--spacing-1);"></div>
+                  <code class="text-sm text-fg-secondary">p-1 (4px / var(--spacing-1))</code>
+                </div>
+                <div class="flex items-center gap-4">
+                  <div class="bg-primary-300 rounded" style="padding: var(--spacing-2);"></div>
+                  <code class="text-sm text-fg-secondary">p-2 (8px / var(--spacing-2))</code>
+                </div>
+                <div class="flex items-center gap-4">
+                  <div class="bg-primary-400 rounded" style="padding: var(--spacing-4);"></div>
+                  <code class="text-sm text-fg-secondary">p-4 (16px / var(--spacing-4))</code>
+                </div>
+                <div class="flex items-center gap-4">
+                  <div class="bg-primary-500 rounded" style="padding: var(--spacing-6);"></div>
+                  <code class="text-sm text-fg-secondary">p-6 (24px / var(--spacing-6))</code>
+                </div>
+                <div class="flex items-center gap-4">
+                  <div class="bg-primary-600 rounded" style="padding: var(--spacing-8);"></div>
+                  <code class="text-sm text-fg-secondary">p-8 (32px / var(--spacing-8))</code>
+                </div>
+              </div>
+              <p class="mt-4 text-sm text-fg-secondary">
+                💡 Todos os espaçamentos vêm de tokens CSS primitivos (--spacing-*)
+              </p>
+            </div>
+          </div>
+        </TorqCard>
+
+        <!-- Validação de Dark Mode -->
+        <TorqCard title="🌙 Validação de Dark Mode" padding="xl" class="shadow-xl">
+          <div class="space-y-8">
+            <div class="rounded-lg border-2 border-primary-200 bg-primary-50 p-6">
+              <div class="mb-4 flex items-center justify-between">
+                <div>
+                  <h4 class="text-lg font-bold text-fg">Alternar Tema</h4>
+                  <p class="text-sm text-fg-secondary">
+                    Use o botão no header ou clique abaixo para alternar entre tema claro e escuro
+                  </p>
+                </div>
+                <TorqBtn variant="primary" @click="toggle">
+                  {{ isDark ? "☀️ Modo Claro" : "🌙 Modo Escuro" }}
+                </TorqBtn>
+              </div>
+              <div class="mt-4 rounded border border-border bg-bg p-4">
+                <div class="font-mono text-xs text-fg-secondary">
+                  data-theme: <strong class="text-fg">{{ isDark ? '"dark"' : 'não definido (light)' }}</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid gap-6 md:grid-cols-2">
+              <div class="rounded-lg border border-border bg-bg p-6">
+                <h5 class="mb-2 font-bold text-fg">Background Principal</h5>
+                <div class="mb-2 h-12 w-full rounded bg-bg"></div>
+                <code class="text-xs text-fg-secondary">bg-bg</code>
+                <p class="mt-2 text-xs text-fg-tertiary">
+                  Branco Gelo (#F9FAFB) → Cinza Carvão (#1E1E1E)
+                </p>
+              </div>
+              <div class="rounded-lg border border-border bg-bg-secondary p-6">
+                <h5 class="mb-2 font-bold text-fg">Background Secundário</h5>
+                <div class="mb-2 h-12 w-full rounded bg-bg-secondary"></div>
+                <code class="text-xs text-fg-secondary">bg-bg-secondary</code>
+                <p class="mt-2 text-xs text-fg-tertiary">
+                  Cinza claro → Cinza médio (dark)
+                </p>
+              </div>
+              <div class="rounded-lg border border-border p-6">
+                <h5 class="mb-2 font-bold text-fg">Texto Principal</h5>
+                <p class="text-fg">Este é um texto usando text-fg</p>
+                <code class="text-xs text-fg-secondary">text-fg</code>
+                <p class="mt-2 text-xs text-fg-tertiary">
+                  Cinza escuro (light) → Branco/cinza claro (dark)
+                </p>
+              </div>
+              <div class="rounded-lg border border-border p-6">
+                <h5 class="mb-2 font-bold text-fg">Texto Secundário</h5>
+                <p class="text-fg-secondary">Este é um texto usando text-fg-secondary</p>
+                <code class="text-xs text-fg-secondary">text-fg-secondary</code>
+                <p class="mt-2 text-xs text-fg-tertiary">
+                  Deve mudar de cinza médio (light) para cinza médio claro (dark)
+                </p>
+              </div>
+            </div>
+
+            <div class="rounded-lg border-2 border-success-200 bg-success-50 p-6">
+              <h5 class="mb-4 font-bold text-fg">✅ Checklist Dark Mode</h5>
+              <ul class="space-y-2 text-sm text-fg-secondary">
+                <li class="flex items-center gap-2">
+                  <span>✓</span>
+                  <span>Variáveis CSS mudam quando data-theme="dark" é aplicado</span>
+                </li>
+                <li class="flex items-center gap-2">
+                  <span>✓</span>
+                  <span>Componentes adaptam cores automaticamente</span>
+                </li>
+                <li class="flex items-center gap-2">
+                  <span>✓</span>
+                  <span>Estado persiste no localStorage</span>
+                </li>
+                <li class="flex items-center gap-2">
+                  <span>✓</span>
+                  <span>Transição suave entre temas</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </TorqCard>
+
+        <!-- Validação de Componentes -->
+        <TorqCard title="🧩 Validação de Componentes" padding="xl" class="shadow-xl">
+          <div class="space-y-12">
+            <!-- Botões -->
+            <div>
+              <h3 class="mb-6 text-2xl font-bold text-fg">TorqBtn - Botões</h3>
+              <div class="space-y-6 rounded-lg border border-border p-6">
+                <div>
+                  <h4 class="mb-3 font-semibold text-fg">Variantes</h4>
+                  <div class="flex flex-wrap gap-3">
+                    <TorqBtn variant="primary">Primary</TorqBtn>
+                    <TorqBtn variant="secondary">Secondary</TorqBtn>
+                    <TorqBtn variant="ghost">Ghost</TorqBtn>
+                    <TorqBtn variant="success">Success</TorqBtn>
+                    <TorqBtn variant="warning">Warning</TorqBtn>
+                    <TorqBtn variant="danger">Danger</TorqBtn>
+                    <TorqBtn variant="info">Info</TorqBtn>
+                  </div>
+                </div>
+                <div>
+                  <h4 class="mb-3 font-semibold text-fg">Estados</h4>
+                  <div class="flex flex-wrap gap-3">
+                    <TorqBtn variant="primary">Normal</TorqBtn>
+                    <TorqBtn variant="primary" :loading="true">Carregando</TorqBtn>
+                    <TorqBtn variant="primary" :disabled="true">Desabilitado</TorqBtn>
+                  </div>
+                </div>
+                <div>
+                  <h4 class="mb-3 font-semibold text-fg">Tamanhos</h4>
+                  <div class="flex flex-wrap items-center gap-3">
+                    <TorqBtn size="sm">Pequeno</TorqBtn>
+                    <TorqBtn size="md">Médio</TorqBtn>
+                    <TorqBtn size="lg">Grande</TorqBtn>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Inputs -->
+            <div>
+              <h3 class="mb-6 text-2xl font-bold text-fg">TorqInput - Campos de Entrada</h3>
+              <div class="space-y-6 rounded-lg border border-border p-6">
+                <TorqInput label="Nome" placeholder="Digite seu nome" />
+                <TorqInput label="Email" type="email" placeholder="seu@email.com" :required="true" />
+                <TorqInput label="Campo Desabilitado" placeholder="Não editável" :disabled="true" />
+              </div>
+            </div>
+
+            <!-- TextField -->
+            <div>
+              <h3 class="mb-6 text-2xl font-bold text-fg">TorqTextField - Campos de Texto Formatados</h3>
+              <div class="space-y-6 rounded-lg border border-border p-6">
+                <TorqTextField label="CPF" hint="Com formatação automática" cpf :habilitado="true" :clearable="true" />
+                <TorqTextField label="Telefone" hint="Com máscara de telefone" :habilitado="true" :clearable="true" />
+                <TorqTextField label="Campo Obrigatório" :obrigatorio="true" :habilitado="true" />
+              </div>
+            </div>
+
+            <!-- ComboField -->
+            <div>
+              <h3 class="mb-6 text-2xl font-bold text-fg">TorqComboField - Seleção</h3>
+              <div class="space-y-6 rounded-lg border border-border p-6">
+                <TorqComboField
+                  label="Cidade"
+                  hint="Selecione uma cidade"
+                  :itens="cities"
+                  item-text="nome"
+                  item-value="id"
+                  :habilitado="true"
+                  :clearable="true"
+                />
+              </div>
+            </div>
+
+            <!-- Cards -->
+            <div>
+              <h3 class="mb-6 text-2xl font-bold text-fg">TorqCard - Cards</h3>
+              <div class="grid gap-6 md:grid-cols-2">
+                <TorqCard title="Card Básico" padding="md">
+                  <p class="text-fg-secondary">Este é um card básico com título e padding médio</p>
+                </TorqCard>
+                <TorqCard title="Card com Subtítulo" subtitle="Subtítulo do card" padding="lg">
+                  <p class="text-fg-secondary">Card com título, subtítulo e padding grande</p>
+                </TorqCard>
+              </div>
+            </div>
+
+            <!-- Alerts -->
+            <div>
+              <h3 class="mb-6 text-2xl font-bold text-fg">TorqAlert - Alertas</h3>
+              <div class="space-y-4 rounded-lg border border-border p-6">
+                <TorqAlert variant="success">Mensagem de sucesso</TorqAlert>
+                <TorqAlert variant="error">Mensagem de erro</TorqAlert>
+                <TorqAlert variant="warning">Mensagem de aviso</TorqAlert>
+                <TorqAlert variant="info">Mensagem informativa</TorqAlert>
+              </div>
+            </div>
+
+            <!-- Badges -->
+            <div>
+              <h3 class="mb-6 text-2xl font-bold text-fg">TorqBadge - Badges</h3>
+              <div class="space-y-4 rounded-lg border border-border p-6">
+                <div class="flex flex-wrap gap-3">
+                  <TorqBadge variant="primary">Primary</TorqBadge>
+                  <TorqBadge variant="success">Success</TorqBadge>
+                  <TorqBadge variant="warning">Warning</TorqBadge>
+                  <TorqBadge variant="danger">Danger</TorqBadge>
+                  <TorqBadge variant="info">Info</TorqBadge>
+                  <TorqBadge variant="default">Default</TorqBadge>
+                </div>
+              </div>
+            </div>
+
+            <!-- Resumo -->
+            <div class="rounded-lg border-2 border-success-200 bg-success-50 p-6">
+              <h5 class="mb-4 font-bold text-fg">✅ Checklist Componentes</h5>
+              <ul class="grid gap-2 text-sm text-fg-secondary md:grid-cols-2">
+                <li class="flex items-center gap-2">
+                  <span>✓</span>
+                  <span>TorqBtn renderiza todas as variantes corretamente</span>
+                </li>
+                <li class="flex items-center gap-2">
+                  <span>✓</span>
+                  <span>TorqInput funciona e valida</span>
+                </li>
+                <li class="flex items-center gap-2">
+                  <span>✓</span>
+                  <span>TorqTextField formata corretamente</span>
+                </li>
+                <li class="flex items-center gap-2">
+                  <span>✓</span>
+                  <span>TorqComboField permite seleção</span>
+                </li>
+                <li class="flex items-center gap-2">
+                  <span>✓</span>
+                  <span>TorqCard exibe conteúdo corretamente</span>
+                </li>
+                <li class="flex items-center gap-2">
+                  <span>✓</span>
+                  <span>TorqAlert mostra mensagens adequadas</span>
+                </li>
+                <li class="flex items-center gap-2">
+                  <span>✓</span>
+                  <span>TorqBadge exibe variantes</span>
+                </li>
+                <li class="flex items-center gap-2">
+                  <span>✓</span>
+                  <span>Todos os componentes usam tokens CSS corretamente</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </TorqCard>
       </div>
     </main>
   </div>

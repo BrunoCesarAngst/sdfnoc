@@ -14,7 +14,9 @@ export default defineConfig({
   ],
   resolve: {
     alias: {
-      "@torq/tokens/theme.css": resolve(__dirname, "../tokens/dist/theme.css"),
+      "@torq/tokens/tokens.css": resolve(__dirname, "../tokens/dist/tokens.css"),
+      // Mantém compatibilidade com theme.css (redireciona para tokens.css)
+      "@torq/tokens/theme.css": resolve(__dirname, "../tokens/dist/tokens.css"),
     },
   },
   build: {

@@ -21,6 +21,8 @@ services:
       NODE_ENV: "development"
       # Vite config
       VITE_HOST: "0.0.0.0"
+      # Força re-otimização do Vite ao iniciar (resolve problemas de cache)
+      VITE_FORCE_OPTIMIZE: "1"
     # healthcheck para garantir que o servidor está pronto
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:5173"]
@@ -32,6 +34,8 @@ services:
       sh -c "set -e &&
       echo '📦 Instalando dependências...' &&
       pnpm install --frozen-lockfile --prefer-frozen-lockfile || pnpm install --no-frozen-lockfile &&
+      echo '🧹 Limpando cache do Vite (se existir)...' &&
+      rm -rf apps/playground/node_modules/.vite || true &&
       echo '🔨 Buildando packages...' &&
       pnpm --filter @torq/tokens build &&
       pnpm --filter @torq/ds build &&

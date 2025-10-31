@@ -1,11 +1,16 @@
 /*
  * Estilos para desenvolvimento
- * O Tailwind CSS é processado automaticamente pelo @torq/preset-vite
- * e o @torq/ds injeta seus próprios estilos automaticamente.
+ *
+ * IMPORTANTE:
+ * - Os Design Tokens (cores, espaçamentos, etc) vêm automaticamente de @torq/ds/style.css
+ *   (importado em main.ts), NÃO é necessário importar @torq/tokens/tokens.css aqui
+ * - O @import do tailwind-theme.css precisa vir ANTES de @import "tailwindcss"
+ *   para que o Tailwind v4 processe o @theme block corretamente
+ * - O @torq/preset-vite configura automaticamente os caminhos do Tailwind
  */
 
-/* Design Tokens (cores, espaçamentos, etc) */
-@import "@torq/tokens/theme.css";
+/* Tailwind Theme - define tokens para geração de classes utilitárias */
+@import "@torq/tokens/tailwind-theme.css";
 
-/* Tailwind CSS */
+/* Tailwind CSS - necessário para processar classes Tailwind usadas no app */
 @import "tailwindcss";

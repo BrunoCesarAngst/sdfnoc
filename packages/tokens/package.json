@@ -7,10 +7,14 @@
     "tailwind.preset.js"
   ],
   "exports": {
-    "./theme.css": "./dist/theme.css",
+    "./tokens.css": "./dist/tokens.css",
+    "./primitives.css": "./dist/primitives.css",
+    "./semantic-tokens.css": "./dist/semantic-tokens.css",
+    "./tailwind-theme.css": "./dist/tailwind-theme.css",
+    "./theme.css": "./dist/tokens.css",
     "./preset": "./tailwind.preset.js"
   },
   "scripts": {
-    "build": "node -e \"const fs=require('fs');fs.mkdirSync('dist',{recursive:true});fs.copyFileSync('src/theme.css','dist/theme.css')\""
+    "build": "node -e \"const fs=require('fs');fs.mkdirSync('dist',{recursive:true});['primitives.css','semantic-tokens.css','tailwind-theme.css','tokens.css'].forEach(f=>fs.copyFileSync(`src/${f}`,`dist/${f}`))\""
   }
 }
