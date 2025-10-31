@@ -1,0 +1,15 @@
+/* stylelint-disable */
+/* @tailwindcss/no-custom-classname: off */
+
+/**
+ * Tokens CSS - Bundle completo para runtime
+ *
+ * Este arquivo re-exporta primitivos + tokens semânticos.
+ * Use este arquivo quando precisar importar tokens CSS no runtime.
+ *
+ * NÃO contém:
+ * - @theme block (isso fica em tailwind-theme.css)
+ */
+
+@import "./primitives.css";
+@import "./semantic-tokens.css";

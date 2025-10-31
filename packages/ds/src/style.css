@@ -1,5 +1,5 @@
 /* Este arquivo é automaticamente injetado quando @torq/ds é importado */
-@import "@torq/tokens/theme.css";
+@import "@torq/tokens/tokens.css";
 @import "./typography.css";
 
 html,

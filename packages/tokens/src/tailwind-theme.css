@@ -1,0 +1,248 @@
+/* stylelint-disable */
+/* @tailwindcss/no-custom-classname: off */
+
+/**
+ * Tailwind Theme Bridge - Integração com Tailwind CSS v4
+ *
+ * Este arquivo é usado APENAS em build-time pelo Tailwind para gerar classes utilitárias.
+ * NÃO contém overrides de tema runtime. Apenas definições estáticas para o compilador.
+ *
+ * Importa primitivos para re-expô-los no @theme block.
+ */
+
+@import "./primitives.css";
+
+/* Definições do Tailwind @theme para geração de classes utilitárias */
+@theme {
+  /* Cores base - Azul Real (#2563EB) - Primária */
+  --color-brand-50: oklch(0.96 0.02 250);
+  --color-brand-100: oklch(0.93 0.04 250);
+  --color-brand-200: oklch(0.87 0.08 250);
+  --color-brand-300: oklch(0.77 0.12 250);
+  --color-brand-400: oklch(0.67 0.15 250);
+  --color-brand-500: oklch(0.58 0.16 250);
+  --color-brand-600: oklch(0.53 0.17 250); /* #2563EB - cor base */
+  --color-brand-700: oklch(0.45 0.15 250);
+  --color-brand-800: oklch(0.35 0.12 250);
+  --color-brand-900: oklch(0.25 0.09 250);
+  --color-brand-950: oklch(0.15 0.06 250);
+
+  /* Alias primary-* para componentes (mapeia para brand-*) */
+  --color-primary-50: var(--color-brand-50);
+  --color-primary-100: var(--color-brand-100);
+  --color-primary-200: var(--color-brand-200);
+  --color-primary-300: var(--color-brand-300);
+  --color-primary-400: var(--color-brand-400);
+  --color-primary-500: var(--color-brand-500);
+  --color-primary-600: var(--color-brand-600); /* #2563EB - Azul Real */
+  --color-primary-700: var(--color-brand-700);
+  --color-primary-800: var(--color-brand-800);
+  --color-primary-900: var(--color-brand-900);
+  --color-primary-950: var(--color-brand-950);
+
+  /* Cores neutras - Cinza Carvão (#1E1E1E) e Branco Gelo (#F9FAFB) */
+  --color-gray-50: oklch(0.98 0 0); /* #F9FAFB - branco gelo */
+  --color-gray-100: oklch(0.95 0 0);
+  --color-gray-200: oklch(0.9 0 0);
+  --color-gray-300: oklch(0.82 0 0);
+  --color-gray-400: oklch(0.64 0 0);
+  --color-gray-500: oklch(0.45 0 0);
+  --color-gray-600: oklch(0.35 0 0);
+  --color-gray-700: oklch(0.28 0 0);
+  --color-gray-800: oklch(0.22 0 0);
+  --color-gray-900: oklch(0.18 0 0); /* #1E1E1E - cinza carvão */
+  --color-gray-950: oklch(0.12 0 0);
+
+  /* Cores de estado - Verde Esmeralda (#10B981) */
+  --color-success-50: oklch(0.96 0.03 155);
+  --color-success-100: oklch(0.92 0.06 155);
+  --color-success-200: oklch(0.85 0.1 155);
+  --color-success-300: oklch(0.75 0.13 155);
+  --color-success-400: oklch(0.72 0.14 155);
+  --color-success-500: oklch(0.7 0.14 155);
+  --color-success-600: oklch(0.65 0.15 155); /* #10B981 - cor base */
+  --color-success-700: oklch(0.55 0.13 155);
+  --color-success-800: oklch(0.45 0.11 155);
+  --color-success-900: oklch(0.35 0.08 155);
+  --color-success-950: oklch(0.25 0.06 155);
+
+  /* Cores de estado - Âmbar Quente (#F59E0B) */
+  --color-warning-50: oklch(0.97 0.03 75);
+  --color-warning-100: oklch(0.94 0.06 75);
+  --color-warning-200: oklch(0.89 0.1 75);
+  --color-warning-300: oklch(0.82 0.13 75);
+  --color-warning-400: oklch(0.78 0.15 75);
+  --color-warning-500: oklch(0.75 0.15 75);
+  --color-warning-600: oklch(0.72 0.15 75); /* #F59E0B - cor base */
+  --color-warning-700: oklch(0.62 0.13 75);
+  --color-warning-800: oklch(0.52 0.11 75);
+  --color-warning-900: oklch(0.42 0.09 75);
+  --color-warning-950: oklch(0.32 0.07 75);
+
+  /* Cores de estado - Error/Danger (Vermelho moderno compatível) */
+  --color-error-50: oklch(0.96 0.03 25);
+  --color-error-100: oklch(0.92 0.06 25);
+  --color-error-200: oklch(0.85 0.1 25);
+  --color-error-300: oklch(0.75 0.13 25);
+  --color-error-400: oklch(0.7 0.15 25);
+  --color-error-500: oklch(0.65 0.15 25);
+  --color-error-600: oklch(0.6 0.16 25);
+  --color-error-700: oklch(0.52 0.14 25);
+  --color-error-800: oklch(0.42 0.12 25);
+  --color-error-900: oklch(0.32 0.1 25);
+  --color-error-950: oklch(0.22 0.08 25);
+
+  --color-danger-50: oklch(0.96 0.03 25);
+  --color-danger-100: oklch(0.92 0.06 25);
+  --color-danger-200: oklch(0.85 0.1 25);
+  --color-danger-300: oklch(0.75 0.13 25);
+  --color-danger-400: oklch(0.7 0.15 25);
+  --color-danger-500: oklch(0.65 0.15 25);
+  --color-danger-600: oklch(0.6 0.16 25);
+  --color-danger-700: oklch(0.52 0.14 25);
+  --color-danger-800: oklch(0.42 0.12 25);
+  --color-danger-900: oklch(0.32 0.1 25);
+  --color-danger-950: oklch(0.22 0.08 25);
+
+  /* Cores de estado - Info (usa a mesma cor do brand/azul real) */
+  --color-info-50: oklch(0.96 0.02 250);
+  --color-info-100: oklch(0.93 0.04 250);
+  --color-info-200: oklch(0.87 0.08 250);
+  --color-info-300: oklch(0.77 0.12 250);
+  --color-info-500: oklch(0.58 0.16 250);
+  --color-info-600: oklch(0.53 0.17 250); /* Mesmo azul real */
+  --color-info-700: oklch(0.45 0.15 250);
+  --color-info-800: oklch(0.35 0.12 250);
+  --color-info-900: oklch(0.25 0.09 250);
+  --color-info-950: oklch(0.15 0.06 250);
+
+  /* Tipografia - escala */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.25rem;
+  --text-5xl: 3rem;
+  --text-6xl: 3.75rem;
+
+  /* Font weights */
+  --font-weight-thin: 100;
+  --font-weight-light: 300;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+  --font-weight-black: 900;
+
+  /* Line heights */
+  --line-height-none: 1;
+  --line-height-tight: 1.25;
+  --line-height-snug: 1.375;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.625;
+  --line-height-loose: 2;
+
+  /* Espaçamento */
+  --spacing-0: 0;
+  --spacing-px: 1px;
+  --spacing-0_5: 0.125rem;
+  --spacing-1: 0.25rem;
+  --spacing-1_5: 0.375rem;
+  --spacing-2: 0.5rem;
+  --spacing-2_5: 0.625rem;
+  --spacing-3: 0.75rem;
+  --spacing-3_5: 0.875rem;
+  --spacing-4: 1rem;
+  --spacing-5: 1.25rem;
+  --spacing-6: 1.5rem;
+  --spacing-7: 1.75rem;
+  --spacing-8: 2rem;
+  --spacing-9: 2.25rem;
+  --spacing-10: 2.5rem;
+  --spacing-11: 2.75rem;
+  --spacing-12: 3rem;
+  --spacing-14: 3.5rem;
+  --spacing-16: 4rem;
+  --spacing-20: 5rem;
+  --spacing-24: 6rem;
+  --spacing-28: 7rem;
+  --spacing-32: 8rem;
+  --spacing-36: 9rem;
+  --spacing-40: 10rem;
+  --spacing-44: 11rem;
+  --spacing-48: 12rem;
+  --spacing-52: 13rem;
+  --spacing-56: 14rem;
+  --spacing-60: 15rem;
+  --spacing-64: 16rem;
+  --spacing-72: 18rem;
+  --spacing-80: 20rem;
+  --spacing-96: 24rem;
+
+  /* Border radius */
+  --radius-none: 0;
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+  --radius-3xl: 2rem;
+  --radius-full: 9999px;
+
+  /* Sombras */
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.1);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  --shadow-2xl: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+  --shadow-inner: inset 0 2px 4px 0 rgb(0 0 0 / 0.05);
+
+  /* Semânticos (aliases) mapeados para utilitários Tailwind v4 */
+  --color-bg: var(--color-gray-50); /* Branco Gelo (#F9FAFB) */
+  --color-bg-secondary: var(--color-gray-100);
+  --color-bg-tertiary: var(--color-gray-200);
+  --color-fg: var(--color-gray-900);
+  --color-fg-secondary: var(--color-gray-600);
+  --color-fg-tertiary: var(--color-gray-500);
+  --color-muted: var(--color-gray-200);
+  --color-border: var(--color-gray-200);
+  --color-border-secondary: var(--color-gray-300);
+  --color-primary: var(--color-brand-600);
+  --color-primary-hover: var(--color-brand-700);
+  --color-primary-active: var(--color-brand-800);
+  --color-success: var(--color-success-600);
+  --color-warning: var(--color-warning-600);
+  --color-error: var(--color-error-600);
+  --color-danger: var(--color-error-600);
+  --color-info: var(--color-brand-600);
+
+  /* Tokens semânticos de tipografia */
+  --text-display: var(--text-5xl);
+  --text-h1: var(--text-4xl);
+  --text-h2: var(--text-3xl);
+  --text-h3: var(--text-2xl);
+  --text-h4: var(--text-xl);
+  --text-h5: var(--text-lg);
+  --text-h6: var(--text-base);
+  --text-body: var(--text-base);
+  --text-body-sm: var(--text-sm);
+  --text-caption: var(--text-xs);
+
+  /* Classes customizadas DS */
+  --ds-text-display: var(--text-5xl);
+  --ds-text-heading-1: var(--text-4xl);
+  --ds-text-heading-2: var(--text-3xl);
+  --ds-text-heading-3: var(--text-2xl);
+  --ds-text-heading-4: var(--text-xl);
+  --ds-text-heading-5: var(--text-lg);
+  --ds-text-body: var(--text-base);
+  --ds-text-body-sm: var(--text-sm);
+  --ds-text-caption: var(--text-xs);
+}
+
+/* Custom variant do Tailwind para tema escuro */
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
