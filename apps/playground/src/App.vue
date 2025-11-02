@@ -6,7 +6,6 @@ import {
   TorqComboField,
   TorqAlert,
   TorqCard,
-  TorqBadge,
   TorqCheckbox,
   TorqDialog,
   TorqDateField,
@@ -15,6 +14,12 @@ import {
   TorqBreadcrumb,
   TorqDataTable,
   TorqTreeView,
+  TorqChip,
+  TorqContextMenu,
+  TorqSwitch,
+  TorqSlider,
+  TorqTabs,
+  TorqToolbar,
   useTorqDarkMode,
 } from "@torq/ds";
 import { ref } from "vue";
@@ -28,7 +33,6 @@ const selectedComponent = ref<
   | "combofield"
   | "card"
   | "alert"
-  | "badge"
   | "checkbox"
   | "dialog"
   | "datefield"
@@ -37,6 +41,12 @@ const selectedComponent = ref<
   | "breadcrumb"
   | "datatable"
   | "treeview"
+  | "chip"
+  | "contextmenu"
+  | "switch"
+  | "slider"
+  | "tabs"
+  | "toolbar"
   | ""
 >("");
 
@@ -49,8 +59,48 @@ const showSuccess = ref(false);
 const showError = ref(false);
 const showDialog = ref(false);
 const checkboxValue = ref(false);
+const switchValue = ref(false);
+const sliderValue = ref(50);
+const activeTab = ref("tab1");
 const dateValue = ref("");
 const moneyValue = ref("");
+
+// ContextMenu state
+const contextMenuVisible = ref(false);
+const contextMenuX = ref(200);
+const contextMenuY = ref(100);
+const contextMenuItems = ref([
+  { label: "Novo documento", icon: "file", action: () => alert("Novo documento") },
+  { label: "Abrir pasta", icon: "folder", action: () => alert("Abrir pasta") },
+  { label: "Copiar", icon: "copy", shortcut: "Ctrl+C", action: () => alert("Copiar") },
+  { divider: true },
+  { label: "Renomear", icon: "edit", action: () => alert("Renomear") },
+  { label: "Excluir", icon: "delete", danger: true, action: () => alert("Excluir") },
+]);
+
+// Tabs state
+const tabsItems = ref([
+  { id: "tab1", label: "Dashboard", icon: "home", modified: false, pinned: false },
+  { id: "tab2", label: "Perfil", icon: "account", modified: true, pinned: false },
+  { id: "tab3", label: "Configurações", icon: "settings", modified: false, pinned: false },
+  { id: "tab4", label: "Documentação", icon: "file-document", modified: false, pinned: true },
+]);
+
+function handleTabClose(tab: unknown, index: number) {
+  tabsItems.value.splice(index, 1);
+}
+
+function handleMenuSelect() {
+  // Menu item selected
+}
+
+function handleContextMenuClick(event: MouseEvent) {
+  event.preventDefault();
+  event.stopPropagation();
+  contextMenuVisible.value = true;
+  contextMenuX.value = event.clientX;
+  contextMenuY.value = event.clientY;
+}
 
 // Dados para TorqDataTable
 const tableData = ref([
@@ -156,16 +206,18 @@ function handleClear() {
       <div class="mx-auto max-w-7xl px-6 py-4">
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-3">
-            <div
-              class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-primary-600 to-brand-700 shadow-lg"
-            >
-              <svg class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
-                  d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z"
-                />
+            <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-primary-600 to-primary-700 shadow-lg">
+              <svg
+                class="h-8 w-8 text-white"
+                viewBox="0 0 873 718"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-label="Torq Design System Logo"
+              >
+                <circle cx="318.652" cy="472.717" r="61.3829" fill="currentColor" />
+                <circle cx="580.66" cy="215.519" r="61.3829" fill="currentColor" />
+                <circle cx="61.3829" cy="258.003" r="61.3829" fill="currentColor" />
+                <path d="M617.805 610.974L280.641 717.584V475.139H351.463V620.914L546.986 559.089V371.202H617.805V610.974ZM351.463 176.927V356.626H280.641V247.746H176.633V176.927H351.463ZM872.478 247.746H617.805V247.797H546.986V176.927H801.655V71.5986H96.79V176.927H96.8408V247.746H25.9707V0.779297H872.478V247.746Z" fill="currentColor" />
               </svg>
             </div>
             <div>
@@ -231,7 +283,7 @@ function handleClear() {
             <div
               class="mb-6 inline-flex items-center gap-2.5 rounded-full border border-primary-300/50 dark:border-primary-600/50 bg-primary-50/80 dark:bg-primary-900/80 px-5 py-2.5 backdrop-blur-md transition-all duration-300"
             >
-              <TorqBadge variant="success" class="!bg-success-400 dark:!bg-success-500 !text-white">Novo</TorqBadge>
+              <TorqChip label="Novo" variant="success" class="!bg-success-400 dark:!bg-success-500 !text-white" />
               <span class="text-sm font-semibold text-primary-700 dark:text-primary-200 transition-colors">Design System v1.0</span>
             </div>
             <h1 class="mb-6 text-6xl font-extrabold leading-tight text-primary-900 dark:text-primary-50 drop-shadow-lg transition-colors duration-300">
@@ -424,7 +476,7 @@ function handleClear() {
                   </div>
                   <h3 class="text-2xl font-bold text-fg">Botão</h3>
                 </div>
-                <TorqBadge variant="primary">Disponível</TorqBadge>
+                <TorqChip label="Disponível" variant="primary" />
               </div>
               <p class="mb-8 text-base leading-relaxed text-fg-secondary">
                 Componente de botão versátil com 7 variantes, estados de carregamento e suporte
@@ -466,7 +518,7 @@ function handleClear() {
                   </div>
                   <h3 class="text-2xl font-bold text-fg">Input</h3>
                 </div>
-                <TorqBadge variant="primary">Disponível</TorqBadge>
+                <TorqChip label="Disponível" variant="primary" />
               </div>
               <p class="mb-8 text-base leading-relaxed text-fg-secondary">
                 Input de formulário com validação, estados de erro e recursos de acessibilidade
@@ -509,7 +561,7 @@ function handleClear() {
                   </div>
                   <h3 class="text-2xl font-bold text-fg">Card</h3>
                 </div>
-                <TorqBadge variant="primary">Disponível</TorqBadge>
+                <TorqChip label="Disponível" variant="primary" />
               </div>
               <p class="mb-8 text-base leading-relaxed text-fg-secondary">
                 Componente de container flexível com padding configurável e estrutura semântica.
@@ -552,7 +604,7 @@ function handleClear() {
                   </div>
                   <h3 class="text-2xl font-bold text-fg">Alert</h3>
                 </div>
-                <TorqBadge variant="primary">Disponível</TorqBadge>
+                <TorqChip label="Disponível" variant="primary" />
               </div>
               <p class="mb-8 text-base leading-relaxed text-fg-secondary">
                 Mensagens de feedback contextual com múltiplas variantes e opção de descartar.
@@ -628,14 +680,6 @@ function handleClear() {
               Alert
             </TorqBtn>
             <TorqBtn
-              :variant="selectedComponent === 'badge' ? 'primary' : 'secondary'"
-              size="sm"
-              class="transition-all hover:scale-105"
-              @click="selectedComponent = 'badge'"
-            >
-              Badge
-            </TorqBtn>
-            <TorqBtn
               :variant="selectedComponent === 'checkbox' ? 'primary' : 'secondary'"
               size="sm"
               class="transition-all hover:scale-105"
@@ -698,6 +742,54 @@ function handleClear() {
               @click="selectedComponent = 'treeview'"
             >
               TreeView
+            </TorqBtn>
+            <TorqBtn
+              :variant="selectedComponent === 'chip' ? 'primary' : 'secondary'"
+              size="sm"
+              class="transition-all hover:scale-105"
+              @click="selectedComponent = 'chip'"
+            >
+              Chip
+            </TorqBtn>
+            <TorqBtn
+              :variant="selectedComponent === 'contextmenu' ? 'primary' : 'secondary'"
+              size="sm"
+              class="transition-all hover:scale-105"
+              @click="selectedComponent = 'contextmenu'"
+            >
+              ContextMenu
+            </TorqBtn>
+            <TorqBtn
+              :variant="selectedComponent === 'switch' ? 'primary' : 'secondary'"
+              size="sm"
+              class="transition-all hover:scale-105"
+              @click="selectedComponent = 'switch'"
+            >
+              Switch
+            </TorqBtn>
+            <TorqBtn
+              :variant="selectedComponent === 'slider' ? 'primary' : 'secondary'"
+              size="sm"
+              class="transition-all hover:scale-105"
+              @click="selectedComponent = 'slider'"
+            >
+              Slider
+            </TorqBtn>
+            <TorqBtn
+              :variant="selectedComponent === 'tabs' ? 'primary' : 'secondary'"
+              size="sm"
+              class="transition-all hover:scale-105"
+              @click="selectedComponent = 'tabs'"
+            >
+              Tabs
+            </TorqBtn>
+            <TorqBtn
+              :variant="selectedComponent === 'toolbar' ? 'primary' : 'secondary'"
+              size="sm"
+              class="transition-all hover:scale-105"
+              @click="selectedComponent = 'toolbar'"
+            >
+              Toolbar
             </TorqBtn>
           </div>
         </TorqCard>
@@ -1224,9 +1316,7 @@ function handleClear() {
                   Com Seleção de Linhas
                 </h3>
                 <div class="mb-4">
-                  <TorqBadge v-if="selectedRows.length > 0" variant="primary">
-                    {{ selectedRows.length }} linha(s) selecionada(s)
-                  </TorqBadge>
+                  <TorqChip v-if="selectedRows.length > 0" :label="`${selectedRows.length} linha(s) selecionada(s)`" variant="primary" />
                 </div>
                 <TorqDataTable
                   :data="tableData"
@@ -1381,6 +1471,597 @@ function handleClear() {
             </div>
           </TorqCard>
         </div>
+
+        <!-- Chip Detail -->
+        <div v-else-if="selectedComponent === 'chip'">
+          <TorqCard
+            title="Componente Chip"
+            subtitle="Chip interativo para tags, filtros e categorias"
+            padding="lg"
+            class="shadow-xl"
+          >
+            <div class="space-y-12">
+              <div>
+                <h3 class="mb-8 inline-flex items-center gap-4 text-2xl font-bold text-fg">
+                  <div
+                    class="h-1.5 w-16 rounded-full bg-gradient-to-r from-primary-600 to-success-600"
+                  ></div>
+                  Variantes
+                </h3>
+                <div class="space-y-8">
+                  <div
+                    class="rounded-2xl bg-gradient-to-br from-gray-50 via-bg to-transparent p-8 shadow-inner"
+                  >
+                    <div class="flex flex-wrap gap-3 mb-4">
+                      <TorqChip label="Default" variant="default" />
+                      <TorqChip label="Primary" variant="primary" />
+                      <TorqChip label="Success" variant="success" />
+                      <TorqChip label="Warning" variant="warning" />
+                      <TorqChip label="Danger" variant="danger" />
+                      <TorqChip label="Info" variant="info" />
+                    </div>
+                    <p class="text-sm font-semibold text-fg">Variantes de cores</p>
+                  </div>
+
+                  <div
+                    class="rounded-2xl bg-gradient-to-br from-primary-50 via-bg to-transparent p-8 shadow-inner"
+                  >
+                    <div class="flex flex-wrap gap-3 mb-4">
+                      <TorqChip label="Ativo" variant="primary" :active="true" />
+                      <TorqChip label="Normal" variant="success" :active="false" />
+                    </div>
+                    <p class="text-sm font-semibold text-fg">Estado ativo vs normal</p>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <h3 class="mb-8 inline-flex items-center gap-4 text-2xl font-bold text-fg">
+                  <div
+                    class="h-1.5 w-16 rounded-full bg-gradient-to-r from-primary-600 to-success-600"
+                  ></div>
+                  Tamanhos
+                </h3>
+                <div class="flex flex-wrap items-center gap-3">
+                  <TorqChip label="Pequeno" size="sm" />
+                  <TorqChip label="Médio" size="md" />
+                  <TorqChip label="Grande" size="lg" />
+                </div>
+              </div>
+
+              <div>
+                <h3 class="mb-8 inline-flex items-center gap-4 text-2xl font-bold text-fg">
+                  <div
+                    class="h-1.5 w-16 rounded-full bg-gradient-to-r from-primary-600 to-success-600"
+                  ></div>
+                  Funcionalidades
+                </h3>
+                <div class="space-y-6">
+                  <div
+                    class="rounded-2xl bg-gradient-to-br from-success-50 via-bg to-transparent p-8 shadow-inner"
+                  >
+                    <div class="flex flex-wrap gap-3 mb-4">
+                      <TorqChip label="Closable" :closable="true" variant="primary" />
+                      <TorqChip label="Clickable" :clickable="true" variant="success" />
+                      <TorqChip label="Com Badge" variant="info" badge="5" />
+                    </div>
+                    <p class="text-sm font-semibold text-fg">Chips com funcionalidades especiais</p>
+                  </div>
+
+                  <div
+                    class="rounded-2xl bg-gradient-to-br from-danger-50 via-bg to-transparent p-8 shadow-inner"
+                  >
+                    <div class="flex flex-wrap gap-3 mb-4">
+                      <TorqChip label="Desabilitado" variant="primary" :disabled="true" />
+                      <TorqChip label="Não Clickable" :clickable="false" variant="default" />
+                    </div>
+                    <p class="text-sm font-semibold text-fg">Estados desabilitados</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </TorqCard>
+
+          <TorqCard title="Código de Uso" padding="lg" class="shadow-xl">
+            <div class="space-y-8">
+              <div>
+                <h4 class="mb-4 font-mono text-base font-bold text-fg">Básico</h4>
+                <div
+                  class="rounded-2xl border-2 border-primary-200 bg-gradient-to-br from-primary-50/50 to-bg p-6 shadow-inner"
+                >
+                  <code class="text-sm text-fg-secondary">&lt;TorqChip label="Tag" /&gt;</code>
+                </div>
+              </div>
+
+              <div>
+                <h4 class="mb-4 font-mono text-base font-bold text-fg">Com Variante</h4>
+                <div
+                  class="rounded-2xl border-2 border-primary-200 bg-gradient-to-br from-primary-50/50 to-bg p-6 shadow-inner"
+                >
+                  <code class="text-sm text-fg-secondary">&lt;TorqChip label="Primary" variant="primary" /&gt;</code>
+                </div>
+              </div>
+
+              <div>
+                <h4 class="mb-4 font-mono text-base font-bold text-fg">Com Funcionalidades</h4>
+                <div
+                  class="rounded-2xl border-2 border-primary-200 bg-gradient-to-br from-primary-50/50 to-bg p-6 shadow-inner"
+                >
+                  <code class="text-sm text-fg-secondary">&lt;TorqChip label="Closable" :closable="true" variant="primary" /&gt;</code>
+                </div>
+              </div>
+            </div>
+          </TorqCard>
+        </div>
+
+        <!-- ContextMenu Detail -->
+        <div v-else-if="selectedComponent === 'contextmenu'">
+          <TorqCard
+            title="Componente ContextMenu"
+            subtitle="Menu de contexto com navegação por teclado"
+            padding="lg"
+            class="shadow-xl"
+          >
+            <div class="space-y-12">
+              <div>
+                <h3 class="mb-8 inline-flex items-center gap-4 text-2xl font-bold text-fg">
+                  <div
+                    class="h-1.5 w-16 rounded-full bg-gradient-to-r from-primary-600 to-success-600"
+                  ></div>
+                  Demonstração Interativa
+                </h3>
+                <div class="space-y-8">
+                  <div
+                    class="rounded-2xl bg-gradient-to-br from-gray-50 via-bg to-transparent p-8 shadow-inner"
+                  >
+                    <div class="flex flex-wrap gap-4 mb-6">
+                      <TorqBtn
+                        variant="primary"
+                        @click="contextMenuVisible = true; contextMenuX = 200; contextMenuY = 100"
+                      >
+                        Clique para abrir menu
+                      </TorqBtn>
+                      <TorqBtn
+                        variant="secondary"
+                        @click="contextMenuVisible = true; contextMenuX = 300; contextMenuY = 150"
+                      >
+                        Abrir em outra posição
+                      </TorqBtn>
+                    </div>
+                    <div
+                      class="rounded-xl border-2 border-dashed border-gray-300 dark:border-gray-600 bg-gradient-to-br from-primary-50/30 to-success-50/30 dark:from-primary-950/30 dark:to-success-950/30 p-12 text-center cursor-context-menu transition-all hover:border-primary-400 dark:hover:border-primary-600"
+                      @contextmenu="handleContextMenuClick"
+                      @click="handleContextMenuClick"
+                    >
+                      <svg
+                        class="mx-auto h-16 w-16 text-gray-400 dark:text-gray-600 mb-3"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                      >
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="1.5"
+                          d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z"
+                        />
+                      </svg>
+                      <p class="text-base font-bold text-fg mb-2">Clique com o botão direito aqui</p>
+                      <p class="text-sm text-fg-secondary">Para abrir o menu de contexto na posição do clique</p>
+                    </div>
+                  </div>
+
+                  <div
+                    class="rounded-2xl bg-gradient-to-br from-primary-50 via-bg to-transparent p-8 shadow-inner"
+                  >
+                    <div class="space-y-4">
+                      <h4 class="font-semibold text-fg mb-4">Características:</h4>
+                      <ul class="space-y-2 text-sm text-fg-secondary">
+                        <li class="flex items-start gap-2">
+                          <span class="mt-1 text-primary-600">✓</span>
+                          <span>Navegação completa por teclado (Arrow Keys, Enter, Escape, Home, End)</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                          <span class="mt-1 text-primary-600">✓</span>
+                          <span>Suporte a ícones, atalhos e estados (disabled, danger, divider)</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                          <span class="mt-1 text-primary-600">✓</span>
+                          <span>Dark mode automático</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                          <span class="mt-1 text-primary-600">✓</span>
+                          <span>WCAG AA compliance</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                          <span class="mt-1 text-primary-600">✓</span>
+                          <span>Posicionamento inteligente (evita bordas da tela)</span>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <h3 class="mb-8 inline-flex items-center gap-4 text-2xl font-bold text-fg">
+                  <div
+                    class="h-1.5 w-16 rounded-full bg-gradient-to-r from-primary-600 to-success-600"
+                  ></div>
+                  Código de Exemplo
+                </h3>
+                <div class="rounded-lg bg-gray-900 p-6 font-mono text-sm text-gray-100">
+                  <pre>&lt;TorqContextMenu
+  :model-value="menuVisible"
+  :x="200"
+  :y="100"
+  :items="menuItems"
+  @update:model-value="menuVisible = $event"
+  @select="handleMenuSelect"
+/&gt;</pre>
+                </div>
+              </div>
+            </div>
+          </TorqCard>
+        </div>
+
+        <!-- Switch Detail -->
+        <div v-else-if="selectedComponent === 'switch'">
+          <TorqCard
+            title="Componente Switch"
+            subtitle="Interruptor para alternar estados binários"
+            padding="lg"
+            class="shadow-xl"
+          >
+            <div class="space-y-12">
+              <div>
+                <h3 class="mb-8 inline-flex items-center gap-4 text-2xl font-bold text-fg">
+                  <div
+                    class="h-1.5 w-16 rounded-full bg-gradient-to-r from-primary-600 to-success-600"
+                  ></div>
+                  Demonstração Interativa
+                </h3>
+                <div class="space-y-8">
+                  <div
+                    class="rounded-2xl bg-gradient-to-br from-gray-50 via-bg to-transparent p-8 shadow-inner"
+                  >
+                    <div class="flex flex-col gap-6">
+                      <TorqSwitch v-model="switchValue" label="Switch Básico" />
+                      <TorqSwitch
+                        v-model="switchValue"
+                        label-on="Ativado"
+                        label-off="Desativado"
+                        description-on="O sistema está operacional"
+                        description-off="O sistema está inativo"
+                      />
+                      <TorqSwitch
+                        v-model="switchValue"
+                        label="Modo Escuro"
+                        description="Alternar entre tema claro e escuro"
+                        :required="true"
+                      />
+                    </div>
+                  </div>
+
+                  <div
+                    class="rounded-2xl bg-gradient-to-br from-primary-50 via-bg to-transparent p-8 shadow-inner"
+                  >
+                    <div class="space-y-6">
+                      <h4 class="font-semibold text-fg mb-4">Estados e Variantes:</h4>
+                      <div class="flex flex-col gap-4">
+                        <TorqSwitch label="Normal" />
+                        <TorqSwitch :loading="true" label="Carregando" />
+                        <TorqSwitch :disabled="true" label="Desabilitado" />
+                        <TorqSwitch size="sm" label="Tamanho Pequeno" />
+                        <TorqSwitch size="md" label="Tamanho Médio" />
+                        <TorqSwitch size="lg" label="Tamanho Grande" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <h3 class="mb-8 inline-flex items-center gap-4 text-2xl font-bold text-fg">
+                  <div
+                    class="h-1.5 w-16 rounded-full bg-gradient-to-r from-primary-600 to-success-600"
+                  ></div>
+                  Código de Exemplo
+                </h3>
+                <div class="rounded-lg bg-gray-900 p-6 font-mono text-sm text-gray-100">
+                  <pre>&lt;TorqSwitch
+  v-model="switchValue"
+  label="Switch Básico"
+  description="Descrição do switch"
+  :required="true"
+/&gt;</pre>
+                </div>
+              </div>
+            </div>
+          </TorqCard>
+        </div>
+
+        <!-- Slider Detail -->
+        <div v-else-if="selectedComponent === 'slider'">
+          <TorqCard
+            title="Componente Slider"
+            subtitle="Controle deslizante para seleção de valores numéricos"
+            padding="lg"
+            class="shadow-xl"
+          >
+            <div class="space-y-12">
+              <div>
+                <h3 class="mb-8 inline-flex items-center gap-4 text-2xl font-bold text-fg">
+                  <div
+                    class="h-1.5 w-16 rounded-full bg-gradient-to-r from-primary-600 to-success-600"
+                  ></div>
+                  Demonstração Interativa
+                </h3>
+                <div class="space-y-8">
+                  <div
+                    class="rounded-2xl bg-gradient-to-br from-gray-50 via-bg to-transparent p-8 shadow-inner"
+                  >
+                    <div class="flex flex-col gap-6 max-w-md">
+                      <TorqSlider
+                        v-model="sliderValue"
+                        label="Volume"
+                        description="Ajuste o volume do sistema"
+                        :min="0"
+                        :max="100"
+                        :step="1"
+                        :show-value="true"
+                      />
+                      <TorqSlider
+                        label="Velocidade"
+                        description="Escolha a velocidade"
+                        :min="1"
+                        :max="10"
+                        :step="1"
+                        :show-value="true"
+                        :marks="[
+                          { value: 1, label: '1x' },
+                          { value: 5, label: '5x' },
+                          { value: 10, label: '10x' },
+                        ]"
+                      />
+                      <TorqSlider
+                        label="Precisão"
+                        :min="0"
+                        :max="100"
+                        :step="5"
+                        :show-value="true"
+                      />
+                    </div>
+                  </div>
+
+                  <div
+                    class="rounded-2xl bg-gradient-to-br from-primary-50 via-bg to-transparent p-8 shadow-inner"
+                  >
+                    <div class="space-y-6">
+                      <h4 class="font-semibold text-fg mb-4">Estados:</h4>
+                      <div class="flex flex-col gap-4 max-w-md">
+                        <TorqSlider label="Normal" :min="0" :max="100" />
+                        <TorqSlider label="Desabilitado" :disabled="true" :min="0" :max="100" />
+                        <TorqSlider
+                          label="Com Marcações"
+                          :min="0"
+                          :max="100"
+                          :step="10"
+                          :marks="[
+                            { value: 0, label: '0' },
+                            { value: 25, label: '25' },
+                            { value: 50, label: '50' },
+                            { value: 75, label: '75' },
+                            { value: 100, label: '100' },
+                          ]"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <h3 class="mb-8 inline-flex items-center gap-4 text-2xl font-bold text-fg">
+                  <div
+                    class="h-1.5 w-16 rounded-full bg-gradient-to-r from-primary-600 to-success-600"
+                  ></div>
+                  Código de Exemplo
+                </h3>
+                <div class="rounded-lg bg-gray-900 p-6 font-mono text-sm text-gray-100">
+                  <pre>&lt;TorqSlider
+  v-model="sliderValue"
+  label="Volume"
+  description="Ajuste o volume"
+  :min="0"
+  :max="100"
+  :step="1"
+  :show-value="true"
+/&gt;</pre>
+                </div>
+              </div>
+            </div>
+          </TorqCard>
+        </div>
+
+        <!-- Tabs Detail -->
+        <div v-else-if="selectedComponent === 'tabs'">
+          <TorqCard
+            title="Componente Tabs"
+            subtitle="Sistema de abas para gerenciar múltiplas entidades"
+            padding="lg"
+            class="shadow-xl"
+          >
+            <div class="space-y-12">
+              <div>
+                <h3 class="mb-8 inline-flex items-center gap-4 text-2xl font-bold text-fg">
+                  <div
+                    class="h-1.5 w-16 rounded-full bg-gradient-to-r from-primary-600 to-success-600"
+                  ></div>
+                  Demonstração Interativa
+                </h3>
+                <div class="space-y-8">
+                  <div
+                    class="rounded-2xl bg-gradient-to-br from-gray-50 via-bg to-transparent p-8 shadow-inner"
+                  >
+                    <TorqTabs
+                      v-model="activeTab"
+                      :tabs="tabsItems"
+                      variant="tabs"
+                      @tab-close="handleTabClose"
+                    />
+                  </div>
+
+                  <div
+                    class="rounded-2xl bg-gradient-to-br from-primary-50 via-bg to-transparent p-8 shadow-inner"
+                  >
+                    <TorqTabs
+                      :tabs="[
+                        { id: '1', label: 'Overview', icon: 'home' },
+                        { id: '2', label: 'Analytics', icon: 'chart-line' },
+                        { id: '3', label: 'Reports', icon: 'file-document-outline' },
+                      ]"
+                      variant="pills"
+                    />
+                  </div>
+
+                  <div
+                    class="rounded-2xl bg-gradient-to-br from-success-50 via-bg to-transparent p-8 shadow-inner"
+                  >
+                    <TorqTabs
+                      :tabs="[
+                        { id: 'a', label: 'Tab A', modified: true },
+                        { id: 'b', label: 'Tab B', pinned: true },
+                        { id: 'c', label: 'Tab C', badge: '3' },
+                        { id: 'd', label: 'Tab D', disabled: true },
+                      ]"
+                      :show-scroll-buttons="false"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <h3 class="mb-8 inline-flex items-center gap-4 text-2xl font-bold text-fg">
+                  <div
+                    class="h-1.5 w-16 rounded-full bg-gradient-to-r from-primary-600 to-success-600"
+                  ></div>
+                  Código de Exemplo
+                </h3>
+                <div class="rounded-lg bg-gray-900 p-6 font-mono text-sm text-gray-100">
+                  <pre>&lt;TorqTabs
+  v-model="activeTab"
+  :tabs="tabs"
+  variant="tabs"
+  :closable="true"
+  :addable="true"
+  @tab-click="handleTabClick"
+  @tab-close="handleTabClose"
+/&gt;</pre>
+                </div>
+              </div>
+            </div>
+          </TorqCard>
+        </div>
+
+        <!-- Toolbar Detail -->
+        <div v-else-if="selectedComponent === 'toolbar'">
+          <TorqCard
+            title="Componente Toolbar"
+            subtitle="Barra de ferramentas flexível com slots personalizáveis"
+            padding="lg"
+            class="shadow-xl"
+          >
+            <div class="space-y-12">
+              <div>
+                <h3 class="mb-8 inline-flex items-center gap-4 text-2xl font-bold text-fg">
+                  <div
+                    class="h-1.5 w-16 rounded-full bg-gradient-to-r from-primary-600 to-success-600"
+                  ></div>
+                  Demonstração Interativa
+                </h3>
+                <div class="space-y-8">
+                  <div
+                    class="rounded-2xl bg-gradient-to-br from-gray-50 via-bg to-transparent p-8 shadow-inner"
+                  >
+                    <TorqToolbar title="Documentos" variant="flat" :bordered="true">
+                      <template #search>
+                        <TorqInput placeholder="Buscar..." class="w-80" />
+                      </template>
+                      <template #actions>
+                        <TorqBtn variant="primary" size="sm">
+                          <template #icon>
+                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                            </svg>
+                          </template>
+                          Novo
+                        </TorqBtn>
+                        <TorqBtn variant="secondary" size="sm">Exportar</TorqBtn>
+                      </template>
+                    </TorqToolbar>
+                  </div>
+
+                  <div
+                    class="rounded-2xl bg-gradient-to-br from-primary-50 via-bg to-transparent p-8 shadow-inner"
+                  >
+                    <TorqToolbar title="Configurações" variant="elevated" :dense="true">
+                      <template #actions>
+                        <TorqBtn variant="secondary" size="sm">Salvar</TorqBtn>
+                      </template>
+                      <template #density>
+                        <TorqBtn variant="ghost" size="sm" aria-label="Alternar densidade">
+                          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                          </svg>
+                        </TorqBtn>
+                      </template>
+                    </TorqToolbar>
+                  </div>
+
+                  <div
+                    class="rounded-2xl bg-gradient-to-br from-success-50 via-bg to-transparent p-8 shadow-inner"
+                  >
+                    <TorqToolbar title="Análises" variant="flat" :sticky="true">
+                      <template #search>
+                        <TorqTextField placeholder="Filtrar relatórios..." class="w-80" />
+                      </template>
+                      <template #actions>
+                        <TorqChip label="Hoje" variant="primary" />
+                        <TorqChip label="Semanal" variant="secondary" />
+                        <TorqBtn variant="primary" size="sm">Gerar</TorqBtn>
+                      </template>
+                    </TorqToolbar>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <h3 class="mb-8 inline-flex items-center gap-4 text-2xl font-bold text-fg">
+                  <div
+                    class="h-1.5 w-16 rounded-full bg-gradient-to-r from-primary-600 to-success-600"
+                  ></div>
+                  Código de Exemplo
+                </h3>
+                <div class="rounded-lg bg-gray-900 p-6 font-mono text-sm text-gray-100">
+                  <pre>&lt;TorqToolbar
+  title="Documentos"
+  variant="flat"
+  :bordered="true"
+&gt;
+  &lt;template #search&gt;
+    &lt;TorqInput placeholder="Buscar..." /&gt;
+  &lt;/template&gt;
+  &lt;template #actions&gt;
+    &lt;TorqBtn variant="primary"&gt;Novo&lt;/TorqBtn&gt;
+    &lt;TorqBtn variant="secondary"&gt;Exportar&lt;/TorqBtn&gt;
+  &lt;/template&gt;
+&lt;/TorqToolbar&gt;</pre>
+                </div>
+              </div>
+            </div>
+          </TorqCard>
+        </div>
       </div>
 
       <!-- Examples -->
@@ -1530,16 +2211,11 @@ Limpar
                       class="rounded-2xl border-2 border-dashed border-primary-300 bg-gradient-to-r from-transparent via-primary-50/50 to-transparent p-6"
                     >
                       <div class="flex items-center justify-center">
-                        <TorqBadge
+                        <TorqChip
+                          :label="name && email && selectedCity ? '✓ Formulário Completo' : '○ Formulário Incompleto'"
                           :variant="name && email && selectedCity ? 'success' : 'default'"
                           class="text-base font-bold"
-                        >
-                          {{
-                            name && email && selectedCity
-                              ? "✓ Formulário Completo"
-                              : "○ Formulário Incompleto"
-                          }}
-                        </TorqBadge>
+                        />
                       </div>
                     </div>
                   </div>
@@ -1593,9 +2269,7 @@ Limpar
             >
               ← Voltar
             </TorqBtn>
-            <TorqBadge :variant="isDark ? 'info' : 'success'" class="ml-auto">
-              Tema: {{ isDark ? "Escuro" : "Claro" }}
-            </TorqBadge>
+            <TorqChip :label="`Tema: ${isDark ? 'Escuro' : 'Claro'}`" :variant="isDark ? 'info' : 'success'" class="ml-auto" />
           </div>
         </TorqCard>
 
@@ -2114,17 +2788,17 @@ Limpar
               </div>
             </div>
 
-            <!-- Badges -->
+            <!-- Chips (ex-badges) -->
             <div>
-              <h3 class="mb-6 text-2xl font-bold text-fg">TorqBadge - Badges</h3>
+              <h3 class="mb-6 text-2xl font-bold text-fg">TorqChip - Chips</h3>
               <div class="space-y-4 rounded-lg border border-border p-6">
                 <div class="flex flex-wrap gap-3">
-                  <TorqBadge variant="primary">Primary</TorqBadge>
-                  <TorqBadge variant="success">Success</TorqBadge>
-                  <TorqBadge variant="warning">Warning</TorqBadge>
-                  <TorqBadge variant="danger">Danger</TorqBadge>
-                  <TorqBadge variant="info">Info</TorqBadge>
-                  <TorqBadge variant="default">Default</TorqBadge>
+                  <TorqChip label="Primary" variant="primary" />
+                  <TorqChip label="Success" variant="success" />
+                  <TorqChip label="Warning" variant="warning" />
+                  <TorqChip label="Danger" variant="danger" />
+                  <TorqChip label="Info" variant="info" />
+                  <TorqChip label="Default" variant="default" />
                 </div>
               </div>
             </div>
@@ -2159,7 +2833,7 @@ Limpar
                 </li>
                 <li class="flex items-center gap-2">
                   <span>✓</span>
-                  <span>TorqBadge exibe variantes</span>
+                  <span>TorqChip exibe variantes</span>
                 </li>
                 <li class="flex items-center gap-2">
                   <span>✓</span>
@@ -2171,6 +2845,16 @@ Limpar
         </TorqCard>
       </div>
     </main>
+
+    <!-- ContextMenu Component -->
+    <TorqContextMenu
+      v-model="contextMenuVisible"
+      :x="contextMenuX"
+      :y="contextMenuY"
+      :items="contextMenuItems"
+      @update:model-value="contextMenuVisible = $event"
+      @select="handleMenuSelect"
+    />
   </div>
 </template>
 
