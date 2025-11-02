@@ -1,0 +1,397 @@
+<script setup lang="ts">
+import { ref, computed, watch, onMounted, onUnmounted, nextTick } from 'vue';
+import TorqIcon from './TorqIcon.vue';
+import { type TabItem } from '../composables/useTabs';
+
+defineOptions({
+  name: 'TorqTabs',
+});
+
+export interface TorqTabsProps {
+  /** Lista de tabs */
+  tabs?: TabItem[];
+  /** Tab ativa (v-model) */
+  modelValue?: string | number;
+  /** Variante de visualização */
+  variant?: 'tabs' | 'pills';
+  /** Orientação */
+  orientation?: 'horizontal' | 'vertical';
+  /** Se pode fechar tabs */
+  closable?: boolean;
+  /** Se pode adicionar tabs */
+  addable?: boolean;
+  /** Tamanho do ícone */
+  iconSize?: number;
+  /** Tamanho compacto */
+  dense?: boolean;
+  /** Mostrar botões de scroll */
+  showScrollButtons?: boolean;
+  /** Mostrar menu de overflow */
+  showOverflowMenu?: boolean;
+  /** Chave do label */
+  labelKey?: string;
+}
+
+const props = withDefaults(defineProps<TorqTabsProps>(), {
+  tabs: () => [],
+  modelValue: undefined,
+  variant: 'tabs',
+  orientation: 'horizontal',
+  labelKey: 'label',
+  closable: true,
+  addable: false,
+  iconSize: 16,
+  dense: false,
+  showScrollButtons: true,
+  showOverflowMenu: true,
+});
+
+const emit = defineEmits<{
+  'update:modelValue': [value: string | number];
+  'tab-click': [tab: TabItem, index: number];
+  'tab-close': [tab: TabItem, index: number];
+  'tab-add': [];
+}>();
+
+// Refs
+const tabsContainerRef = ref<HTMLElement>();
+const overflowButtonRef = ref<HTMLElement>();
+const overflowMenuRef = ref<HTMLElement>();
+const overflowMenuOpen = ref(false);
+const dropdownStyle = ref<Record<string, string>>({});
+const canScrollLeft = ref(false);
+const canScrollRight = ref(false);
+
+// Computed
+const activeTabValue = computed({
+  get: () => props.modelValue,
+  set: (value) => emit('update:modelValue', value!),
+});
+
+// Methods
+const getTabKey = (tab: TabItem, index: number): string | number => {
+  return (tab.id ?? tab.key ?? index) as string | number;
+};
+
+const getTabLabel = (tab: TabItem): string => {
+  return String(tab[props.labelKey] || tab.label || '');
+};
+
+const isTabActive = (tab: TabItem, index: number): boolean => {
+  if (activeTabValue.value === undefined) {
+    return index === 0;
+  }
+  const tabId = getTabKey(tab, index);
+  return tabId === activeTabValue.value;
+};
+
+const handleTabClick = (tab: TabItem, index: number): void => {
+  if (tab.disabled) return;
+  const tabId = getTabKey(tab, index);
+  activeTabValue.value = tabId;
+  emit('tab-click', tab, index);
+};
+
+const handleTabClose = (tab: TabItem, index: number): void => {
+  emit('tab-close', tab, index);
+};
+
+const handleAddTab = (): void => {
+  emit('tab-add');
+};
+
+const handleTabKeydown = (event: KeyboardEvent, tab: TabItem, index: number): void => {
+  if (tab.disabled) return;
+
+  // Arrow navigation
+  if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
+    event.preventDefault();
+    focusNextTab(index);
+  } else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
+    event.preventDefault();
+    focusPreviousTab(index);
+  } else if (event.key === 'Home') {
+    event.preventDefault();
+    focusFirstTab();
+  } else if (event.key === 'End') {
+    event.preventDefault();
+    focusLastTab();
+  } else if (event.key === 'Delete' && props.closable && !tab.pinned) {
+    event.preventDefault();
+    handleTabClose(tab, index);
+  }
+};
+
+const focusNextTab = (currentIndex: number): void => {
+  const nextIndex = (currentIndex + 1) % props.tabs.length;
+  focusTab(nextIndex);
+};
+
+const focusPreviousTab = (currentIndex: number): void => {
+  const prevIndex = currentIndex === 0 ? props.tabs.length - 1 : currentIndex - 1;
+  focusTab(prevIndex);
+};
+
+const focusFirstTab = (): void => {
+  focusTab(0);
+};
+
+const focusLastTab = (): void => {
+  focusTab(props.tabs.length - 1);
+};
+
+const focusTab = (index: number): void => {
+  if (!tabsContainerRef.value) return;
+  const tab = props.tabs[index];
+  if (tab?.disabled) return;
+  const tabElement = tabsContainerRef.value.querySelector(
+    `[data-testid="torq-tab-${index}"]`
+  ) as HTMLElement;
+  if (tabElement) {
+    tabElement.focus();
+    handleTabClick(tab, index);
+  }
+};
+
+// Scrolling
+const updateScrollState = (): void => {
+  if (!tabsContainerRef.value) return;
+  const { scrollLeft, scrollWidth, clientWidth } = tabsContainerRef.value;
+  canScrollLeft.value = scrollLeft > 0;
+  canScrollRight.value = scrollLeft + clientWidth < scrollWidth - 1;
+};
+
+const scrollLeft = (): void => {
+  if (!tabsContainerRef.value) return;
+  tabsContainerRef.value.scrollBy({ left: -200, behavior: 'smooth' });
+};
+
+const scrollRight = (): void => {
+  if (!tabsContainerRef.value) return;
+  tabsContainerRef.value.scrollBy({ left: 200, behavior: 'smooth' });
+};
+
+// Overflow Menu
+const toggleOverflowMenu = (): void => {
+  overflowMenuOpen.value = !overflowMenuOpen.value;
+  if (overflowMenuOpen.value) {
+    nextTick(() => updateDropdownPosition());
+  }
+};
+
+const updateDropdownPosition = (): void => {
+  if (!overflowButtonRef.value) return;
+  const rect = overflowButtonRef.value.getBoundingClientRect();
+  dropdownStyle.value = {
+    position: 'fixed',
+    top: `${rect.bottom + 4}px`,
+    right: `${window.innerWidth - rect.right}px`,
+    zIndex: '1000',
+  };
+};
+
+const handleDropdownItemClick = (tab: TabItem, index: number): void => {
+  handleTabClick(tab, index);
+  overflowMenuOpen.value = false;
+};
+
+const handleClickOutside = (event: MouseEvent): void => {
+  if (!overflowMenuOpen.value) return;
+  const target = event.target as Node;
+  if (
+    overflowMenuRef.value &&
+    !overflowMenuRef.value.contains(target) &&
+    overflowButtonRef.value &&
+    !overflowButtonRef.value.contains(target)
+  ) {
+    overflowMenuOpen.value = false;
+  }
+};
+
+// Lifecycle
+onMounted(() => {
+  document.addEventListener('click', handleClickOutside);
+  if (tabsContainerRef.value) {
+    updateScrollState();
+  }
+});
+
+onUnmounted(() => {
+  document.removeEventListener('click', handleClickOutside);
+});
+
+// Watch for tab changes to update scroll
+watch(
+  () => props.tabs.length,
+  () => {
+    nextTick(() => updateScrollState());
+  }
+);
+</script>
+
+<template>
+  <div
+    class="flex items-center gap-1 bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-700 relative"
+    :class="{
+      'flex-col border-b-0 border-r': orientation === 'vertical',
+    }"
+    :aria-orientation="orientation"
+    role="tablist"
+    data-testid="torq-tabs"
+  >
+    <!-- Scroll Left Button -->
+    <button
+      v-if="showScrollButtons && canScrollLeft"
+      class="inline-flex items-center justify-center w-8 h-full p-0 bg-white dark:bg-gray-900 border-r border-gray-200 dark:border-gray-700 text-gray-500 dark:text-gray-400 cursor-pointer transition-all hover:bg-gray-50 dark:hover:bg-gray-800 hover:text-gray-700 dark:hover:text-gray-200"
+      :class="orientation === 'vertical' ? 'border-r-0 border-l' : ''"
+      aria-label="Scroll left"
+      type="button"
+      @click="scrollLeft"
+    >
+      <TorqIcon icon="chevron-left" :size="16" />
+    </button>
+
+    <!-- Tabs Container -->
+    <div
+      ref="tabsContainerRef"
+      class="torq-tabs-container flex-1 overflow-x-auto overflow-y-hidden"
+      @scroll="updateScrollState"
+    >
+      <div class="flex items-center gap-0.5 min-w-min px-2 py-1">
+        <!-- Tab Items -->
+        <div
+          v-for="(tab, index) in tabs"
+          :key="getTabKey(tab, index)"
+          class="inline-flex items-center gap-1.5 px-3 py-2 bg-transparent border border-transparent rounded-t-md text-gray-600 dark:text-gray-400 text-sm cursor-pointer transition-all whitespace-nowrap select-none relative"
+          :class="{
+            'bg-white dark:bg-gray-900 border-gray-200 dark:border-gray-700 border-b-white dark:border-b-gray-900 text-gray-900 dark:text-gray-100 font-medium':
+              isTabActive(tab, index) && variant === 'tabs',
+            'bg-primary-600 text-white border-primary-600 rounded-full':
+              isTabActive(tab, index) && variant === 'pills',
+            'opacity-50 cursor-not-allowed': tab.disabled,
+            'hover:bg-gray-50 dark:hover:bg-gray-800 hover:text-gray-900 dark:hover:text-gray-100':
+              !tab.disabled && (!isTabActive(tab, index) || variant === 'tabs'),
+            'hover:bg-primary/10': !tab.disabled && variant === 'pills' && !isTabActive(tab, index),
+            'hover:opacity-90': isTabActive(tab, index) && variant === 'pills',
+            'focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 rounded-lg': true,
+            'py-1.5 px-2.5 text-[13px] gap-1': dense,
+          }"
+          :aria-selected="isTabActive(tab, index)"
+          :aria-disabled="tab.disabled"
+          :tabindex="isTabActive(tab, index) ? 0 : -1"
+          role="tab"
+          :data-testid="`torq-tab-${index}`"
+          @click="handleTabClick(tab, index)"
+          @keydown="handleTabKeydown($event, tab, index)"
+        >
+          <!-- Pinned indicator -->
+          <span v-if="tab.pinned" class="inline-flex text-gray-500 dark:text-gray-400" aria-label="Pinned">
+            <TorqIcon icon="pin" :size="12" />
+          </span>
+
+          <!-- Tab Icon -->
+          <TorqIcon v-if="tab.icon" :icon="tab.icon" :size="iconSize" class="flex-shrink-0" />
+
+          <!-- Tab Label -->
+          <span class="max-w-[200px] overflow-hidden text-ellipsis" :class="dense ? 'max-w-[150px]' : ''">
+            {{ getTabLabel(tab) }}
+          </span>
+
+          <!-- Tab Badge -->
+          <span
+            v-if="tab.badge"
+            class="inline-flex items-center justify-center min-w-[18px] h-[18px] px-[5px] bg-danger-600 text-white text-[11px] font-semibold rounded-full"
+            :aria-label="`${tab.badge} notifications`"
+          >
+            {{ tab.badge }}
+          </span>
+
+          <!-- Modified indicator -->
+          <span v-if="tab.modified" class="inline-flex text-primary-600" aria-label="Modified">
+            <TorqIcon icon="circle" :size="8" />
+          </span>
+
+          <!-- Close Button -->
+          <button
+            v-if="closable && !tab.pinned && !tab.disableClose"
+            class="inline-flex items-center justify-center w-5 h-5 p-0 bg-transparent border-0 rounded text-gray-500 dark:text-gray-400 cursor-pointer transition-all ml-0.5 hover:bg-gray-100 dark:hover:bg-gray-800 hover:text-gray-700 dark:hover:text-gray-200"
+            :aria-label="`Close ${getTabLabel(tab)}`"
+            type="button"
+            @click.stop="handleTabClose(tab, index)"
+          >
+            <TorqIcon icon="close" :size="14" />
+          </button>
+        </div>
+
+        <!-- Add Button -->
+        <button
+          v-if="addable"
+          class="inline-flex items-center justify-center w-8 h-8 p-0 bg-transparent border border-gray-200 dark:border-gray-700 rounded-md text-gray-500 dark:text-gray-400 cursor-pointer transition-all hover:bg-gray-50 dark:hover:bg-gray-800 hover:border-primary-500 hover:text-primary-600"
+          aria-label="Add new tab"
+          type="button"
+          data-testid="torq-tabs-add"
+          @click="handleAddTab"
+        >
+          <TorqIcon icon="plus" :size="16" />
+        </button>
+      </div>
+    </div>
+
+    <!-- Scroll Right Button -->
+    <button
+      v-if="showScrollButtons && canScrollRight"
+      class="inline-flex items-center justify-center w-8 h-full p-0 bg-white dark:bg-gray-900 border-0 border-l border-gray-200 dark:border-gray-700 text-gray-500 dark:text-gray-400 cursor-pointer transition-all hover:bg-gray-50 dark:hover:bg-gray-800 hover:text-gray-700 dark:hover:text-gray-200"
+      aria-label="Scroll right"
+      type="button"
+      @click="scrollRight"
+    >
+      <TorqIcon icon="chevron-right" :size="16" />
+    </button>
+
+    <!-- Overflow Menu -->
+    <button
+      v-if="showOverflowMenu && tabs.length > 0"
+      ref="overflowButtonRef"
+      class="inline-flex items-center justify-center w-8 h-full p-0 bg-white dark:bg-gray-900 border-0 border-l border-gray-200 dark:border-gray-700 text-gray-500 dark:text-gray-400 cursor-pointer transition-all hover:bg-gray-50 dark:hover:bg-gray-800 hover:text-gray-700 dark:hover:text-gray-200"
+      aria-label="More tabs"
+      type="button"
+      data-testid="torq-tabs-overflow"
+      @click="toggleOverflowMenu"
+    >
+      <TorqIcon icon="dots-horizontal" :size="16" />
+    </button>
+
+    <!-- Overflow Dropdown -->
+    <Teleport to="body">
+      <div
+        v-if="overflowMenuOpen"
+        ref="overflowMenuRef"
+        class="min-w-[200px] max-w-[300px] max-h-[400px] overflow-y-auto bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-lg shadow-lg p-1"
+        :style="dropdownStyle"
+        data-testid="torq-tabs-dropdown"
+      >
+        <div
+          v-for="(tab, index) in tabs"
+          :key="getTabKey(tab, index)"
+          class="flex items-center gap-2 px-3 py-2 rounded-md text-gray-600 dark:text-gray-400 text-sm cursor-pointer transition-[background] duration-150"
+          :class="{
+            'bg-primary-50 dark:bg-primary-950 text-primary-600 dark:text-primary-400 font-medium':
+              isTabActive(tab, index),
+            'hover:bg-gray-50 dark:hover:bg-gray-800': !isTabActive(tab, index),
+          }"
+          @click="handleDropdownItemClick(tab, index)"
+        >
+          <TorqIcon v-if="tab.icon" :icon="tab.icon" :size="16" class="flex-shrink-0" />
+          <span class="flex-1 overflow-hidden text-ellipsis whitespace-nowrap">{{ getTabLabel(tab) }}</span>
+          <span
+            v-if="tab.badge"
+            class="inline-flex items-center justify-center min-w-[18px] h-[18px] px-[5px] bg-danger-600 text-white text-[11px] font-semibold rounded-full"
+          >
+            {{ tab.badge }}
+          </span>
+        </div>
+      </div>
+    </Teleport>
+  </div>
+</template>
+

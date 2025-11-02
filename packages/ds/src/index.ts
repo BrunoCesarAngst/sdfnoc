@@ -10,7 +10,6 @@ export { default as TorqAlert } from "./components/TorqAlert.vue";
 export { default as TorqCard } from "./components/TorqCard.vue";
 export { default as TorqHeader } from "./components/TorqHeader.vue";
 export { default as TorqSection } from "./components/TorqSection.vue";
-export { default as TorqBadge } from "./components/TorqBadge.vue";
 export { default as TorqAvatar } from "./components/TorqAvatar.vue";
 export { default as TorqIcon } from "./components/TorqIcon.vue";
 export { default as TorqDateField } from "./components/TorqDateField.vue";
@@ -21,6 +20,12 @@ export { default as TorqTreeView } from "./components/TorqTreeView.vue";
 export { default as TorqTreeNode } from "./components/TorqTreeNode.vue";
 export { default as TorqBreadcrumb } from "./components/TorqBreadcrumb.vue";
 export { default as TorqCheckbox } from "./components/TorqCheckbox.vue";
+export { default as TorqChip } from "./components/TorqChip.vue";
+export { default as TorqContextMenu } from "./components/TorqContextMenu.vue";
+export { default as TorqSwitch } from "./components/TorqSwitch.vue";
+export { default as TorqSlider } from "./components/TorqSlider.vue";
+export { default as TorqTabs } from "./components/TorqTabs.vue";
+export { default as TorqToolbar } from "./components/TorqToolbar.vue";
 
 // Export composables
 export { useTorqDarkMode } from "./composables/useTorqDarkMode";
@@ -38,6 +43,12 @@ export { useTorqVirtualScroll } from "./composables/useTorqVirtualScroll";
 export { useTorqDateField } from "./composables/useTorqDateField";
 export { useTorqBreadcrumb } from "./composables/useTorqBreadcrumb";
 export { useTorqCheckbox } from "./composables/useTorqCheckbox";
+export { useTorqChip } from "./composables/useTorqChip";
+export { useTorqContextMenu } from "./composables/useTorqContextMenu";
+export { useTorqSwitch } from "./composables/useTorqSwitch";
+export { useTorqSlider } from "./composables/useTorqSlider";
+export { useTabs } from "./composables/useTabs";
+export { useToolbar, useToolbarSearch, useToolbarActions } from "./composables/useToolbar";
 
 // Export utilities
 export { iconRegistry } from "./utils/icon-registry";

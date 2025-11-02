@@ -177,7 +177,7 @@ packages/ds/
 │       │   └── components/
 │       │       ├── TorqAlert.vue      # Componente Alert
 │       │       ├── TorqAvatar.vue    # Componente Avatar
-│       │       ├── TorqBadge.vue     # Componente Badge
+│       │       ├── TorqChip.vue     # Componente Chip (tags/filtros)
 │       │       ├── TorqBtn.vue       # ✅ Componente Button (principal)
 │       │       ├── TorqCard.vue      # Componente Card
 │       │       ├── TorqHeader.vue     # Componente Header
