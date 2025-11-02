@@ -25,6 +25,11 @@ export interface TorqTreeTypes {
   readonly [key: string]: TorqTreeItemType;
 }
 
+export interface TorqTreeNodeSlotProps {
+  item: TorqTreeItem;
+  type: TorqTreeItemType | undefined;
+}
+
 export interface Props {
   item: TorqTreeItem;
   level: number;
@@ -233,13 +238,13 @@ function handleClick(): void {
         @contextmenu="(event, item) => $emit('contextmenu', event, item)"
       >
         <!-- Pass through slots recursively -->
-        <template v-if="$slots.prepend" #prepend="childSlotProps">
+        <template v-if="$slots.prepend" #prepend="childSlotProps: TorqTreeNodeSlotProps">
           <slot name="prepend" v-bind="childSlotProps" />
         </template>
-        <template v-if="$slots.label" #label="childSlotProps">
+        <template v-if="$slots.label" #label="childSlotProps: TorqTreeNodeSlotProps">
           <slot name="label" v-bind="childSlotProps" />
         </template>
-        <template v-if="$slots.append" #append="childSlotProps">
+        <template v-if="$slots.append" #append="childSlotProps: TorqTreeNodeSlotProps">
           <slot name="append" v-bind="childSlotProps" />
         </template>
       </TorqTreeNode>

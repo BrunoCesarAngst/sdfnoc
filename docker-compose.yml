@@ -36,11 +36,12 @@ services:
       pnpm install --frozen-lockfile --prefer-frozen-lockfile || pnpm install --no-frozen-lockfile &&
       echo '🧹 Limpando cache do Vite (se existir)...' &&
       rm -rf apps/playground/node_modules/.vite || true &&
-      echo '🔨 Buildando packages...' &&
+      echo '🔨 Buildando packages inicialmente...' &&
       pnpm --filter @torq/tokens build &&
       pnpm --filter @torq/ds build &&
-      echo '🚀 Iniciando servidor de desenvolvimento...' &&
-      pnpm --filter @torq/playground dev"
+      echo '🚀 Iniciando modo watch para packages e servidor de desenvolvimento...' &&
+      pnpm --filter @torq/ds safelist 2>/dev/null || true &&
+      npx concurrently --kill-others-on-fail=false -c 'blue,green,yellow' --names 'tokens,ds,playground' 'pnpm --filter @torq/tokens dev' 'pnpm --filter @torq/ds dev' 'pnpm --filter @torq/playground dev'"
     ports:
       - "5173:5173"
     restart: unless-stopped
@@ -76,11 +77,12 @@ services:
       sh -c "set -e &&
       echo '📦 Instalando dependências...' &&
       pnpm install --frozen-lockfile --prefer-frozen-lockfile || pnpm install --no-frozen-lockfile &&
-      echo '🔨 Buildando packages...' &&
+      echo '🔨 Buildando packages inicialmente...' &&
       pnpm --filter @torq/tokens build &&
       pnpm --filter @torq/ds build &&
-      echo '📚 Iniciando Storybook...' &&
-      pnpm --filter @torq/docs storybook:docker"
+      echo '📚 Iniciando modo watch para packages e Storybook...' &&
+      pnpm --filter @torq/ds safelist 2>/dev/null || true &&
+      npx concurrently --kill-others-on-fail=false -c 'blue,green,yellow' --names 'tokens,ds,storybook' 'pnpm --filter @torq/tokens dev' 'pnpm --filter @torq/ds dev' 'pnpm --filter @torq/docs storybook:docker'"
     ports:
       - "6006:6006"
     restart: unless-stopped
