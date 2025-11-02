@@ -17,6 +17,8 @@ export default [
       "**/*.config.cjs",
       "**/*.config.ts",
       "**/tailwind.preset.js",
+      "**/build.js",
+      "**/dev.js",
       "**/pnpm-workspace.yaml",
       "**/tsconfig*.json",
       "**/pnpm-lock.yaml",
