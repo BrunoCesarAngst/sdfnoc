@@ -19,5 +19,27 @@
   },
   "files.eol": "\n",
   "editor.tabSize": 2,
-  "editor.insertSpaces": true
+  "editor.insertSpaces": true,
+  "git.inputValidation": "always",
+  "git.inputValidationLength": 100,
+  "git.inputValidationSubjectLength": 100,
+  "git.enableSmartCommit": true,
+  "git.confirmSync": false,
+  "git.autofetch": true,
+  "conventionalCommits.scopes": [
+    "button",
+    "tree",
+    "treeview",
+    "input",
+    "dialog",
+    "tokens",
+    "ds",
+    "playground",
+    "docs",
+    "storybook",
+    "build",
+    "config"
+  ],
+  "conventionalCommits.autoCommit": false,
+  "conventionalCommits.lineBreak": "\n"
 }
