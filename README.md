@@ -31,6 +31,19 @@ Isso irá:
 - 📍 Playground: http://localhost:5173
 - 📍 Storybook: http://localhost:6006
 
+### Desenvolvimento Local (sem Docker)
+
+```bash
+# Terminal 1: Buildar tokens e DS em modo watch
+pnpm build:tokens && pnpm dev:ds
+
+# Terminal 2: Rodar a documentação
+pnpm dev:docs
+
+# Terminal 3: Rodar o playground
+pnpm dev:playground
+```
+
 ## 📦 Packages
 
 | Package             | Descrição                                       |
@@ -41,54 +54,155 @@ Isso irá:
 | `@torq/playground`  | Aplicação demo                                  |
 | `@torq/docs`        | Storybook                                       |
 
+## 🎨 Componentes Disponíveis
+
+### Componentes de Interface (24 componentes)
+
+- **TorqBtn** - Botão com 7 variantes e estados
+- **TorqInput** - Campo de entrada de texto
+- **TorqTextField** - Campo de texto avançado
+- **TorqComboField** - Campo combinado (input + select)
+- **TorqDateField** - Campo de data
+- **TorqMoneyField** - Campo monetário
+- **TorqCheckbox** - Caixa de seleção
+- **TorqSwitch** - Interruptor toggle
+- **TorqSlider** - Controle deslizante
+- **TorqAlert** - Alertas e notificações
+- **TorqCard** - Cartões e containers
+- **TorqAvatar** - Avatar de usuário
+- **TorqIcon** - Ícones do sistema
+- **TorqHeader** - Cabeçalho da aplicação
+- **TorqSection** - Seções de conteúdo
+- **TorqDialog** - Diálogos modais
+- **TorqDataTable** - Tabelas de dados
+- **TorqTreeView** / **TorqTreeNode** - Visualização em árvore
+- **TorqBreadcrumb** - Navegação breadcrumb
+- **TorqChip** - Tags e chips
+- **TorqContextMenu** - Menu de contexto
+- **TorqTabs** - Abas de navegação
+- **TorqToolbar** - Barra de ferramentas
+
+### Composables (21 composables)
+
+- `useTorqDarkMode` - Gerenciamento de tema escuro/claro
+- `useTorqBtn` - Lógica do botão
+- `useTorqInput` - Lógica de input
+- `useTorqTextField` - Lógica de campo de texto
+- `useTorqComboField` - Lógica de campo combinado
+- `useTorqMoneyField` - Lógica de campo monetário
+- `useTorqDateField` - Lógica de campo de data
+- `useTorqCheckbox` - Lógica de checkbox
+- `useTorqSwitch` - Lógica de switch
+- `useTorqSlider` - Lógica de slider
+- `useTorqChip` - Lógica de chip
+- `useTorqDataTable` - Lógica de tabela de dados
+- `useTorqDialog` - Lógica de diálogo
+- `useTorqTreeView` - Lógica de árvore
+- `useTorqTreeKeyboard` - Navegação por teclado em árvore
+- `useTorqVirtualScroll` - Scroll virtualizado
+- `useTorqBreadcrumb` - Lógica de breadcrumb
+- `useTorqContextMenu` - Lógica de menu de contexto
+- `useTorqFieldPermissions` - Permissões de campos
+- `useTabs` - Lógica de abas
+- `useToolbar` - Lógica de toolbar (com `useToolbarSearch` e `useToolbarActions`)
+
+### Funcionalidades Extras
+
+- **i18n** - Internacionalização (pt-BR, en-US)
+- **Icon Registry** - Sistema de registro de ícones
+- **Dark Mode** - Suporte completo a tema escuro/claro
+
 ## 🔧 Comandos Úteis
 
 ### Desenvolvimento
 
 ```bash
-pnpm dev                    # Iniciar tudo
+pnpm dev                    # Iniciar tudo (Docker)
+pnpm dev:setup              # Setup inicial
 pnpm dev:docker             # Reiniciar containers
 pnpm dev:docker:logs        # Ver logs
+pnpm dev:docs               # Rodar Storybook local
+pnpm dev:playground         # Rodar Playground local
+pnpm dev:ds                 # Watch mode do DS
+pnpm dev:tokens             # Watch mode dos tokens
+pnpm dev:all                # Todos os watch modes
 pnpm safelist               # Gerar safelist Tailwind
 ```
 
 ### Build
 
 ```bash
-pnpm build:all              # Buildar tudo
-pnpm build:packages         # Buildar apenas packages
+pnpm build                  # Buildar todos os packages
+pnpm build:all              # Buildar tudo (script completo)
+pnpm build:packages         # Buildar apenas packages essenciais
+pnpm build:tokens           # Buildar tokens
+pnpm build:ds               # Buildar design system
+```
+
+### Documentação
+
+```bash
+pnpm storybook              # Iniciar Storybook
+pnpm build-storybook        # Buildar Storybook estático
+pnpm chromatic              # Executar testes visuais Chromatic
+pnpm chromatic:ci           # Chromatic em CI
+pnpm chromatic:accept       # Aceitar mudanças Chromatic
+```
+
+### Testes
+
+```bash
+pnpm test                   # Rodar todos os testes
+pnpm test:coverage          # Testes com cobertura
 ```
 
 ### Limpeza
 
 ```bash
 pnpm clean                  # Limpar build artifacts
-pnpm clean:full             # Limpeza completa
+pnpm clean:full             # Limpeza completa (incluindo node_modules)
+```
+
+### Linting e Formatação
+
+```bash
+pnpm lint                   # Verificar código
+pnpm format                 # Formatar código
+pnpm format:check           # Verificar formatação
 ```
 
 ## 🎨 Criar/Atualizar Componente
 
 1. Criar `packages/ds/src/components/TorqMeuComponent.vue`
-2. Exportar em `packages/ds/src/index.ts`
-3. Gerar safelist: `pnpm safelist`
-4. Rebuildar: `pnpm build:packages`
-5. Reiniciar: `pnpm dev:docker`
+2. Criar composable opcional `packages/ds/src/composables/useTorqMeuComponent.ts`
+3. Exportar em `packages/ds/src/index.ts`
+4. Gerar safelist: `pnpm safelist`
+5. Rebuildar: `pnpm build:packages`
+6. Reiniciar: `pnpm dev:docker` (ou hot reload automático em modo watch)
 
 ## 📖 Documentação
 
-- [Fluxo de Trabalho](./scripts/README.md)
-- [Componentes](./packages/ds/README.md)
-- [Storybook](http://localhost:6006)
+- [Fluxo de Trabalho](./scripts/README.md) - Scripts e workflows
+- [Estrutura do Projeto](./ESTRUTURA_PROJETO.md) - Arquitetura completa
+- [Guia de Desenvolvimento](./DESENVOLVIMENTO.md) - Desenvolvimento detalhado
+- [Storybook](http://localhost:6006) - Documentação interativa
 
 ## 🎯 Características
 
 - ✅ **Vue 3** com Composition API
-- ✅ **TypeScript** completo
+- ✅ **TypeScript** completo e strict mode
 - ✅ **Tailwind CSS v4** com design tokens
 - ✅ **WCAG AA** - Acessibilidade completa
+- ✅ **24 Componentes** Vue reutilizáveis
+- ✅ **21 Composables** para lógica compartilhada
+- ✅ **i18n** - Suporte a múltiplos idiomas
 - ✅ **Design System** escalável
 - ✅ **Docker** para desenvolvimento consistente
 - ✅ **Scripts inteligentes** automáticos
+- ✅ **Storybook 8.6** com addons (a11y, interactions, coverage)
+- ✅ **Testes** com Vitest e cobertura
+- ✅ **Visual Tests** com Chromatic
+- ✅ **Monorepo** com pnpm workspaces
 
 ## 🏗️ Estrutura
 
@@ -96,13 +210,22 @@ pnpm clean:full             # Limpeza completa
 torqvueapp/
 ├── packages/
 │   ├── tokens/        # Design tokens
-│   ├── ds/            # Componentes
+│   ├── ds/            # Componentes + Composables
 │   └── preset-vite/   # Config Vite
 ├── apps/
 │   ├── playground/    # Demo app
 │   └── docs/          # Storybook
 └── scripts/           # Scripts utilitários
 ```
+
+## 🧪 Testes e Qualidade
+
+- **Vitest** para testes unitários
+- **Cobertura de código** com thresholds configuráveis (70%/90%)
+- **Visual Tests** com Chromatic
+- **Test Runner** do Storybook
+- **Acessibilidade** validada com @storybook/addon-a11y
+- **Interações** testadas com @storybook/addon-interactions
 
 ## 📝 Licença
 
