@@ -22,7 +22,7 @@ export interface TabItem {
   [key: string]: unknown;
 }
 
-export interface UseTabsOptions {
+export interface UseTorqTabsOptions {
   /** Tabs iniciais */
   initialTabs?: TabItem[];
   /** Tab ativa inicial */
@@ -41,7 +41,7 @@ export interface UseTabsOptions {
   onChange?: (tab: TabItem | null) => void;
 }
 
-export interface UseTabsReturn {
+export interface UseTorqTabsReturn {
   /** Lista de tabs */
   tabs: Ref<TabItem[]>;
   /** Tab ativa */
@@ -91,7 +91,7 @@ export interface UseTabsReturn {
 /**
  * Composable para gerenciar tabs
  */
-export function useTabs(options: UseTabsOptions = {}): UseTabsReturn {
+export function useTorqTabs(options: UseTorqTabsOptions = {}): UseTorqTabsReturn {
   const {
     initialTabs = [],
     initialActive = undefined,

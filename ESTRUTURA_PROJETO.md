@@ -213,8 +213,8 @@ packages/ds/
 │       │       ├── useTorqBreadcrumb.ts     # Lógica de breadcrumb
 │       │       ├── useTorqContextMenu.ts    # Lógica de menu de contexto
 │       │       ├── useTorqFieldPermissions.ts # Permissões de campos
-│       │       ├── useTabs.ts               # Lógica de abas
-│       │       └── useToolbar.ts            # Lógica de toolbar (com useToolbarSearch e useToolbarActions)
+│       │       ├── useTorqTabs.ts           # Lógica de abas (useTorqTabs)
+│       │       └── useTorqToolbar.ts        # Lógica de toolbar (useTorqToolbar, useTorqToolbarSearch e useTorqToolbarActions)
 │       │
 │       ├── 🛠️ Utilitários
 │       │   └── utils/

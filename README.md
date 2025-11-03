@@ -103,8 +103,8 @@ pnpm dev:playground
 - `useTorqBreadcrumb` - Lógica de breadcrumb
 - `useTorqContextMenu` - Lógica de menu de contexto
 - `useTorqFieldPermissions` - Permissões de campos
-- `useTabs` - Lógica de abas
-- `useToolbar` - Lógica de toolbar (com `useToolbarSearch` e `useToolbarActions`)
+- `useTorqTabs` - Lógica de abas
+- `useTorqToolbar` - Lógica de toolbar (com `useTorqToolbarSearch` e `useTorqToolbarActions`)
 
 ### Funcionalidades Extras
 

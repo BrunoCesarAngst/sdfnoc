@@ -35,7 +35,7 @@
     :width="computedSize"
     :height="computedSize"
     :viewBox="viewBox"
-    :aria-hidden="ariaHidden ? 'true' : undefined"
+    :aria-hidden="ariaHidden"
     :aria-label="ariaLabel"
     :role="ariaLabel ? 'img' : undefined"
     :data-testid="`torq-icon-${icon || 'custom'}`"

@@ -103,14 +103,37 @@ export function useTorqDataTable<T = Record<string, unknown>>(
 
   const filteredData = computed(() => paginatedData.value);
 
-  const visibleRowCount = computed(
-    () => Math.ceil((props.height || 600) / (props.rowHeight || 40)) + 2
-  );
-  const startIndex = computed(() => Math.max(0, Math.floor(scrollTop.value / (props.rowHeight || 40)) - 1));
-  const endIndex = computed(() => Math.min(filteredData.value.length, startIndex.value + visibleRowCount.value));
-  const visibleRows = computed(() => filteredData.value.slice(startIndex.value, endIndex.value));
-  const offsetBefore = computed(() => startIndex.value * (props.rowHeight || 40));
-  const offsetAfter = computed(() => (filteredData.value.length - endIndex.value) * (props.rowHeight || 40));
+  const visibleRowCount = computed(() => {
+    const rowHeight = props.rowHeight || 40;
+    const containerHeight = props.height || 600;
+    // Renderiza mais linhas do que o visível para scroll suave (buffer de 3 linhas)
+    return Math.ceil(containerHeight / rowHeight) + 3;
+  });
+
+  const startIndex = computed(() => {
+    const rowHeight = props.rowHeight || 40;
+    // Buffer negativo para renderizar linhas acima da viewport
+    return Math.max(0, Math.floor(scrollTop.value / rowHeight) - 1);
+  });
+
+  const endIndex = computed(() => {
+    return Math.min(filteredData.value.length, startIndex.value + visibleRowCount.value);
+  });
+
+  const visibleRows = computed(() => {
+    return filteredData.value.slice(startIndex.value, endIndex.value);
+  });
+
+  const offsetBefore = computed(() => {
+    const rowHeight = props.rowHeight || 40;
+    return startIndex.value * rowHeight;
+  });
+
+  const offsetAfter = computed(() => {
+    const rowHeight = props.rowHeight || 40;
+    const remainingRows = filteredData.value.length - endIndex.value;
+    return Math.max(0, remainingRows * rowHeight);
+  });
 
   const isAllSelected = computed(
     () => filteredData.value.length > 0 && filteredData.value.every((row) => isRowSelected(row))
@@ -257,6 +280,8 @@ export function useTorqDataTable<T = Record<string, unknown>>(
     columnCount,
     filteredData,
     visibleRows,
+    startIndex,
+    endIndex,
     offsetBefore,
     offsetAfter,
     isAllSelected,

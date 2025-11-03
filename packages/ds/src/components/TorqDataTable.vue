@@ -61,28 +61,33 @@ const state = useTorqDataTable(props, (event: string, ...args: unknown[]) => {
 
 <template>
   <div class="torq-datatable" data-testid="torq-datatable">
-    <div v-if="!hideToolbar" class="flex items-center justify-between p-3 border-b border-gray-200 bg-gray-50">
-      <div class="flex items-center gap-3">
-        <div v-if="!hideSearch" class="relative">
+    <div v-if="!hideToolbar" class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 p-3 border-b border-border bg-bg-secondary transition-colors">
+      <div class="flex flex-1 items-center gap-2 sm:gap-3 min-w-0">
+        <div v-if="!hideSearch" class="relative flex-1 min-w-0 sm:max-w-xs">
           <input
             v-model="state.searchQuery.value"
             type="text"
             placeholder="Buscar..."
-            class="pl-9 pr-3 py-2 text-sm border border-gray-300 bg-white text-gray-900 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-600"
+            class="w-full pl-9 pr-3 py-2 text-sm border border-border bg-bg text-fg rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-600 transition-colors placeholder:text-fg-tertiary"
             data-testid="torq-datatable-search"
             aria-label="Buscar na tabela"
           />
-          <svg class="absolute left-3 top-2.5 w-4 h-4 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <svg class="absolute left-3 top-2.5 w-4 h-4 text-fg-tertiary pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
           </svg>
         </div>
-        <slot name="toolbar-left" />
+        <div class="hidden sm:block">
+          <slot name="toolbar-left" />
+        </div>
       </div>
-      <div class="flex items-center gap-2">
+      <div class="flex items-center gap-2 flex-shrink-0">
+        <div class="block sm:hidden">
+          <slot name="toolbar-left" />
+        </div>
         <slot name="toolbar-right" />
         <button
           v-if="!hideColumnSelector"
-          class="px-3 py-2 text-sm text-gray-600 hover:bg-gray-100 rounded-lg"
+          class="px-2 sm:px-3 py-2 text-sm text-fg-secondary hover:bg-bg-tertiary rounded-lg transition-colors flex-shrink-0"
           data-testid="torq-datatable-column-selector"
           aria-label="Selecionar colunas visíveis"
           :aria-expanded="state.showColumnSelector.value"
@@ -98,20 +103,20 @@ const state = useTorqDataTable(props, (event: string, ...args: unknown[]) => {
 
     <div
       v-if="state.showColumnSelector.value"
-      class="absolute right-4 top-16 z-50 w-64 bg-white border border-gray-200 rounded-lg shadow-xl p-3"
+      class="fixed sm:absolute right-2 sm:right-4 top-20 sm:top-auto z-50 w-[calc(100vw-1rem)] sm:w-64 max-w-sm bg-bg border border-border rounded-lg shadow-xl p-3 transition-colors"
       data-testid="torq-datatable-column-selector-panel"
     >
-      <h3 class="text-sm font-semibold mb-2 text-gray-900">Colunas Visíveis</h3>
+      <h3 class="text-sm font-semibold mb-2 text-fg">Colunas Visíveis</h3>
       <div class="space-y-2 max-h-64 overflow-y-auto">
         <label
-          v-for="col in columns"
+          v-for="col in props.columns"
           :key="col.key"
-          class="flex items-center gap-2 text-sm cursor-pointer hover:bg-gray-50 p-2 rounded text-gray-900"
+          class="flex items-center gap-2 text-sm cursor-pointer hover:bg-bg-secondary p-2 rounded text-fg transition-colors"
         >
           <input
             type="checkbox"
             :checked="state.isColumnVisible(col.key)"
-            class="rounded border-gray-300 text-primary-600 focus:ring-2 focus:ring-primary-500"
+            class="rounded border-border text-primary-600 focus:ring-2 focus:ring-primary-500 bg-bg transition-colors"
             @change="state.toggleColumn(col.key)"
           />
           <span>{{ col.label }}</span>
@@ -121,22 +126,22 @@ const state = useTorqDataTable(props, (event: string, ...args: unknown[]) => {
 
     <div
       :ref="(el) => (state.containerRef.value = el as HTMLElement)"
-      class="relative overflow-auto border-x border-b border-gray-200 bg-white"
-      :style="{ height: `${height}px` }"
+      class="relative overflow-x-auto border-x border-border bg-bg transition-colors"
+      :style="{ height: `${height}px`, minHeight: '300px' }"
       data-testid="torq-datatable-container"
       tabindex="0"
       role="region"
       aria-label="Conteúdo da tabela"
       @scroll="state.handleScroll"
     >
-      <table class="w-full">
-        <thead class="bg-gray-50 sticky top-0 z-10 border-b border-gray-200" data-testid="torq-datatable-header">
+      <table class="w-full min-w-full table-fixed sm:table-auto">
+        <thead class="bg-bg-secondary sticky top-0 z-10 border-b border-border transition-colors" data-testid="torq-datatable-header">
           <tr>
-            <th v-if="selectable" class="w-12 px-4 py-3 text-left" data-testid="torq-datatable-checkbox-header">
+            <th v-if="selectable" class="w-10 sm:w-12 px-2 sm:px-4 py-2 sm:py-3 text-left" data-testid="torq-datatable-checkbox-header">
               <input
                 type="checkbox"
                 :checked="state.isAllSelected.value"
-                class="rounded border-gray-300 text-primary-600 focus:ring-primary-500"
+                class="rounded border-border text-primary-600 focus:ring-primary-500 bg-bg transition-colors w-4 h-4"
                 aria-label="Selecionar todas as linhas"
                 @change="state.toggleSelectAll"
               />
@@ -146,21 +151,21 @@ const state = useTorqDataTable(props, (event: string, ...args: unknown[]) => {
               :key="col.key"
               :style="{ width: col.width, minWidth: col.width }"
               :class="[
-                'px-4 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider',
-                col.sortable ? 'cursor-pointer hover:bg-gray-100' : '',
+                'px-2 sm:px-4 py-2 sm:py-3 text-left text-xs font-semibold text-fg-secondary uppercase tracking-wider transition-colors whitespace-nowrap',
+                col.sortable ? 'cursor-pointer hover:bg-bg-tertiary' : '',
                 col.fixed
                   ? col.fixed === 'left'
-                    ? 'sticky left-0 z-20 bg-gray-50'
-                    : 'sticky right-0 z-20 bg-gray-50'
+                    ? 'sticky left-0 z-20 bg-bg-secondary'
+                    : 'sticky right-0 z-20 bg-bg-secondary'
                   : '',
               ]"
               :aria-sort="col.sortable ? (state.sortBy.value === col.key ? (state.sortOrder.value === 'asc' ? 'ascending' : 'descending') : 'none') : undefined"
               :data-testid="`torq-datatable-header-${col.key}`"
               @click="col.sortable ? state.handleSort(col.key) : null"
             >
-              <div class="flex items-center gap-2">
-                <span>{{ col.label }}</span>
-                <svg v-if="col.sortable && state.sortBy.value === col.key" class="w-4 h-4" :class="state.sortOrder.value === 'asc' ? 'rotate-180' : ''" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <div class="flex items-center gap-1 sm:gap-2">
+                <span class="truncate">{{ col.label }}</span>
+                <svg v-if="col.sortable && state.sortBy.value === col.key" class="w-3 h-3 sm:w-4 sm:h-4 text-primary-600 flex-shrink-0" :class="state.sortOrder.value === 'asc' ? 'rotate-180' : ''" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
                 </svg>
               </div>
@@ -168,29 +173,41 @@ const state = useTorqDataTable(props, (event: string, ...args: unknown[]) => {
           </tr>
         </thead>
 
-        <tbody data-testid="torq-datatable-body">
-          <tr v-if="state.offsetBefore.value > 0">
-            <td :colspan="state.visibleColumns.value.length + (selectable ? 1 : 0)" :style="{ height: `${state.offsetBefore.value}px` }"></td>
+        <tbody data-testid="torq-datatable-body" class="relative">
+          <!-- Espaçador antes das linhas visíveis (virtualização) -->
+          <tr v-if="state.offsetBefore.value > 0" class="pointer-events-none" aria-hidden="true">
+            <td
+              :colspan="state.visibleColumns.value.length + (selectable ? 1 : 0)"
+              :style="{ height: `${state.offsetBefore.value}px`, padding: 0, margin: 0, lineHeight: 0 }"
+              class="p-0 m-0"
+            ></td>
           </tr>
 
+          <!-- Linhas visíveis renderizadas -->
           <tr
-            v-for="(row, index) in state.visibleRows.value"
-            :key="state.getRowKey(row, index)"
+            v-for="(row, rowIndex) in state.visibleRows.value"
+            :key="`row-${state.startIndex.value + rowIndex}-${state.getRowKey(row, state.startIndex.value + rowIndex)}`"
             :class="[
-              'border-b border-gray-200 hover:bg-primary-50 transition-colors',
-              state.selectedRows.value.has(state.getRowKey(row, index)) ? 'bg-primary-50' : '',
-              state.editingCell.value?.rowKey === state.getRowKey(row, index) ? 'bg-warning-50' : '',
+              // Aplica borda inferior em todas as linhas exceto a última da tabela completa
+              (state.startIndex.value + rowIndex) < state.filteredData.value.length - 1 ? 'border-b border-border' : '',
+              'transition-colors',
+              state.selectedRows.value.has(state.getRowKey(row, state.startIndex.value + rowIndex))
+                ? 'bg-primary-50 dark:bg-primary-950/30'
+                : 'hover:bg-bg-secondary',
+              state.editingCell.value?.rowKey === state.getRowKey(row, state.startIndex.value + rowIndex)
+                ? 'bg-warning-50 dark:bg-warning-950/30'
+                : '',
             ]"
-            :data-testid="`torq-datatable-row-${index}`"
+            :data-testid="`torq-datatable-row-${state.startIndex.value + rowIndex}`"
             @dblclick="$emit('row-dblclick', row)"
           >
-            <td v-if="selectable" class="w-12 px-4 py-2">
+            <td v-if="selectable" class="w-10 sm:w-12 px-2 sm:px-4 py-2">
               <input
                 type="checkbox"
-                :checked="state.selectedRows.value.has(state.getRowKey(row, index))"
-                class="rounded border-gray-300 text-primary-600 focus:ring-primary-500"
-                :data-testid="`torq-datatable-checkbox-${index}`"
-                :aria-label="`Selecionar linha ${index + 1}`"
+                :checked="state.selectedRows.value.has(state.getRowKey(row, state.startIndex.value + rowIndex))"
+                class="rounded border-border text-primary-600 focus:ring-primary-500 bg-bg transition-colors w-4 h-4"
+                :data-testid="`torq-datatable-checkbox-${state.startIndex.value + rowIndex}`"
+                :aria-label="`Selecionar linha ${state.startIndex.value + rowIndex + 1}`"
                 @change="state.toggleRow(row)"
               />
             </td>
@@ -199,16 +216,20 @@ const state = useTorqDataTable(props, (event: string, ...args: unknown[]) => {
               v-for="col in state.visibleColumns.value"
               :key="col.key"
               :class="[
-                'px-4 py-2 text-sm text-high',
-                col.fixed ? (col.fixed === 'left' ? 'sticky left-0 z-10 bg-white' : 'sticky right-0 z-10 bg-white') : '',
+                'px-2 sm:px-4 py-2 text-xs sm:text-sm text-fg transition-colors',
+                col.fixed
+                  ? (col.fixed === 'left'
+                      ? 'sticky left-0 z-10 bg-bg'
+                      : 'sticky right-0 z-10 bg-bg')
+                  : '',
               ]"
-              :data-testid="`torq-datatable-cell-${index}-${col.key}`"
-              @dblclick="col.editable ? state.startEdit(row, col.key, index) : null"
+              :data-testid="`torq-datatable-cell-${state.startIndex.value + rowIndex}-${col.key}`"
+              @dblclick="col.editable ? state.startEdit(row, col.key, state.startIndex.value + rowIndex) : null"
             >
               <input
-                v-if="state.editingCell.value?.rowKey === state.getRowKey(row, index) && state.editingCell.value?.colKey === col.key"
+                v-if="state.editingCell.value?.rowKey === state.getRowKey(row, state.startIndex.value + rowIndex) && state.editingCell.value?.colKey === col.key"
                 :value="state.editValue.value"
-                class="w-full px-2 py-1 border border-blue-500 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+                class="w-full px-2 py-1 border border-primary-500 rounded focus:outline-none focus:ring-2 focus:ring-primary-500 bg-bg text-fg transition-colors"
                 data-testid="torq-datatable-edit-input"
                 @input="state.editValue.value = ($event.target as HTMLInputElement).value"
                 @blur="state.saveEdit"
@@ -221,12 +242,17 @@ const state = useTorqDataTable(props, (event: string, ...args: unknown[]) => {
             </td>
           </tr>
 
-          <tr v-if="state.offsetAfter.value > 0">
-            <td :colspan="state.visibleColumns.value.length + (selectable ? 1 : 0)" :style="{ height: `${state.offsetAfter.value}px` }"></td>
+          <!-- Espaçador depois das linhas visíveis (virtualização) -->
+          <tr v-if="state.offsetAfter.value > 0" class="pointer-events-none" aria-hidden="true">
+            <td
+              :colspan="state.visibleColumns.value.length + (selectable ? 1 : 0)"
+              :style="{ height: `${state.offsetAfter.value}px`, padding: 0, margin: 0, lineHeight: 0 }"
+              class="p-0 m-0"
+            ></td>
           </tr>
 
           <tr v-if="state.filteredData.value.length === 0 && !loading">
-            <td :colspan="state.visibleColumns.value.length + (selectable ? 1 : 0)" class="px-4 py-8 text-center text-low">
+            <td :colspan="state.visibleColumns.value.length + (selectable ? 1 : 0)" class="px-4 py-8 text-center text-fg-tertiary">
               <p class="text-sm">Nenhum dado disponível</p>
             </td>
           </tr>
@@ -243,35 +269,80 @@ const state = useTorqDataTable(props, (event: string, ...args: unknown[]) => {
       </table>
     </div>
 
-    <div v-if="!hideFooter" class="flex items-center justify-between p-3 border-x border-b border-gray-200 bg-gray-50">
-      <div class="text-sm text-medium">
+    <div v-if="!hideFooter" class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 p-3 border-x border-b border-t border-border bg-bg-secondary transition-colors">
+      <div class="text-xs sm:text-sm text-fg-secondary order-2 sm:order-1">
         <span v-if="selectable && state.selectedRows.value.size > 0">
-          {{ state.selectedRows.value.size }} de {{ state.filteredData.value.length }} selecionados
+          <span class="hidden sm:inline">{{ state.selectedRows.value.size }} de {{ state.filteredData.value.length }} selecionados</span>
+          <span class="sm:hidden">{{ state.selectedRows.value.size }}/{{ state.filteredData.value.length }}</span>
         </span>
         <span v-else>
-          {{ state.filteredData.value.length }} itens
+          {{ state.filteredData.value.length }} <span class="hidden sm:inline">itens</span>
         </span>
       </div>
 
-      <div v-if="!hidePagination" class="flex items-center gap-4">
-        <div class="flex items-center gap-2 text-sm">
-          <label for="items-per-page" class="text-medium">Itens por página:</label>
+      <div v-if="!hidePagination" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 order-1 sm:order-2">
+        <div class="flex items-center gap-2 text-xs sm:text-sm">
+          <label for="items-per-page" class="text-fg-secondary hidden sm:inline">Itens por página:</label>
+          <label for="items-per-page" class="text-fg-secondary sm:hidden">Por página:</label>
           <select
             id="items-per-page"
             :value="state.currentItemsPerPage.value"
-            class="px-2 py-1 border border-base rounded-lg"
+            class="px-2 py-1 text-xs sm:text-sm border border-border rounded-lg bg-bg text-fg focus:ring-2 focus:ring-primary-500 focus:border-primary-600 transition-colors"
             data-testid="torq-datatable-items-per-page"
             @change="state.changeItemsPerPage(parseInt(($event.target as HTMLSelectElement).value))"
           >
             <option v-for="option in [10, 25, 50, 100]" :key="option" :value="option">{{ option }}</option>
           </select>
         </div>
-        <div class="text-sm text-medium">{{ state.paginationInfo.value }}</div>
-        <div class="flex gap-1">
-          <button :disabled="state.currentPage.value === 1" class="px-2 py-1 text-sm text-medium hover:bg-elevated rounded disabled:opacity-50 disabled:cursor-not-allowed" data-testid="torq-datatable-first-page" aria-label="Primeira página" type="button" @click="state.goToFirstPage">««</button>
-          <button :disabled="state.currentPage.value === 1" class="px-2 py-1 text-sm text-medium hover:bg-elevated rounded disabled:opacity-50 disabled:cursor-not-allowed" data-testid="torq-datatable-prev-page" aria-label="Página anterior" type="button" @click="state.goToPreviousPage">«</button>
-          <button :disabled="state.currentPage.value === state.totalPages.value" class="px-2 py-1 text-sm text-medium hover:bg-elevated rounded disabled:opacity-50 disabled:cursor-not-allowed" data-testid="torq-datatable-next-page" aria-label="Próxima página" type="button" @click="state.goToNextPage">»</button>
-          <button :disabled="state.currentPage.value === state.totalPages.value" class="px-2 py-1 text-sm text-medium hover:bg-elevated rounded disabled:opacity-50 disabled:cursor-not-allowed" data-testid="torq-datatable-last-page" aria-label="Última página" type="button" @click="state.goToLastPage">»»</button>
+        <div class="hidden sm:block text-sm text-fg-secondary">{{ state.paginationInfo.value }}</div>
+        <div class="flex items-center gap-1 justify-center sm:justify-start">
+          <button
+            :disabled="state.currentPage.value === 1"
+            class="px-2 sm:px-2 py-1.5 text-xs sm:text-sm text-fg-secondary hover:bg-bg-tertiary rounded disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex-shrink-0"
+            data-testid="torq-datatable-first-page"
+            aria-label="Primeira página"
+            type="button"
+            @click="state.goToFirstPage"
+          >
+            <span class="hidden sm:inline">««</span>
+            <span class="sm:hidden">⏮</span>
+          </button>
+          <button
+            :disabled="state.currentPage.value === 1"
+            class="px-2 sm:px-2 py-1.5 text-xs sm:text-sm text-fg-secondary hover:bg-bg-tertiary rounded disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex-shrink-0"
+            data-testid="torq-datatable-prev-page"
+            aria-label="Página anterior"
+            type="button"
+            @click="state.goToPreviousPage"
+          >
+            <span class="hidden sm:inline">«</span>
+            <span class="sm:hidden">◀</span>
+          </button>
+          <div class="px-2 py-1 text-xs sm:text-sm text-fg font-medium min-w-[3rem] text-center">
+            {{ state.currentPage.value }}/{{ state.totalPages.value }}
+          </div>
+          <button
+            :disabled="state.currentPage.value === state.totalPages.value"
+            class="px-2 sm:px-2 py-1.5 text-xs sm:text-sm text-fg-secondary hover:bg-bg-tertiary rounded disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex-shrink-0"
+            data-testid="torq-datatable-next-page"
+            aria-label="Próxima página"
+            type="button"
+            @click="state.goToNextPage"
+          >
+            <span class="hidden sm:inline">»</span>
+            <span class="sm:hidden">▶</span>
+          </button>
+          <button
+            :disabled="state.currentPage.value === state.totalPages.value"
+            class="px-2 sm:px-2 py-1.5 text-xs sm:text-sm text-fg-secondary hover:bg-bg-tertiary rounded disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex-shrink-0"
+            data-testid="torq-datatable-last-page"
+            aria-label="Última página"
+            type="button"
+            @click="state.goToLastPage"
+          >
+            <span class="hidden sm:inline">»»</span>
+            <span class="sm:hidden">⏭</span>
+          </button>
         </div>
       </div>
       <slot name="footer" />
