@@ -1,7 +1,7 @@
 import { ref, computed, watch } from 'vue';
 import type { Ref } from 'vue';
 
-export interface UseToolbarOptions {
+export interface UseTorqToolbarOptions {
   /** Densidade inicial */
   initialDense?: boolean;
   /** Query de busca inicial */
@@ -18,7 +18,7 @@ export interface UseToolbarOptions {
   searchDebounce?: number;
 }
 
-export interface UseToolbarReturn {
+export interface UseTorqToolbarReturn {
   /** Se está em modo denso */
   dense: Ref<boolean>;
   /** Query de busca */
@@ -38,7 +38,7 @@ export interface UseToolbarReturn {
 /**
  * Composable para gerenciar toolbar
  */
-export function useToolbar(options: UseToolbarOptions = {}): UseToolbarReturn {
+export function useTorqToolbar(options: UseTorqToolbarOptions = {}): UseTorqToolbarReturn {
   const {
     initialDense = false,
     initialSearchQuery = '',
@@ -125,9 +125,9 @@ export function useToolbar(options: UseToolbarOptions = {}): UseToolbarReturn {
 }
 
 /**
- * useToolbarSearch - Composable específico para busca em toolbar
+ * useTorqToolbarSearch - Composable específico para busca em toolbar
  */
-export interface UseToolbarSearchOptions {
+export interface UseTorqToolbarSearchOptions {
   /** Query inicial */
   initialQuery?: string;
   /** Callback ao buscar */
@@ -138,7 +138,7 @@ export interface UseToolbarSearchOptions {
   minLength?: number;
 }
 
-export interface UseToolbarSearchReturn {
+export interface UseTorqToolbarSearchReturn {
   /** Query de busca */
   query: Ref<string>;
   /** Definir query */
@@ -151,7 +151,7 @@ export interface UseToolbarSearchReturn {
   canSearch: Ref<boolean>;
 }
 
-export function useToolbarSearch(options: UseToolbarSearchOptions = {}): UseToolbarSearchReturn {
+export function useTorqToolbarSearch(options: UseTorqToolbarSearchOptions = {}): UseTorqToolbarSearchReturn {
   const { initialQuery = '', onSearch, debounce = 300, minLength = 0 } = options;
 
   const query = ref(initialQuery);
@@ -193,9 +193,9 @@ export function useToolbarSearch(options: UseToolbarSearchOptions = {}): UseTool
 }
 
 /**
- * useToolbarActions - Composable para gerenciar ações de toolbar
+ * useTorqToolbarActions - Composable para gerenciar ações de toolbar
  */
-export interface ToolbarAction {
+export interface TorqToolbarAction {
   /** ID da ação */
   id: string;
   /** Label */
@@ -212,34 +212,34 @@ export interface ToolbarAction {
   [key: string]: unknown;
 }
 
-export interface UseToolbarActionsOptions {
+export interface UseTorqToolbarActionsOptions {
   /** Ações iniciais */
-  initialActions?: ToolbarAction[];
+  initialActions?: TorqToolbarAction[];
   /** Máximo de ações visíveis */
   maxVisible?: number;
 }
 
-export interface UseToolbarActionsReturn {
+export interface UseTorqToolbarActionsReturn {
   /** Lista de ações */
-  actions: Ref<ToolbarAction[]>;
+  actions: Ref<TorqToolbarAction[]>;
   /** Ações visíveis */
-  visibleActions: Ref<ToolbarAction[]>;
+  visibleActions: Ref<TorqToolbarAction[]>;
   /** Ações no overflow */
-  overflowActions: Ref<ToolbarAction[]>;
+  overflowActions: Ref<TorqToolbarAction[]>;
   /** Adicionar ação */
-  addAction: (action: ToolbarAction) => void;
+  addAction: (action: TorqToolbarAction) => void;
   /** Remover ação */
   removeAction: (id: string) => void;
   /** Executar ação */
   executeAction: (id: string) => Promise<void>;
   /** Atualizar ação */
-  updateAction: (id: string, updates: Partial<ToolbarAction>) => boolean;
+  updateAction: (id: string, updates: Partial<TorqToolbarAction>) => boolean;
 }
 
-export function useToolbarActions(options: UseToolbarActionsOptions = {}): UseToolbarActionsReturn {
+export function useTorqToolbarActions(options: UseTorqToolbarActionsOptions = {}): UseTorqToolbarActionsReturn {
   const { initialActions = [], maxVisible = Infinity } = options;
 
-  const actions = ref<ToolbarAction[]>([...initialActions]);
+  const actions = ref<TorqToolbarAction[]>([...initialActions]);
 
   const visibleActions = computed(() => {
     const visible = actions.value.filter((a) => a.visible !== false);
@@ -251,7 +251,7 @@ export function useToolbarActions(options: UseToolbarActionsOptions = {}): UseTo
     return visible.slice(maxVisible);
   });
 
-  const addAction = (action: ToolbarAction): void => {
+  const addAction = (action: TorqToolbarAction): void => {
     // Verificar se já existe
     const index = actions.value.findIndex((a) => a.id === action.id);
     if (index !== -1) {
@@ -279,7 +279,7 @@ export function useToolbarActions(options: UseToolbarActionsOptions = {}): UseTo
     }
   };
 
-  const updateAction = (id: string, updates: Partial<ToolbarAction>): boolean => {
+  const updateAction = (id: string, updates: Partial<TorqToolbarAction>): boolean => {
     const index = actions.value.findIndex((a) => a.id === id);
     if (index === -1) return false;
     actions.value[index] = { ...actions.value[index], ...updates };

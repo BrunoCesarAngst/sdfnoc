@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, computed, watch, onMounted, onUnmounted, nextTick } from 'vue';
 import TorqIcon from './TorqIcon.vue';
-import { type TabItem } from '../composables/useTabs';
+import { type TabItem } from '../composables/useTorqTabs';
 
 defineOptions({
   name: 'TorqTabs',
@@ -233,9 +233,9 @@ watch(
   <div
     class="flex items-center gap-1 bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-700 relative"
     :class="{
-      'flex-col border-b-0 border-r': orientation === 'vertical',
+      'flex-col border-b-0 border-r': props.orientation === 'vertical',
     }"
-    :aria-orientation="orientation"
+    :aria-orientation="props.orientation"
     role="tablist"
     data-testid="torq-tabs"
   >
@@ -243,7 +243,7 @@ watch(
     <button
       v-if="showScrollButtons && canScrollLeft"
       class="inline-flex items-center justify-center w-8 h-full p-0 bg-white dark:bg-gray-900 border-r border-gray-200 dark:border-gray-700 text-gray-500 dark:text-gray-400 cursor-pointer transition-all hover:bg-gray-50 dark:hover:bg-gray-800 hover:text-gray-700 dark:hover:text-gray-200"
-      :class="orientation === 'vertical' ? 'border-r-0 border-l' : ''"
+      :class="props.orientation === 'vertical' ? 'border-r-0 border-l' : ''"
       aria-label="Scroll left"
       type="button"
       @click="scrollLeft"

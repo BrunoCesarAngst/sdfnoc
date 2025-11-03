@@ -247,7 +247,7 @@ defineExpose({
         data-testid="torq-textfield-clear"
         @click="handleClear"
       >
-        <TorqIcon icon="close" size="16" aria-hidden="true" />
+        <TorqIcon icon="close" size="16" :aria-hidden="true" />
       </button>
     </div>
 
@@ -258,7 +258,7 @@ defineExpose({
         class="text-xs text-danger-600 flex items-start gap-1"
         data-testid="torq-textfield-error"
       >
-        <TorqIcon icon="error" size="14" class="mt-0.5 flex-shrink-0" aria-hidden="true" />
+        <TorqIcon icon="error" size="14" class="mt-0.5 flex-shrink-0" :aria-hidden="true" />
         <span>{{ state.error.value }}</span>
       </p>
     </div>
@@ -270,7 +270,7 @@ defineExpose({
         class="text-xs text-warning-700 flex items-start gap-1"
         data-testid="torq-textfield-warning"
       >
-        <TorqIcon icon="warning" size="14" class="mt-0.5 flex-shrink-0" aria-hidden="true" />
+        <TorqIcon icon="warning" size="14" class="mt-0.5 flex-shrink-0" :aria-hidden="true" />
         <span>{{ state.warning.value }}</span>
       </p>
     </div>
