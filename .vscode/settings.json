@@ -20,7 +20,7 @@
   "files.eol": "\n",
   "editor.tabSize": 2,
   "editor.insertSpaces": true,
-  "git.inputValidation": "always",
+  "git.inputValidation": true,
   "git.inputValidationLength": 100,
   "git.inputValidationSubjectLength": 100,
   "git.enableSmartCommit": true,

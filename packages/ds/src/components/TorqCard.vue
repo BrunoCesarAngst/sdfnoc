@@ -1,62 +1,137 @@
 <script setup lang="ts">
+import { computed } from "vue";
+
+defineOptions({
+  name: "TorqCard",
+});
+
 const props = withDefaults(
   defineProps<{
+    /** Título principal do card */
     title?: string;
+    /** Subtítulo ou descrição */
     subtitle?: string;
-    padding?: "sm" | "md" | "lg";
+    /** Padding interno */
+    padding?: "none" | "sm" | "md" | "lg";
+    /** Variante visual do card */
+    variant?: "default" | "elevated" | "outlined";
+    /** Se o card é clicável */
+    clickable?: boolean;
   }>(),
   {
     title: "",
     subtitle: "",
     padding: "md",
+    variant: "default",
+    clickable: false,
   }
 );
 
-const { title, subtitle, padding } = props;
+const emit = defineEmits<{
+  click: [event: MouseEvent];
+}>();
 
+const { title, subtitle, padding, clickable } = props;
+
+// Classes dinâmicas baseadas em props
 const paddingClasses = {
+  none: "p-0",
   sm: "p-4",
   md: "p-6",
   lg: "p-8",
 };
+
+// Classes de variante com sistema de elevação
+const variantClasses = computed(() => {
+  const base = [
+    "rounded-lg",
+    "border",
+    "transition-all",
+    "duration-200",
+    "bg-white",
+    "border-gray-200",
+  ];
+
+  // Dark mode support
+  const dark = [
+    "dark:bg-gray-800",
+    "dark:border-gray-700",
+  ];
+
+  const variantSpecific = {
+    default: ["shadow-sm"],
+    elevated: ["shadow-md", "hover:shadow-lg"],
+    outlined: ["shadow-none"],
+  };
+
+  const clickableClasses = props.clickable
+    ? ["cursor-pointer", "hover:shadow-md", "hover:-translate-y-0.5", "active:translate-y-0"]
+    : [];
+
+  return [
+    ...base,
+    ...dark,
+    ...variantSpecific[props.variant],
+    ...clickableClasses,
+  ];
+});
+
+function handleKeydown(event: KeyboardEvent) {
+  if (props.clickable && (event.key === 'Enter' || event.key === ' ')) {
+    event.preventDefault();
+    const fakeMouseEvent = new MouseEvent('click', {
+      bubbles: true,
+      cancelable: true,
+      view: event.view,
+    });
+    emit("click", fakeMouseEvent);
+  }
+}
+
+function handleClick(event: MouseEvent) {
+  if (props.clickable) {
+    emit("click", event);
+  }
+}
 </script>
 
 <template>
   <div
-    :class="['rounded-lg border transition-colors', paddingClasses[padding]]"
+    :class="[...variantClasses, paddingClasses[padding]]"
     data-component="card"
+    data-testid="torq-card"
+    role="article"
+    :tabindex="clickable ? 0 : undefined"
+    :aria-label="title || 'Card'"
+    @click="handleClick"
+    @keydown="handleKeydown"
   >
-    <div v-if="title || subtitle" class="mb-4">
-      <h3 v-if="title" class="ds-text-h4 text-fg font-semibold">
-        {{ title }}
-      </h3>
-      <p v-if="subtitle" class="ds-text-body-sm text-fg-secondary mt-1">
-        {{ subtitle }}
-      </p>
-    </div>
+    <!-- Header opcional -->
+    <header v-if="title || subtitle || $slots.header">
+      <div v-if="title || subtitle" class="mb-4">
+        <h3 v-if="title" class="ds-text-h4 text-fg font-semibold">
+          {{ title }}
+        </h3>
+        <p v-if="subtitle" class="ds-text-body-sm text-fg-secondary mt-1">
+          {{ subtitle }}
+        </p>
+      </div>
+      <slot name="header" />
+    </header>
+
+    <!-- Conteúdo principal -->
     <div class="text-fg">
       <slot />
     </div>
+
+    <!-- Footer opcional -->
+    <footer v-if="$slots.footer" class="border-t border-gray-200 dark:border-gray-700 pt-4 mt-4">
+      <slot name="footer" />
+    </footer>
   </div>
 </template>
 
 <style scoped>
-div[data-component="card"] {
-  background-color: white;
-  border-color: var(--color-gray-200);
-  box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1);
-}
-
-:root[data-theme="dark"] div[data-component="card"] {
-  background-color: var(--color-gray-800);
-  border-color: var(--color-gray-700);
-}
-
-div[data-component="card"] h3 {
-  color: var(--color-fg);
-}
-
-div[data-component="card"] p {
-  color: var(--color-fg-secondary);
-}
+/* Comentado porque as classes Tailwind já cobrem todos os estilos */
+/* Mantemos vazio conforme padrão de outros componentes do DS */
 </style>

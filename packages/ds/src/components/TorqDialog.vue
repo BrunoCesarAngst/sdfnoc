@@ -131,7 +131,7 @@ function handleOk(): void {
           <slot />
         </div>
 
-        <div v-if="showActions" class="flex flex-col-reverse sm:flex-row items-stretch sm:items-center gap-3 px-6 py-4 bg-gray-50 dark:bg-gray-800 rounded-b-2xl w-full border-t border-gray-200 dark:border-gray-700">
+        <div v-if="showActions && !$slots.footer" class="flex flex-col-reverse sm:flex-row items-stretch sm:items-center gap-3 px-6 py-4 bg-gray-50 dark:bg-gray-800 rounded-b-2xl w-full border-t border-gray-200 dark:border-gray-700">
           <div class="flex-grow"></div>
 
           <button
@@ -184,6 +184,10 @@ function handleOk(): void {
               {{ textoOk || t('common.ok') }}
             </button>
           </template>
+        </div>
+
+        <div v-if="$slots.footer" class="px-6 py-4 bg-gray-50 dark:bg-gray-800 rounded-b-2xl w-full border-t border-gray-200 dark:border-gray-700">
+          <slot name="footer" />
         </div>
       </div>
     </div>

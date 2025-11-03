@@ -47,8 +47,10 @@ export { useTorqChip } from "./composables/useTorqChip";
 export { useTorqContextMenu } from "./composables/useTorqContextMenu";
 export { useTorqSwitch } from "./composables/useTorqSwitch";
 export { useTorqSlider } from "./composables/useTorqSlider";
-export { useTabs } from "./composables/useTabs";
-export { useToolbar, useToolbarSearch, useToolbarActions } from "./composables/useToolbar";
+export { useTorqTabs } from "./composables/useTorqTabs";
+export { useTorqToolbar, useTorqToolbarSearch, useTorqToolbarActions } from "./composables/useTorqToolbar";
+export type { TabItem } from "./composables/useTorqTabs";
+export type { TorqToolbarAction } from "./composables/useTorqToolbar";
 
 // Export utilities
 export { iconRegistry } from "./utils/icon-registry";

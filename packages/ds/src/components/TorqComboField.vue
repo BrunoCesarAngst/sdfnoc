@@ -226,7 +226,7 @@ defineExpose({
             data-testid="torq-combofield-offline"
           >
             <div class="rotate-45">
-              <TorqIcon icon="error" size="16" aria-hidden="true" />
+              <TorqIcon icon="error" size="16" :aria-hidden="true" />
             </div>
           </div>
 
@@ -268,7 +268,7 @@ defineExpose({
             @mousedown.prevent
             @click="state.handleClear"
           >
-            <TorqIcon icon="close" size="16" aria-hidden="true" />
+            <TorqIcon icon="close" size="16" :aria-hidden="true" />
           </button>
 
           <!-- Dropdown arrow -->
@@ -276,7 +276,7 @@ defineExpose({
             class="text-gray-400 transition-transform"
             :class="{ 'rotate-180': state.menuOpen.value }"
           >
-            <TorqIcon icon="chevronDown" size="16" aria-hidden="true" />
+            <TorqIcon icon="chevronDown" size="16" :aria-hidden="true" />
           </div>
         </div>
 
@@ -392,7 +392,7 @@ defineExpose({
         class="text-xs text-danger-600 flex items-start gap-1"
         data-testid="torq-combofield-error"
       >
-        <TorqIcon icon="error" size="14" class="mt-0.5 flex-shrink-0" aria-hidden="true" />
+        <TorqIcon icon="error" size="14" class="mt-0.5 flex-shrink-0" :aria-hidden="true" />
         <span>{{ state.error.value }}</span>
       </p>
     </div>
