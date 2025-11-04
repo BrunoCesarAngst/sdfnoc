@@ -67,3 +67,5 @@ lerna-debug.log*
 # DESIGN_SYSTEM_GUIDE.md
 # RESUMO_IMPLEMENTACAO.md
 
+tailwind.config.js
+apps/*/tailwind.config.js
