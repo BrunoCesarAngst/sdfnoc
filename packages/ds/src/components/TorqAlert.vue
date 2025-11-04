@@ -44,7 +44,7 @@ const variantClasses = {
       aria-label="Fechar"
       @click="handleClose"
     >
-      <TorqIcon icon="close" size="16" :aria-hidden="true" />
+      <TorqIcon icon="mdi:close" size="16" :aria-hidden="true" />
     </button>
   </div>
 </template>

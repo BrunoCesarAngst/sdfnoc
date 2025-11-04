@@ -150,7 +150,7 @@ onUnmounted(() => document.removeEventListener('click', handleClickOutside));
             type="button"
             @click="toggleEllipsisMenu"
           >
-            <TorqIcon v-if="showIcon" icon="dots-horizontal" :size="iconSize" />
+            <TorqIcon v-if="showIcon" icon="mdi:dots-horizontal" :size="iconSize" />
             <span v-else>...</span>
           </button>
 
