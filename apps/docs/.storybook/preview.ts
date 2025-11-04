@@ -1,6 +1,7 @@
 import type { Preview } from "@storybook/vue3";
 import "./style.css";
-import "@torq/ds/style.css";
+// Importar CSS diretamente do dist ao invés do alias de pacote
+import "../../../packages/ds/dist/index.css";
 import "@torq/tokens/theme.css";
 
 const preview: Preview = {

@@ -1,6 +1,14 @@
 import type { StorybookConfig } from "@storybook/vue3-vite";
 import tailwindcss from "@tailwindcss/vite";
 import { resolve } from "path";
+import { existsSync } from "fs";
+
+// Função helper para obter o diretório base do monorepo
+function getMonorepoRoot(): string {
+  // No Storybook, podemos usar process.cwd() que aponta para apps/docs
+  // Subir 2 níveis para chegar na raiz do monorepo
+  return resolve(process.cwd(), "../..");
+}
 
 const config: StorybookConfig = {
   stories: ["../src/**/*.stories.@(js|jsx|mjs|ts|tsx|vue)"],
@@ -41,14 +49,13 @@ const config: StorybookConfig = {
 
     if (!hasTailwindPlugin) {
       config.plugins = [
-        tailwindcss({
-          config: "./tailwind.config.js",
-        }),
+        tailwindcss(),
         ...(config.plugins || []),
       ];
     }
 
     // Configurar resolução do pacote @torq/ds para funcionar corretamente no monorepo
+    // Resolver caminho relativo: apps/docs/.storybook -> packages/ds/dist/index.js
     if (!config.resolve) {
       config.resolve = {};
     }
@@ -56,23 +63,64 @@ const config: StorybookConfig = {
       config.resolve.alias = {};
     }
 
-    // Alias para resolver @torq/ds diretamente do diretório dist
-    config.resolve.alias = {
-      ...config.resolve.alias,
-      "@torq/ds": resolve(__dirname, "../../packages/ds/dist/index.js"),
-    };
+    // Tentar múltiplos caminhos possíveis para @torq/ds
+    const monorepoRoot = getMonorepoRoot();
+    const possiblePaths = [
+      resolve(monorepoRoot, "packages/ds/dist/index.js"), // Caminho do monorepo
+      resolve(process.cwd(), "../node_modules/@torq/ds/dist/index.js"), // Caminho do node_modules relativo
+      resolve(process.cwd(), "node_modules/@torq/ds/dist/index.js"), // Caminho do node_modules local
+    ];
 
-    // Incluir @torq/ds na pré-otimização de dependências
+    // Encontrar o primeiro caminho que existe
+    const dsDistPath = possiblePaths.find((path) => existsSync(path));
+
+    // Caminhos possíveis para o arquivo CSS
+    const possibleCssPaths = [
+      resolve(monorepoRoot, "packages/ds/dist/index.css"), // Caminho do monorepo
+      resolve(process.cwd(), "../node_modules/@torq/ds/dist/index.css"), // Caminho do node_modules relativo
+      resolve(process.cwd(), "node_modules/@torq/ds/dist/index.css"), // Caminho do node_modules local
+    ];
+
+    // Encontrar o primeiro caminho CSS que existe
+    const dsCssPath = possibleCssPaths.find((path) => existsSync(path));
+
+    // Só configurar aliases se os arquivos existirem
+    // Se não existirem, deixar o Vite/pnpm resolver naturalmente
+    const aliases: Record<string, string> = {};
+
+    if (dsDistPath) {
+      aliases["@torq/ds"] = dsDistPath;
+    }
+
+    if (dsCssPath) {
+      aliases["@torq/ds/style.css"] = dsCssPath;
+    }
+
+    // Mesclar aliases existentes com os novos
+    if (Object.keys(aliases).length > 0) {
+      config.resolve.alias = {
+        ...config.resolve.alias,
+        ...aliases,
+      };
+    }
+
+    // Sempre excluir @torq/ds da pré-otimização automática
+    // Isso evita erros quando o arquivo ainda não existe ou está sendo construído
     if (!config.optimizeDeps) {
       config.optimizeDeps = {};
     }
-    if (!config.optimizeDeps.include) {
-      config.optimizeDeps.include = [];
+    if (!config.optimizeDeps.exclude) {
+      config.optimizeDeps.exclude = [];
     }
-    config.optimizeDeps.include = [
-      ...(Array.isArray(config.optimizeDeps.include) ? config.optimizeDeps.include : []),
-      "@torq/ds",
-    ];
+    // Garantir que @torq/ds não seja otimizado automaticamente
+    if (!Array.isArray(config.optimizeDeps.exclude)) {
+      config.optimizeDeps.exclude = [];
+    }
+    if (!config.optimizeDeps.exclude.includes("@torq/ds")) {
+      config.optimizeDeps.exclude.push("@torq/ds");
+    }
+
+
 
     return config;
   },
