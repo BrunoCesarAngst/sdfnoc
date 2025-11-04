@@ -19,7 +19,10 @@
     "test:run": "vitest run",
     "test:snapshot": "vitest run --update",
     "test:coverage": "vitest run --coverage",
-    "test:coverage:ui": "vitest --ui --coverage"
+    "test:coverage:ui": "vitest --ui --coverage",
+    "test:e2e": "playwright test",
+    "test:e2e:ui": "playwright test --ui",
+    "test:e2e:headed": "playwright test --headed"
   },
   "dependencies": {
     "@torq/ds": "workspace:*",
@@ -36,6 +39,8 @@
     "@storybook/test-runner": "^0.24.1",
     "@storybook/vue3": "8.6.14",
     "@storybook/vue3-vite": "8.6.14",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/vue": "^8.1.0",
     "@torq/preset-vite": "workspace:*",
     "@vitejs/plugin-vue": "^6.0.1",
     "@vitest/browser": "^4.0.5",
@@ -52,6 +57,7 @@
     "typescript": "^5.9.3",
     "vite": "^7.1.12",
     "vitest": "^4.0.5",
+    "vitest-axe": "^0.1.0",
     "vue-tsc": "^3.1.2"
   }
 }
