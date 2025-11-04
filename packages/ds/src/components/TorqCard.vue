@@ -33,7 +33,7 @@ const emit = defineEmits<{
 
 const { title, subtitle, padding, clickable } = props;
 
-// Classes dinâmicas baseadas em props
+// classes dinâmicas baseadas em props
 const paddingClasses = {
   none: "p-0",
   sm: "p-4",
@@ -41,7 +41,7 @@ const paddingClasses = {
   lg: "p-8",
 };
 
-// Classes de variante com sistema de elevação
+// classes de variante com sistema de elevação
 const variantClasses = computed(() => {
   const base = [
     "rounded-lg",
@@ -52,7 +52,7 @@ const variantClasses = computed(() => {
     "border-gray-200",
   ];
 
-  // Dark mode support
+  // suporte ao modo escuro
   const dark = [
     "dark:bg-gray-800",
     "dark:border-gray-700",

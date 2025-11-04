@@ -53,7 +53,7 @@ const emit = defineEmits<{
   'tab-add': [];
 }>();
 
-// Refs
+// refs
 const tabsContainerRef = ref<HTMLElement>();
 const overflowButtonRef = ref<HTMLElement>();
 const overflowMenuRef = ref<HTMLElement>();
@@ -62,13 +62,13 @@ const dropdownStyle = ref<Record<string, string>>({});
 const canScrollLeft = ref(false);
 const canScrollRight = ref(false);
 
-// Computed
+// computado
 const activeTabValue = computed({
   get: () => props.modelValue,
   set: (value) => emit('update:modelValue', value!),
 });
 
-// Methods
+// métodos
 const getTabKey = (tab: TabItem, index: number): string | number => {
   return (tab.id ?? tab.key ?? index) as string | number;
 };
@@ -103,7 +103,7 @@ const handleAddTab = (): void => {
 const handleTabKeydown = (event: KeyboardEvent, tab: TabItem, index: number): void => {
   if (tab.disabled) return;
 
-  // Arrow navigation
+  // navegação por setas
   if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
     event.preventDefault();
     focusNextTab(index);
@@ -153,7 +153,7 @@ const focusTab = (index: number): void => {
   }
 };
 
-// Scrolling
+// rolagem
 const updateScrollState = (): void => {
   if (!tabsContainerRef.value) return;
   const { scrollLeft, scrollWidth, clientWidth } = tabsContainerRef.value;
@@ -171,7 +171,7 @@ const scrollRight = (): void => {
   tabsContainerRef.value.scrollBy({ left: 200, behavior: 'smooth' });
 };
 
-// Overflow Menu
+// menu de overflow
 const toggleOverflowMenu = (): void => {
   overflowMenuOpen.value = !overflowMenuOpen.value;
   if (overflowMenuOpen.value) {
@@ -208,7 +208,7 @@ const handleClickOutside = (event: MouseEvent): void => {
   }
 };
 
-// Lifecycle
+// ciclo de vida
 onMounted(() => {
   document.addEventListener('click', handleClickOutside);
   if (tabsContainerRef.value) {
@@ -220,7 +220,7 @@ onUnmounted(() => {
   document.removeEventListener('click', handleClickOutside);
 });
 
-// Watch for tab changes to update scroll
+// observar mudanças nas tabs para atualizar scroll
 watch(
   () => props.tabs.length,
   () => {

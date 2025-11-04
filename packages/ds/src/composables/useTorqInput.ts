@@ -7,7 +7,7 @@
 import { ref, computed, watch, type Ref, type ComputedRef } from "vue";
 import { z, type ZodSchema } from "zod";
 
-// ==================== Types ====================
+// ==================== types ====================
 
 export type InputVariant = "default" | "success" | "warning" | "error";
 export type InputSize = "sm" | "md" | "lg";
@@ -75,14 +75,14 @@ export interface UseTorqInputEmits {
 }
 
 export interface UseTorqInputState {
-  // Refs
+  // refs
   id: string;
   internalValue: Ref<string | number | null>;
   error: Ref<string | null>;
   focused: Ref<boolean>;
   initialValue: Ref<string | number | null>;
 
-  // Computed
+  // computado
   displayValue: ComputedRef<string>;
   isDirty: ComputedRef<boolean>;
   isPristine: ComputedRef<boolean>;
@@ -96,7 +96,7 @@ export interface UseTorqInputState {
   hasError: ComputedRef<boolean>;
   showClearButton: ComputedRef<boolean>;
 
-  // Methods
+  // métodos
   handleInput: (event: Event) => void;
   handleChange: (event: Event) => void;
   handleBlur: (event: FocusEvent) => void;
@@ -109,22 +109,22 @@ export interface UseTorqInputState {
   clearError: () => void;
 }
 
-// ==================== Composable ====================
+// ==================== composable ====================
 
 export function useTorqInput(
   props: UseTorqInputProps,
   emit: (event: string, ...args: unknown[]) => void
 ): UseTorqInputState {
-  // ===== State =====
+  // ===== estado =====
   const id = props.id || `torq-input-${Math.random().toString(36).substr(2, 9)}`;
   const internalValue = ref<string | number | null>(props.modelValue ?? null);
   const initialValue = ref<string | number | null>(props.modelValue ?? null);
   const error = ref<string | null>(null);
   const focused = ref(false);
 
-  // ===== Computed =====
+  // ===== computed =====
 
-  // Valor para exibição
+  // valor para exibição
   const displayValue = computed(() => {
     if (internalValue.value === null || internalValue.value === undefined) {
       return "";
@@ -132,68 +132,68 @@ export function useTorqInput(
     return String(internalValue.value);
   });
 
-  // Campo modificado
+  // campo modificado
   const isDirty = computed(() => {
     return internalValue.value !== initialValue.value;
   });
 
-  // Campo não modificado
+  // campo não modificado
   const isPristine = computed(() => !isDirty.value);
 
-  // Campo válido
+  // campo válido
   const isValid = computed(() => !error.value);
 
-  // Campo inválido
+  // campo inválido
   const isInvalid = computed(() => !!error.value);
 
-  // Campo obrigatório
+  // campo obrigatório
   const isRequired = computed(() => props.required ?? false);
 
-  // Campo desabilitado
+  // campo desabilitado
   const isDisabled = computed(() => props.disabled ?? false);
 
-  // Campo somente leitura
+  // campo somente leitura
   const isReadonly = computed(() => props.readonly ?? false);
 
-  // Tem erro
+  // tem erro
   const hasError = computed(() => !!error.value);
 
-  // Variante computada
+  // variante computada
   const computedVariant = computed<InputVariant>(() => {
     if (error.value) return "error";
     return props.variant ?? "default";
   });
 
-  // Contagem de caracteres
+  // contagem de caracteres
   const characterCount = computed(() => displayValue.value.length);
 
-  // Mostrar botão de limpar
+  // mostrar botão de limpar
   const showClearButton = computed((): boolean => {
     return !!(props.clearable && !isDisabled.value && !isReadonly.value && displayValue.value);
   });
 
-  // ===== Methods =====
+  // ===== métodos =====
 
-  // Validar valor
+  // validar valor
   async function validate(): Promise<boolean> {
-    // Limpar erro anterior
+    // limpar erro anterior
     error.value = null;
 
-    // Validação de obrigatoriedade
+    // validação de obrigatoriedade
     if (isRequired.value && !internalValue.value) {
       error.value = "Campo obrigatório";
       emit("validation-error", error.value);
       return false;
     }
 
-    // Validação de comprimento mínimo
+    // validação de comprimento mínimo
     if (props.minlength && displayValue.value.length < props.minlength) {
       error.value = `Mínimo de ${props.minlength} caracteres`;
       emit("validation-error", error.value);
       return false;
     }
 
-    // Validação com Zod Schema
+    // validação com zod schema
     if (props.zodSchema) {
       try {
         await props.zodSchema.parseAsync(internalValue.value);
@@ -212,7 +212,7 @@ export function useTorqInput(
     return true;
   }
 
-  // Resetar para valor inicial
+  // resetar para valor inicial
   function reset(): void {
     internalValue.value = initialValue.value;
     error.value = null;
@@ -220,7 +220,7 @@ export function useTorqInput(
     emit("update:modelValue", internalValue.value);
   }
 
-  // Definir erro manualmente
+  // definir erro manualmente
   function setError(message: string | null): void {
     error.value = message;
     if (message) {
@@ -228,35 +228,35 @@ export function useTorqInput(
     }
   }
 
-  // Limpar erro
+  // limpar erro
   function clearError(): void {
     error.value = null;
   }
 
-  // Handler: Input
+  // manipulador: input
   function handleInput(event: Event): void {
     const target = event.target as HTMLInputElement;
     let value: string | number | null = target.value;
 
-    // Converter para número se tipo = number
+    // converter para número se tipo = number
     if (props.type === "number" && value) {
       value = Number(value);
     }
 
-    // Atualizar valor interno
+    // atualizar valor interno
     internalValue.value = value;
 
-    // Emitir eventos
+    // emitir eventos
     emit("update:modelValue", value);
     emit("input", value);
 
-    // Validar se configurado
+    // validar se configurado
     if (props.validateOnInput) {
       validate();
     }
   }
 
-  // Handler: Change
+  // manipulador: change
   function handleChange(event: Event): void {
     const target = event.target as HTMLInputElement;
     let value: string | number | null = target.value;
@@ -268,29 +268,29 @@ export function useTorqInput(
     emit("change", value);
   }
 
-  // Handler: Blur
+  // manipulador: blur
   function handleBlur(event: FocusEvent): void {
     focused.value = false;
     emit("blur", event);
 
-    // Validar se configurado
+    // validar se configurado
     if (props.validateOnBlur) {
       validate();
     }
   }
 
-  // Handler: Focus
+  // manipulador: focus
   function handleFocus(event: FocusEvent): void {
     focused.value = true;
     emit("focus", event);
   }
 
-  // Handler: Click
+  // manipulador: click
   function handleClick(event: MouseEvent): void {
     emit("click", event);
   }
 
-  // Handler: Clear
+  // manipulador: clear
   function handleClear(): void {
     internalValue.value = null;
     error.value = null;
@@ -298,9 +298,9 @@ export function useTorqInput(
     emit("clear");
   }
 
-  // ===== Watchers =====
+  // ===== watchers =====
 
-  // Sincronizar modelValue com internalValue
+  // sincronizar modelValue com internalValue
   watch(
     () => props.modelValue,
     (newValue) => {
@@ -310,17 +310,17 @@ export function useTorqInput(
     }
   );
 
-  // ===== Return State =====
+  // ===== retorno =====
 
   return {
-    // Refs
+    // refs
     id,
     internalValue,
     error,
     focused,
     initialValue,
 
-    // Computed
+    // computado
     displayValue,
     isDirty,
     isPristine,
@@ -334,7 +334,7 @@ export function useTorqInput(
     hasError,
     showClearButton,
 
-    // Methods
+    // métodos
     handleInput,
     handleChange,
     handleBlur,

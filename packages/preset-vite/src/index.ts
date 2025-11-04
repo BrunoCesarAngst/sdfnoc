@@ -37,20 +37,20 @@ export interface TorqPresetOptions {
 export function torqPreset(options: TorqPresetOptions = {}): Plugin {
   const { content = [], skipDsContent = false } = options;
 
-  // Caminhos padrão que sempre incluímos
+  // caminhos padrão que sempre incluímos
   const defaultContent = ["./src/**/*.{vue,ts,tsx,jsx,js}"];
 
-  // Caminhos do Design System (se não for skipado)
+  // caminhos do design system (se não for skipado)
   const dsContent = skipDsContent
     ? []
     : [
         "./node_modules/@torq/ds/src/**/*.{vue,ts}",
-        "../../packages/ds/src/**/*.{vue,ts}", // Para desenvolvimento local
-        "../packages/ds/src/**/*.{vue,ts}", // Para apps dentro de apps/
-        "node_modules/@torq/ds/**/*.{vue,ts}", // Fallback alternativo
+        "../../packages/ds/src/**/*.{vue,ts}", // para desenvolvimento local
+        "../packages/ds/src/**/*.{vue,ts}", // para apps dentro de apps/
+        "node_modules/@torq/ds/**/*.{vue,ts}", // fallback alternativo
       ];
 
-  // Combina todos os caminhos
+  // combina todos os caminhos
   const allContent = [...defaultContent, ...dsContent, ...content];
 
   // @ts-expect-error - O plugin tailwindcss do Vite aceita content diretamente
@@ -59,5 +59,5 @@ export function torqPreset(options: TorqPresetOptions = {}): Plugin {
   });
 }
 
-// Export default para conveniência
+// export default para conveniência
 export default torqPreset;

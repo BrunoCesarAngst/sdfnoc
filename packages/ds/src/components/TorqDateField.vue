@@ -35,7 +35,7 @@ const emit = defineEmits<{
 const { t } = useI18n();
 
 
-// Headless logic (state management)
+// lógica headless (gerenciamento de estado)
 const state = useTorqDateField(props, (event: string, ...args: unknown[]) => {
   if (event === 'update:modelValue') emit('update:modelValue', args[0] as string);
   if (event === 'input') emit('input', args[0] as string);

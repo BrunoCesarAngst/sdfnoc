@@ -3,7 +3,7 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Brand colors
+        // cores da marca
         brand: {
           50: "oklch(0.97 0.01 240)",
           100: "oklch(0.94 0.03 240)",
@@ -17,7 +17,7 @@ export default {
           900: "oklch(0.18 0.09 240)",
           950: "oklch(0.12 0.06 240)",
         },
-        // Gray colors
+        // cores cinza
         gray: {
           50: "oklch(0.98 0 0)",
           100: "oklch(0.96 0 0)",
@@ -31,7 +31,7 @@ export default {
           900: "oklch(0.15 0 0)",
           950: "oklch(0.08 0 0)",
         },
-        // Success colors
+        // cores de sucesso
         success: {
           50: "oklch(0.95 0.02 140)",
           100: "oklch(0.90 0.04 140)",
@@ -44,7 +44,7 @@ export default {
           900: "oklch(0.25 0.06 140)",
           950: "oklch(0.15 0.04 140)",
         },
-        // Warning colors
+        // cores de aviso
         warning: {
           50: "oklch(0.95 0.02 60)",
           100: "oklch(0.90 0.04 60)",
@@ -57,7 +57,7 @@ export default {
           900: "oklch(0.35 0.06 60)",
           950: "oklch(0.25 0.04 60)",
         },
-        // Error/Danger colors
+        // cores de erro/perigo
         error: {
           50: "oklch(0.95 0.02 20)",
           100: "oklch(0.90 0.04 20)",
@@ -84,7 +84,7 @@ export default {
           900: "oklch(0.25 0.06 20)",
           950: "oklch(0.15 0.04 20)",
         },
-        // Info colors (baseado no brand)
+        // cores de informação (baseado no brand)
         info: {
           50: "oklch(0.97 0.01 240)",
           100: "oklch(0.94 0.03 240)",
@@ -97,7 +97,7 @@ export default {
           900: "oklch(0.18 0.09 240)",
           950: "oklch(0.12 0.06 240)",
         },
-        // Primary (alias para brand)
+        // primário (alias para brand)
         primary: {
           50: "oklch(0.97 0.01 240)",
           100: "oklch(0.94 0.03 240)",
@@ -111,7 +111,7 @@ export default {
           900: "oklch(0.18 0.09 240)",
           950: "oklch(0.12 0.06 240)",
         },
-        // Semantic aliases (single color references)
+        // aliases semânticos (referências de cor única)
         bg: "var(--color-bg)",
         base: "var(--color-bg-secondary)",
         "bg-secondary": "var(--color-bg-secondary)",

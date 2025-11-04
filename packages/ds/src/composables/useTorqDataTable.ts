@@ -106,13 +106,13 @@ export function useTorqDataTable<T = Record<string, unknown>>(
   const visibleRowCount = computed(() => {
     const rowHeight = props.rowHeight || 40;
     const containerHeight = props.height || 600;
-    // Renderiza mais linhas do que o visível para scroll suave (buffer de 3 linhas)
+    // renderiza mais linhas do que o visível para scroll suave (buffer de 3 linhas)
     return Math.ceil(containerHeight / rowHeight) + 3;
   });
 
   const startIndex = computed(() => {
     const rowHeight = props.rowHeight || 40;
-    // Buffer negativo para renderizar linhas acima da viewport
+    // buffer negativo para renderizar linhas acima da viewport
     return Math.max(0, Math.floor(scrollTop.value / rowHeight) - 1);
   });
 

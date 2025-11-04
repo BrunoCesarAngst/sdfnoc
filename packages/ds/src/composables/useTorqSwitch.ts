@@ -22,14 +22,14 @@ export function useTorqSwitch(
   props: UseTorqSwitchProps,
   emit: (event: string, ...args: unknown[]) => void
 ) {
-  // State
+  // estado
   const id = `torq-switch-${Math.random().toString(36).slice(2)}`;
   const checked = ref(props.modelValue ?? false);
   const initialValue = ref(props.modelValue ?? false);
   const error = ref('');
   const isFocused = ref(false);
 
-  // Computed
+  // computado
   const isDirty = computed(() => checked.value !== initialValue.value);
   const isPristine = computed(() => !isDirty.value);
 
@@ -45,7 +45,7 @@ export function useTorqSwitch(
     return !isDisabled.value && !isReadonly.value;
   });
 
-  // Sizes
+  // tamanhos
   const sizeClasses = computed(() => {
     const sizes = {
       sm: {
@@ -92,7 +92,7 @@ export function useTorqSwitch(
     return true;
   }
 
-  // Toggle
+  // toggle
   function toggle(): void {
     if (!isInteractive.value) return;
 
@@ -103,13 +103,13 @@ export function useTorqSwitch(
     emit('change', checked.value);
   }
 
-  // Reset
+  // reset
   function reset(): void {
     checked.value = initialValue.value;
     error.value = '';
   }
 
-  // Set value
+  // definir valor
   function setValue(value: boolean): void {
     if (!isInteractive.value) return;
 
@@ -120,7 +120,7 @@ export function useTorqSwitch(
     emit('change', checked.value);
   }
 
-  // Keyboard handler
+  // manipulador de teclado
   function onKeydown(e: KeyboardEvent): void {
     if (!isInteractive.value) return;
 
@@ -130,7 +130,7 @@ export function useTorqSwitch(
     }
   }
 
-  // Focus handlers
+  // handlers de foco
   function onFocus(): void {
     isFocused.value = true;
   }
@@ -140,7 +140,7 @@ export function useTorqSwitch(
     validate();
   }
 
-  // Watchers
+  // observadores
   watch(
     () => props.modelValue,
     (newValue) => {
@@ -150,13 +150,13 @@ export function useTorqSwitch(
     }
   );
 
-  // Lifecycle
+  // ciclo de vida
   onMounted(() => {
     validate();
   });
 
   return {
-    // State
+    // estado
     id,
     checked,
     initialValue,
@@ -169,7 +169,7 @@ export function useTorqSwitch(
     isInteractive,
     sizeClasses,
 
-    // Methods
+    // métodos
     toggle,
     reset,
     setValue,

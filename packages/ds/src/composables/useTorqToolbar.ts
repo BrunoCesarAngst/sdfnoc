@@ -49,7 +49,7 @@ export function useTorqToolbar(options: UseTorqToolbarOptions = {}): UseTorqTool
     searchDebounce = 300,
   } = options;
 
-  // Load persisted density
+  // carregar densidade persistida
   const loadDensity = (): boolean => {
     if (!persistDensity || typeof window === 'undefined') {
       return initialDense;
@@ -62,15 +62,15 @@ export function useTorqToolbar(options: UseTorqToolbarOptions = {}): UseTorqTool
     }
   };
 
-  // State
+  // estado
   const dense = ref<boolean>(loadDensity());
   const searchQuery = ref<string>(initialSearchQuery);
   let searchTimeout: ReturnType<typeof setTimeout> | null = null;
 
-  // Computed
+  // computado
   const hasSearch = computed(() => searchQuery.value.trim().length > 0);
 
-  // Methods
+  // métodos
   const toggleDensity = (): void => {
     dense.value = !dense.value;
   };
@@ -87,13 +87,13 @@ export function useTorqToolbar(options: UseTorqToolbarOptions = {}): UseTorqTool
     searchQuery.value = '';
   };
 
-  // Watch density for persistence
+  // observar densidade para persistência
   if (persistDensity && typeof window !== 'undefined') {
     watch(dense, (newValue) => {
       try {
         localStorage.setItem(`${storageKey}:density`, JSON.stringify(newValue));
       } catch {
-        // Silently fail if localStorage is unavailable
+        // falha silenciosamente se localStorage não estiver disponível
       }
       onDensityChange?.(newValue);
     });
@@ -101,7 +101,7 @@ export function useTorqToolbar(options: UseTorqToolbarOptions = {}): UseTorqTool
     watch(dense, onDensityChange);
   }
 
-  // Watch search query with debounce
+  // observar query de busca com debounce
   if (onSearch) {
     watch(searchQuery, (newQuery) => {
       if (searchTimeout) {
@@ -169,7 +169,7 @@ export function useTorqToolbarSearch(options: UseTorqToolbarSearchOptions = {}):
     query.value = '';
   };
 
-  // Watch with debounce
+  // observar com debounce
   if (onSearch) {
     watch(query, (newQuery) => {
       if (searchTimeout) {
@@ -275,7 +275,7 @@ export function useTorqToolbarActions(options: UseTorqToolbarActionsOptions = {}
     try {
       await action.handler();
     } catch {
-      // Silently fail on action error
+      // falha silenciosamente em erro de ação
     }
   };
 

@@ -14,14 +14,14 @@ import { fileURLToPath } from "url";
 const __dirname = fileURLToPath(new URL(".", import.meta.url));
 const COMPONENTS_DIR = join(__dirname, "../src/components");
 
-// Classes de cor dinâmicas que usam variáveis CSS
+// classes de cor dinâmicas que usam variáveis css
 const DYNAMIC_COLOR_CLASSES = [
-  // Primary/Brand
+  // primary/brand
   "bg-primary-600",
   "bg-primary-700",
   "bg-primary-800",
   "text-white",
-  // Secondary/Gray
+  // secondary/gray
   "bg-secondary",
   "bg-gray-200",
   "bg-gray-300",
@@ -29,33 +29,33 @@ const DYNAMIC_COLOR_CLASSES = [
   "text-gray-800",
   "text-gray-900",
   "border-gray-300",
-  // Ghost
+  // ghost
   "bg-transparent",
   "text-fg",
-  // Danger
+  // danger
   "bg-danger-600",
   "bg-danger-700",
   "bg-danger-800",
-  // Success
+  // success
   "bg-success-600",
   "bg-success-700",
   "bg-success-800",
-  // Warning
+  // warning
   "bg-warning-500",
   "bg-warning-600",
   "bg-warning-700",
-  // Info
+  // info
   "bg-info-600",
   "bg-info-700",
   "bg-info-800",
-  // Focus rings
+  // anéis de foco
   "ring-primary-300",
   "ring-gray-400",
   "ring-danger-300",
   "ring-success-300",
   "ring-warning-300",
   "ring-info-300",
-  // Semantic colors
+  // cores semânticas
   "text-fg",
   "text-fg-secondary",
   "text-fg-tertiary",
@@ -64,9 +64,9 @@ const DYNAMIC_COLOR_CLASSES = [
   "border-border",
 ];
 
-// Classes utilitárias base do design system
+// classes utilitárias base do design system
 const BASE_UTILITY_CLASSES = [
-  // Layout
+  // layout
   "inline-flex",
   "flex",
   "items-center",
@@ -77,7 +77,7 @@ const BASE_UTILITY_CLASSES = [
   "gap-3",
   "gap-4",
   "w-full",
-  // Typography
+  // tipografia
   "font-semibold",
   "font-medium",
   "font-bold",
@@ -93,7 +93,7 @@ const BASE_UTILITY_CLASSES = [
   "text-center",
   "uppercase",
   "tracking-normal",
-  // Spacing
+  // espaçamento
   "px-2",
   "px-3",
   "px-4",
@@ -115,7 +115,7 @@ const BASE_UTILITY_CLASSES = [
   "mt-4",
   "mt-6",
   "pt-3",
-  // Borders & Radius
+  // bordas e raio
   "border",
   "border-2",
   "border-l-4",
@@ -124,12 +124,12 @@ const BASE_UTILITY_CLASSES = [
   "rounded-md",
   "rounded-full",
   "border-0",
-  // Shadows
+  // sombras
   "shadow-md",
   "shadow-lg",
   "shadow-sm",
   "shadow-none",
-  // States
+  // estados
   "opacity-25",
   "opacity-50",
   "opacity-60",
@@ -140,14 +140,14 @@ const BASE_UTILITY_CLASSES = [
   "cursor-pointer",
   "hover:cursor-pointer",
   "pointer-events-none",
-  // Transitions
+  // transições
   "transition-all",
   "transition-colors",
   "transition-opacity",
   "transition-shadow",
   "duration-200",
   "ease-in-out",
-  // Interactive states
+  // estados interativos
   "hover:shadow-lg",
   "hover:shadow-md",
   "hover:bg-primary-700",
@@ -173,7 +173,7 @@ const BASE_UTILITY_CLASSES = [
   "focus-visible:ring-2",
   "focus-visible:ring-4",
   "focus-visible:ring-offset-2",
-  // Misc
+  // diversos
   "outline-none",
   "select-none",
   "whitespace-nowrap",
@@ -185,7 +185,7 @@ const BASE_UTILITY_CLASSES = [
   "transform-none",
   "h-4",
   "w-4",
-  // Grid & Layout
+  // grid e layout
   "grid",
   "grid-cols-2",
   "md:grid-cols-3",
@@ -193,7 +193,7 @@ const BASE_UTILITY_CLASSES = [
   "space-y-3",
   "space-y-4",
   "flex-wrap",
-  // DS Typography classes
+  // classes de tipografia do ds
   "ds-text-h1",
   "ds-text-h2",
   "ds-text-h3",
@@ -202,7 +202,7 @@ const BASE_UTILITY_CLASSES = [
   "ds-text-body",
   "ds-text-body-sm",
   "ds-text-caption",
-  // Animations
+  // animações
   "animate-spin",
   "sr-only",
 ];
@@ -213,13 +213,13 @@ const BASE_UTILITY_CLASSES = [
 function extractClasses(content) {
   const classes = new Set();
 
-  // Busca por template class bindings (vue)
+  // busca por template class bindings (vue)
   const templateClassMatches = content.matchAll(/class="([^"]+)"/g);
   for (const match of templateClassMatches) {
     match[1].split(/\s+/).forEach((cls) => classes.add(cls));
   }
 
-  // Busca por :class bindings dinâmicos
+  // busca por :class bindings dinâmicos
   const dynamicClassMatches = content.matchAll(/:class="\[([^\]]+)\]"/g);
   for (const match of dynamicClassMatches) {
     match[1].split(/,/).forEach((item) => {
@@ -247,13 +247,13 @@ async function generateSafelist() {
 
     const allClasses = new Set();
 
-    // Adiciona classes dinâmicas de cor
+    // adiciona classes dinâmicas de cor
     DYNAMIC_COLOR_CLASSES.forEach((cls) => allClasses.add(cls));
 
-    // Adiciona classes utilitárias base
+    // adiciona classes utilitárias base
     BASE_UTILITY_CLASSES.forEach((cls) => allClasses.add(cls));
 
-    // Escaneia cada componente
+    // escaneia cada componente
     for (const file of vueFiles) {
       const filePath = join(COMPONENTS_DIR, file);
       const content = await readFile(filePath, "utf-8");
@@ -263,12 +263,12 @@ async function generateSafelist() {
       console.log(`✓ ${file}: ${classes.size} classes`);
     }
 
-    // Converte para array e ordena
+    // converte para array e ordena
     const safelist = Array.from(allClasses).sort();
 
     console.log(`\n✅ Generated ${safelist.length} classes total\n`);
 
-    // Formata como JSON para copy-paste
+    // formata como json para copy-paste
     const formatted = safelist.map((cls) => `    '${cls}'`).join(",\n");
 
     const output = `safelist: [

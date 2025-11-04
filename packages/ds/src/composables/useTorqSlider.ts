@@ -59,7 +59,7 @@ export function useTorqSlider(
   props: UseTorqSliderProps,
   emit: (event: string, ...args: unknown[]) => void
 ): UseTorqSliderReturn {
-  // State
+  // estado
   const id = `torq-slider-${Math.random().toString(36).slice(2)}`;
   const value = ref<number | [number, number]>(
     props.modelValue ?? (props.range
@@ -71,7 +71,7 @@ export function useTorqSlider(
   const isDragging = ref(false);
   const showTooltip = ref(false);
 
-  // Computed
+  // computado
   const minValue = computed(() => props.min ?? 0);
   const maxValue = computed(() => props.max ?? 100);
   const stepValue = computed(() => props.step ?? 1);
@@ -93,7 +93,7 @@ export function useTorqSlider(
 
   const isInteractive = computed(() => !isDisabled.value && !isReadonly.value);
 
-  // Percentage calculations
+  // cálculos de percentual
   const percentage = computed<number | [number, number]>(() => {
     if (props.range) {
       const [start, end] = value.value as [number, number];
@@ -135,11 +135,11 @@ export function useTorqSlider(
     return true;
   }
 
-  // Update value
+  // atualizar valor
   function updateValue(newValue: number | [number, number]): void {
     if (!isInteractive.value) return;
 
-    // Round to step
+    // arredondar para o step
     if (props.range) {
       const [start, end] = newValue as [number, number];
       value.value = [roundToStep(start), roundToStep(end)];
@@ -152,31 +152,31 @@ export function useTorqSlider(
     emit('change', value.value);
   }
 
-  // Round to nearest step
+  // arredondar para o step mais próximo
   function roundToStep(val: number): number {
     const step = stepValue.value;
     return Math.round(val / step) * step;
   }
 
-  // Clamp value within min-max
+  // limitar valor entre min-max
   function clamp(val: number): number {
     return Math.max(minValue.value, Math.min(maxValue.value, val));
   }
 
-  // Calculate value from mouse position
+  // calcular valor a partir da posição do mouse
   function calculateValueFromPosition(clientX: number, rect: DOMRect): number {
     const percent = (clientX - rect.left) / rect.width;
     const range = maxValue.value - minValue.value;
     return clamp(minValue.value + percent * range);
   }
 
-  // Reset
+  // resetar
   function reset(): void {
     value.value = initialValue.value;
     error.value = '';
   }
 
-  // Mouse handlers
+  // manipuladores de mouse
   function onMouseEnter(): void {
     if (props.showTooltip) {
       showTooltip.value = true;
@@ -189,7 +189,7 @@ export function useTorqSlider(
     }
   }
 
-  // Watchers
+  // observadores
   watch(
     () => props.modelValue,
     (newValue) => {
@@ -199,13 +199,13 @@ export function useTorqSlider(
     }
   );
 
-  // Lifecycle
+  // ciclo de vida
   onMounted(() => {
     validate();
   });
 
   return {
-    // State
+    // estado
     id,
     value,
     initialValue,
@@ -222,7 +222,7 @@ export function useTorqSlider(
     stepValue,
     percentage,
 
-    // Methods
+    // métodos
     updateValue,
     roundToStep,
     clamp,

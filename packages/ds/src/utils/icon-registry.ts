@@ -14,10 +14,10 @@
  * O TorqIcon busca primeiro neste registry, depois no Iconify automaticamente.
  */
 
-// Tipo para armazenar caminhos SVG
+// tipo para armazenar caminhos SVG
 type IconMap = Map<string, string>;
 
-// Registro de ícones
+// registro de ícones
 class IconRegistry {
   private icons: IconMap = new Map();
 
@@ -57,10 +57,10 @@ class IconRegistry {
 // Instância singleton
 export const iconRegistry = new IconRegistry();
 
-// Registrar alguns ícones comuns do Material Design Icons
+// registrar alguns ícones comuns do material design icons
 // Você pode expandir esta lista conforme necessário
 
-// Arquivos e pastas
+// arquivos e pastas
 iconRegistry.register(
   "folder",
   "M10 4H4c-1.11 0-2 .89-2 2v12c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2h-8l-2-2z"
@@ -230,7 +230,7 @@ iconRegistry.register(
   "M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"
 );
 
-// Modo escuro/claro
+// modo escuro/claro
 iconRegistry.register(
   "moon",
   "M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"
@@ -240,6 +240,6 @@ iconRegistry.register(
   "M12 2.25a.75.75 0 01.75.75v2.25a.75.75 0 01-1.5 0V3a.75.75 0 01.75-.75zM7.5 12a4.5 4.5 0 119 0 4.5 4.5 0 01-9 0zM18.894 6.166a.75.75 0 00-1.06-1.06l-1.591 1.59a.75.75 0 101.06 1.061l1.591-1.59zM21.75 12a.75.75 0 01-.75.75h-2.25a.75.75 0 010-1.5H21a.75.75 0 01.75.75zM17.834 18.894a.75.75 0 001.06-1.06l-1.59-1.591a.75.75 0 10-1.061 1.06l1.59 1.591zM12 18a.75.75 0 01.75.75V21a.75.75 0 01-1.5 0v-2.25A.75.75 0 0112 18zM7.758 17.303a.75.75 0 00-1.061-1.06l-1.591 1.59a.75.75 0 001.06 1.061l1.591-1.59zM6 12a.75.75 0 01-.75.75H3a.75.75 0 010-1.5h2.25A.75.75 0 016 12zM6.697 7.757a.75.75 0 001.06-1.06l-1.59-1.591a.75.75 0 00-1.061 1.06l1.59 1.591z"
 );
 
-// Exportar tipos úteis
+// exportar tipos úteis
 export type IconName = string;
 export type IconPath = string;

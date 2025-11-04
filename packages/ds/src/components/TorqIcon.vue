@@ -87,12 +87,12 @@ const props = withDefaults(defineProps<Props>(), {
   ariaHidden: false,
 });
 
-// Tipos de ícone
+// tipos de ícone
 type IconType = "path" | "registry" | "iconify" | "none";
 
-// Computed: Determinar tipo de ícone e obter dados
+// computed: determinar tipo de ícone e obter dados
 const iconType = computed((): IconType => {
-  // Prioridade 1: path direto
+  // prioridade 1: path direto
   if (props.path) {
     return "path";
   }
@@ -101,21 +101,21 @@ const iconType = computed((): IconType => {
     return "none";
   }
 
-  // Prioridade 2: Verificar se é formato Iconify (collection:icon-name)
+  // prioridade 2: verificar se é formato iconify (collection:icon-name)
   if (props.icon.includes(":")) {
     return "iconify";
   }
 
-  // Prioridade 3: Buscar no registry (casos específicos)
+  // prioridade 3: buscar no registry (casos específicos)
   if (iconRegistry.has(props.icon)) {
     return "registry";
   }
 
-  // Prioridade 4: Fallback para Iconify (tenta com coleção padrão)
+  // prioridade 4: fallback para iconify (tenta com coleção padrão)
   return "iconify";
 });
 
-// Computed: Buscar caminho do ícone (para registry)
+// computed: buscar caminho do ícone (para registry)
 const computedPath = computed((): string | undefined => {
   if (iconType.value === "path") {
     return props.path;
@@ -128,22 +128,22 @@ const computedPath = computed((): string | undefined => {
   return undefined;
 });
 
-// Computed: Nome do ícone para Iconify
+// computed: nome do ícone para iconify
 const iconifyIcon = computed((): string | undefined => {
   if (iconType.value !== "iconify" || !props.icon) {
     return undefined;
   }
 
-  // Se já tem formato "collection:icon", usa direto
+  // se já tem formato "collection:icon", usa direto
   if (props.icon.includes(":")) {
     return props.icon;
   }
 
-  // Caso contrário, tenta com Material Design Icons como padrão
+  // caso contrário, tenta com material design icons como padrão
   return `mdi:${props.icon}`;
 });
 
-// Computed: Tamanho
+// computed: tamanho
 
 const computedSize = computed((): string => {
   const size = props.size;
@@ -151,13 +151,13 @@ const computedSize = computed((): string => {
   return typeof size === "number" ? `${size}px` : size;
 });
 
-// Computed: Cor de preenchimento
+// computed: cor de preenchimento
 
 const computedFill = computed((): string => {
   return props.color || "currentColor";
 });
 
-// Computed: Classes CSS
+// computed: classes css
 
 const computedClass = computed((): string => {
   const classes: string[] = [];
@@ -169,24 +169,24 @@ const computedClass = computed((): string => {
   return classes.join(" ");
 });
 
-// Computed: Estilo inline com transformações
+// computed: estilo inline com transformações
 
 const computedStyle = computed(() => {
   const transforms: string[] = [];
 
-  // Rotação
+  // rotação
 
   if (props.rotate && props.rotate !== 0) {
     transforms.push(`rotate(${props.rotate}deg)`);
   }
 
-  // Flip horizontal
+  // flip horizontal
 
   if (props.flipH) {
     transforms.push("scaleX(-1)");
   }
 
-  // Flip vertical
+  // flip vertical
 
   if (props.flipV) {
     transforms.push("scaleY(-1)");
@@ -198,7 +198,7 @@ const computedStyle = computed(() => {
     style.transform = transforms.join(" ");
   }
 
-  // Garantir que seja um inline-block para transformações
+  // garantir que seja um inline-block para transformações
 
   if (transforms.length > 0) {
     style.display = "inline-block";
@@ -207,7 +207,7 @@ const computedStyle = computed(() => {
   return style;
 });
 
-// Computed: Estilo para Iconify (combinando transformações e cor)
+// computed: estilo para iconify (combinando transformações e cor)
 const iconifyStyle = computed(() => {
   const style = { ...computedStyle.value };
 

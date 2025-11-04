@@ -70,13 +70,13 @@ const activeTab = ref("tab1");
 const dateValue = ref("");
 const moneyValue = ref("");
 
-// Toolbar states
+// estados da toolbar
 const toolbarDense = ref(false);
 const notificationsCount = ref(12);
 const selectedView = ref<"grid" | "list">("grid");
 const filterStatus = ref<"all" | "active" | "archived">("all");
 
-// Toolbar Example 1 - CRM/Dashboard
+// exemplo de toolbar 1 - crm/dashboard
 const crmToolbar = useTorqToolbar({
   initialDense: false,
   initialSearchQuery: "",
@@ -105,7 +105,7 @@ const crmActions = useTorqToolbarActions({
   maxVisible: 3,
 });
 
-// Toolbar Example 2 - Document Editor
+// exemplo de toolbar 2 - editor de documentos
 const editorToolbar = useTorqToolbar({
   initialDense: false,
   persistDensity: true,
@@ -126,7 +126,7 @@ const editorSearch = useTorqToolbarSearch({
 const isCollaborating = ref(true);
 const documentTitle = ref("Proposta Comercial Q1 2024.docx");
 
-// ContextMenu state
+// estado do menu de contexto
 const contextMenuVisible = ref(false);
 const contextMenuX = ref(200);
 const contextMenuY = ref(100);
@@ -139,7 +139,7 @@ const contextMenuItems = ref([
   { label: "Excluir", icon: "delete", danger: true, action: () => alert("Excluir") },
 ]);
 
-// Tabs state
+// estado das abas
 const tabsItems = ref([
   { id: "tab1", label: "Dashboard", icon: "home", modified: false, pinned: false },
   { id: "tab2", label: "Perfil", icon: "account", modified: true, pinned: false },
@@ -151,7 +151,7 @@ function handleTabClose(tab: unknown, index: number) {
   tabsItems.value.splice(index, 1);
 }
 
-// Toolbar Page States
+// estados da página de toolbar
 const toolbarPageToolbar = useTorqToolbar({
   initialDense: false,
   initialSearchQuery: "",
@@ -197,7 +197,7 @@ const toolbarPageSelectedStatus = ref<"all" | "active" | "archived" | "draft">("
 const toolbarPageViewMode = ref<"grid" | "list" | "kanban">("grid");
 const toolbarPageNotifications = ref(8);
 
-// DataTable Page States
+// estados da página de tabela de dados
 const datatablePageData = ref([
   { id: 1, nome: "João Silva", email: "joao.silva@empresa.com", idade: 28, cargo: "Desenvolvedor Senior", salario: 12500, ativo: true, departamento: "TI", dataAdmissao: "2020-03-15", cidade: "São Paulo", telefone: "(11) 98765-4321" },
   { id: 2, nome: "Maria Santos", email: "maria.santos@empresa.com", idade: 32, cargo: "Designer UX/UI", salario: 9800, ativo: true, departamento: "Design", dataAdmissao: "2019-07-20", cidade: "Rio de Janeiro", telefone: "(21) 97654-3210" },
@@ -301,7 +301,7 @@ function handleDatatablePaginate(page: number, itemsPerPage: number) {
   console.log("Paginação:", { page, itemsPerPage });
 }
 
-// TreeView Page States
+// estados da página de visualização em árvore
 interface TreeViewNode {
   id: string | number;
   name: string;
@@ -632,7 +632,7 @@ function handleTreeViewEditCancel() {
 }
 
 function handleMenuSelect() {
-  // Menu item selected
+  // item de menu selecionado
 }
 
 function handleContextMenuClick(event: MouseEvent) {
@@ -643,7 +643,7 @@ function handleContextMenuClick(event: MouseEvent) {
   contextMenuY.value = event.clientY;
 }
 
-// Dados para TorqDataTable
+// dados para TorqDataTable
 const tableData = ref([
   { id: 1, nome: "João Silva", email: "joao@example.com", idade: 28, cargo: "Desenvolvedor", salario: 8500, ativo: true },
   { id: 2, nome: "Maria Santos", email: "maria@example.com", idade: 32, cargo: "Designer", salario: 7200, ativo: true },
@@ -702,7 +702,7 @@ function toggleTableLoading() {
   isTableLoading.value = !isTableLoading.value;
 }
 
-// Dados para TorqComboField
+// dados para TorqComboField
 const cities = [
   { id: 1, nome: "São Paulo", estado: "SP" },
   { id: 2, nome: "Rio de Janeiro", estado: "RJ" },

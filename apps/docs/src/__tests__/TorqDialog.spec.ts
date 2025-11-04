@@ -14,7 +14,7 @@ describe("TorqDialog - Testes Unitários", () => {
     document.body.style.overflow = "";
   });
 
-  // ==================== Testes de Renderização Mínima ====================
+  // ==================== testes de renderização mínima ====================
 
   describe("Renderização", () => {
     test("deve renderizar dialog quando modelValue é true", async () => {
@@ -94,7 +94,7 @@ describe("TorqDialog - Testes Unitários", () => {
     });
   });
 
-  // ==================== Testes de Props ====================
+  // ==================== testes de props ====================
 
   describe("Props", () => {
     test("deve aplicar width customizado", async () => {
@@ -263,7 +263,7 @@ describe("TorqDialog - Testes Unitários", () => {
     });
   });
 
-  // ==================== Testes de Eventos ====================
+  // ==================== testes de eventos ====================
 
   describe("Eventos", () => {
     test("deve emitir update:modelValue false ao clicar em OK", async () => {
@@ -386,7 +386,7 @@ describe("TorqDialog - Testes Unitários", () => {
     });
   });
 
-  // ==================== Testes de Composable ====================
+  // ==================== testes de composable ====================
 
   describe("useTorqDialog - Lógica", () => {
     test("deve fechar dialog quando não é persistent", () => {
@@ -479,7 +479,7 @@ describe("TorqDialog - Testes Unitários", () => {
     });
   });
 
-  // ==================== Testes de Acessibilidade ====================
+  // ==================== testes de acessibilidade ====================
 
   describe("Acessibilidade", () => {
     test("deve ter role dialog", async () => {
@@ -552,7 +552,7 @@ describe("TorqDialog - Testes Unitários", () => {
     });
   });
 
-  // ==================== Testes de Integração ====================
+  // ==================== testes de integração ====================
 
   describe("Integração", () => {
     test("deve bloquear scroll do body quando aberto", async () => {
@@ -611,7 +611,7 @@ describe("TorqDialog - Testes Unitários", () => {
     });
   });
 
-  // ==================== Testes de Componente com Testing Library ====================
+  // ==================== testes de componente com testing library ====================
 
   describe("Testing Library - Comportamento", () => {
     test("deve encontrar dialog por data-testid", async () => {

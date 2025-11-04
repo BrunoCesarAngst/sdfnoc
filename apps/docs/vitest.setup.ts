@@ -1,14 +1,14 @@
-// Setup do Vitest para testes com Storybook Portable Stories
-// Importa estilos globais necessários para renderização dos componentes
+// setup do vitest para testes com storybook portable stories
+// importa estilos globais necessários para renderização dos componentes
 
 import "@torq/ds/style.css";
 import "@torq/tokens/theme.css";
 import "@testing-library/jest-dom/vitest";
 
-// Configuração do DOM para testes
+// configuração do dom para testes
 import { beforeAll } from "vitest";
 
 beforeAll(() => {
-  // Configurar atributo de tema padrão
+  // configurar atributo de tema padrão
   document.documentElement.setAttribute("data-theme", "light");
 });

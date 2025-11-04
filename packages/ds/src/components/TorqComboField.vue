@@ -50,11 +50,11 @@ const emit = defineEmits<{
   (e: "remote-success", items: AnyObj[]): void;
 }>();
 
-// Refs
+// refs
 const inputRef = ref<HTMLInputElement>();
 const dropdownStyle = ref<Record<string, string>>({});
 
-// Headless logic (state management)
+// lógica headless (gerenciamento de estado)
 const state = useTorqComboField(props, (event: string, ...args: unknown[]) => {
   if (event === "update:modelValue") emit("update:modelValue", args[0] as AnyObj | null);
   if (event === "change") emit("change", args[0] as AnyObj | null);
@@ -65,7 +65,7 @@ const state = useTorqComboField(props, (event: string, ...args: unknown[]) => {
   if (event === "remote-success") emit("remote-success", args[0] as AnyObj[]);
 });
 
-// ==================== Helpers ====================
+// ==================== helpers ====================
 
 function getItemKey(item: AnyObj, index: number): string | number {
   if (props.itemValue && item[props.itemValue]) {
@@ -86,15 +86,15 @@ function getItemDisplay(item: AnyObj): string {
 function isSelected(item: AnyObj): boolean {
   if (!state.selectedItem.value) return false;
   const selected = state.selectedItem.value as AnyObj;
-  // Compare por itemValue se definido
+  // comparar por itemValue se definido
   if (props.itemValue) {
     return item[props.itemValue] === selected[props.itemValue];
   }
-  // Compare o objeto completo
+  // comparar o objeto completo
   return JSON.stringify(item) === JSON.stringify(selected);
 }
 
-// ==================== Dropdown Positioning ====================
+// ==================== posicionamento do dropdown ====================
 
 function updateDropdownPosition(): void {
   if (!inputRef.value) return;
@@ -103,7 +103,7 @@ function updateDropdownPosition(): void {
   const spaceAbove = rect.top;
   const dropdownMaxHeight = 288; // max-h-72 = 18rem = 288px
 
-  // Decidir se abre para cima ou para baixo
+  // decidir se abre para cima ou para baixo
   const openUpward = spaceBelow < dropdownMaxHeight && spaceAbove > spaceBelow;
 
   dropdownStyle.value = {
@@ -116,9 +116,9 @@ function updateDropdownPosition(): void {
   };
 }
 
-// Watch for menu open to update position
+// observar abertura do menu para atualizar posição
 onMounted(() => {
-  // Update position when menu opens
+  // atualizar posição quando o menu abre
   watch(
     () => state.menuOpen.value,
     (isOpen) => {
@@ -128,7 +128,7 @@ onMounted(() => {
     }
   );
 
-  // Update position on scroll/resize
+  // atualizar posição ao rolar/redimensionar
   window.addEventListener("scroll", updateDropdownPosition, true);
   window.addEventListener("resize", updateDropdownPosition);
 });
@@ -138,7 +138,7 @@ onUnmounted(() => {
   window.removeEventListener("resize", updateDropdownPosition);
 });
 
-// ==================== Expose ====================
+// ==================== expose ====================
 
 defineExpose({
   validate: state.validate,

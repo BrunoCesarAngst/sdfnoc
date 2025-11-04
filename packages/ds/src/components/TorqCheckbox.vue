@@ -49,32 +49,32 @@ const state = useTorqCheckbox(props, (event: string, ...args: unknown[]) => {
           :aria-invalid="!!state.error.value"
           :disabled="state.isDisabled.value"
           :class="[
-            // Base styles
+            // estilos base
             'appearance-none rounded border-2 transition-all duration-200',
             'focus:outline-none focus-ring-primary',
             state.sizeClasses.value,
 
-            // States
+            // estados
             {
-              // Checked or indeterminate
+              // marcado ou indeterminado
               'bg-primary border-primary':
                 (state.checked.value || state.isIndeterminate.value) && !state.isDisabled.value,
               'bg-primary/40 border-primary/40':
                 (state.checked.value || state.isIndeterminate.value) && state.isDisabled.value,
 
-              // Unchecked
+              // desmarcado
               'bg-base border-base':
                 !state.checked.value && !state.isIndeterminate.value && !state.isDisabled.value,
               'bg-elevated border-base':
                 !state.checked.value && !state.isIndeterminate.value && state.isDisabled.value,
 
-              // Interactive
+              // interativo
               'cursor-pointer hover:border-primary':
                 state.isInteractive.value && !state.checked.value && !state.isIndeterminate.value,
               'cursor-not-allowed': state.isDisabled.value,
               'cursor-default': state.isReadonly.value,
 
-              // Error
+              // erro
               'border-danger ring-2 ring-danger ring-offset-0': !!state.error.value,
             },
           ]"

@@ -42,7 +42,7 @@ function handleChange(e: Event): void {
   state.updateValue(Number(target.value));
 }
 
-// Computed para valor de exibição
+// computed para valor de exibição
 const displayValue = computed(() => {
   if (props.range) {
     const [start, end] = state.value.value as [number, number];

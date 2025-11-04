@@ -46,17 +46,17 @@ export function useTorqTreeView(
   props: UseTorqTreeViewProps,
   emit: (event: string, ...args: unknown[]) => void
 ) {
-  // State
+  // estado
   const openItemsSet = ref<Set<string | number>>(new Set(props.open));
   const activeItemsSet = ref<Set<string | number>>(new Set(props.active));
   const loadingItemsSet = ref<Set<string | number>>(new Set());
   const loadedChildrenMap = ref<Map<string | number, TorqTreeItem[]>>(new Map());
   const debouncedSearch = ref(props.search || '');
 
-  // Debounce timer
+  // debounce timer
   let searchDebounceTimer: number | null = null;
 
-  // Helpers
+  // auxiliares
   function getItemKey(item: TorqTreeItem, index?: number): string | number {
     const key = props.itemKey || 'id';
     const value = item[key];
@@ -178,7 +178,7 @@ export function useTorqTreeView(
             const childrenKey = props.itemChildren || 'children';
             newItem[childrenKey] = filteredChildren;
 
-            // Auto-expande items com resultados
+            // auto-expande itens com resultados
             const key = getItemKey(item);
             openItemsSet.value.add(key);
           }
@@ -193,7 +193,7 @@ export function useTorqTreeView(
     return filterItems(props.items);
   });
 
-  // Handlers
+  // manipuladores
   async function handleToggle(item: TorqTreeItem): Promise<void> {
     const key = getItemKey(item);
 
@@ -253,7 +253,7 @@ export function useTorqTreeView(
   }
 
   return {
-    // State
+    // estado
     openItemsSet,
     activeItemsSet,
     filteredItems,
@@ -261,13 +261,13 @@ export function useTorqTreeView(
     loadedChildrenMap,
     debouncedSearch,
 
-    // Helpers
+    // auxiliares
     getItemKey,
     getItemText,
     getItemChildren,
     isLoading,
 
-    // Handlers
+    // manipuladores
     handleToggle,
     handleActivate,
     handleContextMenu,
