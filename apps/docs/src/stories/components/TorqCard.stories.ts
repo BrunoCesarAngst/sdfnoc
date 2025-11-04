@@ -1,6 +1,6 @@
-import { expect, userEvent, within } from "@storybook/test";
+import { expect, within } from "@storybook/test";
 import type { Meta, StoryObj } from "@storybook/vue3";
-import { ref } from "vue";
+
 import { TorqCard } from "@torq/ds";
 
 const meta: Meta<typeof TorqCard> = {
@@ -115,14 +115,14 @@ export const Default: Story = {
     variant: "default",
     clickable: false,
   },
-  render: (args) => ({
+  render: (args: Story['args']) => ({
     components: { TorqCard },
     setup() {
       return { args };
     },
     template: '<TorqCard v-bind="args">Conteúdo</TorqCard>',
   }),
-  play: async ({ canvasElement, args }) => {
+  play: async ({ canvasElement, args }: { canvasElement: HTMLElement; args: Story['args'] }) => {
     const canvas = within(canvasElement);
 
     // 1. Verificar que o componente existe e está visível
@@ -144,14 +144,14 @@ export const Elevated: Story = {
   args: {
     variant: "elevated",
   },
-  render: (args) => ({
+  render: (args: Story['args']) => ({
     components: { TorqCard },
     setup() {
       return { args };
     },
     template: '<TorqCard v-bind="args">Elevated</TorqCard>',
   }),
-  play: async ({ canvasElement, args }) => {
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
     const canvas = within(canvasElement);
 
     const element = canvas.getByTestId("torq-card");
@@ -165,14 +165,14 @@ export const Outlined: Story = {
   args: {
     variant: "outlined",
   },
-  render: (args) => ({
+  render: (args: Story['args']) => ({
     components: { TorqCard },
     setup() {
       return { args };
     },
     template: '<TorqCard v-bind="args">Outlined</TorqCard>',
   }),
-  play: async ({ canvasElement, args }) => {
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
     const canvas = within(canvasElement);
 
     const element = canvas.getByTestId("torq-card");
@@ -193,7 +193,7 @@ export const AllVariants: Story = {
       </div>
     `,
   }),
-  play: async ({ canvasElement }) => {
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
     const canvas = within(canvasElement);
     const elements = canvas.getAllByTestId("torq-card");
 

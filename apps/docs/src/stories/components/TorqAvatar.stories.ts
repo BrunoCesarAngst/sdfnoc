@@ -1,6 +1,6 @@
-import { expect, userEvent, within } from "@storybook/test";
+import { expect, within } from "@storybook/test";
 import type { Meta, StoryObj } from "@storybook/vue3";
-import { ref } from "vue";
+
 import { TorqAvatar } from "@torq/ds";
 
 const meta: Meta<typeof TorqAvatar> = {
@@ -99,14 +99,14 @@ export const Default: Story = {
     initials: "",
     size: "md",
   },
-  render: (args) => ({
+  render: (args: Story['args']) => ({
     components: { TorqAvatar },
     setup() {
       return { args };
     },
     template: '<TorqAvatar v-bind="args">Conteúdo</TorqAvatar>',
   }),
-  play: async ({ canvasElement, args }) => {
+  play: async ({ canvasElement, args }: { canvasElement: HTMLElement; args: Story['args'] }) => {
     const canvas = within(canvasElement);
 
     // 1. Verificar que o componente existe e está visível
@@ -136,7 +136,7 @@ export const DifferentSizes: Story = {
       </div>
     `,
   }),
-  play: async ({ canvasElement }) => {
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
     const canvas = within(canvasElement);
     const elements = canvas.getAllByTestId("torq-avatar");
 

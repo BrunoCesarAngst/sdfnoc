@@ -139,7 +139,7 @@ export const Default: Story = {
     required: false,
     placeholder: "Digite algo...",
   },
-  render: (args) => ({
+  render: (args: Story['args']) => ({
     components: { TorqInput },
     setup() {
       const value = ref("");
@@ -147,7 +147,7 @@ export const Default: Story = {
     },
     template: '<TorqInput v-model="value" v-bind="args" />',
   }),
-    play: async ({ canvasElement, args }) => {
+    play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
     const canvas = within(canvasElement);
 
     // 1. Verificar que o input existe e está visível
@@ -191,7 +191,7 @@ export const Success: Story = {
     variant: "success",
     placeholder: "Campo válido",
   },
-  render: (args) => ({
+  render: (args: Story['args']) => ({
     components: { TorqInput },
     setup() {
       const value = ref("Valor válido");
@@ -199,7 +199,7 @@ export const Success: Story = {
     },
     template: '<TorqInput v-model="value" v-bind="args" />',
   }),
-  play: async ({ canvasElement, args }) => {
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
     const canvas = within(canvasElement);
 
     // 1. Verificar que o input existe e está visível
@@ -236,7 +236,7 @@ export const Warning: Story = {
     variant: "warning",
     placeholder: "Atenção necessária",
   },
-  render: (args) => ({
+  render: (args: Story['args']) => ({
     components: { TorqInput },
     setup() {
       const value = ref("");
@@ -244,7 +244,7 @@ export const Warning: Story = {
     },
     template: '<TorqInput v-model="value" v-bind="args" />',
   }),
-  play: async ({ canvasElement, args }) => {
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
     const canvas = within(canvasElement);
 
     // 1. Verificar que o input existe e está visível
@@ -280,7 +280,7 @@ export const Error: Story = {
     variant: "error",
     placeholder: "Campo com erro",
   },
-  render: (args) => ({
+  render: (args: Story['args']) => ({
     components: { TorqInput },
     setup() {
       const value = ref("");
@@ -288,7 +288,7 @@ export const Error: Story = {
     },
     template: '<TorqInput v-model="value" v-bind="args" />',
   }),
-  play: async ({ canvasElement, args }) => {
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
     const canvas = within(canvasElement);
 
     // 1. Verificar que o input existe e está visível
@@ -326,7 +326,7 @@ export const Disabled: Story = {
     placeholder: "Campo desabilitado",
     modelValue: "Valor bloqueado",
   },
-  render: (args) => ({
+  render: (args: Story['args']) => ({
     components: { TorqInput },
     setup() {
       const value = ref(args.modelValue || "");
@@ -334,7 +334,7 @@ export const Disabled: Story = {
     },
     template: '<TorqInput v-model="value" v-bind="args" />',
   }),
-  play: async ({ canvasElement, args }) => {
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
     const canvas = within(canvasElement);
 
     // 1. Verificar que o input existe e está visível
@@ -367,7 +367,7 @@ export const Readonly: Story = {
     readonly: true,
     modelValue: "Valor somente leitura",
   },
-  render: (args) => ({
+  render: (args: Story['args']) => ({
     components: { TorqInput },
     setup() {
       const value = ref(args.modelValue || "");
@@ -375,7 +375,7 @@ export const Readonly: Story = {
     },
     template: '<TorqInput v-model="value" v-bind="args" />',
   }),
-  play: async ({ canvasElement, args }) => {
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
     const canvas = within(canvasElement);
 
     // 1. Verificar que o input existe e está visível
@@ -410,7 +410,7 @@ export const Required: Story = {
     required: true,
     placeholder: "Campo obrigatório *",
   },
-  render: (args) => ({
+  render: (args: Story['args']) => ({
     components: { TorqInput },
     setup() {
       const value = ref("");
@@ -418,7 +418,7 @@ export const Required: Story = {
     },
     template: '<TorqInput v-model="value" v-bind="args" />',
   }),
-  play: async ({ canvasElement, args }) => {
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
     const canvas = within(canvasElement);
 
     // 1. Verificar que o input existe e está visível
@@ -469,7 +469,7 @@ export const Sizes: Story = {
       </div>
     `,
   }),
-  play: async ({ canvasElement }) => {
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
     const canvas = within(canvasElement);
     const inputs = canvas.getAllByTestId("torq-input");
 
@@ -503,7 +503,7 @@ export const AllVariants: Story = {
       </div>
     `,
   }),
-  play: async ({ canvasElement }) => {
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
     const canvas = within(canvasElement);
     const inputs = canvas.getAllByTestId("torq-input");
 
@@ -544,7 +544,7 @@ export const InputTypes: Story = {
       </div>
     `,
   }),
-  play: async ({ canvasElement }) => {
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
     const canvas = within(canvasElement);
     const inputs = canvas.getAllByTestId("torq-input");
 
@@ -564,7 +564,7 @@ export const ValidationRequired: Story = {
     validateOnBlur: true,
     placeholder: "Campo obrigatório",
   },
-  render: (args) => ({
+  render: (args: Story['args']) => ({
     components: { TorqInput },
     setup() {
       const value = ref("");
@@ -589,7 +589,7 @@ export const ValidationRequired: Story = {
       </div>
     `,
   }),
-  play: async ({ canvasElement }) => {
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
     const canvas = within(canvasElement);
     const input = canvas.getByTestId("torq-input");
 
@@ -635,7 +635,7 @@ export const LoginFormExample: Story = {
       </div>
     `,
   }),
-  play: async ({ canvasElement }) => {
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
     const canvas = within(canvasElement);
     const inputs = canvas.getAllByTestId("torq-input");
 

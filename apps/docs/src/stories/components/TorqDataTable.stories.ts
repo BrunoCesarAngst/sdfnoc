@@ -132,14 +132,14 @@ export const Default: Story = {
     columns: userColumns,
     height: 400,
   },
-  render: (args) => ({
+  render: (args: Story['args']) => ({
     components: { TorqDataTable },
     setup() {
       return { args };
     },
     template: '<TorqDataTable v-bind="args" />',
   }),
-  play: async ({ canvasElement }) => {
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
     const canvas = within(canvasElement);
 
     // 1. Verificar que a tabela existe
@@ -173,7 +173,7 @@ export const Selectable: Story = {
     columns: userColumns,
     selectable: true,
   },
-  render: (args) => ({
+  render: (args: Story['args']) => ({
     components: { TorqDataTable },
     setup() {
       const selectedRows = ref([]);
@@ -191,7 +191,7 @@ export const Selectable: Story = {
       </div>
     `,
   }),
-  play: async ({ canvasElement }) => {
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
     const canvas = within(canvasElement);
     await new Promise((resolve) => setTimeout(resolve, 100));
 
@@ -207,14 +207,14 @@ export const WithSearch: Story = {
     columns: userColumns,
     hideSearch: false,
   },
-  render: (args) => ({
+  render: (args: Story['args']) => ({
     components: { TorqDataTable },
     setup() {
       return { args };
     },
     template: '<TorqDataTable v-bind="args" />',
   }),
-  play: async ({ canvasElement }) => {
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
     const canvas = within(canvasElement);
     const search = canvas.getByTestId("torq-datatable-search");
 
@@ -233,14 +233,14 @@ export const WithPagination: Story = {
     itemsPerPage: 10,
     hidePagination: false,
   },
-  render: (args) => ({
+  render: (args: Story['args']) => ({
     components: { TorqDataTable },
     setup() {
       return { args };
     },
     template: '<TorqDataTable v-bind="args" />',
   }),
-  play: async ({ canvasElement }) => {
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
     const canvas = within(canvasElement);
     await new Promise((resolve) => setTimeout(resolve, 100));
 
@@ -256,14 +256,14 @@ export const WithoutToolbar: Story = {
     columns: userColumns,
     hideToolbar: true,
   },
-  render: (args) => ({
+  render: (args: Story['args']) => ({
     components: { TorqDataTable },
     setup() {
       return { args };
     },
     template: '<TorqDataTable v-bind="args" />',
   }),
-  play: async ({ canvasElement }) => {
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
     const canvas = within(canvasElement);
 
     const search = canvas.queryByTestId("torq-datatable-search");
@@ -278,14 +278,14 @@ export const Loading: Story = {
     columns: userColumns,
     loading: true,
   },
-  render: (args) => ({
+  render: (args: Story['args']) => ({
     components: { TorqDataTable },
     setup() {
       return { args };
     },
     template: '<TorqDataTable v-bind="args" />',
   }),
-  play: async ({ canvasElement }) => {
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
     const canvas = within(canvasElement);
 
     // Aguardar tabela renderizar
@@ -351,7 +351,7 @@ export const UsersListExample: Story = {
       </div>
     `,
   }),
-  play: async ({ canvasElement }) => {
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
     const canvas = within(canvasElement);
     await new Promise((resolve) => setTimeout(resolve, 200));
 

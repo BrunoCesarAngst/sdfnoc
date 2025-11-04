@@ -1,6 +1,6 @@
-import { expect, userEvent, within } from "@storybook/test";
+import { expect, within } from "@storybook/test";
 import type { Meta, StoryObj } from "@storybook/vue3";
-import { ref } from "vue";
+
 import { TorqSection } from "@torq/ds";
 
 const meta: Meta<typeof TorqSection> = {
@@ -84,14 +84,14 @@ export const Default: Story = {
     description: "",
     spacing: "md",
   },
-  render: (args) => ({
+  render: (args: Story['args']) => ({
     components: { TorqSection },
     setup() {
       return { args };
     },
     template: '<TorqSection v-bind="args">Conteúdo</TorqSection>',
   }),
-  play: async ({ canvasElement, args }) => {
+  play: async ({ canvasElement, args }: { canvasElement: HTMLElement; args: Story['args'] }) => {
     const canvas = within(canvasElement);
 
     // 1. Verificar que o componente existe e está visível
