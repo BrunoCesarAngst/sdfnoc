@@ -62,29 +62,16 @@ const state = useTorqTreeView(props, (event: string, ...args: unknown[]) => {
   if (event === 'load-error') emit('load-error', args[0] as unknown, args[1] as TorqTreeItem);
 });
 
-// Keyboard navigation
-const keyboardState = useTorqTreeKeyboard({
-  containerRef: treeContainer,
-  flatNodes: computed(() => props.virtual ? flatNodes.value : flattenTree(
-    state.filteredItems.value,
-    (item) => state.getItemChildren(item),
-    (item) => state.getItemKey(item),
-    state.openItemsSet.value
-  )),
-  getItemKey: state.getItemKey,
-  onToggle: (item) => state.handleToggle(item),
-  onActivate: (item) => state.handleActivate(item),
-  enabled: true,
-});
-
 // Indicador de busca ativa
 const isSearching = computed(() => {
   return props.search !== state.debouncedSearch.value && props.search !== '';
 });
 
-// Virtualização (quando habilitada)
+// Virtualização (quando habilitada) - precisa estar antes de keyboardState
 const flatNodes = computed(() => {
-  if (!props.virtual) return [];
+  if (!props.virtual || !state.filteredItems.value || state.filteredItems.value.length === 0) {
+    return [];
+  }
 
   return flattenTree(
     state.filteredItems.value,
@@ -92,6 +79,29 @@ const flatNodes = computed(() => {
     (item) => state.getItemKey(item),
     state.openItemsSet.value
   );
+});
+
+// Keyboard navigation
+const keyboardState = useTorqTreeKeyboard({
+  containerRef: treeContainer,
+  flatNodes: computed(() => {
+    if (props.virtual) {
+      return flatNodes.value || [];
+    }
+    if (!state.filteredItems.value || state.filteredItems.value.length === 0) {
+      return [];
+    }
+    return flattenTree(
+      state.filteredItems.value,
+      (item) => state.getItemChildren(item),
+      (item) => state.getItemKey(item),
+      state.openItemsSet.value
+    );
+  }),
+  getItemKey: state.getItemKey,
+  onToggle: (item) => state.handleToggle(item),
+  onActivate: (item) => state.handleActivate(item),
+  enabled: true,
 });
 
 const virtualScroll = useTorqVirtualScroll(flatNodes, {
@@ -102,14 +112,33 @@ const virtualScroll = useTorqVirtualScroll(flatNodes, {
 });
 
 const visibleItems = computed(() => {
-  return virtualScroll.visibleItems.value.map((node) => node.item);
+  if (!props.virtual || !virtualScroll || !virtualScroll.visibleItems || !Array.isArray(virtualScroll.visibleItems.value)) {
+    return [];
+  }
+  const items = virtualScroll.visibleItems.value
+    .map((node) => node?.item)
+    .filter((item): item is TorqTreeItem => item !== undefined);
+  return items;
 });
 
-const totalVirtualHeight = computed(() => virtualScroll.totalHeight.value);
+const totalVirtualHeight = computed(() => {
+  if (!props.virtual || !virtualScroll || !virtualScroll.totalHeight) {
+    return 0;
+  }
+  return virtualScroll.totalHeight.value;
+});
 
-const virtualOffset = computed(() => virtualScroll.offsetTop.value);
+const virtualOffset = computed(() => {
+  if (!props.virtual || !virtualScroll || !virtualScroll.offsetTop) {
+    return 0;
+  }
+  return virtualScroll.offsetTop.value;
+});
 
 function handleScroll(event: Event): void {
+  if (!props.virtual || !virtualScroll || !virtualScroll.handleScroll) {
+    return;
+  }
   virtualScroll.handleScroll(event);
 }
 </script>

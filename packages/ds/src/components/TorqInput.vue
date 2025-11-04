@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed } from "vue";
+import { ref, computed, useAttrs } from "vue";
 import { useTorqInput, type UseTorqInputProps } from "../composables/useTorqInput";
 
 defineOptions({
@@ -43,6 +43,27 @@ const inputRef = ref<HTMLInputElement | null>(null);
 // ID único se não fornecido
 const id = computed(() => props.id || state.id);
 
+// Atributos que não são props (para passar ao input)
+const attrs = useAttrs();
+
+// Data testid: usa o passado via $attrs ou fallback para "torq-input"
+const testId = computed(() => {
+  return (attrs['data-testid'] as string) || 'torq-input';
+});
+
+// Role para acessibilidade: textbox para tipos de texto, undefined para outros
+const inputRole = computed(() => {
+  const textboxTypes = ['text', 'email', 'tel', 'url', 'search', 'password'];
+  return textboxTypes.includes(props.type) ? 'textbox' : undefined;
+});
+
+// Atributos filtrados (remove data-testid pois será usado explicitamente)
+const filteredAttrs = computed(() => {
+  const result = { ...attrs } as Record<string, unknown>;
+  delete result['data-testid'];
+  return result;
+});
+
 // Classes do input (100% Tailwind)
 const inputClasses = computed(() => {
   const baseClasses = [
@@ -72,7 +93,7 @@ const inputClasses = computed(() => {
     default: ["border-gray-300", "focus:border-primary-500", "focus:ring-primary-300"],
     success: ["border-success-500", "focus:border-success-500", "focus:ring-success-300"],
     warning: ["border-warning-500", "focus:border-warning-500", "focus:ring-warning-300"],
-    error: ["border-danger-600", "focus:border-danger-600", "focus:ring-danger-300"],
+    error: ["error", "border-danger-600", "focus:border-danger-600", "focus:ring-danger-300"],
   };
 
   const disabledClasses = state.isDisabled.value ? ["bg-gray-50"] : [];
@@ -108,11 +129,15 @@ defineExpose({
     :name="name"
     :autocomplete="autocomplete"
     :autofocus="autofocus"
-    :aria-invalid="state.hasError.value"
+    :aria-invalid="state.hasError.value || state.computedVariant.value === 'error' ? 'true' : 'false'"
     :aria-required="state.isRequired.value"
+    :aria-readonly="state.isReadonly.value ? 'true' : undefined"
+    :aria-disabled="state.isDisabled.value ? 'true' : undefined"
     :aria-describedby="state.hasError.value ? `${state.id}-error` : undefined"
+    :role="inputRole"
     :class="inputClasses"
-    data-testid="torq-input"
+    :data-testid="testId"
+    v-bind="filteredAttrs"
     @input="state.handleInput"
     @change="state.handleChange"
     @blur="state.handleBlur"

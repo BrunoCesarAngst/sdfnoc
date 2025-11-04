@@ -21,4 +21,9 @@ export default {
   visualTests: {
     enabled: false, // Desabilitar testes visuais por padrão
   },
+
+  // Setup para acessibilidade com axe
+  // O test-runner do Storybook executará os testes de acessibilidade
+  // através do addon @storybook/addon-a11y que já está configurado
+  // Os testes de axe no navegador serão executados via Playwright nos testes E2E
 };
