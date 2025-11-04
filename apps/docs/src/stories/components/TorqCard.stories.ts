@@ -1,6 +1,5 @@
 import { expect, within } from "@storybook/test";
 import type { Meta, StoryObj } from "@storybook/vue3";
-
 import { TorqCard } from "@torq/ds";
 
 const meta: Meta<typeof TorqCard> = {
@@ -115,14 +114,47 @@ export const Default: Story = {
     variant: "default",
     clickable: false,
   },
-  render: (args: Story['args']) => ({
+  render: (args) => ({
     components: { TorqCard },
     setup() {
       return { args };
     },
     template: '<TorqCard v-bind="args">Conteúdo</TorqCard>',
   }),
-  play: async ({ canvasElement, args }: { canvasElement: HTMLElement; args: Story['args'] }) => {
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement);
+
+    // 1. Verificar que o componente existe e está visível
+    const element = canvas.getByTestId("torq-card");
+    await expect(element).toBeInTheDocument();
+    await expect(element).toBeVisible();
+
+    // 2. Verificar estado inicial (se aplicável)
+    if (args.disabled) {
+      await expect(element).toBeDisabled();
+    } else if (args.disabled !== true) {
+      await expect(element).not.toBeDisabled();
+    }
+  },
+};
+
+// Story básica com testes completos
+export const Default: Story = {
+  args: {
+    title: "",
+    subtitle: "",
+    padding: "md",
+    variant: "default",
+    clickable: false,
+  },
+  render: (args) => ({
+    components: { TorqCard },
+    setup() {
+      return { args };
+    },
+    template: '<TorqCard v-bind="args">Conteúdo</TorqCard>',
+  }),
+  play: async ({ canvasElement, args }) => {
     const canvas = within(canvasElement);
 
     // 1. Verificar que o componente existe e está visível
@@ -144,14 +176,14 @@ export const Elevated: Story = {
   args: {
     variant: "elevated",
   },
-  render: (args: Story['args']) => ({
+  render: (args) => ({
     components: { TorqCard },
     setup() {
       return { args };
     },
     template: '<TorqCard v-bind="args">Elevated</TorqCard>',
   }),
-  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+  play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
 
     const element = canvas.getByTestId("torq-card");
@@ -165,14 +197,14 @@ export const Outlined: Story = {
   args: {
     variant: "outlined",
   },
-  render: (args: Story['args']) => ({
+  render: (args) => ({
     components: { TorqCard },
     setup() {
       return { args };
     },
     template: '<TorqCard v-bind="args">Outlined</TorqCard>',
   }),
-  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+  play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
 
     const element = canvas.getByTestId("torq-card");
@@ -193,7 +225,7 @@ export const AllVariants: Story = {
       </div>
     `,
   }),
-  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+  play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const elements = canvas.getAllByTestId("torq-card");
 
