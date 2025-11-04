@@ -13,7 +13,7 @@ describe("TorqInput - Testes Unitários", () => {
     document.body.innerHTML = "";
   });
 
-  // ==================== Testes de Renderização Mínima ====================
+  // ==================== testes de renderização mínima ====================
 
   describe("Renderização", () => {
     test("deve renderizar input básico", () => {
@@ -57,7 +57,7 @@ describe("TorqInput - Testes Unitários", () => {
     });
   });
 
-  // ==================== Testes de Props ====================
+  // ==================== testes de props ====================
 
   describe("Props", () => {
     test("deve aplicar variant default", () => {
@@ -220,7 +220,7 @@ describe("TorqInput - Testes Unitários", () => {
     });
   });
 
-  // ==================== Testes de Eventos ====================
+  // ==================== testes de eventos ====================
 
   describe("Eventos", () => {
     test("deve emitir update:modelValue ao digitar", async () => {
@@ -288,7 +288,7 @@ describe("TorqInput - Testes Unitários", () => {
     });
   });
 
-  // ==================== Testes de Composable ====================
+  // ==================== testes de composable ====================
 
   describe("useTorqInput - Lógica", () => {
     test("deve gerar ID único quando não fornecido", () => {
@@ -482,7 +482,7 @@ describe("TorqInput - Testes Unitários", () => {
     });
   });
 
-  // ==================== Testes de Acessibilidade ====================
+  // ==================== testes de acessibilidade ====================
 
   describe("Acessibilidade", () => {
     test("deve ter aria-invalid quando há erro", async () => {
@@ -529,7 +529,7 @@ describe("TorqInput - Testes Unitários", () => {
     });
   });
 
-  // ==================== Testes de Integração ====================
+  // ==================== testes de integração ====================
 
   describe("Integração", () => {
     test("deve atualizar valor quando modelValue muda externamente", async () => {
@@ -580,7 +580,7 @@ describe("TorqInput - Testes Unitários", () => {
     });
   });
 
-  // ==================== Testes de Componente com Testing Library ====================
+  // ==================== testes de componente com testing library ====================
 
   describe("Testing Library - Comportamento", () => {
     test("deve encontrar input por data-testid", async () => {

@@ -36,7 +36,7 @@ const emit = defineEmits<{
   'update:dense': [value: boolean];
 }>();
 
-// Computed
+// computado
 const customStyle = computed(() => {
   const style: Record<string, string> = {};
   if (props.height) {
@@ -78,12 +78,12 @@ const titleClasses = computed(() => {
     : 'text-xl font-semibold text-gray-900 dark:text-gray-100 whitespace-nowrap overflow-hidden text-ellipsis m-0';
 });
 
-// Methods
+// métodos
 const toggleDensity = (): void => {
   emit('update:dense', !props.dense);
 };
 
-// Expose
+// expor
 defineExpose({
   toggleDensity,
 });

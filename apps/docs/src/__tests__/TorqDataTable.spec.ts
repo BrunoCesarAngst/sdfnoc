@@ -25,7 +25,7 @@ describe("TorqDataTable - Testes Unitários", () => {
     document.body.innerHTML = "";
   });
 
-  // ==================== Testes de Renderização Mínima ====================
+  // ==================== testes de renderização mínima ====================
 
   describe("Renderização", () => {
     test("deve renderizar datatable básico", () => {
@@ -96,7 +96,7 @@ describe("TorqDataTable - Testes Unitários", () => {
     });
   });
 
-  // ==================== Testes de Props ====================
+  // ==================== testes de props ====================
 
   describe("Props", () => {
     test("deve renderizar colunas corretas", () => {
@@ -157,7 +157,7 @@ describe("TorqDataTable - Testes Unitários", () => {
     });
   });
 
-  // ==================== Testes de Busca ====================
+  // ==================== testes de busca ====================
 
   describe("Busca", () => {
     test("deve filtrar dados ao digitar na busca", async () => {
@@ -195,7 +195,7 @@ describe("TorqDataTable - Testes Unitários", () => {
     });
   });
 
-  // ==================== Testes de Seleção ====================
+  // ==================== testes de seleção ====================
 
   describe("Seleção", () => {
     test("deve selecionar linha ao clicar no checkbox", async () => {
@@ -241,7 +241,7 @@ describe("TorqDataTable - Testes Unitários", () => {
     });
   });
 
-  // ==================== Testes de Ordenação ====================
+  // ==================== testes de ordenação ====================
 
   describe("Ordenação", () => {
     test("deve ordenar coluna ao clicar no header", async () => {
@@ -266,7 +266,7 @@ describe("TorqDataTable - Testes Unitários", () => {
     });
   });
 
-  // ==================== Testes de Paginação ====================
+  // ==================== testes de paginação ====================
 
   describe("Paginação", () => {
     test("deve renderizar paginação quando não está oculta", () => {
@@ -301,7 +301,7 @@ describe("TorqDataTable - Testes Unitários", () => {
     });
   });
 
-  // ==================== Testes de Composable ====================
+  // ==================== testes de composable ====================
 
   describe("useTorqDataTable - Lógica", () => {
     test("deve filtrar dados por busca", () => {
@@ -405,7 +405,7 @@ describe("TorqDataTable - Testes Unitários", () => {
     });
   });
 
-  // ==================== Testes de Acessibilidade ====================
+  // ==================== testes de acessibilidade ====================
 
   describe("Acessibilidade", () => {
     test("deve ter estrutura de tabela acessível", () => {
@@ -453,7 +453,7 @@ describe("TorqDataTable - Testes Unitários", () => {
     });
   });
 
-  // ==================== Testes de Integração ====================
+  // ==================== testes de integração ====================
 
   describe("Integração", () => {
     test("deve atualizar dados quando data prop muda", async () => {
@@ -476,7 +476,7 @@ describe("TorqDataTable - Testes Unitários", () => {
     });
   });
 
-  // ==================== Testes de Componente com Testing Library ====================
+  // ==================== testes de componente com testing library ====================
 
   describe("Testing Library - Comportamento", () => {
     test("deve encontrar datatable por data-testid", () => {

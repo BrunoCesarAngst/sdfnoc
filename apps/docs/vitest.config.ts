@@ -30,7 +30,7 @@ export default defineConfig({
       ],
       include: [
         "src/**/*.{vue,ts,js}",
-        // Componentes e composables
+        // componentes e composables
         "../../packages/ds/src/components/TorqBtn.vue",
         "../../packages/ds/src/composables/useTorqBtn.ts",
         "../../packages/ds/src/components/TorqInput.vue",

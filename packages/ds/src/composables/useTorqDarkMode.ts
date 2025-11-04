@@ -4,7 +4,7 @@ export function useTorqDarkMode() {
   // Lê do localStorage ou usa false como padrão
   const isDark = ref(false);
 
-  // Inicializa o tema ao montar o componente
+  // inicializa o tema ao montar o componente
   onMounted(() => {
     const savedTheme = localStorage.getItem("theme");
     if (savedTheme === "dark") {
@@ -16,7 +16,7 @@ export function useTorqDarkMode() {
     }
   });
 
-  // Aplica o tema ao mudar o estado
+  // aplica o tema ao mudar o estado
   watchEffect(() => {
     const el = document.documentElement;
 

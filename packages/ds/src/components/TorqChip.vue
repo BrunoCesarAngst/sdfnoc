@@ -23,7 +23,7 @@ const emit = defineEmits<{
   (e: "close"): void;
 }>();
 
-// Headless logic (state management)
+// lógica headless (gerenciamento de estado)
 const state = useTorqChip(props, (event: string) => {
   if (event === "click") emit("click");
   if (event === "close") emit("close");
@@ -32,7 +32,7 @@ const state = useTorqChip(props, (event: string) => {
 // i18n
 const { t } = useI18n();
 
-// Local handlers
+// handlers locais
 const closeButtonLabel = computed(() => `${t("common.remove")} ${props.label || ""}`);
 
 function handleClick(): void {
@@ -43,7 +43,7 @@ function handleClose(event?: Event): void {
   state.handleClose(event);
 }
 
-// Visual presentation - 100% Tailwind CSS
+// apresentação visual - 100% tailwind css
 const chipClasses = computed(() => {
   const baseClasses = [
     "inline-flex",

@@ -34,7 +34,7 @@ Todos os tokens podem ser usados através das classes utilitárias do Tailwind C
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-// ==================== Definições de Tokens ====================
+// ==================== definições de tokens ====================
 
 interface ColorToken {
   name: string;
@@ -235,7 +235,7 @@ const semanticTokens = {
   ],
 };
 
-// ==================== Stories ====================
+// ==================== stories ====================
 
 export const Overview: Story = {
   parameters: {

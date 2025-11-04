@@ -1,7 +1,7 @@
-// CSS auto-injetado - side effect intencional
+// css auto-injetado - side effect intencional
 import "./style.css";
 
-// Export components
+// exportar componentes
 export { default as TorqBtn } from "./components/TorqBtn.vue";
 export { default as TorqInput } from "./components/TorqInput.vue";
 export { default as TorqTextField } from "./components/TorqTextField.vue";
@@ -27,7 +27,7 @@ export { default as TorqSlider } from "./components/TorqSlider.vue";
 export { default as TorqTabs } from "./components/TorqTabs.vue";
 export { default as TorqToolbar } from "./components/TorqToolbar.vue";
 
-// Export composables
+// exportar composables
 export { useTorqDarkMode } from "./composables/useTorqDarkMode";
 export { useTorqBtn } from "./composables/useTorqBtn";
 export { useTorqInput } from "./composables/useTorqInput";
@@ -57,10 +57,10 @@ export { useTorqToolbar, useTorqToolbarSearch, useTorqToolbarActions } from "./c
 export type { TabItem } from "./composables/useTorqTabs";
 export type { TorqToolbarAction } from "./composables/useTorqToolbar";
 
-// Export utilities
+// exportar utilitários
 export { iconRegistry } from "./utils/icon-registry";
 
-// i18n - Composables e Tipos
+// i18n - composables e tipos
 export { useI18n, initI18n } from "./i18n";
 export { useTorqIntl } from "./useTorqIntl";
 export type {

@@ -2,7 +2,7 @@ import { ref, computed, watch, onMounted, type Ref, type ComputedRef } from "vue
 import { useTorqFieldPermissions } from "./useTorqFieldPermissions";
 import { z, type ZodSchema } from "zod";
 
-// ==================== Types ====================
+// ==================== types ====================
 
 export type TextFieldVariant = "default" | "success" | "warning" | "danger";
 
@@ -85,13 +85,13 @@ export interface UseTorqTextFieldState {
   clearWarning: () => void;
 }
 
-// ==================== Composable ====================
+// ==================== composable ====================
 
 export function useTorqTextField(
   props: UseTorqTextFieldProps,
   emit: (event: string, ...args: unknown[]) => void
 ): UseTorqTextFieldState {
-  // State
+  // estado
   const internalValue = ref<string | number | null>(props.modelValue ?? props.value ?? "");
   const initialValue = ref<string | number | null>(props.modelValue ?? props.value ?? "");
   const error = ref("");
@@ -102,7 +102,7 @@ export function useTorqTextField(
   const touched = ref(false);
   const id = `torq-textfield-${Math.random().toString(36).slice(2)}`;
 
-  // ==================== Computed ====================
+  // ==================== computed ====================
 
   const displayValue = computed(() => {
     if (typeof internalValue.value === "number") {
@@ -125,7 +125,7 @@ export function useTorqTextField(
 
   const isDisabled = computed(() => props.disabled || !props.habilitado);
 
-  // Dirty state: campo foi modificado?
+  // dirty state: campo foi modificado?
   const isDirty = computed(() => {
     return internalValue.value !== initialValue.value;
   });
@@ -134,11 +134,11 @@ export function useTorqTextField(
     return !isDirty.value;
   });
 
-  // Valid state
+  // valid state
   const isValid = computed(() => !error.value && touched.value);
   const isInvalid = computed(() => !!error.value && touched.value);
 
-  // Variant computed
+  // variant computed
   const computedVariant = computed<TextFieldVariant>(() => {
     if (props.variant) return props.variant;
     if (error.value) return "danger";
@@ -147,46 +147,46 @@ export function useTorqTextField(
     return "default";
   });
 
-  // Mostrar botão de limpar
+  // mostrar botão de limpar
   const showClearButton = computed(() => {
     return !!(props.clearable && !isDisabled.value && !isReadonly.value && displayValue.value);
   });
 
-  // ==================== Permissions ====================
+  // ==================== permissões ====================
 
   const { visible: permVisible, editable: permEditable } = useTorqFieldPermissions(
     (props.visualizar as string | undefined),
     (props.editar as string | undefined)
   );
 
-  // ==================== Validation ====================
+  // ==================== validação ====================
 
   async function validate(): Promise<boolean> {
     error.value = "";
     warning.value = "";
 
-    // Required validation
+    // validação obrigatória
     if (isRequired.value && !internalValue.value) {
       error.value = `O campo ${props.label || "este"} é obrigatório`;
       emit("validation-error", error.value);
       return false;
     }
 
-    // Minlength validation
+    // validação de comprimento mínimo
     if (props.minlength && String(displayValue.value).length < props.minlength) {
       error.value = `Mínimo de ${props.minlength} caracteres`;
       emit("validation-error", error.value);
       return false;
     }
 
-    // Maxlength validation
+    // validação de comprimento máximo
     if (props.maxlength && String(displayValue.value).length > props.maxlength) {
       error.value = `Máximo de ${props.maxlength} caracteres`;
       emit("validation-error", error.value);
       return false;
     }
 
-    // Zod schema validation
+    // validação com schema zod
     if (props.zodSchema && internalValue.value) {
       try {
         await props.zodSchema.parseAsync(internalValue.value);
@@ -201,7 +201,7 @@ export function useTorqTextField(
       }
     }
 
-    // Custom rules validation
+    // validação com regras customizadas
     if (props.rules && props.rules.length > 0) {
       for (const rule of props.rules) {
         const result = rule(internalValue.value);
@@ -217,7 +217,7 @@ export function useTorqTextField(
     return true;
   }
 
-  // ==================== Formatters ====================
+  // ==================== formatadores ====================
 
   function formatCPF(value: string): string {
     const cleaned = value.replace(/\D/g, "");
@@ -235,18 +235,18 @@ export function useTorqTextField(
   }
 
   function formatDecimal(value: string): number | null {
-    // Permite números decimais com ponto ou vírgula
+    // permite números decimais com ponto ou vírgula
     const cleaned = value.replace(/[^\d.,-]/g, "").replace(",", ".");
     const numValue = parseFloat(cleaned);
     return isNaN(numValue) ? null : numValue;
   }
 
-  // ==================== Handlers ====================
+  // ==================== handlers ====================
 
   function handleInput(event: Event): void {
     let value = (event.target as HTMLInputElement).value;
 
-    // Apply formatters
+    // aplicar formatadores
     if (props.cpf) {
       value = formatCPF(value);
     }
@@ -268,7 +268,7 @@ export function useTorqTextField(
       emit("alterouCampoRegras", internalValue.value, props.atributoRegras);
     }
 
-    // Validate on input if enabled
+    // validar durante digitação se habilitado
     if (props.validateOnInput) {
       validate();
     }
@@ -301,13 +301,13 @@ export function useTorqTextField(
     touched.value = true;
     emit("blur", event);
 
-    // Validate on blur if enabled (default)
+    // validar ao perder foco se habilitado (padrão)
     if (props.validateOnBlur !== false) {
       validate();
     }
   }
 
-  // ==================== Helper Methods ====================
+  // ==================== métodos auxiliares ====================
 
   function setError(message: string): void {
     error.value = message;
@@ -333,7 +333,7 @@ export function useTorqTextField(
     focused.value = false;
   }
 
-  // ==================== Watchers ====================
+  // ==================== watchers ====================
 
   watch(
     () => props.modelValue,
@@ -356,14 +356,14 @@ export function useTorqTextField(
     }
   );
 
-  // ==================== Lifecycle ====================
+  // ==================== lifecycle ====================
 
   onMounted(() => {
     visible.value = permVisible.value;
     if (props.habilitado) editable.value = permEditable.value;
   });
 
-  // ==================== Return ====================
+  // ==================== retorno ====================
 
   return {
     id,

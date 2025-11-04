@@ -13,7 +13,7 @@ describe("TorqTextField - Testes Unitários", () => {
     document.body.innerHTML = "";
   });
 
-  // ==================== Testes de Renderização Mínima ====================
+  // ==================== testes de renderização mínima ====================
 
   describe("Renderização", () => {
     test("deve renderizar textfield básico", () => {
@@ -58,7 +58,7 @@ describe("TorqTextField - Testes Unitários", () => {
     });
   });
 
-  // ==================== Testes de Props ====================
+  // ==================== testes de props ====================
 
   describe("Props", () => {
     test("deve aplicar variant default", () => {
@@ -214,7 +214,7 @@ describe("TorqTextField - Testes Unitários", () => {
     });
   });
 
-  // ==================== Testes de Mensagens ====================
+  // ==================== testes de mensagens ====================
 
   describe("Mensagens de Erro e Warning", () => {
     test("deve exibir mensagem de erro quando há erro", async () => {
@@ -287,7 +287,7 @@ describe("TorqTextField - Testes Unitários", () => {
     });
   });
 
-  // ==================== Testes de Eventos ====================
+  // ==================== testes de eventos ====================
 
   describe("Eventos", () => {
     test("deve emitir update:modelValue ao digitar", async () => {
@@ -411,7 +411,7 @@ describe("TorqTextField - Testes Unitários", () => {
     });
   });
 
-  // ==================== Testes de Composable ====================
+  // ==================== testes de composable ====================
 
   describe("useTorqTextField - Lógica", () => {
     test("deve gerar ID único quando não fornecido", () => {
@@ -582,7 +582,7 @@ describe("TorqTextField - Testes Unitários", () => {
     });
   });
 
-  // ==================== Testes de Acessibilidade ====================
+  // ==================== testes de acessibilidade ====================
 
   describe("Acessibilidade", () => {
     test("deve associar label ao input via for/id", () => {
@@ -634,7 +634,7 @@ describe("TorqTextField - Testes Unitários", () => {
     });
   });
 
-  // ==================== Testes de Integração ====================
+  // ==================== testes de integração ====================
 
   describe("Integração", () => {
     test("deve atualizar valor quando modelValue muda externamente", async () => {
@@ -688,7 +688,7 @@ describe("TorqTextField - Testes Unitários", () => {
     });
   });
 
-  // ==================== Testes de Componente com Testing Library ====================
+  // ==================== testes de componente com testing library ====================
 
   describe("Testing Library - Comportamento", () => {
     test("deve encontrar textfield por data-testid", () => {

@@ -84,7 +84,7 @@ export function useI18n() {
   return { t, locale, setLocale, hasMessage };
 }
 
-// Export interno para testes se necessário
+// export interno para testes se necessário
 export const __I18nState = I18nState;
 
 

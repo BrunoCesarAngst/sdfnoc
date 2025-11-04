@@ -34,7 +34,7 @@ export function useTorqDateField(
   props: UseTorqDateFieldProps,
   emit: (event: string, ...args: unknown[]) => void
 ) {
-  // State
+  // estado
   const id = `torq-date-${Math.random().toString(36).slice(2)}`;
   const menu = ref(false);
   const date = ref(props.modelValue || props.value || '');
@@ -48,7 +48,7 @@ export function useTorqDateField(
   const diasParaAdicionar = ref(0);
   const shortcutsMenu = ref(false);
 
-  // Computed
+  // computado
   const placeholder = computed(() => {
     return locale.value === 'en-US' ? 'mm/dd/yyyy' : 'dd/mm/aaaa';
   });
@@ -91,7 +91,7 @@ export function useTorqDateField(
     adicionaDiasMenu.value = !adicionaDiasMenu.value;
   }
 
-  // Handler de mudança de data
+  // manipulador de mudança de data
   function onDateChange(e: Event): void {
     const newVal = (e.target as HTMLInputElement).value;
     date.value = newVal;
@@ -210,7 +210,7 @@ export function useTorqDateField(
     configuraRegras();
   }
 
-  // Watchers
+  // observadores
   watch(date, () => {
     formatDate();
     configuraRegras();
@@ -238,7 +238,7 @@ export function useTorqDateField(
     }
   );
 
-  // Lifecycle
+  // ciclo de vida
   onMounted(() => {
     visualizarCampo();
     if (habilita.value) editarCampo();
@@ -254,7 +254,7 @@ export function useTorqDateField(
   });
 
   return {
-    // State
+    // estado
     id,
     menu,
     date,
@@ -269,7 +269,7 @@ export function useTorqDateField(
     shortcutsMenu,
     placeholder,
 
-    // Methods
+    // métodos
     formatDate,
     visualizarCampo,
     editarCampo,

@@ -49,17 +49,17 @@ export interface TreeKeyboardState {
 export function useTorqTreeKeyboard<T = any>(options: UseTreeKeyboardOptions<T>): TreeKeyboardState {
   const { flatNodes, onToggle, onActivate, getItemKey, enabled = true, containerRef } = options;
 
-  // State
+  // estado
   const focusedIndex = ref(0);
   const hasFocus = ref(false);
 
-  // Computed
+  // computado
   const focusedItem = computed(() => {
     const node = flatNodes.value[focusedIndex.value];
     return node ? node.item : null;
   });
 
-  // Helpers
+  // auxiliares
   function focusIndex(index: number): void {
     if (!enabled) return;
 
@@ -114,7 +114,7 @@ export function useTorqTreeKeyboard<T = any>(options: UseTreeKeyboardOptions<T>)
     }
   }
 
-  // Keyboard handlers
+  // manipuladores de teclado
   function handleKeydown(event: KeyboardEvent): void {
     if (!enabled || flatNodes.value.length === 0) return;
 
@@ -212,20 +212,20 @@ export function useTorqTreeKeyboard<T = any>(options: UseTreeKeyboardOptions<T>)
     }
   }
 
-  // Type-ahead search
+  // busca por tipo (type-ahead)
   let typeAheadTimeout: number | null = null;
   let typeAheadQuery = '';
 
   function handleTypeAhead(char: string): void {
-    // Limpar timeout anterior
+    // limpar timeout anterior
     if (typeAheadTimeout !== null) {
       clearTimeout(typeAheadTimeout);
     }
 
-    // Adicionar caractere à query
+    // adicionar caractere à query
     typeAheadQuery += char.toLowerCase();
 
-    // Buscar próximo item que corresponde
+    // buscar próximo item que corresponde
     const startIndex = focusedIndex.value + 1;
     const searchArray = [
       ...flatNodes.value.slice(startIndex),
@@ -233,7 +233,7 @@ export function useTorqTreeKeyboard<T = any>(options: UseTreeKeyboardOptions<T>)
     ];
 
     const matchIndex = searchArray.findIndex((node) => {
-      // Assumir que o item tem uma propriedade 'name' ou 'label'
+      // assumir que o item tem uma propriedade 'name' ou 'label'
       const text = String((node.item as any).name || (node.item as any).label || '').toLowerCase();
       return text.startsWith(typeAheadQuery);
     });
@@ -243,14 +243,14 @@ export function useTorqTreeKeyboard<T = any>(options: UseTreeKeyboardOptions<T>)
       focusIndex(actualIndex);
     }
 
-    // Reset query após 500ms
+    // reset query após 500ms
     typeAheadTimeout = window.setTimeout(() => {
       typeAheadQuery = '';
       typeAheadTimeout = null;
     }, 500);
   }
 
-  // Focus handlers
+  // handlers de foco
   function handleFocus(): void {
     hasFocus.value = true;
   }
@@ -259,7 +259,7 @@ export function useTorqTreeKeyboard<T = any>(options: UseTreeKeyboardOptions<T>)
     hasFocus.value = false;
   }
 
-  // ARIA attributes
+  // atributos aria
   function getContainerAttrs(): Record<string, string> {
     return {
       role: 'tree',
@@ -283,7 +283,7 @@ export function useTorqTreeKeyboard<T = any>(options: UseTreeKeyboardOptions<T>)
     };
   }
 
-  // Setup
+  // setup
   onMounted(() => {
     if (enabled && containerRef?.value) {
       containerRef.value.addEventListener('focus', handleFocus);
@@ -292,7 +292,7 @@ export function useTorqTreeKeyboard<T = any>(options: UseTreeKeyboardOptions<T>)
     }
   });
 
-  // Cleanup
+  // cleanup
   onUnmounted(() => {
     if (typeAheadTimeout !== null) {
       clearTimeout(typeAheadTimeout);
@@ -305,7 +305,7 @@ export function useTorqTreeKeyboard<T = any>(options: UseTreeKeyboardOptions<T>)
     }
   });
 
-  // Watch para resetar foco se a lista mudar
+  // observar para resetar foco se a lista mudar
   watch(
     () => flatNodes.value.length,
     (newLength, oldLength) => {

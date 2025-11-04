@@ -1,6 +1,6 @@
 import { ref, computed, watch, onMounted, type Ref, type ComputedRef } from "vue";
 
-// ==================== Types ====================
+// ==================== types ====================
 
 export interface UseTorqComboFieldProps<T = Record<string, unknown>> {
   modelValue?: T | null;
@@ -71,7 +71,7 @@ export interface UseTorqComboFieldState<T> {
   clearCache: () => void;
 }
 
-// ==================== Cache Manager ====================
+// ==================== gerenciador de cache ====================
 
 class ComboFieldCacheManager<T> {
   private cache = new Map<string, CacheEntry<T>>();
@@ -82,7 +82,7 @@ class ComboFieldCacheManager<T> {
       timestamp: Date.now(),
     });
 
-    // Auto cleanup após timeout
+    // limpeza automática após timeout
     setTimeout(() => {
       this.cache.delete(key);
     }, timeout);
@@ -110,16 +110,16 @@ class ComboFieldCacheManager<T> {
   }
 }
 
-// Cache global singleton
+// cache global singleton
 const cacheManager = new ComboFieldCacheManager();
 
-// ==================== Composable ====================
+// ==================== composable ====================
 
 export function useTorqComboField<T = Record<string, unknown>>(
   props: UseTorqComboFieldProps<T>,
   emit: (event: string, ...args: unknown[]) => void
 ): UseTorqComboFieldState<T> {
-  // State
+  // estado
   const searchQuery = ref("");
   const menuOpen = ref(false);
   const highlightedIndex = ref(0);
@@ -134,13 +134,13 @@ export function useTorqComboField<T = Record<string, unknown>>(
 
   const id = `torq-combo-${Math.random().toString(36).slice(2)}`;
 
-  // Online/Offline detection
+  // detecção de online/offline
   onMounted(() => {
     window.addEventListener("online", () => (isOnline.value = true));
     window.addEventListener("offline", () => (isOnline.value = false));
   });
 
-  // ==================== Computed ====================
+  // ==================== computed ====================
 
   const selectedItem = computed(() => props.modelValue);
 
@@ -157,23 +157,23 @@ export function useTorqComboField<T = Record<string, unknown>>(
     return String(item[textKey] || "");
   });
 
-  // Items source: remote ou local
+  // fonte de itens: remoto ou local
   const availableItems = computed(() => {
-    // Se está carregando remoto, não mostra nada ainda
+    // se está carregando remoto, não mostra nada ainda
     if (isLoading.value && remoteItems.value.length === 0) {
       return [] as readonly T[];
     }
 
-    // Se tem remote URL, usa remoteItems
+    // se tem remote URL, usa remoteItems
     if (props.remoteUrl) {
-      // Fallback offline: usa fallbackItems se offline e sem cache
+      // fallback offline: usa fallbackItems se offline e sem cache
       if (!isOnline.value && remoteItems.value.length === 0 && props.fallbackItems) {
         return props.fallbackItems as readonly T[];
       }
       return remoteItems.value as readonly T[];
     }
 
-    // Caso contrário, usa itens locais
+    // caso contrário, usa itens locais
     return (props.itens || []) as readonly T[];
   });
 
@@ -194,16 +194,16 @@ export function useTorqComboField<T = Record<string, unknown>>(
   const isReadonly = computed(() => props.readonly || !editable.value);
   const isDisabled = computed(() => !props.habilitado);
 
-  // ==================== Remote Data Fetching ====================
+  // ==================== busca de dados remotos ====================
 
   async function fetchRemoteData(searchTerm: string = ""): Promise<void> {
     if (!props.remoteUrl) return;
 
-    // Gerar cache key baseado na URL e parâmetros
+    // gerar chave de cache baseado na URL e parâmetros
     const cacheKey = `${props.remoteUrl}:${searchTerm}:${JSON.stringify(props.remoteParams || {})}`;
     const cacheTimeout = props.cacheTimeout || 5 * 60 * 1000; // 5 minutos default
 
-    // Verificar cache primeiro
+    // verificar cache primeiro
     const cachedData = cacheManager.get(cacheKey, cacheTimeout);
     if (cachedData) {
       remoteItems.value = cachedData as T[];
@@ -211,7 +211,7 @@ export function useTorqComboField<T = Record<string, unknown>>(
       return;
     }
 
-    // Se offline, tenta usar fallback
+    // se offline, tenta usar fallback
     if (!isOnline.value) {
       if (props.fallbackItems) {
         remoteItems.value = [...props.fallbackItems] as T[];
@@ -219,19 +219,19 @@ export function useTorqComboField<T = Record<string, unknown>>(
       return;
     }
 
-    // Fazer requisição
+    // fazer requisição
     isLoading.value = true;
     error.value = "";
 
     try {
       const url = new URL(props.remoteUrl);
 
-      // Adicionar parâmetros de busca
+      // adicionar parâmetros de busca
       if (searchTerm) {
         url.searchParams.set("q", searchTerm);
       }
 
-      // Adicionar parâmetros customizados
+      // adicionar parâmetros customizados
       if (props.remoteParams) {
         Object.entries(props.remoteParams).forEach(([key, value]) => {
           url.searchParams.set(key, String(value));
@@ -246,12 +246,12 @@ export function useTorqComboField<T = Record<string, unknown>>(
 
       const data = await response.json();
 
-      // Assume que API retorna array ou objeto com propriedade 'items'
+      // assume que API retorna array ou objeto com propriedade 'items'
       const items = Array.isArray(data) ? data : data.items || data.data || [];
 
       remoteItems.value = items;
 
-      // Salvar no cache
+      // salvar no cache
       cacheManager.set(cacheKey, items, cacheTimeout);
 
       emit("remote-success", items);
@@ -260,7 +260,7 @@ export function useTorqComboField<T = Record<string, unknown>>(
       error.value = errorObj.message;
       emit("remote-error", errorObj);
 
-      // Fallback em caso de erro
+      // fallback em caso de erro
       if (props.fallbackItems) {
         remoteItems.value = [...props.fallbackItems] as T[];
       }
@@ -269,7 +269,7 @@ export function useTorqComboField<T = Record<string, unknown>>(
     }
   }
 
-  // ==================== Permissions ====================
+  // ==================== permissões ====================
 
   function checkPermissions(type: "view" | "edit"): void {
     const permissionProp = type === "view" ? props.visualizar : props.editar;
@@ -294,7 +294,7 @@ export function useTorqComboField<T = Record<string, unknown>>(
     if (type === "edit") editable.value = hasPermission;
   }
 
-  // ==================== Validation ====================
+  // ==================== validação ====================
 
   function validate(): void {
     error.value = "";
@@ -303,7 +303,7 @@ export function useTorqComboField<T = Record<string, unknown>>(
     }
   }
 
-  // ==================== Menu ====================
+  // ==================== menu ====================
 
   function openMenu(): void {
     if (isReadonly.value || isDisabled.value) return;
@@ -311,7 +311,7 @@ export function useTorqComboField<T = Record<string, unknown>>(
     searchQuery.value = "";
     highlightedIndex.value = 0;
 
-    // Buscar dados remotos ao abrir se ainda não tem dados
+    // buscar dados remotos ao abrir se ainda não tem dados
     if (props.remoteUrl && remoteItems.value.length === 0) {
       fetchRemoteData();
     }
@@ -323,12 +323,12 @@ export function useTorqComboField<T = Record<string, unknown>>(
     highlightedIndex.value = 0;
   }
 
-  // ==================== Selection ====================
+  // ==================== seleção ====================
 
   function selectItem(item: T | null): void {
     let valueToEmit: any = item;
 
-    // Se returnObject é false e tem itemValue, retorna apenas o valor
+    // se returnObject é false e tem itemValue, retorna apenas o valor
     if (item && !props.returnObject && props.itemValue) {
       const itemObj = item as Record<string, unknown>;
       valueToEmit = itemObj[props.itemValue];
@@ -356,7 +356,7 @@ export function useTorqComboField<T = Record<string, unknown>>(
     openMenu();
   }
 
-  // ==================== Keyboard ====================
+  // ==================== teclado ====================
 
   function handleKeyDown(event: KeyboardEvent): void {
     if (!menuOpen.value) {
@@ -392,21 +392,21 @@ export function useTorqComboField<T = Record<string, unknown>>(
     }
   }
 
-  // ==================== Search ====================
+  // ==================== busca ====================
 
   function handleSearchInput(event: Event): void {
     const value = (event.target as HTMLInputElement).value;
     searchQuery.value = value;
     highlightedIndex.value = 0;
 
-    // Type-to-search com debounce para remote
+    // type-to-search com debounce para remoto
     if (props.remoteUrl) {
-      // Cancelar busca anterior
+      // cancelar busca anterior
       if (searchTimeoutId.value) {
         clearTimeout(searchTimeoutId.value);
       }
 
-      // Agendar nova busca
+      // agendar nova busca
       const debounce = props.searchDebounce || 300;
       searchTimeoutId.value = setTimeout(() => {
         fetchRemoteData(value);
@@ -415,20 +415,20 @@ export function useTorqComboField<T = Record<string, unknown>>(
   }
 
   function handleBlur(): void {
-    // Delay to allow click events on menu items
+    // delay para permitir eventos de clique nos itens do menu
     setTimeout(() => {
       closeMenu();
       validate();
     }, 200);
   }
 
-  // ==================== Cache ====================
+  // ==================== cache ====================
 
   function clearCache(): void {
     cacheManager.clear();
   }
 
-  // ==================== Watchers ====================
+  // ==================== watchers ====================
 
   watch(
     () => props.habilitado,
@@ -442,7 +442,7 @@ export function useTorqComboField<T = Record<string, unknown>>(
     }
   );
 
-  // Buscar dados remotos inicialmente
+  // buscar dados remotos inicialmente
   watch(
     () => props.remoteUrl,
     (url) => {
@@ -453,7 +453,7 @@ export function useTorqComboField<T = Record<string, unknown>>(
     { immediate: true }
   );
 
-  // ==================== Lifecycle ====================
+  // ==================== lifecycle ====================
 
   onMounted(() => {
     checkPermissions("view");
@@ -463,7 +463,7 @@ export function useTorqComboField<T = Record<string, unknown>>(
     validate();
   });
 
-  // ==================== Return ====================
+  // ==================== retorno ====================
 
   return {
     id,

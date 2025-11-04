@@ -16,9 +16,9 @@ import { fileURLToPath } from "url";
 const __dirname = fileURLToPath(new URL(".", import.meta.url));
 const COMPONENTS_DIR = join(__dirname, "../src/components");
 
-// Classes conhecidas que DEVEM estar na safelist (porque usam variáveis CSS)
+// classes conhecidas que devem estar na safelist (porque usam variáveis css)
 const SAFELIST_REQUIRED = [
-  // Colors - Tailwind não detecta classes que usam variáveis CSS
+  // cores - tailwind não detecta classes que usam variáveis css
   "bg-primary-600",
   "bg-primary-700",
   "bg-primary-800",
@@ -49,7 +49,7 @@ const SAFELIST_REQUIRED = [
   "bg-bg-tertiary",
   "border-border",
 
-  // TorqChip classes (arrays em computed properties)
+  // torqchip classes (arrays em computed properties)
   "bg-gray-100",
   "text-gray-900",
   "shadow-sm",
@@ -90,7 +90,7 @@ const SAFELIST_REQUIRED = [
   "dark:hover:bg-gray-700",
   "hover:bg-gray-200",
 
-  // Focus rings
+  // anéis de foco
   "focus-visible:ring-gray-400",
   "focus-visible:ring-primary-300",
   "focus-visible:ring-success-300",
@@ -104,7 +104,7 @@ const SAFELIST_REQUIRED = [
   "ring-warning-300",
   "ring-info-300",
 
-  // Sizes específicos
+  // tamanhos específicos
   "min-h-[24px]",
   "min-h-[32px]",
   "min-h-[44px]",
@@ -112,7 +112,7 @@ const SAFELIST_REQUIRED = [
   "min-h-[56px]",
   "min-h-[40px]",
 
-  // DS Typography
+  // tipografia do ds
   "ds-text-h1",
   "ds-text-h2",
   "ds-text-h3",
@@ -122,7 +122,7 @@ const SAFELIST_REQUIRED = [
   "ds-text-body-sm",
   "ds-text-caption",
 
-  // TorqContextMenu classes (arrays em computed properties)
+  // torqcontextmenu classes (arrays em computed properties)
   "text-[13px]",
   "px-3",
   "py-1.5",
@@ -138,7 +138,7 @@ const SAFELIST_REQUIRED = [
   "dark:hover:bg-gray-800",
   "active:scale-[0.98]",
 
-  // TorqSwitch classes (sizeClasses em computed properties)
+  // torqswitch classes (sizeclasses em computed properties)
   "w-9",
   "h-5",
   "w-11",
@@ -158,14 +158,14 @@ const SAFELIST_REQUIRED = [
   "bg-primary-600/50",
   "bg-gray-100",
 
-  // TorqToolbar classes
+  // torqtoolbar classes
   "shadow-[0_2px_4px_rgba(0,0,0,0.1)]",
   "min-h-[48px]",
   "min-h-[64px]",
   "gap-1.5",
 ];
 
-// Classes que devem ser IGNORADAS (não são classes CSS válidas)
+// classes que devem ser ignoradas (não são classes css válidas)
 const IGNORE_CLASSES = [
   "buttonClasses",
   "variantClasses[variant]]",
@@ -189,12 +189,12 @@ function cleanClass(className) {
     .replace(/\[/g, "")
     .replace(/\]/g, "");
 
-  // Ignora classes vazias ou inválidas
-  if (!cleaned || IGNORE_CLASSES.includes(cleaned)) {
-    return null;
-  }
+    // ignora classes vazias ou inválidas
+    if (!cleaned || IGNORE_CLASSES.includes(cleaned)) {
+      return null;
+    }
 
-  // Validação básica: deve começar com letra, número ou caracteres especiais válidos
+    // validação básica: deve começar com letra, número ou caracteres especiais válidos
   if (!/^[@a-zA-Z0-9-_:.\[\]]/.test(cleaned)) {
     return null;
   }
@@ -208,7 +208,7 @@ function cleanClass(className) {
 function extractClassesFromTemplate(content) {
   const classes = new Set();
 
-  // Busca por class="..." no template
+  // busca por class="..." no template
   const templateMatches = content.matchAll(/class="([^"]+)"/g);
   for (const match of templateMatches) {
     match[1].split(/\s+/).forEach((cls) => {
@@ -217,7 +217,7 @@ function extractClassesFromTemplate(content) {
     });
   }
 
-  // Busca por :class="[...]"
+  // busca por :class="[...]"
   const dynamicMatches = content.matchAll(/:class="\[(.*?)\]"/gs);
   for (const match of dynamicMatches) {
     const items = match[1].split(",");
@@ -246,7 +246,7 @@ async function generateSafelist() {
 
     const allClasses = new Set(SAFELIST_REQUIRED);
 
-    // Escaneia cada componente
+    // escaneia cada componente
     for (const file of vueFiles) {
       const filePath = join(COMPONENTS_DIR, file);
       const content = await readFile(filePath, "utf-8");
@@ -256,7 +256,7 @@ async function generateSafelist() {
       console.log(`✓ ${file}: ${classes.size} classes extracted`);
     }
 
-    // Converte para array, filtra duplicatas e ordena
+    // converte para array, filtra duplicatas e ordena
     const safelist = Array.from(allClasses)
       .filter((cls) => cls && cls.length > 0)
       .sort();
@@ -288,26 +288,26 @@ async function updateTailwindConfig(configPath, safelist) {
   try {
     let content = await readFile(configPath, "utf-8");
 
-    // Encontra a posição do início de "safelist:"
+    // encontra a posição do início de "safelist:"
     const safelistIndex = content.indexOf("safelist:");
     if (safelistIndex === -1) {
       console.warn(`⚠️  Could not find safelist section in ${configPath}`);
       return false;
     }
 
-    // Encontra a indentação antes de "safelist:"
+    // encontra a indentação antes de "safelist:"
     const beforeSafelist = content.substring(0, safelistIndex);
     const lastNewlineIndex = beforeSafelist.lastIndexOf("\n");
     const indent = beforeSafelist.substring(lastNewlineIndex + 1);
 
-    // Encontra o início do array "["
+    // encontra o início do array "["
     const arrayStartIndex = content.indexOf("[", safelistIndex);
     if (arrayStartIndex === -1) {
       console.warn(`⚠️  Could not find safelist array start in ${configPath}`);
       return false;
     }
 
-    // Encontra o fechamento do array "]"
+    // encontra o fechamento do array "]"
     let bracketCount = 0;
     let arrayEndIndex = arrayStartIndex;
     let inString = false;
@@ -317,7 +317,7 @@ async function updateTailwindConfig(configPath, safelist) {
       const char = content[i];
       const prevChar = i > 0 ? content[i - 1] : null;
 
-      // Detecta strings (single ou double quotes)
+      // detecta strings (single ou double quotes)
       if ((char === '"' || char === "'") && prevChar !== "\\") {
         if (!inString) {
           inString = true;
@@ -328,7 +328,7 @@ async function updateTailwindConfig(configPath, safelist) {
         }
       }
 
-      // Só conta brackets fora de strings
+      // só conta brackets fora de strings
       if (!inString) {
         if (char === "[") bracketCount++;
         if (char === "]") {
@@ -346,18 +346,18 @@ async function updateTailwindConfig(configPath, safelist) {
       return false;
     }
 
-    // Verifica se há vírgula após o fechamento
+    // verifica se há vírgula após o fechamento
     let afterBracket = arrayEndIndex + 1;
     while (afterBracket < content.length && /[\s\n]/.test(content[afterBracket])) {
       afterBracket++;
     }
     const needsComma = content[afterBracket] !== "," && content[afterBracket] !== "}";
 
-    // Gera a nova seção safelist
+    // gera a nova seção safelist
     const safelistLines = safelist.map((cls) => `${indent}    '${cls}'`).join(",\n");
     const newSafelist = `${indent}safelist: [\n${safelistLines},\n${indent}]${needsComma ? "," : ""}`;
 
-    // Substitui a seção antiga pela nova
+    // substitui a seção antiga pela nova
     const before = content.substring(0, safelistIndex);
     const after = content.substring(arrayEndIndex + 1 + (content[arrayEndIndex + 1] === "," ? 1 : 0));
     const updated = before + newSafelist + after;
@@ -371,18 +371,18 @@ async function updateTailwindConfig(configPath, safelist) {
   }
 }
 
-// Execução
+// execução
 async function main() {
   try {
     const safelist = await generateSafelist();
 
-    // Caminhos dos arquivos de configuração do Tailwind
+    // caminhos dos arquivos de configuração do tailwind
     const configPaths = [
       join(__dirname, "../../../apps/playground/tailwind.config.js"),
       join(__dirname, "../../../apps/docs/tailwind.config.js"),
     ];
 
-    // Atualiza cada arquivo de configuração
+    // atualiza cada arquivo de configuração
     let updatedCount = 0;
     for (const configPath of configPaths) {
       const updated = await updateTailwindConfig(configPath, safelist);

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-// @ts-ignore - Recursive component with slot pass-through causes type errors
+// @ts-ignore - componente recursivo com pass-through de slot causa erros de tipo
 defineOptions({
   name: 'TorqTreeNode',
 });
@@ -57,7 +57,7 @@ const emit = defineEmits<{
   (e: 'contextmenu', event: MouseEvent, item: TorqTreeItem): void;
 }>();
 
-// Computed
+// computado
 const children = computed((): readonly TorqTreeItem[] | undefined => {
   const value = props.item[props.itemChildren];
   return Array.isArray(value) ? value : undefined;
@@ -97,12 +97,12 @@ const activeColorClass = computed((): string => {
   return colorMap[props.color] || colorMap.blue;
 });
 
-// Verifica se o ícone está registrado no iconRegistry
+// verifica se o ícone está registrado no iconRegistry
 const isRegisteredIcon = computed((): boolean => {
   return currentType.value?.icon ? iconRegistry.has(currentType.value.icon) : false;
 });
 
-// Methods (usando CSS variables para cores dinâmicas)
+// métodos (usando CSS variables para cores dinâmicas)
 function getColorValue(color: string): string {
   const colorMap: Readonly<Record<string, string>> = {
     blue: 'var(--color-primary)',

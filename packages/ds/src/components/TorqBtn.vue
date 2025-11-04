@@ -21,7 +21,7 @@ const emit = defineEmits<{
   (e: "click", event: MouseEvent): void;
 }>();
 
-// Headless logic (state management)
+// lógica headless (gerenciamento de estado)
 const {
   isDisabled,
   handleClick,
@@ -30,13 +30,13 @@ const {
   if (event === "click") emit("click", args[0] as MouseEvent);
 });
 
-// Wrapper para aceitar tanto MouseEvent quanto KeyboardEvent
+// wrapper para aceitar tanto MouseEvent quanto KeyboardEvent
 const handleButtonClick = (event: MouseEvent | KeyboardEvent): void => {
   if (isDisabled.value) {
     event.preventDefault();
     return;
   }
-  // Converter KeyboardEvent para MouseEvent quando necessário
+  // converter KeyboardEvent para MouseEvent quando necessário
   if (event instanceof KeyboardEvent) {
     const mouseEvent = new MouseEvent("click", {
       bubbles: true,
@@ -49,7 +49,7 @@ const handleButtonClick = (event: MouseEvent | KeyboardEvent): void => {
   }
 };
 
-// Visual presentation - 100% Tailwind CSS com WCAG AA compliance
+// apresentação visual - 100% tailwind css com wcag aa compliance
 const buttonClasses = computed(() => {
   const baseClasses = [
     "inline-flex",
@@ -57,29 +57,29 @@ const buttonClasses = computed(() => {
     "justify-center",
     "gap-2",
     "rounded-lg",
-    "font-semibold", // Melhor legibilidade
+    "font-semibold", // melhor legibilidade
     "tracking-normal",
     "transition-all",
-    "duration-200", // Animação discreta e rápida (requisito 11)
+    "duration-200", // animação discreta e rápida (requisito 11)
     "ease-in-out",
     "outline-none",
-    "focus-visible:outline-none", // Remove outline padrão
-    "focus-visible:ring-4", // Ring maior e mais visível (requisito 2)
+    "focus-visible:outline-none", // remove outline padrão
+    "focus-visible:ring-4", // ring maior e mais visível (requisito 2)
     "focus-visible:ring-offset-2",
-    "active:scale-[0.97]", // Feedback tátil suave (requisito 1)
+    "active:scale-[0.97]", // feedback tátil suave (requisito 1)
     "leading-tight",
     "whitespace-nowrap",
-    "select-none", // Evita seleção de texto
+    "select-none", // evita seleção de texto
   ];
 
-  // Cores seguindo WCAG AA (≥ 4.5:1 contraste)
+  // cores seguindo wcag aa (≥ 4.5:1 contraste)
   const variantClasses: Record<NonNullable<UseTorqBtnProps["variant"]>, string[]> = {
-    // PRIMÁRIO: Ação principal, alta visibilidade (azul 600)
+    // primário: ação principal, alta visibilidade (azul 600)
     primary: [
       "bg-primary-600",
       "text-white",
       "shadow-md",
-      "hover:bg-primary-700", // Escurece ~10%
+      "hover:bg-primary-700", // escurece ~10%
       "hover:shadow-lg",
       "hover:-translate-y-0.5",
       "active:translate-y-0",
@@ -88,12 +88,12 @@ const buttonClasses = computed(() => {
       "focus-visible:ring-primary-300",
       "border-0",
     ],
-    // SECUNDÁRIO: Borda/fundo neutro (cinza)
+    // secundário: borda/fundo neutro (cinza)
     secondary: [
       "bg-gray-200",
       "text-gray-800",
       "shadow-sm",
-      "hover:bg-gray-300", // Escurece ~10%
+      "hover:bg-gray-300", // escurece ~10%
       "hover:shadow-md",
       "hover:-translate-y-0.5",
       "active:translate-y-0",
@@ -102,7 +102,7 @@ const buttonClasses = computed(() => {
       "border-2",
       "border-gray-300",
     ],
-    // FANTASMA: Somente texto/borda, neutro
+    // fantasma: somente texto/borda, neutro
     ghost: [
       "bg-transparent",
       "text-fg",
@@ -113,12 +113,12 @@ const buttonClasses = computed(() => {
       "focus-visible:ring-primary-300",
       "border-0",
     ],
-    // PERIGO: Ações destrutivas (vermelho 700 para contraste WCAG AA)
+    // perigo: ações destrutivas (vermelho 700 para contraste wcag aa)
     danger: [
       "bg-danger-700",
       "text-white",
       "shadow-md",
-      "hover:bg-danger-800", // Escurece ~10%
+      "hover:bg-danger-800", // escurece ~10%
       "hover:shadow-lg",
       "hover:-translate-y-0.5",
       "active:translate-y-0",
@@ -127,12 +127,12 @@ const buttonClasses = computed(() => {
       "focus-visible:ring-danger-300",
       "border-0",
     ],
-    // SUCESSO: Confirmação (verde 600)
+    // sucesso: confirmação (verde 600)
     success: [
       "bg-success-600",
       "text-white",
       "shadow-md",
-      "hover:bg-success-700", // Escurece ~10%
+      "hover:bg-success-700", // escurece ~10%
       "hover:shadow-lg",
       "hover:-translate-y-0.5",
       "active:translate-y-0",
@@ -141,12 +141,12 @@ const buttonClasses = computed(() => {
       "focus-visible:ring-success-300",
       "border-0",
     ],
-    // AVISO: Risco mas não destrutivo (amarelo 500 com texto ESCURO)
+    // aviso: risco mas não destrutivo (amarelo 500 com texto escuro)
     warning: [
       "bg-warning-500",
-      "text-gray-900", // TEXTO ESCURO para contraste
+      "text-gray-900", // texto escuro para contraste
       "shadow-md",
-      "hover:bg-warning-600", // Escurece ~10%
+      "hover:bg-warning-600", // escurece ~10%
       "hover:shadow-lg",
       "hover:-translate-y-0.5",
       "active:translate-y-0",
@@ -155,12 +155,12 @@ const buttonClasses = computed(() => {
       "focus-visible:ring-warning-300",
       "border-0",
     ],
-    // INFO: Informativo (azul info)
+    // info: informativo (azul info)
     info: [
       "bg-info-600",
       "text-white",
       "shadow-md",
-      "hover:bg-info-700", // Escurece ~10%
+      "hover:bg-info-700", // escurece ~10%
       "hover:shadow-lg",
       "hover:-translate-y-0.5",
       "active:translate-y-0",
@@ -171,7 +171,7 @@ const buttonClasses = computed(() => {
     ],
   };
 
-  // Tamanhos com mínimo de 44x44px (WCAG - requisito 5)
+  // tamanhos com mínimo de 44x44px (wcag - requisito 5)
   const sizeClasses: Record<NonNullable<UseTorqBtnProps["size"]>, string[]> = {
     sm: ["px-4", "py-2.5", "text-sm", "min-h-[44px]"], // 44px mínimo
     md: ["px-6", "py-3", "text-base", "min-h-[48px]"], // 48px confortável
@@ -184,14 +184,14 @@ const buttonClasses = computed(() => {
         "cursor-not-allowed",
         "pointer-events-none",
         "shadow-none",
-        "transform-none", // Remove transformações no disabled
+        "transform-none", // remove transformações no disabled
       ]
     : ["cursor-pointer", "hover:cursor-pointer"];
 
   const blockClasses = btnState.value.isBlock ? ["w-full"] : [];
 
   const loadingClasses = props.loading
-    ? ["relative", "cursor-wait"] // Cursor de espera no loading
+    ? ["relative", "cursor-wait"] // cursor de espera no loading
     : [];
 
   return [

@@ -75,49 +75,49 @@ const state = useTorqSwitch(props, (event: string, ...args: unknown[]) => {
   if (event === 'change') emit('change', args[0] as boolean);
 });
 
-// Computed para label inteligente
+// computed para label inteligente
 const displayLabel = computed(() => {
-  // Se há labelOn e labelOff, usa baseado no estado
+  // se há labelOn e labelOff, usa baseado no estado
   if (props.labelOn && props.labelOff) {
     return state.checked.value ? props.labelOn : props.labelOff;
   }
 
-  // Se há apenas labelOn, mostra quando ativado
+  // se há apenas labelOn, mostra quando ativado
   if (props.labelOn && !props.labelOff) {
     return state.checked.value ? props.labelOn : props.label;
   }
 
-  // Se há apenas labelOff, mostra quando desativado
+  // se há apenas labelOff, mostra quando desativado
   if (props.labelOff && !props.labelOn) {
     return state.checked.value ? props.label : props.labelOff;
   }
 
-  // Fallback para label estático
+  // fallback para label estático
   return props.label;
 });
 
-// Computed para descrição inteligente
+// computed para descrição inteligente
 const displayDescription = computed(() => {
-  // Se há descriptionOn e descriptionOff, usa baseado no estado
+  // se há descriptionOn e descriptionOff, usa baseado no estado
   if (props.descriptionOn && props.descriptionOff) {
     return state.checked.value ? props.descriptionOn : props.descriptionOff;
   }
 
-  // Se há apenas descriptionOn, mostra quando ativado
+  // se há apenas descriptionOn, mostra quando ativado
   if (props.descriptionOn && !props.descriptionOff) {
     return state.checked.value ? props.descriptionOn : props.description;
   }
 
-  // Se há apenas descriptionOff, mostra quando desativado
+  // se há apenas descriptionOff, mostra quando desativado
   if (props.descriptionOff && !props.descriptionOn) {
     return state.checked.value ? props.description : props.descriptionOff;
   }
 
-  // Fallback para descrição estática
+  // fallback para descrição estática
   return props.description;
 });
 
-// Expose métodos públicos
+// expor métodos públicos
 defineExpose({
   /**
    * Valida o campo (se houver validação)
@@ -154,34 +154,34 @@ defineExpose({
         :aria-invalid="!!state.error.value"
         :disabled="state.isDisabled.value"
         :class="[
-          // Base styles
+          // estilos base
           'relative inline-flex items-center rounded-full transition-all duration-300 ease-in-out',
           'focus:outline-none focus:ring-2 focus:ring-offset-2',
           state.sizeClasses.value.container,
 
-          // States
+          // estados
           {
-            // Checked states
+            // estados marcados
             'bg-primary-600': state.checked.value && !state.isDisabled.value,
             'dark:bg-primary-500': state.checked.value && !state.isDisabled.value,
             'bg-primary-600/50': state.checked.value && state.isDisabled.value,
             'shadow-md': state.checked.value && !state.isDisabled.value,
 
-            // Unchecked states
+            // estados desmarcados
             'bg-gray-200': !state.checked.value && !state.isDisabled.value,
             'dark:bg-gray-700': !state.checked.value && !state.isDisabled.value,
             'bg-gray-100': !state.checked.value && state.isDisabled.value,
 
-            // Interactive
+            // interativo
             'cursor-pointer hover:opacity-90': state.isInteractive.value,
             'cursor-not-allowed': state.isDisabled.value,
             'cursor-default': state.isReadonly.value,
 
-            // Focus ring
+            // anel de foco
             'focus:ring-primary-300': !state.error.value,
             'focus:ring-danger-300': !!state.error.value,
 
-            // Error
+            // erro
             'ring-2 ring-danger-300 ring-offset-2': !!state.error.value,
           },
         ]"

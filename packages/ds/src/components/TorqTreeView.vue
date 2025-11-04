@@ -51,10 +51,10 @@ const emit = defineEmits<{
   (e: 'load-error', error: unknown, item: TorqTreeItem): void;
 }>();
 
-// Refs
+// refs
 const treeContainer = ref<globalThis.HTMLElement | null>(null);
 
-// Headless logic (state management)
+// lógica headless (gerenciamento de estado)
 const state = useTorqTreeView(props, (event: string, ...args: unknown[]) => {
   if (event === 'update:open') emit('update:open', args[0] as readonly (string | number)[]);
   if (event === 'update:active') emit('update:active', args[0] as readonly (string | number)[]);
@@ -62,12 +62,12 @@ const state = useTorqTreeView(props, (event: string, ...args: unknown[]) => {
   if (event === 'load-error') emit('load-error', args[0] as unknown, args[1] as TorqTreeItem);
 });
 
-// Indicador de busca ativa
+// indicador de busca ativa
 const isSearching = computed(() => {
   return props.search !== state.debouncedSearch.value && props.search !== '';
 });
 
-// Virtualização (quando habilitada) - precisa estar antes de keyboardState
+// virtualização (quando habilitada) - precisa estar antes de keyboardState
 const flatNodes = computed(() => {
   if (!props.virtual || !state.filteredItems.value || state.filteredItems.value.length === 0) {
     return [];
@@ -81,7 +81,7 @@ const flatNodes = computed(() => {
   );
 });
 
-// Keyboard navigation
+// navegação por teclado
 const keyboardState = useTorqTreeKeyboard({
   containerRef: treeContainer,
   flatNodes: computed(() => {

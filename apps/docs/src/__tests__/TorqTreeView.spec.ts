@@ -33,7 +33,7 @@ describe("TorqTreeView - Testes Unitários", () => {
     document.body.innerHTML = "";
   });
 
-  // ==================== Testes de Renderização Mínima ====================
+  // ==================== testes de renderização mínima ====================
 
   describe("Renderização", () => {
     test("deve renderizar treeview básico", () => {
@@ -74,7 +74,7 @@ describe("TorqTreeView - Testes Unitários", () => {
     });
   });
 
-  // ==================== Testes de Props ====================
+  // ==================== testes de props ====================
 
   describe("Props", () => {
     test("deve usar itemKey customizado", () => {
@@ -182,7 +182,7 @@ describe("TorqTreeView - Testes Unitários", () => {
     });
   });
 
-  // ==================== Testes de Busca ====================
+  // ==================== testes de busca ====================
 
   describe("Busca", () => {
     test("deve filtrar itens por busca", async () => {
@@ -221,7 +221,7 @@ describe("TorqTreeView - Testes Unitários", () => {
     });
   });
 
-  // ==================== Testes de Eventos ====================
+  // ==================== testes de eventos ====================
 
   describe("Eventos", () => {
     test("deve emitir update:open ao expandir/recolher item", async () => {
@@ -269,7 +269,7 @@ describe("TorqTreeView - Testes Unitários", () => {
     });
   });
 
-  // ==================== Testes de Composable ====================
+  // ==================== testes de composable ====================
 
   describe("useTorqTreeView - Lógica", () => {
     test("deve obter chave do item corretamente", () => {
@@ -377,7 +377,7 @@ describe("TorqTreeView - Testes Unitários", () => {
     });
   });
 
-  // ==================== Testes de Virtualização ====================
+  // ==================== testes de virtualização ====================
 
   describe("Virtualização", () => {
     test("deve renderizar com virtualização quando virtual é true", async () => {
@@ -418,7 +418,7 @@ describe("TorqTreeView - Testes Unitários", () => {
     });
   });
 
-  // ==================== Testes de Acessibilidade ====================
+  // ==================== testes de acessibilidade ====================
 
   describe("Acessibilidade", () => {
     test("deve ter role tree", () => {
@@ -461,7 +461,7 @@ describe("TorqTreeView - Testes Unitários", () => {
     });
   });
 
-  // ==================== Testes de Integração ====================
+  // ==================== testes de integração ====================
 
   describe("Integração", () => {
     test("deve atualizar quando items prop muda", async () => {
@@ -482,7 +482,7 @@ describe("TorqTreeView - Testes Unitários", () => {
     });
   });
 
-  // ==================== Testes de Componente com Testing Library ====================
+  // ==================== testes de componente com testing library ====================
 
   describe("Testing Library - Comportamento", () => {
     test("deve encontrar treeview por data-testid", () => {

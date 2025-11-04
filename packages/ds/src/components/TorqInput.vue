@@ -32,39 +32,39 @@ const emit = defineEmits<{
   "validation-success": [];
 }>();
 
-// Headless logic
+// lógica headless
 const state = useTorqInput(props, (event: string, ...args: unknown[]) => {
   emit(event as any, ...(args as [any]));
 });
 
-// Ref do input
+// ref do input
 const inputRef = ref<HTMLInputElement | null>(null);
 
-// ID único se não fornecido
+// id único se não fornecido
 const id = computed(() => props.id || state.id);
 
-// Atributos que não são props (para passar ao input)
+// atributos que não são props (para passar ao input)
 const attrs = useAttrs();
 
-// Data testid: usa o passado via $attrs ou fallback para "torq-input"
+// data testid: usa o passado via $attrs ou fallback para "torq-input"
 const testId = computed(() => {
   return (attrs['data-testid'] as string) || 'torq-input';
 });
 
-// Role para acessibilidade: textbox para tipos de texto, undefined para outros
+// role para acessibilidade: textbox para tipos de texto, undefined para outros
 const inputRole = computed(() => {
   const textboxTypes = ['text', 'email', 'tel', 'url', 'search', 'password'];
   return textboxTypes.includes(props.type) ? 'textbox' : undefined;
 });
 
-// Atributos filtrados (remove data-testid pois será usado explicitamente)
+// atributos filtrados (remove data-testid pois será usado explicitamente)
 const filteredAttrs = computed(() => {
   const result = { ...attrs } as Record<string, unknown>;
   delete result['data-testid'];
   return result;
 });
 
-// Classes do input (100% Tailwind)
+// classes do input (100% tailwind)
 const inputClasses = computed(() => {
   const baseClasses = [
     "w-full",
@@ -106,7 +106,7 @@ const inputClasses = computed(() => {
   ];
 });
 
-// Expose methods
+// expor métodos
 defineExpose({
   ...state,
   focus: () => inputRef.value?.focus(),

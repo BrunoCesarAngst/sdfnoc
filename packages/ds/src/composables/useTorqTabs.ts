@@ -103,22 +103,22 @@ export function useTorqTabs(options: UseTorqTabsOptions = {}): UseTorqTabsReturn
     onChange,
   } = options;
 
-  // State
+  // estado
   const tabs = ref<TabItem[]>([...initialTabs]);
   const activeTab = ref<string | number | undefined>(initialActive);
 
-  // Computed
+  // computado
   const activeTabObject = computed(() => {
     if (activeTab.value === undefined) return null;
     return tabs.value.find((t) => getTabId(t) === activeTab.value) || null;
   });
 
-  // Helper para obter ID da tab
+  // helper para obter id da tab
   const getTabId = (tab: TabItem): string | number => {
     return (tab.id ?? tab.key ?? tab.label ?? '') as string | number;
   };
 
-  // Methods
+  // métodos
   const add = (tab: TabItem): boolean => {
     // Verificar limite
     if (tabs.value.length >= maxTabs) {

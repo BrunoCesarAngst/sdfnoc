@@ -50,15 +50,15 @@ const emit = defineEmits<{
   (e: "validation-success"): void;
 }>();
 
-// Refs
+// refs
 const inputRef = ref<InstanceType<typeof TorqInput>>();
 
-// Headless logic (state management)
+// lógica headless (gerenciamento de estado)
 const state = useTorqTextField(props, () => {
-  // Eventos já são tratados pelos handlers abaixo
+  // eventos já são tratados pelos manipuladores abaixo
 });
 
-// Computed
+// computado
 const inputType = computed(() => {
   if (props.numero || props.decimal) return "text";
   return props.type || "text";
@@ -72,7 +72,7 @@ const inputVariant = computed((): InputVariant => {
   return "default";
 });
 
-// Container classes (100% Tailwind)
+// classes do container (100% tailwind)
 const containerClasses = computed(() => {
   const baseClasses = [
     "relative",
@@ -113,7 +113,7 @@ const containerClasses = computed(() => {
   ];
 });
 
-// Watch modelValue prop
+// observar prop modelValue
 watch(
   () => props.modelValue,
   (newVal) => {
@@ -123,7 +123,7 @@ watch(
   }
 );
 
-// Handlers
+// manipuladores
 function handleUpdate(value: string | number | null) {
   state.internalValue.value = value;
   emit("update:modelValue", value);
@@ -172,7 +172,7 @@ function handleValidationSuccess() {
   emit("validation-success");
 }
 
-// Expose methods
+// expor métodos
 defineExpose({
   validate: state.validate,
   reset: state.reset,

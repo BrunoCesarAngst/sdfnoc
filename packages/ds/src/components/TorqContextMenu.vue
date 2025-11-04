@@ -28,7 +28,7 @@ const emit = defineEmits<{
   (e: 'close'): void;
 }>();
 
-// Headless logic (state management)
+// lógica headless (gerenciamento de estado)
 const state = useTorqContextMenu(props, (event: string, ...args: unknown[]) => {
   if (event === 'update:modelValue') emit('update:modelValue', args[0] as boolean);
   if (event === 'select') emit('select', args[0] as TorqMenuItem);
@@ -36,10 +36,10 @@ const state = useTorqContextMenu(props, (event: string, ...args: unknown[]) => {
   if (event === 'close') emit('close');
 });
 
-// Computed for menu width
+// computado para largura do menu
 const menuWidth = computed(() => `${Math.min(props.maxWidth ?? 280, 320)}px`);
 
-// Computed for item classes
+// computado para classes dos itens
 const itemClasses = computed(() => {
   return (index: number, item: TorqMenuItem): string => {
     const baseClasses = [

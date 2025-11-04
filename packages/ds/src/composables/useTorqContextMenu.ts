@@ -43,7 +43,7 @@ export function useTorqContextMenu(
   props: UseTorqContextMenuProps,
   emit: (event: string, ...args: unknown[]) => void
 ): UseTorqContextMenuReturn {
-  // State
+  // estado
   const panel = ref<HTMLElement | null>(null);
   const activeIndex = ref(0);
 
@@ -71,7 +71,7 @@ export function useTorqContextMenu(
     close();
   }
 
-  // Handler para cliques fora do menu
+  // manipulador para cliques fora do menu
   function onDocClick(e: MouseEvent): void {
     if (!props.modelValue || props.closeOnBlur === false) return;
     if (panel.value && e.target instanceof Node && !panel.value.contains(e.target)) {
@@ -79,7 +79,7 @@ export function useTorqContextMenu(
     }
   }
 
-  // Handler para scroll
+  // manipulador para scroll
   function onScroll(): void {
     if (props.modelValue && props.closeOnScroll !== false) close();
   }
@@ -102,7 +102,7 @@ export function useTorqContextMenu(
     } while (i !== start);
   }
 
-  // Handler de teclado
+  // manipulador de teclado
   function handleKeyDown(e: KeyboardEvent): void {
     if (e.key === 'ArrowDown') {
       e.preventDefault();
@@ -125,7 +125,7 @@ export function useTorqContextMenu(
     }
   }
 
-  // Watchers
+  // observadores
   watch(
     () => props.modelValue,
     async (v) => {
@@ -156,7 +156,7 @@ export function useTorqContextMenu(
     { immediate: false }
   );
 
-  // Lifecycle
+  // ciclo de vida
   onMounted(() => {
     document.addEventListener('click', onDocClick, true);
     window.addEventListener('scroll', onScroll, true);
@@ -168,10 +168,10 @@ export function useTorqContextMenu(
   });
 
   return {
-    // State
+    // estado
     panel,
     activeIndex,
-    // Methods
+    // métodos
     updatePosition,
     close,
     trigger,
