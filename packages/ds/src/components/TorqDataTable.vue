@@ -60,7 +60,7 @@ const state = useTorqDataTable(props, (event: string, ...args: unknown[]) => {
 </script>
 
 <template>
-  <div class="torq-datatable" data-testid="torq-datatable">
+  <div class="torq-datatable" data-testid="torq-datatable" :data-loading="loading ? 'true' : undefined">
     <div v-if="!hideToolbar" class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 p-3 border-b border-border bg-bg-secondary transition-colors">
       <div class="flex flex-1 items-center gap-2 sm:gap-3 min-w-0">
         <div v-if="!hideSearch" class="relative flex-1 min-w-0 sm:max-w-xs">
@@ -280,7 +280,7 @@ const state = useTorqDataTable(props, (event: string, ...args: unknown[]) => {
         </span>
       </div>
 
-      <div v-if="!hidePagination" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 order-1 sm:order-2">
+      <div v-if="!hidePagination" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 order-1 sm:order-2" data-testid="torq-datatable-pagination">
         <div class="flex items-center gap-2 text-xs sm:text-sm">
           <label for="items-per-page" class="text-fg-secondary hidden sm:inline">Itens por página:</label>
           <label for="items-per-page" class="text-fg-secondary sm:hidden">Por página:</label>

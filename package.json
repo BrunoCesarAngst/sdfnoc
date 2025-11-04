@@ -39,6 +39,9 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "analyze": "pnpm build && echo 'Relatórios gerados em:' && echo '- DS: packages/ds/dist/stats.html' && echo '- Playground: apps/playground/dist/stats.html'",
+    "analyze:ds": "pnpm --filter @torq/ds build",
+    "analyze:playground": "pnpm --filter @torq/playground build",
     "prepare": "husky install"
   },
   "devDependencies": {
@@ -67,6 +70,10 @@
     ],
     "*.{json,md,mdx,yml,yaml,css,scss,html}": [
       "prettier --write"
+    ],
+    "packages/ds/src/components/**/*.vue": [
+      "pnpm --filter @torq/ds safelist",
+      "git add apps/playground/tailwind.config.js apps/docs/tailwind.config.js"
     ]
   },
   "volta": {

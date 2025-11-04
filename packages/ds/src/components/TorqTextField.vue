@@ -198,7 +198,7 @@ defineExpose({
     <!-- Input Container com Prefix/Suffix/Clear -->
     <div :class="containerClasses" data-testid="torq-textfield-container">
       <!-- Prefix -->
-      <span v-if="prefix" class="flex items-center px-2 text-gray-400 text-sm select-none">
+      <span v-if="prefix" class="flex items-center px-2 text-gray-600 text-sm select-none">
         {{ prefix }}
       </span>
 
@@ -235,7 +235,7 @@ defineExpose({
       />
 
       <!-- Suffix -->
-      <span v-if="suffix" class="flex items-center px-2 text-gray-400 text-sm select-none">
+      <span v-if="suffix" class="flex items-center px-2 text-gray-600 text-sm select-none">
         {{ suffix }}
       </span>
 
@@ -243,11 +243,11 @@ defineExpose({
       <button
         v-if="state.showClearButton.value"
         type="button"
-        class="flex items-center justify-center w-6 h-6 mr-2 p-0 border-none rounded bg-transparent text-gray-400 cursor-pointer transition-all hover:bg-gray-100 hover:text-gray-600 active:bg-gray-200"
+        class="flex items-center justify-center w-6 h-6 mr-2 p-0 border-none rounded bg-transparent text-gray-600 cursor-pointer transition-all hover:bg-gray-100 hover:text-gray-800 active:bg-gray-200"
         data-testid="torq-textfield-clear"
         @click="handleClear"
       >
-        <TorqIcon icon="close" size="16" :aria-hidden="true" />
+        <TorqIcon icon="mdi:close" size="16" :aria-hidden="true" />
       </button>
     </div>
 
@@ -255,10 +255,10 @@ defineExpose({
     <div v-if="state.error.value" class="mt-1">
       <p
         :id="`${state.id}-error`"
-        class="text-xs text-danger-600 flex items-start gap-1"
+        class="text-xs text-danger-700 flex items-start gap-1"
         data-testid="torq-textfield-error"
       >
-        <TorqIcon icon="error" size="14" class="mt-0.5 flex-shrink-0" :aria-hidden="true" />
+        <TorqIcon icon="mdi:alert-circle" size="14" class="mt-0.5 flex-shrink-0" :aria-hidden="true" />
         <span>{{ state.error.value }}</span>
       </p>
     </div>
@@ -270,7 +270,7 @@ defineExpose({
         class="text-xs text-warning-700 flex items-start gap-1"
         data-testid="torq-textfield-warning"
       >
-        <TorqIcon icon="warning" size="14" class="mt-0.5 flex-shrink-0" :aria-hidden="true" />
+        <TorqIcon icon="mdi:alert" size="14" class="mt-0.5 flex-shrink-0" :aria-hidden="true" />
         <span>{{ state.warning.value }}</span>
       </p>
     </div>
