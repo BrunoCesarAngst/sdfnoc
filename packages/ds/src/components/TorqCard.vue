@@ -21,7 +21,7 @@ const props = withDefaults(
   {
     title: "",
     subtitle: "",
-    padding: "md",
+    padding: "sm",
     variant: "default",
     clickable: false,
   }
@@ -106,17 +106,28 @@ function handleClick(event: MouseEvent) {
     @click="handleClick"
     @keydown="handleKeydown"
   >
+    <!-- Media slot (imagens/mídia no topo) -->
+    <div v-if="$slots.media" class="mb-4 -mx-4 -mt-4 first:rounded-t-lg overflow-hidden">
+      <slot name="media" />
+    </div>
+
     <!-- Header opcional -->
-    <header v-if="title || subtitle || $slots.header">
-      <div v-if="title || subtitle" class="mb-4">
-        <h3 v-if="title" class="ds-text-h4 text-fg font-semibold">
-          {{ title }}
-        </h3>
-        <p v-if="subtitle" class="ds-text-body-sm text-fg-secondary mt-1">
-          {{ subtitle }}
-        </p>
+    <header v-if="title || subtitle || $slots.header || $slots.actions" class="flex items-start justify-between gap-4">
+      <div class="flex-1">
+        <div v-if="title || subtitle" class="mb-4">
+          <h3 v-if="title" class="ds-text-h4 text-fg font-semibold">
+            {{ title }}
+          </h3>
+          <p v-if="subtitle" class="ds-text-body-sm text-fg-secondary mt-1">
+            {{ subtitle }}
+          </p>
+        </div>
+        <slot name="header" />
       </div>
-      <slot name="header" />
+      <!-- Actions slot (botões/menus no header) -->
+      <div v-if="$slots.actions" class="flex-shrink-0 flex items-center gap-2">
+        <slot name="actions" />
+      </div>
     </header>
 
     <!-- Conteúdo principal -->

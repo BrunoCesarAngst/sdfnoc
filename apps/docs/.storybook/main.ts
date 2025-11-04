@@ -57,9 +57,13 @@ const config: StorybookConfig = {
     }
 
     // Alias para resolver @torq/ds diretamente do diretório dist
+    // process.cwd() retorna /workspace/apps/docs quando executado no contexto do Storybook
+    // Precisamos subir 2 níveis para chegar ao workspace root (/workspace)
+    const workspaceRoot = resolve(process.cwd(), "../..");
+    const dsPath = resolve(workspaceRoot, "packages/ds/dist/index.js");
     config.resolve.alias = {
       ...config.resolve.alias,
-      "@torq/ds": resolve(__dirname, "../../packages/ds/dist/index.js"),
+      "@torq/ds": dsPath,
     };
 
     // Incluir @torq/ds na pré-otimização de dependências

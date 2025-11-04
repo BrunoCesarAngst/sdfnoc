@@ -878,7 +878,7 @@ function handleClear() {
         <!-- Feature Grid com hover effects -->
         <div class="grid gap-8 md:grid-cols-3">
           <TorqCard
-            padding="xl"
+            padding="lg"
             class="group transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-primary-100"
           >
             <div
@@ -901,7 +901,7 @@ function handleClear() {
           </TorqCard>
 
           <TorqCard
-            padding="xl"
+            padding="lg"
             class="group transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-brand-100"
           >
             <div
@@ -924,7 +924,7 @@ function handleClear() {
           </TorqCard>
 
           <TorqCard
-            padding="xl"
+            padding="lg"
             class="group transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-info-100"
           >
             <div
@@ -948,7 +948,7 @@ function handleClear() {
 
         <!-- Quick Stats com animações -->
         <TorqCard
-          padding="xl"
+          padding="lg"
           class="border-2 border-primary-200/50 bg-bg shadow-xl"
         >
           <div class="grid grid-cols-2 gap-12 text-center md:grid-cols-4">
@@ -1382,7 +1382,6 @@ function handleClear() {
       <div v-else-if="currentComponent === 'components'" class="mb-16 space-y-12">
         <!-- Navigation -->
         <TorqCard
-          padding="md"
           class="border-2 border-primary-100 bg-primary-50"
         >
           <div class="flex flex-wrap gap-3">
@@ -2537,37 +2536,37 @@ function handleClear() {
                   Recursos Disponíveis
                 </h3>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <TorqCard padding="md" class="bg-primary-50/50 dark:bg-primary-900/20">
+                  <TorqCard class="bg-primary-50/50 dark:bg-primary-900/20">
                     <h4 class="font-semibold text-fg mb-2">Ordenação</h4>
                     <p class="text-sm text-fg-secondary">
                       Clique nos cabeçalhos das colunas para ordenar (ascendente/descendente)
                     </p>
                   </TorqCard>
-                  <TorqCard padding="md" class="bg-success-50/50 dark:bg-success-900/20">
+                  <TorqCard class="bg-success-50/50 dark:bg-success-900/20">
                     <h4 class="font-semibold text-fg mb-2">Busca</h4>
                     <p class="text-sm text-fg-secondary">
                       Use a barra de busca para filtrar dados em tempo real
                     </p>
                   </TorqCard>
-                  <TorqCard padding="md" class="bg-warning-50/50 dark:bg-warning-900/20">
+                  <TorqCard class="bg-warning-50/50 dark:bg-warning-900/20">
                     <h4 class="font-semibold text-fg mb-2">Paginação</h4>
                     <p class="text-sm text-fg-secondary">
                       Controle de itens por página e navegação entre páginas
                     </p>
                   </TorqCard>
-                  <TorqCard padding="md" class="bg-primary-50/50 dark:bg-primary-900/20">
+                  <TorqCard class="bg-primary-50/50 dark:bg-primary-900/20">
                     <h4 class="font-semibold text-fg mb-2">Seleção</h4>
                     <p class="text-sm text-fg-secondary">
                       Seleção múltipla de linhas com checkbox individual e seleção total
                     </p>
                   </TorqCard>
-                  <TorqCard padding="md" class="bg-success-50/50 dark:bg-success-900/20">
+                  <TorqCard class="bg-success-50/50 dark:bg-success-900/20">
                     <h4 class="font-semibold text-fg mb-2">Edição Inline</h4>
                     <p class="text-sm text-fg-secondary">
                       Edite células diretamente com duplo clique (quando habilitado)
                     </p>
                   </TorqCard>
-                  <TorqCard padding="md" class="bg-warning-50/50 dark:bg-warning-900/20">
+                  <TorqCard class="bg-warning-50/50 dark:bg-warning-900/20">
                     <h4 class="font-semibold text-fg mb-2">Virtualização</h4>
                     <p class="text-sm text-fg-secondary">
                       Renderização otimizada para grandes volumes de dados
@@ -3441,19 +3440,19 @@ v-if="notificationsCount > 0"
                 </h3>
                 <div class="space-y-6">
                   <div class="rounded-xl bg-gray-50 dark:bg-gray-800/30 p-6">
-                    <TorqCard variant="default" padding="md" title="Card Padrão">
+                    <TorqCard variant="default" title="Card Padrão">
                       <p class="text-fg-secondary">Este é um card com variante padrão e sombra suave</p>
                     </TorqCard>
                   </div>
 
                   <div class="rounded-xl bg-gray-50 dark:bg-gray-800/30 p-6">
-                    <TorqCard variant="elevated" padding="md" title="Card Elevado">
+                    <TorqCard variant="elevated" title="Card Elevado">
                       <p class="text-fg-secondary">Card com sombra mais pronunciada e efeito hover</p>
                     </TorqCard>
                   </div>
 
                   <div class="rounded-xl bg-gray-50 dark:bg-gray-800/30 p-6">
-                    <TorqCard variant="outlined" padding="md" title="Card com Borda">
+                    <TorqCard variant="outlined" title="Card com Borda">
                       <p class="text-fg-secondary">Card apenas com borda, sem sombra</p>
                     </TorqCard>
                   </div>
@@ -3482,8 +3481,8 @@ v-if="notificationsCount > 0"
                   </div>
 
                   <div class="rounded-xl bg-gray-50 dark:bg-gray-800/30 p-6">
-                    <TorqCard padding="md" title="Padding Médio">
-                      <p class="text-fg-secondary">Padding médio (24px) - padrão</p>
+                    <TorqCard title="Padding Padrão">
+                      <p class="text-fg-secondary">Padding pequeno (16px) - padrão</p>
                     </TorqCard>
                   </div>
 
@@ -3592,7 +3591,7 @@ v-if="notificationsCount > 0"
                 <div
                   class="rounded-2xl border-2 border-primary-200 bg-primary-50 dark:bg-primary-900/20 p-6 shadow-inner"
                 >
-                  <code class="text-sm text-fg-secondary">&lt;TorqCard variant="elevated" padding="md"&gt;
+                  <code class="text-sm text-fg-secondary">&lt;TorqCard variant="elevated"&gt;
   Conteúdo do card
 &lt;/TorqCard&gt;</code>
                 </div>
@@ -4115,7 +4114,6 @@ v-if="notificationsCount > 0"
       <div v-else-if="currentComponent === 'examples'">
         <div class="space-y-12">
           <TorqCard
-            padding="md"
             class="border-2 border-primary-100 bg-primary-50"
           >
             <div class="flex gap-3">
@@ -4133,7 +4131,7 @@ v-if="notificationsCount > 0"
           <TorqCard
             title="Exemplo Prático: Formulário de Contato"
             subtitle="Demonstração de uso em situações reais"
-            padding="xl"
+            padding="lg"
             class="shadow-xl"
           >
             <div class="grid gap-12 md:grid-cols-2">
@@ -4304,7 +4302,6 @@ Limpar
       <!-- Validation Page -->
       <div v-else-if="currentComponent === 'validation'" class="mb-16 space-y-12">
         <TorqCard
-          padding="md"
           class="border-2 border-primary-100 bg-primary-50"
         >
           <div class="flex gap-3">
@@ -4321,7 +4318,7 @@ Limpar
         </TorqCard>
 
         <!-- Validação de Tokens CSS -->
-        <TorqCard title="✅ Validação de Tokens CSS" padding="xl" class="shadow-xl">
+        <TorqCard title="✅ Validação de Tokens CSS" padding="lg" class="shadow-xl">
           <div class="space-y-12">
             <!-- Nova Paleta de Cores Moderna -->
             <div>
@@ -4657,7 +4654,7 @@ Limpar
         </TorqCard>
 
         <!-- Validação de Dark Mode -->
-        <TorqCard title="🌙 Validação de Dark Mode" padding="xl" class="shadow-xl">
+        <TorqCard title="🌙 Validação de Dark Mode" padding="lg" class="shadow-xl">
           <div class="space-y-8">
             <div class="rounded-lg border-2 border-primary-200 bg-primary-50 p-6">
               <div class="mb-4 flex items-center justify-between">
@@ -4738,7 +4735,7 @@ Limpar
         </TorqCard>
 
         <!-- Validação de Componentes -->
-        <TorqCard title="🧩 Validação de Componentes" padding="xl" class="shadow-xl">
+        <TorqCard title="🧩 Validação de Componentes" padding="lg" class="shadow-xl">
           <div class="space-y-12">
             <!-- Botões -->
             <div>
@@ -4815,11 +4812,16 @@ Limpar
             <div>
               <h3 class="mb-6 text-2xl font-bold text-fg">TorqCard - Cards</h3>
               <div class="grid gap-6 md:grid-cols-2">
-                <TorqCard title="Card Básico" padding="md">
-                  <p class="text-fg-secondary">Este é um card básico com título e padding médio</p>
+                <TorqCard title="Card Básico">
+                  <p class="text-fg-secondary">Este é um card básico com título e padding padrão (sm)</p>
                 </TorqCard>
                 <TorqCard title="Card com Subtítulo" subtitle="Subtítulo do card" padding="lg">
-                  <p class="text-fg-secondary">Card com título, subtítulo e padding grande</p>
+                  <template #media>
+                    <div class="h-32 bg-gradient-to-br from-primary-400 to-primary-600 flex items-center justify-center">
+                      <TorqIcon icon="mdi:image" :size="48" class="text-white opacity-75" />
+                    </div>
+                  </template>
+                  <p class="text-fg-secondary">Card com título, subtítulo, padding grande e slot media</p>
                 </TorqCard>
               </div>
             </div>
@@ -4896,7 +4898,6 @@ Limpar
       <div v-else-if="currentComponent === 'toolbar-page'" class="mb-16">
         <!-- Navigation Bar -->
         <TorqCard
-          padding="md"
           class="mb-6 border-2 border-primary-100 bg-primary-50"
         >
           <div class="flex items-center justify-between gap-4">
@@ -5083,7 +5084,7 @@ v-if="toolbarPageNotifications > 0"
         <div class="space-y-6">
           <!-- Stats Cards -->
           <div class="grid gap-6 md:grid-cols-4">
-            <TorqCard padding="md" class="border-l-4 border-l-primary-600">
+            <TorqCard class="border-l-4 border-l-primary-600">
               <div class="flex items-center justify-between">
                 <div>
                   <p class="text-sm font-medium text-gray-500 dark:text-gray-400">Total de Projetos</p>
@@ -5095,7 +5096,7 @@ v-if="toolbarPageNotifications > 0"
               </div>
             </TorqCard>
 
-            <TorqCard padding="md" class="border-l-4 border-l-success-600">
+            <TorqCard class="border-l-4 border-l-success-600">
               <div class="flex items-center justify-between">
                 <div>
                   <p class="text-sm font-medium text-gray-500 dark:text-gray-400">Projetos Ativos</p>
@@ -5107,7 +5108,7 @@ v-if="toolbarPageNotifications > 0"
               </div>
             </TorqCard>
 
-            <TorqCard padding="md" class="border-l-4 border-l-warning-600">
+            <TorqCard class="border-l-4 border-l-warning-600">
               <div class="flex items-center justify-between">
                 <div>
                   <p class="text-sm font-medium text-gray-500 dark:text-gray-400">Em Progresso</p>
@@ -5119,7 +5120,7 @@ v-if="toolbarPageNotifications > 0"
               </div>
             </TorqCard>
 
-            <TorqCard padding="md" class="border-l-4 border-l-info-600">
+            <TorqCard class="border-l-4 border-l-info-600">
               <div class="flex items-center justify-between">
                 <div>
                   <p class="text-sm font-medium text-gray-500 dark:text-gray-400">Pendentes</p>
@@ -5133,7 +5134,7 @@ v-if="toolbarPageNotifications > 0"
           </div>
 
           <!-- Main Content Area -->
-          <TorqCard padding="xl" class="shadow-lg">
+          <TorqCard padding="lg" class="shadow-lg">
             <div class="space-y-6">
               <div class="flex items-center justify-between">
                 <h2 class="text-xl font-bold text-gray-900 dark:text-gray-100">
@@ -5154,7 +5155,6 @@ v-if="toolbarPageNotifications > 0"
                 <TorqCard
                   v-for="i in 6"
                   :key="i"
-                  padding="md"
                   class="transition-all hover:shadow-lg hover:scale-[1.02] cursor-pointer"
                 >
                   <div class="space-y-3">
@@ -5187,7 +5187,6 @@ v-if="toolbarPageNotifications > 0"
                 <TorqCard
                   v-for="i in 8"
                   :key="i"
-                  padding="md"
                   class="transition-all hover:shadow-md cursor-pointer"
                 >
                   <div class="flex items-center justify-between">
@@ -5240,7 +5239,7 @@ v-if="toolbarPageNotifications > 0"
           </TorqCard>
 
           <!-- Info Card -->
-          <TorqCard padding="md" class="border-2 border-primary-200 bg-primary-50 dark:bg-primary-900/20">
+          <TorqCard class="border-2 border-primary-200 bg-primary-50 dark:bg-primary-900/20">
             <div class="flex items-start gap-4">
               <TorqIcon icon="mdi:information" :size="24" class="text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5" />
               <div class="flex-1">
@@ -5262,7 +5261,6 @@ v-if="toolbarPageNotifications > 0"
       <div v-else-if="currentComponent === 'datatable-page'" class="mb-8 sm:mb-16">
         <!-- Navigation Bar -->
         <TorqCard
-          padding="sm sm:md"
           class="mb-4 sm:mb-6 border-2 border-primary-100 bg-primary-50"
         >
           <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4">
@@ -5392,7 +5390,7 @@ v-if="toolbarPageNotifications > 0"
 
         <!-- Feature Cards -->
         <div class="grid gap-4 sm:gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 mb-4 sm:mb-6">
-          <TorqCard padding="sm sm:md" class="border-l-4 border-l-primary-600">
+          <TorqCard class="border-l-4 border-l-primary-600">
             <div class="flex items-start gap-2 sm:gap-3">
               <div class="rounded-lg bg-primary-100 dark:bg-primary-900 p-1.5 sm:p-2 flex-shrink-0">
                 <TorqIcon icon="mdi:magnify" :size="18" class="sm:w-5 sm:h-5 text-primary-600 dark:text-primary-400" />
@@ -5406,7 +5404,7 @@ v-if="toolbarPageNotifications > 0"
             </div>
           </TorqCard>
 
-          <TorqCard padding="sm sm:md" class="border-l-4 border-l-success-600">
+          <TorqCard class="border-l-4 border-l-success-600">
             <div class="flex items-start gap-2 sm:gap-3">
               <div class="rounded-lg bg-success-100 dark:bg-success-900 p-1.5 sm:p-2 flex-shrink-0">
                 <TorqIcon icon="mdi:sort" :size="18" class="sm:w-5 sm:h-5 text-success-600 dark:text-success-400" />
@@ -5420,7 +5418,7 @@ v-if="toolbarPageNotifications > 0"
             </div>
           </TorqCard>
 
-          <TorqCard padding="sm sm:md" class="border-l-4 border-l-info-600 sm:col-span-2 lg:col-span-1">
+          <TorqCard class="border-l-4 border-l-info-600 sm:col-span-2 lg:col-span-1">
             <div class="flex items-start gap-2 sm:gap-3">
               <div class="rounded-lg bg-info-100 dark:bg-info-900 p-1.5 sm:p-2 flex-shrink-0">
                 <TorqIcon icon="mdi:table-edit" :size="18" class="sm:w-5 sm:h-5 text-info-600 dark:text-info-400" />
@@ -5441,9 +5439,17 @@ v-if="toolbarPageNotifications > 0"
           <TorqCard
             title="Tabela com Edição Inline"
             subtitle="Duplo clique nas células para editar os valores"
-            padding="sm sm:lg"
+            padding="md"
             class="shadow-lg"
           >
+            <template #actions>
+              <TorqBtn variant="ghost" size="sm" @click="alert('Exportar tabela')">
+                <TorqIcon icon="mdi:download" :size="18" />
+              </TorqBtn>
+              <TorqBtn variant="ghost" size="sm" @click="alert('Configurações')">
+                <TorqIcon icon="mdi:cog" :size="18" />
+              </TorqBtn>
+            </template>
             <div class="mb-3 sm:mb-4">
               <TorqAlert variant="info" :closable="false" class="mb-0 sm:mb-4">
                 <div class="flex items-start sm:items-center gap-2">
@@ -5465,7 +5471,7 @@ v-if="toolbarPageNotifications > 0"
           <TorqCard
             title="Tabela Compacta (Sem Toolbar)"
             subtitle="Versão minimalista para uso em dashboards"
-            padding="sm sm:lg"
+            padding="md"
             class="shadow-lg"
           >
             <TorqDataTable
@@ -5482,7 +5488,7 @@ v-if="toolbarPageNotifications > 0"
           <TorqCard
             title="Tabela Minimalista"
             subtitle="Apenas os dados essenciais, sem ferramentas"
-            padding="sm sm:lg"
+            padding="md"
             class="shadow-lg"
           >
             <TorqDataTable
@@ -5499,7 +5505,7 @@ v-if="toolbarPageNotifications > 0"
         </div>
 
         <!-- Info Card -->
-        <TorqCard padding="sm sm:md" class="mt-4 sm:mt-6 border-2 border-primary-200 bg-primary-50 dark:bg-primary-900/20">
+        <TorqCard class="mt-4 sm:mt-6 border-2 border-primary-200 bg-primary-50 dark:bg-primary-900/20">
           <div class="flex items-start gap-3 sm:gap-4">
             <TorqIcon icon="mdi:information" :size="20" class="sm:w-6 sm:h-6 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5" />
             <div class="flex-1 min-w-0">
@@ -5549,7 +5555,6 @@ v-if="toolbarPageNotifications > 0"
       <div v-else-if="currentComponent === 'treeview-page'" class="mb-8 sm:mb-16">
         <!-- Navigation Bar -->
         <TorqCard
-          padding="sm sm:md"
           class="mb-4 sm:mb-6 border-2 border-primary-100 bg-primary-50"
         >
           <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4">
@@ -5595,7 +5600,7 @@ v-if="toolbarPageNotifications > 0"
         </div>
 
         <!-- Main TreeView Example -->
-        <TorqCard padding="sm sm:lg" class="mb-4 sm:mb-6 shadow-lg">
+        <TorqCard padding="md" class="mb-4 sm:mb-6 shadow-lg">
           <div class="mb-4 sm:mb-6">
             <h2 class="text-lg sm:text-xl font-semibold text-gray-900 dark:text-gray-100 mb-2">Árvore de Arquivos (Clique direito para editar)</h2>
             <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-400 mb-4">
@@ -5641,7 +5646,7 @@ v-if="toolbarPageNotifications > 0"
         </TorqCard>
 
         <!-- Menu Navigation Example -->
-        <TorqCard padding="sm sm:lg" class="mb-4 sm:mb-6 shadow-lg">
+        <TorqCard padding="md" class="mb-4 sm:mb-6 shadow-lg">
           <h2 class="text-lg sm:text-xl font-semibold text-gray-900 dark:text-gray-100 mb-4">Menu de Navegação</h2>
           <div class="border border-gray-200 dark:border-gray-700 rounded-lg p-4 bg-gray-50 dark:bg-gray-900/50">
             <TorqTreeView
@@ -5656,7 +5661,7 @@ v-if="toolbarPageNotifications > 0"
 
         <!-- Feature Cards -->
         <div class="grid gap-4 sm:gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 mb-4 sm:mb-6">
-          <TorqCard padding="sm sm:md" class="border-l-4 border-l-primary-600">
+          <TorqCard class="border-l-4 border-l-primary-600">
             <div class="flex items-start gap-2 sm:gap-3">
               <div class="rounded-lg bg-primary-100 dark:bg-primary-900 p-1.5 sm:p-2 flex-shrink-0">
                 <TorqIcon icon="mdi:cursor-pointer" :size="18" class="sm:w-5 sm:h-5 text-primary-600 dark:text-primary-400" />
@@ -5670,7 +5675,7 @@ v-if="toolbarPageNotifications > 0"
             </div>
           </TorqCard>
 
-          <TorqCard padding="sm sm:md" class="border-l-4 border-l-success-600">
+          <TorqCard class="border-l-4 border-l-success-600">
             <div class="flex items-start gap-2 sm:gap-3">
               <div class="rounded-lg bg-success-100 dark:bg-success-900 p-1.5 sm:p-2 flex-shrink-0">
                 <TorqIcon icon="mdi:magnify" :size="18" class="sm:w-5 sm:h-5 text-success-600 dark:text-success-400" />
@@ -5684,7 +5689,7 @@ v-if="toolbarPageNotifications > 0"
             </div>
           </TorqCard>
 
-          <TorqCard padding="sm sm:md" class="border-l-4 border-l-info-600 sm:col-span-2 lg:col-span-1">
+          <TorqCard class="border-l-4 border-l-info-600 sm:col-span-2 lg:col-span-1">
             <div class="flex items-start gap-2 sm:gap-3">
               <div class="rounded-lg bg-info-100 dark:bg-info-900 p-1.5 sm:p-2 flex-shrink-0">
                 <TorqIcon icon="mdi:drag" :size="18" class="sm:w-5 sm:h-5 text-info-600 dark:text-info-400" />
@@ -5700,7 +5705,7 @@ v-if="toolbarPageNotifications > 0"
         </div>
 
         <!-- Info Card -->
-        <TorqCard padding="sm sm:md" class="mt-4 sm:mt-6 border-2 border-primary-200 bg-primary-50 dark:bg-primary-900/20">
+        <TorqCard class="mt-4 sm:mt-6 border-2 border-primary-200 bg-primary-50 dark:bg-primary-900/20">
           <div class="flex items-start gap-3 sm:gap-4">
             <TorqIcon icon="mdi:information" :size="20" class="sm:w-6 sm:h-6 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5" />
             <div class="flex-1 min-w-0">

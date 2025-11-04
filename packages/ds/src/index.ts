@@ -8,6 +8,7 @@ export { default as TorqTextField } from "./components/TorqTextField.vue";
 export { default as TorqComboField } from "./components/TorqComboField.vue";
 export { default as TorqAlert } from "./components/TorqAlert.vue";
 export { default as TorqCard } from "./components/TorqCard.vue";
+export { default as TorqDivider } from "./components/TorqDivider.vue";
 export { default as TorqHeader } from "./components/TorqHeader.vue";
 export { default as TorqSection } from "./components/TorqSection.vue";
 export { default as TorqAvatar } from "./components/TorqAvatar.vue";
