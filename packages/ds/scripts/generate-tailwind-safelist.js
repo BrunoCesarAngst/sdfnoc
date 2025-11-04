@@ -282,93 +282,12 @@ function formatAsJS(safelist) {
 }
 
 /**
- * Atualiza o arquivo tailwind.config.js substituindo a seção safelist
+ * Salva em arquivo
  */
-async function updateTailwindConfig(configPath, safelist) {
-  try {
-    let content = await readFile(configPath, "utf-8");
-
-    // Encontra a posição do início de "safelist:"
-    const safelistIndex = content.indexOf("safelist:");
-    if (safelistIndex === -1) {
-      console.warn(`⚠️  Could not find safelist section in ${configPath}`);
-      return false;
-    }
-
-    // Encontra a indentação antes de "safelist:"
-    const beforeSafelist = content.substring(0, safelistIndex);
-    const lastNewlineIndex = beforeSafelist.lastIndexOf("\n");
-    const indent = beforeSafelist.substring(lastNewlineIndex + 1);
-
-    // Encontra o início do array "["
-    const arrayStartIndex = content.indexOf("[", safelistIndex);
-    if (arrayStartIndex === -1) {
-      console.warn(`⚠️  Could not find safelist array start in ${configPath}`);
-      return false;
-    }
-
-    // Encontra o fechamento do array "]"
-    let bracketCount = 0;
-    let arrayEndIndex = arrayStartIndex;
-    let inString = false;
-    let stringChar = null;
-
-    for (let i = arrayStartIndex; i < content.length; i++) {
-      const char = content[i];
-      const prevChar = i > 0 ? content[i - 1] : null;
-
-      // Detecta strings (single ou double quotes)
-      if ((char === '"' || char === "'") && prevChar !== "\\") {
-        if (!inString) {
-          inString = true;
-          stringChar = char;
-        } else if (char === stringChar) {
-          inString = false;
-          stringChar = null;
-        }
-      }
-
-      // Só conta brackets fora de strings
-      if (!inString) {
-        if (char === "[") bracketCount++;
-        if (char === "]") {
-          bracketCount--;
-          if (bracketCount === 0) {
-            arrayEndIndex = i;
-            break;
-          }
-        }
-      }
-    }
-
-    if (bracketCount !== 0) {
-      console.warn(`⚠️  Could not find matching closing bracket for safelist in ${configPath}`);
-      return false;
-    }
-
-    // Verifica se há vírgula após o fechamento
-    let afterBracket = arrayEndIndex + 1;
-    while (afterBracket < content.length && /[\s\n]/.test(content[afterBracket])) {
-      afterBracket++;
-    }
-    const needsComma = content[afterBracket] !== "," && content[afterBracket] !== "}";
-
-    // Gera a nova seção safelist
-    const safelistLines = safelist.map((cls) => `${indent}    '${cls}'`).join(",\n");
-    const newSafelist = `${indent}safelist: [\n${safelistLines},\n${indent}]${needsComma ? "," : ""}`;
-
-    // Substitui a seção antiga pela nova
-    const before = content.substring(0, safelistIndex);
-    const after = content.substring(arrayEndIndex + 1 + (content[arrayEndIndex + 1] === "," ? 1 : 0));
-    const updated = before + newSafelist + after;
-
-    await writeFile(configPath, updated, "utf-8");
-    console.log(`✅ Updated ${configPath}`);
-    return true;
-  } catch (error) {
-    console.error(`❌ Error updating ${configPath}:`, error.message);
-    return false;
-  }
+async function saveToFile(safelist, outputPath) {
+  const content = formatAsJS(safelist);
+  await writeFile(outputPath, content, "utf-8");
+  console.log(`💾 Saved to ${outputPath}\n`);
 }
 
 // Execução
@@ -376,27 +295,18 @@ async function main() {
   try {
     const safelist = await generateSafelist();
 
-    // Caminhos dos arquivos de configuração do Tailwind
-    const configPaths = [
-      join(__dirname, "../../../apps/playground/tailwind.config.js"),
-      join(__dirname, "../../../apps/docs/tailwind.config.js"),
-    ];
+    // Salva em arquivo temporário
+    const outputPath = join(__dirname, "../safelist.temp.js");
+    await saveToFile(safelist, outputPath);
 
-    // Atualiza cada arquivo de configuração
-    let updatedCount = 0;
-    for (const configPath of configPaths) {
-      const updated = await updateTailwindConfig(configPath, safelist);
-      if (updated) updatedCount++;
-    }
+    // Mostra preview
+    console.log("📋 Preview (first 20 classes):\n");
+    safelist.slice(0, 20).forEach((cls) => console.log(`  - ${cls}`));
+    console.log("  ...\n");
 
-    if (updatedCount > 0) {
-      console.log(`\n✅ Safelist atualizada em ${updatedCount} arquivo(s)`);
-      console.log(`   Total de classes: ${safelist.length}`);
-    } else {
-      console.log("\n⚠️  Nenhum arquivo foi atualizado");
-    }
+    console.log("✅ Done! Use the safelist.temp.js content in your tailwind.config.js\n");
   } catch (error) {
-    console.error("❌ Error:", error);
+    console.error("Error:", error);
     process.exit(1);
   }
 }

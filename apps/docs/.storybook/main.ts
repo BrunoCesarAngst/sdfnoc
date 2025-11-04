@@ -15,9 +15,6 @@ const config: StorybookConfig = {
     name: "@storybook/vue3-vite",
     options: {},
   },
-  core: {
-    disableTelemetry: true, // Desabilita telemetria anônima do Storybook
-  },
   // 📚 Docs configuration
   docs: {
     defaultName: "Documentação",

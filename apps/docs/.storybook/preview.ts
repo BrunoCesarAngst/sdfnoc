@@ -79,16 +79,6 @@ const preview: Preview = {
         "src/**/*.{vue,ts,js}",
         "../../packages/ds/src/components/TorqBtn.vue",
         "../../packages/ds/src/composables/useTorqBtn.ts",
-        "../../packages/ds/src/components/TorqInput.vue",
-        "../../packages/ds/src/composables/useTorqInput.ts",
-        "../../packages/ds/src/components/TorqTextField.vue",
-        "../../packages/ds/src/composables/useTorqTextField.ts",
-        "../../packages/ds/src/components/TorqDialog.vue",
-        "../../packages/ds/src/composables/useTorqDialog.ts",
-        "../../packages/ds/src/components/TorqDataTable.vue",
-        "../../packages/ds/src/composables/useTorqDataTable.ts",
-        "../../packages/ds/src/components/TorqTreeView.vue",
-        "../../packages/ds/src/composables/useTorqTreeView.ts",
       ],
       // Excluir arquivos de teste e configuração
       exclude: [
@@ -104,12 +94,11 @@ const preview: Preview = {
         "storybook-static/",
       ],
       // Watermarks personalizadas (thresholds visuais)
-      // Progressivo: começando com 50% como base, alvo de 90%
       watermarks: {
-        statements: [50, 90], // Vermelho < 50%, Amarelo < 90%, Verde >= 90%
-        branches: [50, 90],
-        functions: [50, 90],
-        lines: [50, 90],
+        statements: [70, 90],
+        branches: [70, 90],
+        functions: [70, 90],
+        lines: [70, 90],
       },
     },
   },

@@ -51,7 +51,6 @@ const selectedComponent = ref<
   | "slider"
   | "tabs"
   | "toolbar"
-  | "icon"
   | ""
 >("");
 
@@ -1554,14 +1553,6 @@ function handleClear() {
             >
               Toolbar
             </TorqBtn>
-            <TorqBtn
-              :variant="selectedComponent === 'icon' ? 'primary' : 'secondary'"
-              size="sm"
-              class="transition-all hover:scale-105"
-              @click="selectedComponent = 'icon'"
-            >
-              Icon
-            </TorqBtn>
           </div>
         </TorqCard>
 
@@ -1569,12 +1560,11 @@ function handleClear() {
         <div v-if="selectedComponent === 'button'">
           <TorqCard
             title="Componente Botão"
-            subtitle="Botão interativo com múltiplas variantes, tamanhos e estados"
+            subtitle="Botão interativo com múltiplas variantes"
             padding="lg"
             class="shadow-xl"
           >
             <div class="space-y-12">
-              <!-- Variantes -->
               <div>
                 <h3 class="mb-8 inline-flex items-center gap-4 text-2xl font-bold text-fg">
                   <div
@@ -1584,53 +1574,52 @@ function handleClear() {
                 </h3>
                 <div class="space-y-8">
                   <div
-                    class="rounded-2xl bg-primary-50 dark:bg-primary-900/20 p-8 shadow-inner"
+                    class="rounded-2xl bg-primary-50 p-8 shadow-inner"
                   >
                     <div class="flex flex-wrap gap-3 mb-4">
                       <TorqBtn variant="primary">Primary</TorqBtn>
                       <TorqBtn variant="primary" :loading="true">Loading</TorqBtn>
                       <TorqBtn variant="primary" :disabled="true">Disabled</TorqBtn>
                     </div>
-                    <p class="text-sm font-semibold text-fg">Para ações principais e chamadas de ação (CTAs)</p>
+                    <p class="text-sm font-semibold text-fg">Para ações principais</p>
                   </div>
 
                   <div
-                    class="rounded-2xl bg-gray-50 dark:bg-gray-800/30 p-8 shadow-inner"
+                    class="rounded-2xl bg-gray-50 p-8 shadow-inner"
                   >
                     <div class="flex flex-wrap gap-3 mb-4">
                       <TorqBtn variant="secondary">Secundário</TorqBtn>
                       <TorqBtn variant="secondary" :loading="true">Carregando</TorqBtn>
                       <TorqBtn variant="secondary" :disabled="true">Desabilitado</TorqBtn>
                     </div>
-                    <p class="text-sm font-semibold text-fg">Para ações secundárias e alternativas</p>
+                    <p class="text-sm font-semibold text-fg">Para ações secundárias</p>
                   </div>
 
                   <div
-                    class="rounded-2xl bg-brand-50 dark:bg-brand-900/20 p-8 shadow-inner"
+                    class="rounded-2xl bg-brand-50 p-8 shadow-inner"
                   >
                     <div class="flex flex-wrap gap-3 mb-4">
                       <TorqBtn variant="ghost">Ghost</TorqBtn>
                       <TorqBtn variant="ghost" :loading="true">Carregando</TorqBtn>
                       <TorqBtn variant="ghost" :disabled="true">Desabilitado</TorqBtn>
                     </div>
-                    <p class="text-sm font-semibold text-fg">Para ações sutis sem fundo destacado</p>
+                    <p class="text-sm font-semibold text-fg">Para ações sutis</p>
                   </div>
 
                   <div
-                    class="rounded-2xl bg-success-50 dark:bg-success-900/20 p-8 shadow-inner"
+                    class="rounded-2xl bg-success-50 p-8 shadow-inner"
                   >
                     <div class="grid grid-cols-2 gap-3 mb-4">
-                      <TorqBtn variant="success">Sucesso</TorqBtn>
-                      <TorqBtn variant="warning">Atenção</TorqBtn>
-                      <TorqBtn variant="danger">Perigo</TorqBtn>
-                      <TorqBtn variant="info">Info</TorqBtn>
+                      <TorqBtn variant="success" block>Sucesso</TorqBtn>
+                      <TorqBtn variant="warning" block>Atenção</TorqBtn>
+                      <TorqBtn variant="danger" block>Perigo</TorqBtn>
+                      <TorqBtn variant="info" block>Info</TorqBtn>
                     </div>
-                    <p class="text-sm font-semibold text-fg">Para ações específicas de status e feedback</p>
+                    <p class="text-sm font-semibold text-fg">Para ações específicas de status</p>
                   </div>
                 </div>
               </div>
 
-              <!-- Tamanhos -->
               <div>
                 <h3 class="mb-8 inline-flex items-center gap-4 text-2xl font-bold text-fg">
                   <div
@@ -1638,161 +1627,23 @@ function handleClear() {
                   ></div>
                   Tamanhos
                 </h3>
-                <div class="space-y-6">
-                  <div class="rounded-xl bg-gray-50 dark:bg-gray-800/30 p-6">
-                    <div class="flex flex-wrap gap-3 items-center">
-                      <TorqBtn size="sm">Pequeno</TorqBtn>
-                      <TorqBtn size="md">Médio</TorqBtn>
-                      <TorqBtn size="lg">Grande</TorqBtn>
-                    </div>
-                    <p class="text-xs text-fg-secondary mt-3">Pequeno (sm): 44px | Médio (md): 48px | Grande (lg): 56px</p>
-                  </div>
-
-                  <div class="rounded-xl bg-gray-50 dark:bg-gray-800/30 p-6">
-                    <div class="flex flex-wrap gap-3 items-center">
-                      <TorqBtn variant="primary" size="sm">Primary Small</TorqBtn>
-                      <TorqBtn variant="primary" size="md">Primary Medium</TorqBtn>
-                      <TorqBtn variant="primary" size="lg">Primary Large</TorqBtn>
-                    </div>
-                  </div>
+                <div class="flex flex-wrap gap-3 items-center">
+                  <TorqBtn size="sm">Pequeno</TorqBtn>
+                  <TorqBtn size="md">Médio</TorqBtn>
+                  <TorqBtn size="lg">Grande</TorqBtn>
                 </div>
               </div>
 
-              <!-- Block -->
               <div>
                 <h3 class="mb-8 inline-flex items-center gap-4 text-2xl font-bold text-fg">
                   <div
                     class="h-1.5 w-16 rounded-full bg-primary-600"
                   ></div>
-                  Modo Block
+                  Block
                 </h3>
                 <div class="space-y-3">
                   <TorqBtn block>Botão Block</TorqBtn>
                   <TorqBtn variant="primary" block>Block Principal</TorqBtn>
-                  <TorqBtn variant="secondary" block>Block Secundário</TorqBtn>
-                </div>
-                <p class="text-sm text-fg-secondary mt-3">O botão ocupa 100% da largura disponível</p>
-              </div>
-
-              <!-- Com Ícones (Slots) -->
-              <div>
-                <h3 class="mb-8 inline-flex items-center gap-4 text-2xl font-bold text-fg">
-                  <div
-                    class="h-1.5 w-16 rounded-full bg-primary-600"
-                  ></div>
-                  Com Ícones
-                </h3>
-                <div class="space-y-6">
-                  <div class="rounded-xl bg-gray-50 dark:bg-gray-800/30 p-6">
-                    <div class="flex flex-wrap gap-3 items-center">
-                      <TorqBtn variant="primary">
-                        <template #prepend>
-                          <TorqIcon icon="mdi:plus" :size="18" />
-                        </template>
-                        Adicionar
-                      </TorqBtn>
-                      <TorqBtn variant="secondary">
-                        <template #prepend>
-                          <TorqIcon icon="mdi:download" :size="18" />
-                        </template>
-                        Download
-                      </TorqBtn>
-                      <TorqBtn variant="success">
-                        <template #prepend>
-                          <TorqIcon icon="mdi:check-circle" :size="18" />
-                        </template>
-                        Confirmar
-                      </TorqBtn>
-                    </div>
-                  </div>
-
-                  <div class="rounded-xl bg-gray-50 dark:bg-gray-800/30 p-6">
-                    <div class="flex flex-wrap gap-3 items-center">
-                      <TorqBtn variant="primary">
-                        Salvar
-                        <template #append>
-                          <TorqIcon icon="mdi:content-save" :size="18" />
-                        </template>
-                      </TorqBtn>
-                      <TorqBtn variant="secondary">
-                        Enviar
-                        <template #append>
-                          <TorqIcon icon="mdi:send" :size="18" />
-                        </template>
-                      </TorqBtn>
-                      <TorqBtn variant="danger">
-                        Deletar
-                        <template #append>
-                          <TorqIcon icon="mdi:delete" :size="18" />
-                        </template>
-                      </TorqBtn>
-                    </div>
-                  </div>
-
-                  <div class="rounded-xl bg-gray-50 dark:bg-gray-800/30 p-6">
-                    <div class="flex flex-wrap gap-3 items-center">
-                      <TorqBtn variant="ghost">
-                        <template #prepend>
-                          <TorqIcon icon="mdi:magnify" :size="18" />
-                        </template>
-                        Buscar
-                        <template #append>
-                          <TorqIcon icon="mdi:filter" :size="18" />
-                        </template>
-                      </TorqBtn>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Tipos de Botão -->
-              <div>
-                <h3 class="mb-8 inline-flex items-center gap-4 text-2xl font-bold text-fg">
-                  <div
-                    class="h-1.5 w-16 rounded-full bg-primary-600"
-                  ></div>
-                  Tipos de Botão HTML
-                </h3>
-                <div class="space-y-3">
-                  <div class="rounded-xl bg-gray-50 dark:bg-gray-800/30 p-6">
-                    <div class="flex flex-wrap gap-3 items-center mb-3">
-                      <TorqBtn type="button">Tipo Button</TorqBtn>
-                      <TorqBtn type="submit" variant="primary">Tipo Submit</TorqBtn>
-                      <TorqBtn type="reset" variant="secondary">Tipo Reset</TorqBtn>
-                    </div>
-                    <p class="text-sm text-fg-secondary">Use <code class="px-1.5 py-0.5 bg-gray-200 dark:bg-gray-700 rounded">type="submit"</code> em formulários e <code class="px-1.5 py-0.5 bg-gray-200 dark:bg-gray-700 rounded">type="reset"</code> para limpar campos</p>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Estados Combinados -->
-              <div>
-                <h3 class="mb-8 inline-flex items-center gap-4 text-2xl font-bold text-fg">
-                  <div
-                    class="h-1.5 w-16 rounded-full bg-primary-600"
-                  ></div>
-                  Combinações e Estados
-                </h3>
-                <div class="space-y-6">
-                  <div class="rounded-xl bg-gray-50 dark:bg-gray-800/30 p-6">
-                    <div class="flex flex-wrap gap-3 items-center">
-                      <TorqBtn variant="primary" size="lg">
-                        <template #prepend>
-                          <TorqIcon icon="mdi:plus" :size="20" />
-                        </template>
-                        Grande com Ícone
-                      </TorqBtn>
-                      <TorqBtn variant="primary" size="sm" :loading="true">
-                        Pequeno Loading
-                      </TorqBtn>
-                      <TorqBtn variant="danger" block>
-                        <template #prepend>
-                          <TorqIcon icon="mdi:delete" :size="18" />
-                        </template>
-                        Deletar Item
-                      </TorqBtn>
-                    </div>
-                  </div>
                 </div>
               </div>
             </div>
@@ -1801,258 +1652,29 @@ function handleClear() {
           <TorqCard title="Código de Uso" padding="lg" class="shadow-xl">
             <div class="space-y-8">
               <div>
-                <h4 class="mb-4 font-mono text-base font-bold text-fg">Básico</h4>
+                <h4 class="mb-4 font-mono text-base font-bold text-fg">Basic</h4>
                 <div
-                  class="rounded-2xl border-2 border-primary-200 bg-primary-50 dark:bg-primary-900/20 p-6 shadow-inner"
+                  class="rounded-2xl border-2 border-primary-200 bg-primary-50 p-6 shadow-inner"
                 >
-                  <code class="text-sm text-fg-secondary">&lt;TorqBtn&gt;Clique aqui&lt;/TorqBtn&gt;</code>
+                  <code class="text-sm text-fg-secondary">&lt;TorqBtn&gt;Click me&lt;/TorqBtn&gt;</code>
                 </div>
               </div>
 
               <div>
-                <h4 class="mb-4 font-mono text-base font-bold text-fg">Com Variante</h4>
+                <h4 class="mb-4 font-mono text-base font-bold text-fg">With Variant</h4>
                 <div
-                  class="rounded-2xl border-2 border-primary-200 bg-primary-50 dark:bg-primary-900/20 p-6 shadow-inner"
+                  class="rounded-2xl border-2 border-primary-200 bg-primary-50 p-6 shadow-inner"
                 >
-                  <code class="text-sm text-fg-secondary">&lt;TorqBtn variant="primary"&gt;Ação Principal&lt;/TorqBtn&gt;</code>
+                  <code class="text-sm text-fg-secondary">&lt;TorqBtn variant="primary"&gt;Primary&lt;/TorqBtn&gt;</code>
                 </div>
-                <p class="text-xs text-fg-secondary mt-2">Variantes disponíveis: primary, secondary, ghost, success, warning, danger, info</p>
               </div>
 
               <div>
-                <h4 class="mb-4 font-mono text-base font-bold text-fg">Com Tamanho</h4>
+                <h4 class="mb-4 font-mono text-base font-bold text-fg">With State</h4>
                 <div
-                  class="rounded-2xl border-2 border-primary-200 bg-primary-50 dark:bg-primary-900/20 p-6 shadow-inner"
+                  class="rounded-2xl border-2 border-primary-200 bg-primary-50 p-6 shadow-inner"
                 >
-                  <code class="text-sm text-fg-secondary">&lt;TorqBtn size="lg"&gt;Botão Grande&lt;/TorqBtn&gt;</code>
-                </div>
-                <p class="text-xs text-fg-secondary mt-2">Tamanhos disponíveis: sm, md, lg</p>
-              </div>
-
-              <div>
-                <h4 class="mb-4 font-mono text-base font-bold text-fg">Com Estado de Loading</h4>
-                <div
-                  class="rounded-2xl border-2 border-primary-200 bg-primary-50 dark:bg-primary-900/20 p-6 shadow-inner"
-                >
-                  <code class="text-sm text-fg-secondary">&lt;TorqBtn :loading="true"&gt;Carregando...&lt;/TorqBtn&gt;</code>
-                </div>
-              </div>
-
-              <div>
-                <h4 class="mb-4 font-mono text-base font-bold text-fg">Com Ícone (Prepend)</h4>
-                <div
-                  class="rounded-2xl border-2 border-primary-200 bg-primary-50 dark:bg-primary-900/20 p-6 shadow-inner"
-                >
-                  <code class="text-sm text-fg-secondary whitespace-pre">&lt;TorqBtn variant="primary"&gt;
-  &lt;template #prepend&gt;
-    &lt;TorqIcon icon="mdi:plus" :size="18" /&gt;
-  &lt;/template&gt;
-  Adicionar
-&lt;/TorqBtn&gt;</code>
-                </div>
-              </div>
-
-              <div>
-                <h4 class="mb-4 font-mono text-base font-bold text-fg">Com Ícone (Append)</h4>
-                <div
-                  class="rounded-2xl border-2 border-primary-200 bg-primary-50 dark:bg-primary-900/20 p-6 shadow-inner"
-                >
-                  <code class="text-sm text-fg-secondary whitespace-pre">&lt;TorqBtn variant="primary"&gt;
-  Salvar
-  &lt;template #append&gt;
-    &lt;TorqIcon icon="mdi:content-save" :size="18" /&gt;
-  &lt;/template&gt;
-&lt;/TorqBtn&gt;</code>
-                </div>
-              </div>
-
-              <div>
-                <h4 class="mb-4 font-mono text-base font-bold text-fg">Modo Block</h4>
-                <div
-                  class="rounded-2xl border-2 border-primary-200 bg-primary-50 dark:bg-primary-900/20 p-6 shadow-inner"
-                >
-                  <code class="text-sm text-fg-secondary">&lt;TorqBtn block&gt;Botão de Largura Total&lt;/TorqBtn&gt;</code>
-                </div>
-              </div>
-
-              <div>
-                <h4 class="mb-4 font-mono text-base font-bold text-fg">Tipo Submit</h4>
-                <div
-                  class="rounded-2xl border-2 border-primary-200 bg-primary-50 dark:bg-primary-900/20 p-6 shadow-inner"
-                >
-                  <code class="text-sm text-fg-secondary">&lt;TorqBtn type="submit" variant="primary"&gt;Enviar&lt;/TorqBtn&gt;</code>
-                </div>
-              </div>
-            </div>
-          </TorqCard>
-        </div>
-
-        <!-- Input Detail -->
-        <div v-else-if="selectedComponent === 'input'">
-          <TorqCard
-            title="Componente Input"
-            subtitle="Campo de entrada de texto básico com validação e estados"
-            padding="lg"
-            class="shadow-xl"
-          >
-            <div class="space-y-12">
-              <!-- Tipos de Input -->
-              <div>
-                <h3 class="mb-8 inline-flex items-center gap-4 text-2xl font-bold text-fg">
-                  <div
-                    class="h-1.5 w-16 rounded-full bg-primary-600"
-                  ></div>
-                  Tipos de Input
-                </h3>
-                <div class="space-y-6">
-                  <div class="rounded-xl bg-gray-50 dark:bg-gray-800/30 p-6">
-                    <div class="space-y-4">
-                      <TorqInput v-model="name" type="text" placeholder="Digite seu nome" />
-                      <TorqInput v-model="email" type="email" placeholder="Digite seu email" />
-                      <TorqInput type="password" placeholder="Digite sua senha" />
-                      <TorqInput type="number" placeholder="Digite um número" />
-                      <TorqInput type="tel" placeholder="Digite seu telefone" />
-                      <TorqInput type="url" placeholder="Digite uma URL" />
-                      <TorqInput type="search" placeholder="Buscar..." />
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Tamanhos -->
-              <div>
-                <h3 class="mb-8 inline-flex items-center gap-4 text-2xl font-bold text-fg">
-                  <div
-                    class="h-1.5 w-16 rounded-full bg-primary-600"
-                  ></div>
-                  Tamanhos
-                </h3>
-                <div class="space-y-6">
-                  <div class="rounded-xl bg-gray-50 dark:bg-gray-800/30 p-6">
-                    <div class="space-y-4">
-                      <TorqInput size="sm" placeholder="Pequeno (sm)" />
-                      <TorqInput size="md" placeholder="Médio (md)" />
-                      <TorqInput size="lg" placeholder="Grande (lg)" />
-                    </div>
-                    <p class="text-xs text-fg-secondary mt-3">Pequeno: 32px | Médio: 40px | Grande: 48px</p>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Variantes e Estados -->
-              <div>
-                <h3 class="mb-8 inline-flex items-center gap-4 text-2xl font-bold text-fg">
-                  <div
-                    class="h-1.5 w-16 rounded-full bg-primary-600"
-                  ></div>
-                  Variantes e Estados
-                </h3>
-                <div class="space-y-6">
-                  <div class="rounded-xl bg-gray-50 dark:bg-gray-800/30 p-6">
-                    <div class="space-y-4">
-                      <TorqInput variant="default" placeholder="Estado padrão" />
-                      <TorqInput variant="success" placeholder="Estado de sucesso" />
-                      <TorqInput variant="warning" placeholder="Estado de aviso" />
-                      <TorqInput variant="error" placeholder="Estado de erro" />
-                    </div>
-                  </div>
-
-                  <div class="rounded-xl bg-gray-50 dark:bg-gray-800/30 p-6">
-                    <div class="space-y-4">
-                      <TorqInput placeholder="Campo habilitado" />
-                      <TorqInput :disabled="true" placeholder="Campo desabilitado" />
-                      <TorqInput :readonly="true" value="Campo somente leitura" />
-                      <TorqInput :required="true" placeholder="Campo obrigatório *" />
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Com Validação -->
-              <div>
-                <h3 class="mb-8 inline-flex items-center gap-4 text-2xl font-bold text-fg">
-                  <div
-                    class="h-1.5 w-16 rounded-full bg-primary-600"
-                  ></div>
-                  Com Validação
-                </h3>
-                <div class="space-y-6">
-                  <div class="rounded-xl bg-gray-50 dark:bg-gray-800/30 p-6">
-                    <div class="space-y-4">
-                      <TorqInput type="email" placeholder="email@exemplo.com" :validate-on-blur="true" />
-                      <TorqInput type="url" placeholder="https://exemplo.com" :validate-on-blur="true" />
-                      <TorqInput type="number" placeholder="Número" :min="0" :max="100" />
-                    </div>
-                    <p class="text-xs text-fg-secondary mt-3">Validação ocorre ao perder o foco (blur) ou durante a digitação</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </TorqCard>
-
-          <TorqCard title="Código de Uso" padding="lg" class="shadow-xl">
-            <div class="space-y-8">
-              <div>
-                <h4 class="mb-4 font-mono text-base font-bold text-fg">Básico</h4>
-                <div
-                  class="rounded-2xl border-2 border-primary-200 bg-primary-50 dark:bg-primary-900/20 p-6 shadow-inner"
-                >
-                  <code class="text-sm text-fg-secondary">&lt;TorqInput v-model="valor" placeholder="Digite aqui" /&gt;</code>
-                </div>
-              </div>
-
-              <div>
-                <h4 class="mb-4 font-mono text-base font-bold text-fg">Com Tipo</h4>
-                <div
-                  class="rounded-2xl border-2 border-primary-200 bg-primary-50 dark:bg-primary-900/20 p-6 shadow-inner"
-                >
-                  <code class="text-sm text-fg-secondary">&lt;TorqInput type="email" v-model="email" placeholder="email@exemplo.com" /&gt;</code>
-                </div>
-                <p class="text-xs text-fg-secondary mt-2">Tipos disponíveis: text, email, password, number, tel, url, search, etc.</p>
-              </div>
-
-              <div>
-                <h4 class="mb-4 font-mono text-base font-bold text-fg">Com Tamanho</h4>
-                <div
-                  class="rounded-2xl border-2 border-primary-200 bg-primary-50 dark:bg-primary-900/20 p-6 shadow-inner"
-                >
-                  <code class="text-sm text-fg-secondary">&lt;TorqInput size="lg" v-model="valor" placeholder="Grande" /&gt;</code>
-                </div>
-                <p class="text-xs text-fg-secondary mt-2">Tamanhos disponíveis: sm, md, lg</p>
-              </div>
-
-              <div>
-                <h4 class="mb-4 font-mono text-base font-bold text-fg">Com Variante</h4>
-                <div
-                  class="rounded-2xl border-2 border-primary-200 bg-primary-50 dark:bg-primary-900/20 p-6 shadow-inner"
-                >
-                  <code class="text-sm text-fg-secondary">&lt;TorqInput variant="success" v-model="valor" placeholder="Sucesso" /&gt;</code>
-                </div>
-                <p class="text-xs text-fg-secondary mt-2">Variantes disponíveis: default, success, warning, error</p>
-              </div>
-
-              <div>
-                <h4 class="mb-4 font-mono text-base font-bold text-fg">Estados</h4>
-                <div
-                  class="rounded-2xl border-2 border-primary-200 bg-primary-50 dark:bg-primary-900/20 p-6 shadow-inner"
-                >
-                  <code class="text-sm text-fg-secondary whitespace-pre">&lt;TorqInput :disabled="true" placeholder="Desabilitado" /&gt;
-&lt;TorqInput :readonly="true" value="Somente leitura" /&gt;
-&lt;TorqInput :required="true" placeholder="Obrigatório" /&gt;</code>
-                </div>
-              </div>
-
-              <div>
-                <h4 class="mb-4 font-mono text-base font-bold text-fg">Com Validação</h4>
-                <div
-                  class="rounded-2xl border-2 border-primary-200 bg-primary-50 dark:bg-primary-900/20 p-6 shadow-inner"
-                >
-                  <code class="text-sm text-fg-secondary whitespace-pre">&lt;TorqInput
-  type="email"
-  v-model="email"
-  :validate-on-blur="true"
-  placeholder="email@exemplo.com"
-/&gt;</code>
+                  <code class="text-sm text-fg-secondary">&lt;TorqBtn :loading="true"&gt;Loading&lt;/TorqBtn&gt;</code>
                 </div>
               </div>
             </div>
@@ -3161,7 +2783,7 @@ function handleClear() {
                               class="w-full"
                             >
                               <template #prepend>
-                                <TorqIcon icon="mdi:magnify" :size="20" class="text-gray-400" />
+                                <TorqIcon icon="magnify" :size="20" class="text-gray-400" />
                               </template>
                             </TorqTextField>
                             <div v-if="crmToolbar.hasSearch.value" class="absolute right-3 top-1/2 -translate-y-1/2">
@@ -3170,7 +2792,7 @@ function handleClear() {
                                 size="xs"
                                 @click="crmToolbar.clearSearch()"
                               >
-                                <TorqIcon icon="mdi:close" :size="16" />
+                                <TorqIcon icon="close" :size="16" />
                               </TorqBtn>
                             </div>
                           </div>
@@ -3184,7 +2806,7 @@ function handleClear() {
                             aria-label="Visualização em grade"
                             @click="selectedView = 'grid'"
                           >
-                            <TorqIcon icon="mdi:view-grid" :size="18" />
+                            <TorqIcon icon="view-grid" :size="18" />
                           </TorqBtn>
                           <TorqBtn
                             variant="ghost"
@@ -3193,7 +2815,7 @@ function handleClear() {
                             aria-label="Visualização em lista"
                             @click="selectedView = 'list'"
                           >
-                            <TorqIcon icon="mdi:view-list" :size="18" />
+                            <TorqIcon icon="view-list" :size="18" />
                           </TorqBtn>
                           <div class="h-6 w-px bg-gray-300 dark:bg-gray-600"></div>
                           <TorqBtn
@@ -3201,7 +2823,7 @@ function handleClear() {
                             size="sm"
                             @click="alert('Novo cliente')"
                           >
-                            <TorqIcon icon="mdi:plus" :size="18" class="mr-1.5" />
+                            <TorqIcon icon="plus" :size="18" class="mr-1.5" />
                             Novo Cliente
                           </TorqBtn>
                           <TorqBtn
@@ -3209,7 +2831,7 @@ function handleClear() {
                             size="sm"
                             @click="crmActions.executeAction('export')"
                           >
-                            <TorqIcon icon="mdi:download" :size="18" class="mr-1.5" />
+                            <TorqIcon icon="download" :size="18" class="mr-1.5" />
                             Exportar
                           </TorqBtn>
                           <div class="relative">
@@ -3218,7 +2840,7 @@ function handleClear() {
                               size="sm"
                               @click="alert(`${notificationsCount} notificações`)"
                             >
-                              <TorqIcon icon="mdi:bell" :size="18" />
+                              <TorqIcon icon="bell" :size="18" />
                               <span
 v-if="notificationsCount > 0"
                                 class="absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-danger-600 text-xs font-bold text-white"
@@ -3236,7 +2858,7 @@ v-if="notificationsCount > 0"
                             aria-label="Alternar densidade"
                             @click="crmToolbar.toggleDensity()"
                           >
-                            <TorqIcon :icon="crmToolbar.dense.value ? 'mdi:chevron-up' : 'mdi:chevron-down'" :size="18" />
+                            <TorqIcon :icon="crmToolbar.dense.value ? 'chevron-up' : 'chevron-down'" :size="18" />
                           </TorqBtn>
                         </template>
                       </TorqToolbar>
@@ -3262,7 +2884,7 @@ v-if="notificationsCount > 0"
                       >
                         <template #title>
                           <div class="flex items-center gap-3">
-                            <TorqIcon icon="mdi:file-document" :size="24" class="text-primary-600 dark:text-primary-400" />
+                            <TorqIcon icon="file-document" :size="24" class="text-primary-600 dark:text-primary-400" />
                             <div class="flex flex-col">
                               <input
                                 v-model="documentTitle"
@@ -3271,7 +2893,7 @@ v-if="notificationsCount > 0"
                               <div class="flex items-center gap-2 mt-0.5">
                                 <span class="text-xs text-gray-500 dark:text-gray-400">Última edição: há 5 minutos</span>
                                 <span v-if="isCollaborating" class="flex items-center gap-1 text-xs text-success-600 dark:text-success-400">
-                                  <TorqIcon icon="mdi:account-group" :size="12" />
+                                  <TorqIcon icon="account-group" :size="12" />
                                   Colaborando
                                 </span>
                               </div>
@@ -3287,27 +2909,27 @@ v-if="notificationsCount > 0"
                               class="px-3"
                               :class="editorToolbar.dense.value ? 'bg-white dark:bg-gray-700 shadow-sm' : ''"
                             >
-                              <TorqIcon icon="mdi:format-bold" :size="16" />
+                              <TorqIcon icon="format-bold" :size="16" />
                             </TorqBtn>
                             <TorqBtn variant="ghost" size="xs" class="px-3">
-                              <TorqIcon icon="mdi:format-italic" :size="16" />
+                              <TorqIcon icon="format-italic" :size="16" />
                             </TorqBtn>
                             <TorqBtn variant="ghost" size="xs" class="px-3">
-                              <TorqIcon icon="mdi:format-underline" :size="16" />
-                            </TorqBtn>
-                            <div class="h-4 w-px bg-gray-300 dark:bg-gray-600 mx-1"></div>
-                            <TorqBtn variant="ghost" size="xs" class="px-3">
-                              <TorqIcon icon="mdi:format-list-bulleted" :size="16" />
-                            </TorqBtn>
-                            <TorqBtn variant="ghost" size="xs" class="px-3">
-                              <TorqIcon icon="mdi:format-list-numbered" :size="16" />
+                              <TorqIcon icon="format-underline" :size="16" />
                             </TorqBtn>
                             <div class="h-4 w-px bg-gray-300 dark:bg-gray-600 mx-1"></div>
                             <TorqBtn variant="ghost" size="xs" class="px-3">
-                              <TorqIcon icon="mdi:link" :size="16" />
+                              <TorqIcon icon="format-list-bulleted" :size="16" />
                             </TorqBtn>
                             <TorqBtn variant="ghost" size="xs" class="px-3">
-                              <TorqIcon icon="mdi:image" :size="16" />
+                              <TorqIcon icon="format-list-numbered" :size="16" />
+                            </TorqBtn>
+                            <div class="h-4 w-px bg-gray-300 dark:bg-gray-600 mx-1"></div>
+                            <TorqBtn variant="ghost" size="xs" class="px-3">
+                              <TorqIcon icon="link" :size="16" />
+                            </TorqBtn>
+                            <TorqBtn variant="ghost" size="xs" class="px-3">
+                              <TorqIcon icon="image" :size="16" />
                             </TorqBtn>
                           </div>
                         </template>
@@ -3318,7 +2940,7 @@ v-if="notificationsCount > 0"
                             size="sm"
                             @click="alert('Compartilhar documento')"
                           >
-                            <TorqIcon icon="mdi:share-variant" :size="18" class="mr-1.5" />
+                            <TorqIcon icon="share-variant" :size="18" class="mr-1.5" />
                             Compartilhar
                           </TorqBtn>
                           <TorqBtn
@@ -3326,7 +2948,7 @@ v-if="notificationsCount > 0"
                             size="sm"
                             @click="alert('Salvando...')"
                           >
-                            <TorqIcon icon="mdi:content-save" :size="18" class="mr-1.5" />
+                            <TorqIcon icon="content-save" :size="18" class="mr-1.5" />
                             Salvar
                           </TorqBtn>
                           <div class="relative">
@@ -3335,7 +2957,7 @@ v-if="notificationsCount > 0"
                               size="sm"
                               @click="alert('Comentários')"
                             >
-                              <TorqIcon icon="mdi:comment-text" :size="18" />
+                              <TorqIcon icon="comment-text" :size="18" />
                               <span class="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-info-600 text-xs font-bold text-white">
                                 3
                               </span>
@@ -3346,7 +2968,7 @@ v-if="notificationsCount > 0"
                             size="sm"
                             @click="alert('Mais opções')"
                           >
-                            <TorqIcon icon="mdi:dots-vertical" :size="18" />
+                            <TorqIcon icon="dots-vertical" :size="18" />
                           </TorqBtn>
                         </template>
 
@@ -3357,7 +2979,7 @@ v-if="notificationsCount > 0"
                             aria-label="Alternar densidade"
                             @click="editorToolbar.toggleDensity()"
                           >
-                            <TorqIcon :icon="editorToolbar.dense.value ? 'mdi:chevron-up' : 'mdi:chevron-down'" :size="18" />
+                            <TorqIcon :icon="editorToolbar.dense.value ? 'chevron-up' : 'chevron-down'" :size="18" />
                           </TorqBtn>
                         </template>
                       </TorqToolbar>
@@ -3371,7 +2993,7 @@ v-if="notificationsCount > 0"
                             size="sm"
                           >
                             <template #prepend>
-                              <TorqIcon icon="mdi:magnify" :size="16" class="text-gray-400" />
+                              <TorqIcon icon="magnify" :size="16" class="text-gray-400" />
                             </template>
                           </TorqTextField>
                         </div>
@@ -3387,7 +3009,7 @@ v-if="notificationsCount > 0"
                           size="sm"
                           @click="editorSearch.clear()"
                         >
-                          <TorqIcon icon="mdi:close" :size="16" />
+                          <TorqIcon icon="close" :size="16" />
                         </TorqBtn>
                       </div>
                     </div>
@@ -3416,694 +3038,6 @@ v-if="notificationsCount > 0"
     &lt;TorqBtn variant="secondary"&gt;Exportar&lt;/TorqBtn&gt;
   &lt;/template&gt;
 &lt;/TorqToolbar&gt;</pre>
-                </div>
-              </div>
-            </div>
-          </TorqCard>
-        </div>
-
-        <!-- Card Detail -->
-        <div v-else-if="selectedComponent === 'card'">
-          <TorqCard
-            title="Componente Card"
-            subtitle="Container flexível com padding configurável e estrutura semântica"
-            padding="lg"
-            class="shadow-xl"
-          >
-            <div class="space-y-12">
-              <!-- Variantes -->
-              <div>
-                <h3 class="mb-8 inline-flex items-center gap-4 text-2xl font-bold text-fg">
-                  <div
-                    class="h-1.5 w-16 rounded-full bg-primary-600"
-                  ></div>
-                  Variantes
-                </h3>
-                <div class="space-y-6">
-                  <div class="rounded-xl bg-gray-50 dark:bg-gray-800/30 p-6">
-                    <TorqCard variant="default" padding="md" title="Card Padrão">
-                      <p class="text-fg-secondary">Este é um card com variante padrão e sombra suave</p>
-                    </TorqCard>
-                  </div>
-
-                  <div class="rounded-xl bg-gray-50 dark:bg-gray-800/30 p-6">
-                    <TorqCard variant="elevated" padding="md" title="Card Elevado">
-                      <p class="text-fg-secondary">Card com sombra mais pronunciada e efeito hover</p>
-                    </TorqCard>
-                  </div>
-
-                  <div class="rounded-xl bg-gray-50 dark:bg-gray-800/30 p-6">
-                    <TorqCard variant="outlined" padding="md" title="Card com Borda">
-                      <p class="text-fg-secondary">Card apenas com borda, sem sombra</p>
-                    </TorqCard>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Tamanhos de Padding -->
-              <div>
-                <h3 class="mb-8 inline-flex items-center gap-4 text-2xl font-bold text-fg">
-                  <div
-                    class="h-1.5 w-16 rounded-full bg-primary-600"
-                  ></div>
-                  Tamanhos de Padding
-                </h3>
-                <div class="space-y-6">
-                  <div class="rounded-xl bg-gray-50 dark:bg-gray-800/30 p-6">
-                    <TorqCard padding="none" title="Sem Padding">
-                      <p class="text-fg-secondary">Card sem padding interno</p>
-                    </TorqCard>
-                  </div>
-
-                  <div class="rounded-xl bg-gray-50 dark:bg-gray-800/30 p-6">
-                    <TorqCard padding="sm" title="Padding Pequeno">
-                      <p class="text-fg-secondary">Padding pequeno (16px)</p>
-                    </TorqCard>
-                  </div>
-
-                  <div class="rounded-xl bg-gray-50 dark:bg-gray-800/30 p-6">
-                    <TorqCard padding="md" title="Padding Médio">
-                      <p class="text-fg-secondary">Padding médio (24px) - padrão</p>
-                    </TorqCard>
-                  </div>
-
-                  <div class="rounded-xl bg-gray-50 dark:bg-gray-800/30 p-6">
-                    <TorqCard padding="lg" title="Padding Grande">
-                      <p class="text-fg-secondary">Padding grande (32px)</p>
-                    </TorqCard>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Com Título e Subtítulo -->
-              <div>
-                <h3 class="mb-8 inline-flex items-center gap-4 text-2xl font-bold text-fg">
-                  <div
-                    class="h-1.5 w-16 rounded-full bg-primary-600"
-                  ></div>
-                  Com Título e Subtítulo
-                </h3>
-                <div class="space-y-6">
-                  <TorqCard
-                    title="Card com Título"
-                    subtitle="Este é um subtítulo descritivo do card"
-                    padding="lg"
-                  >
-                    <p class="text-fg-secondary">Conteúdo do card com título e subtítulo</p>
-                  </TorqCard>
-                </div>
-              </div>
-
-              <!-- Card Clicável -->
-              <div>
-                <h3 class="mb-8 inline-flex items-center gap-4 text-2xl font-bold text-fg">
-                  <div
-                    class="h-1.5 w-16 rounded-full bg-primary-600"
-                  ></div>
-                  Card Clicável
-                </h3>
-                <div class="space-y-6">
-                  <TorqCard
-                    title="Card Clicável"
-                    subtitle="Clique neste card para ver o efeito"
-                    padding="lg"
-                    :clickable="true"
-                    class="cursor-pointer"
-                    @click="alert('Card clicado!')"
-                  >
-                    <p class="text-fg-secondary">Este card tem efeito hover e é clicável</p>
-                  </TorqCard>
-                </div>
-              </div>
-
-              <!-- Com Slots -->
-              <div>
-                <h3 class="mb-8 inline-flex items-center gap-4 text-2xl font-bold text-fg">
-                  <div
-                    class="h-1.5 w-16 rounded-full bg-primary-600"
-                  ></div>
-                  Com Slots (Header e Footer)
-                </h3>
-                <div class="space-y-6">
-                  <TorqCard padding="lg">
-                    <template #header>
-                      <div class="flex items-center justify-between mb-4">
-                        <h3 class="text-xl font-bold text-fg">Header Customizado</h3>
-                        <TorqChip label="Novo" variant="success" />
-                      </div>
-                    </template>
-                    <p class="text-fg-secondary">Conteúdo principal do card</p>
-                    <template #footer>
-                      <div class="flex justify-end gap-2 mt-4">
-                        <TorqBtn variant="secondary" size="sm">Cancelar</TorqBtn>
-                        <TorqBtn variant="primary" size="sm">Confirmar</TorqBtn>
-                      </div>
-                    </template>
-                  </TorqCard>
-                </div>
-              </div>
-            </div>
-          </TorqCard>
-
-          <TorqCard title="Código de Uso" padding="lg" class="shadow-xl">
-            <div class="space-y-8">
-              <div>
-                <h4 class="mb-4 font-mono text-base font-bold text-fg">Básico</h4>
-                <div
-                  class="rounded-2xl border-2 border-primary-200 bg-primary-50 dark:bg-primary-900/20 p-6 shadow-inner"
-                >
-                  <code class="text-sm text-fg-secondary">&lt;TorqCard&gt;Conteúdo do card&lt;/TorqCard&gt;</code>
-                </div>
-              </div>
-
-              <div>
-                <h4 class="mb-4 font-mono text-base font-bold text-fg">Com Título e Subtítulo</h4>
-                <div
-                  class="rounded-2xl border-2 border-primary-200 bg-primary-50 dark:bg-primary-900/20 p-6 shadow-inner"
-                >
-                  <code class="text-sm text-fg-secondary">&lt;TorqCard title="Título" subtitle="Subtítulo" padding="lg"&gt;
-  Conteúdo do card
-&lt;/TorqCard&gt;</code>
-                </div>
-              </div>
-
-              <div>
-                <h4 class="mb-4 font-mono text-base font-bold text-fg">Com Variante</h4>
-                <div
-                  class="rounded-2xl border-2 border-primary-200 bg-primary-50 dark:bg-primary-900/20 p-6 shadow-inner"
-                >
-                  <code class="text-sm text-fg-secondary">&lt;TorqCard variant="elevated" padding="md"&gt;
-  Conteúdo do card
-&lt;/TorqCard&gt;</code>
-                </div>
-                <p class="text-xs text-fg-secondary mt-2">Variantes disponíveis: default, elevated, outlined</p>
-              </div>
-
-              <div>
-                <h4 class="mb-4 font-mono text-base font-bold text-fg">Com Padding</h4>
-                <div
-                  class="rounded-2xl border-2 border-primary-200 bg-primary-50 dark:bg-primary-900/20 p-6 shadow-inner"
-                >
-                  <code class="text-sm text-fg-secondary">&lt;TorqCard padding="lg"&gt;Conteúdo&lt;/TorqCard&gt;</code>
-                </div>
-                <p class="text-xs text-fg-secondary mt-2">Tamanhos disponíveis: none, sm, md, lg</p>
-              </div>
-
-              <div>
-                <h4 class="mb-4 font-mono text-base font-bold text-fg">Card Clicável</h4>
-                <div
-                  class="rounded-2xl border-2 border-primary-200 bg-primary-50 dark:bg-primary-900/20 p-6 shadow-inner"
-                >
-                  <code class="text-sm text-fg-secondary whitespace-pre">&lt;TorqCard
-  :clickable="true"
-  @click="handleClick"
-&gt;
-  Conteúdo do card
-&lt;/TorqCard&gt;</code>
-                </div>
-              </div>
-
-              <div>
-                <h4 class="mb-4 font-mono text-base font-bold text-fg">Com Slots</h4>
-                <div
-                  class="rounded-2xl border-2 border-primary-200 bg-primary-50 dark:bg-primary-900/20 p-6 shadow-inner"
-                >
-                  <code class="text-sm text-fg-secondary whitespace-pre">&lt;TorqCard padding="lg"&gt;
-  &lt;template #header&gt;
-    &lt;h3&gt;Header Customizado&lt;/h3&gt;
-  &lt;/template&gt;
-  Conteúdo principal
-  &lt;template #footer&gt;
-    &lt;TorqBtn&gt;Ação&lt;/TorqBtn&gt;
-  &lt;/template&gt;
-&lt;/TorqCard&gt;</code>
-                </div>
-              </div>
-            </div>
-          </TorqCard>
-        </div>
-
-        <!-- Alert Detail -->
-        <div v-else-if="selectedComponent === 'alert'">
-          <TorqCard
-            title="Componente Alert"
-            subtitle="Mensagens de alerta com diferentes variantes e estados"
-            padding="lg"
-            class="shadow-xl"
-          >
-            <div class="space-y-12">
-              <!-- Variantes -->
-              <div>
-                <h3 class="mb-8 inline-flex items-center gap-4 text-2xl font-bold text-fg">
-                  <div
-                    class="h-1.5 w-16 rounded-full bg-primary-600"
-                  ></div>
-                  Variantes
-                </h3>
-                <div class="space-y-6">
-                  <div class="rounded-xl bg-gray-50 dark:bg-gray-800/30 p-6">
-                    <TorqAlert variant="info">
-                      <div class="flex items-center gap-2">
-                        <TorqIcon icon="mdi:information" :size="20" />
-                        <span>Esta é uma mensagem informativa para o usuário</span>
-                      </div>
-                    </TorqAlert>
-                  </div>
-
-                  <div class="rounded-xl bg-gray-50 dark:bg-gray-800/30 p-6">
-                    <TorqAlert variant="success">
-                      <div class="flex items-center gap-2">
-                        <TorqIcon icon="mdi:check-circle" :size="20" />
-                        <span>Operação realizada com sucesso!</span>
-                      </div>
-                    </TorqAlert>
-                  </div>
-
-                  <div class="rounded-xl bg-gray-50 dark:bg-gray-800/30 p-6">
-                    <TorqAlert variant="warning">
-                      <div class="flex items-center gap-2">
-                        <TorqIcon icon="mdi:alert" :size="20" />
-                        <span>Atenção: Esta ação requer confirmação</span>
-                      </div>
-                    </TorqAlert>
-                  </div>
-
-                  <div class="rounded-xl bg-gray-50 dark:bg-gray-800/30 p-6">
-                    <TorqAlert variant="error">
-                      <div class="flex items-center gap-2">
-                        <TorqIcon icon="mdi:alert-circle" :size="20" />
-                        <span>Erro: Ocorreu um problema ao processar sua solicitação</span>
-                      </div>
-                    </TorqAlert>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Com Botão de Fechar -->
-              <div>
-                <h3 class="mb-8 inline-flex items-center gap-4 text-2xl font-bold text-fg">
-                  <div
-                    class="h-1.5 w-16 rounded-full bg-primary-600"
-                  ></div>
-                  Com Botão de Fechar
-                </h3>
-                <div class="space-y-6">
-                  <div class="rounded-xl bg-gray-50 dark:bg-gray-800/30 p-6">
-                    <TorqAlert
-                      variant="info"
-                      :closable="true"
-                      @close="alert('Alert fechado!')"
-                    >
-                      <span>Esta mensagem pode ser fechada pelo usuário</span>
-                    </TorqAlert>
-                  </div>
-
-                  <div class="rounded-xl bg-gray-50 dark:bg-gray-800/30 p-6">
-                    <TorqAlert
-                      variant="success"
-                      :closable="true"
-                      @close="alert('Sucesso fechado!')"
-                    >
-                      <span>Mensagem de sucesso com botão de fechar</span>
-                    </TorqAlert>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Com Conteúdo Rico -->
-              <div>
-                <h3 class="mb-8 inline-flex items-center gap-4 text-2xl font-bold text-fg">
-                  <div
-                    class="h-1.5 w-16 rounded-full bg-primary-600"
-                  ></div>
-                  Com Conteúdo Rico
-                </h3>
-                <div class="space-y-6">
-                  <TorqAlert variant="info" :closable="true">
-                    <div class="space-y-2">
-                      <div class="font-semibold text-fg">Atualização Disponível</div>
-                      <p class="text-sm text-fg-secondary">
-                        Uma nova versão do sistema está disponível. Recomendamos atualizar para melhorar a segurança e performance.
-                      </p>
-                      <div class="flex gap-2 mt-3">
-                        <TorqBtn variant="primary" size="sm">Atualizar Agora</TorqBtn>
-                        <TorqBtn variant="ghost" size="sm">Depois</TorqBtn>
-                      </div>
-                    </div>
-                  </TorqAlert>
-                </div>
-              </div>
-            </div>
-          </TorqCard>
-
-          <TorqCard title="Código de Uso" padding="lg" class="shadow-xl">
-            <div class="space-y-8">
-              <div>
-                <h4 class="mb-4 font-mono text-base font-bold text-fg">Básico</h4>
-                <div
-                  class="rounded-2xl border-2 border-primary-200 bg-primary-50 dark:bg-primary-900/20 p-6 shadow-inner"
-                >
-                  <code class="text-sm text-fg-secondary">&lt;TorqAlert variant="info"&gt;
-  Mensagem de alerta
-&lt;/TorqAlert&gt;</code>
-                </div>
-              </div>
-
-              <div>
-                <h4 class="mb-4 font-mono text-base font-bold text-fg">Com Variante</h4>
-                <div
-                  class="rounded-2xl border-2 border-primary-200 bg-primary-50 dark:bg-primary-900/20 p-6 shadow-inner"
-                >
-                  <code class="text-sm text-fg-secondary">&lt;TorqAlert variant="success"&gt;
-  Operação realizada com sucesso!
-&lt;/TorqAlert&gt;</code>
-                </div>
-                <p class="text-xs text-fg-secondary mt-2">Variantes disponíveis: info, success, warning, error</p>
-              </div>
-
-              <div>
-                <h4 class="mb-4 font-mono text-base font-bold text-fg">Com Botão de Fechar</h4>
-                <div
-                  class="rounded-2xl border-2 border-primary-200 bg-primary-50 dark:bg-primary-900/20 p-6 shadow-inner"
-                >
-                  <code class="text-sm text-fg-secondary whitespace-pre">&lt;TorqAlert
-  variant="info"
-  :closable="true"
-  @close="handleClose"
-&gt;
-  Mensagem que pode ser fechada
-&lt;/TorqAlert&gt;</code>
-                </div>
-              </div>
-
-              <div>
-                <h4 class="mb-4 font-mono text-base font-bold text-fg">Com Ícone</h4>
-                <div
-                  class="rounded-2xl border-2 border-primary-200 bg-primary-50 dark:bg-primary-900/20 p-6 shadow-inner"
-                >
-                  <code class="text-sm text-fg-secondary whitespace-pre">&lt;TorqAlert variant="success"&gt;
-  &lt;div class="flex items-center gap-2"&gt;
-    &lt;TorqIcon icon="mdi:check-circle" :size="20" /&gt;
-    &lt;span&gt;Sucesso!&lt;/span&gt;
-  &lt;/div&gt;
-&lt;/TorqAlert&gt;</code>
-                </div>
-              </div>
-            </div>
-          </TorqCard>
-        </div>
-
-        <!-- Icon Detail -->
-        <div v-else-if="selectedComponent === 'icon'">
-          <TorqCard
-            title="Componente Icon"
-            subtitle="Ícones SVG com suporte a Material Design Icons"
-            padding="lg"
-            class="shadow-xl"
-          >
-            <div class="space-y-12">
-              <!-- Tamanhos -->
-              <div>
-                <h3 class="mb-8 inline-flex items-center gap-4 text-2xl font-bold text-fg">
-                  <div
-                    class="h-1.5 w-16 rounded-full bg-primary-600"
-                  ></div>
-                  Tamanhos
-                </h3>
-                <div class="space-y-6">
-                  <div class="rounded-xl bg-gray-50 dark:bg-gray-800/30 p-6">
-                    <div class="flex items-center gap-4">
-                      <TorqIcon icon="mdi:star" :size="16" />
-                      <TorqIcon icon="mdi:star" :size="20" />
-                      <TorqIcon icon="mdi:star" :size="24" />
-                      <TorqIcon icon="mdi:star" :size="32" />
-                      <TorqIcon icon="mdi:star" :size="40" />
-                      <TorqIcon icon="mdi:star" :size="48" />
-                    </div>
-                    <p class="text-xs text-fg-secondary mt-3">16px | 20px | 24px (padrão) | 32px | 40px | 48px</p>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Ícones Populares -->
-              <div>
-                <h3 class="mb-8 inline-flex items-center gap-4 text-2xl font-bold text-fg">
-                  <div
-                    class="h-1.5 w-16 rounded-full bg-primary-600"
-                  ></div>
-                  Ícones Populares
-                </h3>
-                <div class="space-y-6">
-                  <div class="rounded-xl bg-gray-50 dark:bg-gray-800/30 p-6">
-                    <div class="grid grid-cols-4 gap-4 md:grid-cols-8">
-                      <div class="flex flex-col items-center gap-2">
-                        <TorqIcon icon="mdi:home" :size="24" class="text-primary-600" />
-                        <span class="text-xs text-fg-secondary">home</span>
-                      </div>
-                      <div class="flex flex-col items-center gap-2">
-                        <TorqIcon icon="mdi:account" :size="24" class="text-primary-600" />
-                        <span class="text-xs text-fg-secondary">user</span>
-                      </div>
-                      <div class="flex flex-col items-center gap-2">
-                        <TorqIcon icon="mdi:cog" :size="24" class="text-primary-600" />
-                        <span class="text-xs text-fg-secondary">settings</span>
-                      </div>
-                      <div class="flex flex-col items-center gap-2">
-                        <TorqIcon icon="mdi:magnify" :size="24" class="text-primary-600" />
-                        <span class="text-xs text-fg-secondary">search</span>
-                      </div>
-                      <div class="flex flex-col items-center gap-2">
-                        <TorqIcon icon="mdi:plus" :size="24" class="text-primary-600" />
-                        <span class="text-xs text-fg-secondary">plus</span>
-                      </div>
-                      <div class="flex flex-col items-center gap-2">
-                        <TorqIcon icon="mdi:delete" :size="24" class="text-primary-600" />
-                        <span class="text-xs text-fg-secondary">delete</span>
-                      </div>
-                      <div class="flex flex-col items-center gap-2">
-                        <TorqIcon icon="mdi:pencil" :size="24" class="text-primary-600" />
-                        <span class="text-xs text-fg-secondary">edit</span>
-                      </div>
-                      <div class="flex flex-col items-center gap-2">
-                        <TorqIcon icon="mdi:check-circle" :size="24" class="text-success-600" />
-                        <span class="text-xs text-fg-secondary">check-circle</span>
-                      </div>
-                      <div class="flex flex-col items-center gap-2">
-                        <TorqIcon icon="mdi:alert-circle" :size="24" class="text-danger-600" />
-                        <span class="text-xs text-fg-secondary">alert-circle</span>
-                      </div>
-                      <div class="flex flex-col items-center gap-2">
-                        <TorqIcon icon="mdi:download" :size="24" class="text-primary-600" />
-                        <span class="text-xs text-fg-secondary">download</span>
-                      </div>
-                      <div class="flex flex-col items-center gap-2">
-                        <TorqIcon icon="mdi:upload" :size="24" class="text-primary-600" />
-                        <span class="text-xs text-fg-secondary">upload</span>
-                      </div>
-                      <div class="flex flex-col items-center gap-2">
-                        <TorqIcon icon="mdi:arrow-left" :size="24" class="text-primary-600" />
-                        <span class="text-xs text-fg-secondary">arrow-left</span>
-                      </div>
-                      <div class="flex flex-col items-center gap-2">
-                        <TorqIcon icon="mdi:arrow-right" :size="24" class="text-primary-600" />
-                        <span class="text-xs text-fg-secondary">arrow-right</span>
-                      </div>
-                      <div class="flex flex-col items-center gap-2">
-                        <TorqIcon icon="mdi:menu" :size="24" class="text-primary-600" />
-                        <span class="text-xs text-fg-secondary">menu</span>
-                      </div>
-                      <div class="flex flex-col items-center gap-2">
-                        <TorqIcon icon="mdi:close" :size="24" class="text-primary-600" />
-                        <span class="text-xs text-fg-secondary">close</span>
-                      </div>
-                      <div class="flex flex-col items-center gap-2">
-                        <TorqIcon icon="mdi:bell" :size="24" class="text-primary-600" />
-                        <span class="text-xs text-fg-secondary">bell</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Cores -->
-              <div>
-                <h3 class="mb-8 inline-flex items-center gap-4 text-2xl font-bold text-fg">
-                  <div
-                    class="h-1.5 w-16 rounded-full bg-primary-600"
-                  ></div>
-                  Cores
-                </h3>
-                <div class="space-y-6">
-                  <div class="rounded-xl bg-gray-50 dark:bg-gray-800/30 p-6">
-                    <div class="flex flex-wrap items-center gap-6">
-                      <div class="flex flex-col items-center gap-2">
-                        <TorqIcon icon="mdi:heart" :size="32" class="text-primary-600" />
-                        <span class="text-xs text-fg-secondary">Primary</span>
-                      </div>
-                      <div class="flex flex-col items-center gap-2">
-                        <TorqIcon icon="mdi:heart" :size="32" class="text-success-600" />
-                        <span class="text-xs text-fg-secondary">Success</span>
-                      </div>
-                      <div class="flex flex-col items-center gap-2">
-                        <TorqIcon icon="mdi:heart" :size="32" class="text-warning-600" />
-                        <span class="text-xs text-fg-secondary">Warning</span>
-                      </div>
-                      <div class="flex flex-col items-center gap-2">
-                        <TorqIcon icon="mdi:heart" :size="32" class="text-danger-600" />
-                        <span class="text-xs text-fg-secondary">Danger</span>
-                      </div>
-                      <div class="flex flex-col items-center gap-2">
-                        <TorqIcon icon="mdi:heart" :size="32" class="text-info-600" />
-                        <span class="text-xs text-fg-secondary">Info</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Transformações -->
-              <div>
-                <h3 class="mb-8 inline-flex items-center gap-4 text-2xl font-bold text-fg">
-                  <div
-                    class="h-1.5 w-16 rounded-full bg-primary-600"
-                  ></div>
-                  Transformações
-                </h3>
-                <div class="space-y-6">
-                  <div class="rounded-xl bg-gray-50 dark:bg-gray-800/30 p-6">
-                    <div class="flex flex-wrap items-center gap-6">
-                      <div class="flex flex-col items-center gap-2">
-                        <TorqIcon icon="mdi:arrow-right" :size="32" />
-                        <span class="text-xs text-fg-secondary">Normal</span>
-                      </div>
-                      <div class="flex flex-col items-center gap-2">
-                        <TorqIcon icon="mdi:arrow-right" :size="32" :rotate="90" />
-                        <span class="text-xs text-fg-secondary">Rotate 90°</span>
-                      </div>
-                      <div class="flex flex-col items-center gap-2">
-                        <TorqIcon icon="mdi:arrow-right" :size="32" :rotate="180" />
-                        <span class="text-xs text-fg-secondary">Rotate 180°</span>
-                      </div>
-                      <div class="flex flex-col items-center gap-2">
-                        <TorqIcon icon="mdi:arrow-right" :size="32" :flip-h="true" />
-                        <span class="text-xs text-fg-secondary">Flip Horizontal</span>
-                      </div>
-                      <div class="flex flex-col items-center gap-2">
-                        <TorqIcon icon="mdi:arrow-right" :size="32" :flip-v="true" />
-                        <span class="text-xs text-fg-secondary">Flip Vertical</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Uso em Botões -->
-              <div>
-                <h3 class="mb-8 inline-flex items-center gap-4 text-2xl font-bold text-fg">
-                  <div
-                    class="h-1.5 w-16 rounded-full bg-primary-600"
-                  ></div>
-                  Uso em Botões
-                </h3>
-                <div class="space-y-6">
-                  <div class="rounded-xl bg-gray-50 dark:bg-gray-800/30 p-6">
-                    <div class="flex flex-wrap gap-3">
-                      <TorqBtn variant="primary">
-                        <template #prepend>
-                          <TorqIcon icon="mdi:plus" :size="18" />
-                        </template>
-                        Adicionar
-                      </TorqBtn>
-                      <TorqBtn variant="secondary">
-                        Salvar
-                        <template #append>
-                          <TorqIcon icon="mdi:content-save" :size="18" />
-                        </template>
-                      </TorqBtn>
-                      <TorqBtn variant="danger">
-                        <template #prepend>
-                          <TorqIcon icon="mdi:delete" :size="18" />
-                        </template>
-                        Deletar
-                      </TorqBtn>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </TorqCard>
-
-          <TorqCard title="Código de Uso" padding="lg" class="shadow-xl">
-            <div class="space-y-8">
-              <div>
-                <h4 class="mb-4 font-mono text-base font-bold text-fg">Básico</h4>
-                <div
-                  class="rounded-2xl border-2 border-primary-200 bg-primary-50 dark:bg-primary-900/20 p-6 shadow-inner"
-                >
-                  <code class="text-sm text-fg-secondary">&lt;TorqIcon icon="mdi:home" /&gt;</code>
-                </div>
-              </div>
-
-              <div>
-                <h4 class="mb-4 font-mono text-base font-bold text-fg">Com Tamanho</h4>
-                <div
-                  class="rounded-2xl border-2 border-primary-200 bg-primary-50 dark:bg-primary-900/20 p-6 shadow-inner"
-                >
-                  <code class="text-sm text-fg-secondary">&lt;TorqIcon icon="mdi:star" :size="32" /&gt;</code>
-                </div>
-              </div>
-
-              <div>
-                <h4 class="mb-4 font-mono text-base font-bold text-fg">Com Cor</h4>
-                <div
-                  class="rounded-2xl border-2 border-primary-200 bg-primary-50 dark:bg-primary-900/20 p-6 shadow-inner"
-                >
-                  <code class="text-sm text-fg-secondary">&lt;TorqIcon icon="mdi:heart" :size="24" class="text-primary-600" /&gt;</code>
-                </div>
-              </div>
-
-              <div>
-                <h4 class="mb-4 font-mono text-base font-bold text-fg">Com Rotação</h4>
-                <div
-                  class="rounded-2xl border-2 border-primary-200 bg-primary-50 dark:bg-primary-900/20 p-6 shadow-inner"
-                >
-                  <code class="text-sm text-fg-secondary">&lt;TorqIcon icon="mdi:arrow-right" :size="24" :rotate="90" /&gt;</code>
-                </div>
-                <p class="text-xs text-fg-secondary mt-2">Rotação disponível: 0, 45, 90, 135, 180, 225, 270, 315</p>
-              </div>
-
-              <div>
-                <h4 class="mb-4 font-mono text-base font-bold text-fg">Com Flip</h4>
-                <div
-                  class="rounded-2xl border-2 border-primary-200 bg-primary-50 dark:bg-primary-900/20 p-6 shadow-inner"
-                >
-                  <code class="text-sm text-fg-secondary whitespace-pre">&lt;TorqIcon icon="mdi:arrow-right" :size="24" :flip-h="true" /&gt;
-&lt;TorqIcon icon="mdi:arrow-right" :size="24" :flip-v="true" /&gt;</code>
-                </div>
-              </div>
-
-              <div>
-                <h4 class="mb-4 font-mono text-base font-bold text-fg">Com Acessibilidade</h4>
-                <div
-                  class="rounded-2xl border-2 border-primary-200 bg-primary-50 dark:bg-primary-900/20 p-6 shadow-inner"
-                >
-                  <code class="text-sm text-fg-secondary whitespace-pre">&lt;TorqIcon
-  icon="mdi:home"
-  :size="24"
-  aria-label="Ícone de casa"
-/&gt;</code>
-                </div>
-              </div>
-
-              <div>
-                <h4 class="mb-4 font-mono text-base font-bold text-fg">Com Path Direto</h4>
-                <div
-                  class="rounded-2xl border-2 border-primary-200 bg-primary-50 dark:bg-primary-900/20 p-6 shadow-inner"
-                >
-                  <code class="text-sm text-fg-secondary whitespace-pre">&lt;TorqIcon
-  path="M12 2L2 7l10 5 10-5-10-5z"
-  :size="24"
-/&gt;</code>
                 </div>
               </div>
             </div>
@@ -4926,7 +3860,7 @@ Limpar
         >
           <template #left>
             <div class="flex items-center gap-3">
-              <TorqIcon icon="mdi:folder-multiple" :size="24" class="text-primary-600 dark:text-primary-400" />
+              <TorqIcon icon="folder-multiple" :size="24" class="text-primary-600 dark:text-primary-400" />
               <div class="flex flex-col">
                 <span class="text-sm font-semibold text-gray-900 dark:text-gray-100">Gestão de Projetos</span>
                 <span class="text-xs text-gray-500 dark:text-gray-400">{{ toolbarPageItemsCount }} projetos disponíveis</span>
@@ -4951,7 +3885,7 @@ Limpar
                 size="sm"
               >
                 <template #prepend>
-                  <TorqIcon icon="mdi:magnify" :size="18" class="text-gray-400" />
+                  <TorqIcon icon="magnify" :size="18" class="text-gray-400" />
                 </template>
               </TorqTextField>
               <div v-if="toolbarPageToolbar.hasSearch.value" class="absolute right-3 top-1/2 -translate-y-1/2">
@@ -4961,7 +3895,7 @@ Limpar
                   aria-label="Limpar busca"
                   @click="toolbarPageToolbar.clearSearch()"
                 >
-                  <TorqIcon icon="mdi:close" :size="14" />
+                  <TorqIcon icon="close" :size="14" />
                 </TorqBtn>
               </div>
             </div>
@@ -4977,7 +3911,7 @@ Limpar
                 aria-label="Visualização em grade"
                 @click="toolbarPageViewMode = 'grid'"
               >
-                <TorqIcon icon="mdi:view-grid" :size="18" />
+                <TorqIcon icon="view-grid" :size="18" />
               </TorqBtn>
               <TorqBtn
                 variant="ghost"
@@ -4986,7 +3920,7 @@ Limpar
                 aria-label="Visualização em lista"
                 @click="toolbarPageViewMode = 'list'"
               >
-                <TorqIcon icon="mdi:view-list" :size="18" />
+                <TorqIcon icon="view-list" :size="18" />
               </TorqBtn>
               <TorqBtn
                 variant="ghost"
@@ -4995,7 +3929,7 @@ Limpar
                 aria-label="Visualização Kanban"
                 @click="toolbarPageViewMode = 'kanban'"
               >
-                <TorqIcon icon="mdi:view-kanban" :size="18" />
+                <TorqIcon icon="view-kanban" :size="18" />
               </TorqBtn>
             </div>
 
@@ -5008,7 +3942,7 @@ Limpar
               aria-label="Filtrar"
               @click="toolbarPageActions.executeAction('filter')"
             >
-              <TorqIcon icon="mdi:filter" :size="18" class="mr-1.5" />
+              <TorqIcon icon="filter" :size="18" class="mr-1.5" />
               Filtrar
             </TorqBtn>
             <TorqBtn
@@ -5017,7 +3951,7 @@ Limpar
               aria-label="Ordenar"
               @click="toolbarPageActions.executeAction('sort')"
             >
-              <TorqIcon icon="mdi:sort" :size="18" class="mr-1.5" />
+              <TorqIcon icon="sort" :size="18" class="mr-1.5" />
               Ordenar
             </TorqBtn>
             <div class="h-6 w-px bg-gray-300 dark:bg-gray-600"></div>
@@ -5026,7 +3960,7 @@ Limpar
               size="sm"
               @click="toolbarPageActions.executeAction('new-item')"
             >
-              <TorqIcon icon="mdi:plus" :size="18" class="mr-1.5" />
+              <TorqIcon icon="plus" :size="18" class="mr-1.5" />
               Novo Projeto
             </TorqBtn>
             <TorqBtn
@@ -5034,7 +3968,7 @@ Limpar
               size="sm"
               @click="toolbarPageActions.executeAction('export')"
             >
-              <TorqIcon icon="mdi:download" :size="18" class="mr-1.5" />
+              <TorqIcon icon="download" :size="18" class="mr-1.5" />
               Exportar
             </TorqBtn>
 
@@ -5046,7 +3980,7 @@ Limpar
                 aria-label="Notificações"
                 @click="alert(`${toolbarPageNotifications} notificações novas`)"
               >
-                <TorqIcon icon="mdi:bell" :size="18" />
+                <TorqIcon icon="bell" :size="18" />
                 <span
 v-if="toolbarPageNotifications > 0"
                   class="absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-danger-600 text-xs font-bold text-white"
@@ -5063,7 +3997,7 @@ v-if="toolbarPageNotifications > 0"
               aria-label="Mais opções"
               @click="alert('Mais opções')"
             >
-              <TorqIcon icon="mdi:dots-vertical" :size="18" />
+              <TorqIcon icon="dots-vertical" :size="18" />
             </TorqBtn>
           </template>
 
@@ -5074,7 +4008,7 @@ v-if="toolbarPageNotifications > 0"
               aria-label="Alternar densidade"
               @click="toolbarPageToolbar.toggleDensity()"
             >
-              <TorqIcon :icon="toolbarPageToolbar.dense.value ? 'mdi:chevron-up' : 'mdi:chevron-down'" :size="18" />
+              <TorqIcon :icon="toolbarPageToolbar.dense.value ? 'chevron-up' : 'chevron-down'" :size="18" />
             </TorqBtn>
           </template>
         </TorqToolbar>
@@ -5090,7 +4024,7 @@ v-if="toolbarPageNotifications > 0"
                   <p class="text-2xl font-bold text-gray-900 dark:text-gray-100">{{ toolbarPageItemsCount }}</p>
                 </div>
                 <div class="rounded-lg bg-primary-100 dark:bg-primary-900 p-3">
-                  <TorqIcon icon="mdi:folder-multiple" :size="24" class="text-primary-600 dark:text-primary-400" />
+                  <TorqIcon icon="folder-multiple" :size="24" class="text-primary-600 dark:text-primary-400" />
                 </div>
               </div>
             </TorqCard>
@@ -5102,7 +4036,7 @@ v-if="toolbarPageNotifications > 0"
                   <p class="text-2xl font-bold text-gray-900 dark:text-gray-100">892</p>
                 </div>
                 <div class="rounded-lg bg-success-100 dark:bg-success-900 p-3">
-                  <TorqIcon icon="mdi:check-circle" :size="24" class="text-success-600 dark:text-success-400" />
+                  <TorqIcon icon="check-circle" :size="24" class="text-success-600 dark:text-success-400" />
                 </div>
               </div>
             </TorqCard>
@@ -5114,7 +4048,7 @@ v-if="toolbarPageNotifications > 0"
                   <p class="text-2xl font-bold text-gray-900 dark:text-gray-100">234</p>
                 </div>
                 <div class="rounded-lg bg-warning-100 dark:bg-warning-900 p-3">
-                  <TorqIcon icon="mdi:clock-outline" :size="24" class="text-warning-600 dark:text-warning-400" />
+                  <TorqIcon icon="clock-outline" :size="24" class="text-warning-600 dark:text-warning-400" />
                 </div>
               </div>
             </TorqCard>
@@ -5126,7 +4060,7 @@ v-if="toolbarPageNotifications > 0"
                   <p class="text-2xl font-bold text-gray-900 dark:text-gray-100">121</p>
                 </div>
                 <div class="rounded-lg bg-info-100 dark:bg-info-900 p-3">
-                  <TorqIcon icon="mdi:alert-circle" :size="24" class="text-info-600 dark:text-info-400" />
+                  <TorqIcon icon="alert-circle" :size="24" class="text-info-600 dark:text-info-400" />
                 </div>
               </div>
             </TorqCard>
@@ -5161,7 +4095,7 @@ v-if="toolbarPageNotifications > 0"
                     <div class="flex items-start justify-between">
                       <div class="flex items-center gap-2">
                         <div class="h-10 w-10 rounded-lg bg-primary-100 dark:bg-primary-900 flex items-center justify-center">
-                          <TorqIcon icon="mdi:folder" :size="20" class="text-primary-600 dark:text-primary-400" />
+                          <TorqIcon icon="folder" :size="20" class="text-primary-600 dark:text-primary-400" />
                         </div>
                         <div>
                           <h3 class="font-semibold text-gray-900 dark:text-gray-100">Projeto {{ i }}</h3>
@@ -5193,7 +4127,7 @@ v-if="toolbarPageNotifications > 0"
                   <div class="flex items-center justify-between">
                     <div class="flex items-center gap-4 flex-1">
                       <div class="h-12 w-12 rounded-lg bg-primary-100 dark:bg-primary-900 flex items-center justify-center">
-                        <TorqIcon icon="mdi:folder" :size="24" class="text-primary-600 dark:text-primary-400" />
+                        <TorqIcon icon="folder" :size="24" class="text-primary-600 dark:text-primary-400" />
                       </div>
                       <div class="flex-1">
                         <h3 class="font-semibold text-gray-900 dark:text-gray-100">Projeto {{ i }}</h3>
@@ -5203,7 +4137,7 @@ v-if="toolbarPageNotifications > 0"
                     <div class="flex items-center gap-3">
                       <TorqChip label="Ativo" variant="success" size="sm" />
                       <TorqBtn variant="ghost" size="sm">
-                        <TorqIcon icon="mdi:chevron-right" :size="18" />
+                        <TorqIcon icon="chevron-right" :size="18" />
                       </TorqBtn>
                     </div>
                   </div>
@@ -5242,7 +4176,7 @@ v-if="toolbarPageNotifications > 0"
           <!-- Info Card -->
           <TorqCard padding="md" class="border-2 border-primary-200 bg-primary-50 dark:bg-primary-900/20">
             <div class="flex items-start gap-4">
-              <TorqIcon icon="mdi:information" :size="24" class="text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5" />
+              <TorqIcon icon="information" :size="24" class="text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5" />
               <div class="flex-1">
                 <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-2">
                   Página de Demonstração do Toolbar
@@ -5294,7 +4228,7 @@ v-if="toolbarPageNotifications > 0"
         <div class="mb-4 sm:mb-6 space-y-3 sm:space-y-4">
           <div class="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
             <div class="flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-xl bg-primary-100 dark:bg-primary-900 flex-shrink-0">
-              <TorqIcon icon="mdi:table" :size="20" class="sm:w-6 sm:h-6 text-primary-600 dark:text-primary-400" />
+              <TorqIcon icon="table" :size="20" class="sm:w-6 sm:h-6 text-primary-600 dark:text-primary-400" />
             </div>
             <div class="min-w-0 flex-1">
               <h1 class="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-gray-100 truncate">DataTable Completo</h1>
@@ -5320,7 +4254,7 @@ v-if="toolbarPageNotifications > 0"
                   class="flex-1 sm:flex-initial"
                   @click="toggleDatatableLoading"
                 >
-                  <TorqIcon icon="mdi:refresh" :size="16" class="sm:w-[18px] sm:h-[18px] mr-1 sm:mr-1.5" />
+                  <TorqIcon icon="refresh" :size="16" class="sm:w-[18px] sm:h-[18px] mr-1 sm:mr-1.5" />
                   <span class="hidden sm:inline">{{ datatablePageLoading ? "Parar" : "Simular" }} Loading</span>
                   <span class="sm:hidden">{{ datatablePageLoading ? "Parar" : "Loading" }}</span>
                 </TorqBtn>
@@ -5331,7 +4265,7 @@ v-if="toolbarPageNotifications > 0"
                   class="flex-1 sm:flex-initial"
                   @click="alert(`Exportando ${datatablePageSelectedRows.length} registros...`)"
                 >
-                  <TorqIcon icon="mdi:download" :size="16" class="sm:w-[18px] sm:h-[18px] mr-1 sm:mr-1.5" />
+                  <TorqIcon icon="download" :size="16" class="sm:w-[18px] sm:h-[18px] mr-1 sm:mr-1.5" />
                   <span class="hidden sm:inline">Exportar Selecionados</span>
                   <span class="sm:hidden">Exportar</span>
                 </TorqBtn>
@@ -5341,7 +4275,7 @@ v-if="toolbarPageNotifications > 0"
                   class="flex-1 sm:flex-initial"
                   @click="alert('Adicionar novo funcionário')"
                 >
-                  <TorqIcon icon="mdi:plus" :size="16" class="sm:w-[18px] sm:h-[18px] mr-1 sm:mr-1.5" />
+                  <TorqIcon icon="plus" :size="16" class="sm:w-[18px] sm:h-[18px] mr-1 sm:mr-1.5" />
                   <span class="hidden sm:inline">Novo Funcionário</span>
                   <span class="sm:hidden">Novo</span>
                 </TorqBtn>
@@ -5376,7 +4310,7 @@ v-if="toolbarPageNotifications > 0"
                 size="sm"
                 @click="alert('Exportar dados')"
               >
-                <TorqIcon icon="mdi:file-export" :size="18" class="mr-1.5" />
+                <TorqIcon icon="file-export" :size="18" class="mr-1.5" />
                 Exportar
               </TorqBtn>
             </template>
@@ -5395,7 +4329,7 @@ v-if="toolbarPageNotifications > 0"
           <TorqCard padding="sm sm:md" class="border-l-4 border-l-primary-600">
             <div class="flex items-start gap-2 sm:gap-3">
               <div class="rounded-lg bg-primary-100 dark:bg-primary-900 p-1.5 sm:p-2 flex-shrink-0">
-                <TorqIcon icon="mdi:magnify" :size="18" class="sm:w-5 sm:h-5 text-primary-600 dark:text-primary-400" />
+                <TorqIcon icon="magnify" :size="18" class="sm:w-5 sm:h-5 text-primary-600 dark:text-primary-400" />
               </div>
               <div class="min-w-0 flex-1">
                 <h3 class="text-sm sm:text-base font-semibold text-gray-900 dark:text-gray-100 mb-0.5 sm:mb-1">Busca Inteligente</h3>
@@ -5409,7 +4343,7 @@ v-if="toolbarPageNotifications > 0"
           <TorqCard padding="sm sm:md" class="border-l-4 border-l-success-600">
             <div class="flex items-start gap-2 sm:gap-3">
               <div class="rounded-lg bg-success-100 dark:bg-success-900 p-1.5 sm:p-2 flex-shrink-0">
-                <TorqIcon icon="mdi:sort" :size="18" class="sm:w-5 sm:h-5 text-success-600 dark:text-success-400" />
+                <TorqIcon icon="sort" :size="18" class="sm:w-5 sm:h-5 text-success-600 dark:text-success-400" />
               </div>
               <div class="min-w-0 flex-1">
                 <h3 class="text-sm sm:text-base font-semibold text-gray-900 dark:text-gray-100 mb-0.5 sm:mb-1">Ordenação</h3>
@@ -5423,7 +4357,7 @@ v-if="toolbarPageNotifications > 0"
           <TorqCard padding="sm sm:md" class="border-l-4 border-l-info-600 sm:col-span-2 lg:col-span-1">
             <div class="flex items-start gap-2 sm:gap-3">
               <div class="rounded-lg bg-info-100 dark:bg-info-900 p-1.5 sm:p-2 flex-shrink-0">
-                <TorqIcon icon="mdi:table-edit" :size="18" class="sm:w-5 sm:h-5 text-info-600 dark:text-info-400" />
+                <TorqIcon icon="table-edit" :size="18" class="sm:w-5 sm:h-5 text-info-600 dark:text-info-400" />
               </div>
               <div class="min-w-0 flex-1">
                 <h3 class="text-sm sm:text-base font-semibold text-gray-900 dark:text-gray-100 mb-0.5 sm:mb-1">Edição Inline</h3>
@@ -5447,7 +4381,7 @@ v-if="toolbarPageNotifications > 0"
             <div class="mb-3 sm:mb-4">
               <TorqAlert variant="info" :closable="false" class="mb-0 sm:mb-4">
                 <div class="flex items-start sm:items-center gap-2">
-                  <TorqIcon icon="mdi:information" :size="16" class="sm:w-[18px] sm:h-[18px] flex-shrink-0 mt-0.5 sm:mt-0" />
+                  <TorqIcon icon="information" :size="16" class="sm:w-[18px] sm:h-[18px] flex-shrink-0 mt-0.5 sm:mt-0" />
                   <span class="text-xs sm:text-sm">Dê duplo clique em qualquer célula da tabela abaixo para editar o valor</span>
                 </div>
               </TorqAlert>
@@ -5501,42 +4435,42 @@ v-if="toolbarPageNotifications > 0"
         <!-- Info Card -->
         <TorqCard padding="sm sm:md" class="mt-4 sm:mt-6 border-2 border-primary-200 bg-primary-50 dark:bg-primary-900/20">
           <div class="flex items-start gap-3 sm:gap-4">
-            <TorqIcon icon="mdi:information" :size="20" class="sm:w-6 sm:h-6 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5" />
+            <TorqIcon icon="information" :size="20" class="sm:w-6 sm:h-6 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5" />
             <div class="flex-1 min-w-0">
               <h3 class="text-sm sm:text-base font-semibold text-gray-900 dark:text-gray-100 mb-2">
                 Recursos do TorqDataTable
               </h3>
               <div class="grid sm:grid-cols-2 gap-2 sm:gap-3 text-xs sm:text-sm text-gray-600 dark:text-gray-400">
                 <div class="flex items-center gap-2">
-                  <TorqIcon icon="mdi:check-circle" :size="16" class="text-success-600 dark:text-success-400" />
+                  <TorqIcon icon="check-circle" :size="16" class="text-success-600 dark:text-success-400" />
                   <span>Busca em tempo real</span>
                 </div>
                 <div class="flex items-center gap-2">
-                  <TorqIcon icon="mdi:check-circle" :size="16" class="text-success-600 dark:text-success-400" />
+                  <TorqIcon icon="check-circle" :size="16" class="text-success-600 dark:text-success-400" />
                   <span>Ordenação por colunas</span>
                 </div>
                 <div class="flex items-center gap-2">
-                  <TorqIcon icon="mdi:check-circle" :size="16" class="text-success-600 dark:text-success-400" />
+                  <TorqIcon icon="check-circle" :size="16" class="text-success-600 dark:text-success-400" />
                   <span>Seleção múltipla de linhas</span>
                 </div>
                 <div class="flex items-center gap-2">
-                  <TorqIcon icon="mdi:check-circle" :size="16" class="text-success-600 dark:text-success-400" />
+                  <TorqIcon icon="check-circle" :size="16" class="text-success-600 dark:text-success-400" />
                   <span>Edição inline (duplo clique)</span>
                 </div>
                 <div class="flex items-center gap-2">
-                  <TorqIcon icon="mdi:check-circle" :size="16" class="text-success-600 dark:text-success-400" />
+                  <TorqIcon icon="check-circle" :size="16" class="text-success-600 dark:text-success-400" />
                   <span>Paginação configurável</span>
                 </div>
                 <div class="flex items-center gap-2">
-                  <TorqIcon icon="mdi:check-circle" :size="16" class="text-success-600 dark:text-success-400" />
+                  <TorqIcon icon="check-circle" :size="16" class="text-success-600 dark:text-success-400" />
                   <span>Seletor de colunas visíveis</span>
                 </div>
                 <div class="flex items-center gap-2">
-                  <TorqIcon icon="mdi:check-circle" :size="16" class="text-success-600 dark:text-success-400" />
+                  <TorqIcon icon="check-circle" :size="16" class="text-success-600 dark:text-success-400" />
                   <span>Estado de carregamento</span>
                 </div>
                 <div class="flex items-center gap-2">
-                  <TorqIcon icon="mdi:check-circle" :size="16" class="text-success-600 dark:text-success-400" />
+                  <TorqIcon icon="check-circle" :size="16" class="text-success-600 dark:text-success-400" />
                   <span>Slots personalizáveis</span>
                 </div>
               </div>
@@ -5585,7 +4519,7 @@ v-if="toolbarPageNotifications > 0"
         <div class="mb-4 sm:mb-6 space-y-3 sm:space-y-4">
           <div class="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
             <div class="flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-xl bg-primary-100 dark:bg-primary-900 flex-shrink-0">
-              <TorqIcon icon="mdi:file-tree" :size="20" class="sm:w-6 sm:h-6 text-primary-600 dark:text-primary-400" />
+              <TorqIcon icon="file-tree" :size="20" class="sm:w-6 sm:h-6 text-primary-600 dark:text-primary-400" />
             </div>
             <div class="min-w-0 flex-1">
               <h1 class="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-gray-100 truncate">TreeView Completo</h1>
@@ -5608,13 +4542,13 @@ v-if="toolbarPageNotifications > 0"
                 size="sm"
               >
                 <template #prepend>
-                  <TorqIcon icon="mdi:magnify" :size="18" />
+                  <TorqIcon icon="magnify" :size="18" />
                 </template>
               </TorqTextField>
             </div>
             <TorqAlert variant="info" :closable="false" class="mb-4">
               <div class="flex items-start gap-2">
-                <TorqIcon icon="mdi:information" :size="16" class="flex-shrink-0 mt-0.5" />
+                <TorqIcon icon="information" :size="16" class="flex-shrink-0 mt-0.5" />
                 <span class="text-xs sm:text-sm">
                   <strong>Dica:</strong> Clique com o botão direito em qualquer item da árvore para acessar o menu de contexto e editar, duplicar, adicionar filhos ou excluir nós.
                 </span>
@@ -5659,7 +4593,7 @@ v-if="toolbarPageNotifications > 0"
           <TorqCard padding="sm sm:md" class="border-l-4 border-l-primary-600">
             <div class="flex items-start gap-2 sm:gap-3">
               <div class="rounded-lg bg-primary-100 dark:bg-primary-900 p-1.5 sm:p-2 flex-shrink-0">
-                <TorqIcon icon="mdi:cursor-pointer" :size="18" class="sm:w-5 sm:h-5 text-primary-600 dark:text-primary-400" />
+                <TorqIcon icon="cursor-pointer" :size="18" class="sm:w-5 sm:h-5 text-primary-600 dark:text-primary-400" />
               </div>
               <div class="min-w-0 flex-1">
                 <h3 class="text-sm sm:text-base font-semibold text-gray-900 dark:text-gray-100 mb-0.5 sm:mb-1">Context Menu</h3>
@@ -5673,7 +4607,7 @@ v-if="toolbarPageNotifications > 0"
           <TorqCard padding="sm sm:md" class="border-l-4 border-l-success-600">
             <div class="flex items-start gap-2 sm:gap-3">
               <div class="rounded-lg bg-success-100 dark:bg-success-900 p-1.5 sm:p-2 flex-shrink-0">
-                <TorqIcon icon="mdi:magnify" :size="18" class="sm:w-5 sm:h-5 text-success-600 dark:text-success-400" />
+                <TorqIcon icon="magnify" :size="18" class="sm:w-5 sm:h-5 text-success-600 dark:text-success-400" />
               </div>
               <div class="min-w-0 flex-1">
                 <h3 class="text-sm sm:text-base font-semibold text-gray-900 dark:text-gray-100 mb-0.5 sm:mb-1">Busca Inteligente</h3>
@@ -5687,7 +4621,7 @@ v-if="toolbarPageNotifications > 0"
           <TorqCard padding="sm sm:md" class="border-l-4 border-l-info-600 sm:col-span-2 lg:col-span-1">
             <div class="flex items-start gap-2 sm:gap-3">
               <div class="rounded-lg bg-info-100 dark:bg-info-900 p-1.5 sm:p-2 flex-shrink-0">
-                <TorqIcon icon="mdi:drag" :size="18" class="sm:w-5 sm:h-5 text-info-600 dark:text-info-400" />
+                <TorqIcon icon="drag" :size="18" class="sm:w-5 sm:h-5 text-info-600 dark:text-info-400" />
               </div>
               <div class="min-w-0 flex-1">
                 <h3 class="text-sm sm:text-base font-semibold text-gray-900 dark:text-gray-100 mb-0.5 sm:mb-1">Drag & Drop</h3>
@@ -5702,42 +4636,42 @@ v-if="toolbarPageNotifications > 0"
         <!-- Info Card -->
         <TorqCard padding="sm sm:md" class="mt-4 sm:mt-6 border-2 border-primary-200 bg-primary-50 dark:bg-primary-900/20">
           <div class="flex items-start gap-3 sm:gap-4">
-            <TorqIcon icon="mdi:information" :size="20" class="sm:w-6 sm:h-6 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5" />
+            <TorqIcon icon="information" :size="20" class="sm:w-6 sm:h-6 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5" />
             <div class="flex-1 min-w-0">
               <h3 class="text-sm sm:text-base font-semibold text-gray-900 dark:text-gray-100 mb-2">
                 Recursos do TorqTreeView
               </h3>
               <div class="grid sm:grid-cols-2 gap-2 sm:gap-3 text-xs sm:text-sm text-gray-600 dark:text-gray-400">
                 <div class="flex items-center gap-2">
-                  <TorqIcon icon="mdi:check-circle" :size="16" class="text-success-600 dark:text-success-400" />
+                  <TorqIcon icon="check-circle" :size="16" class="text-success-600 dark:text-success-400" />
                   <span>Menu de contexto integrado</span>
                 </div>
                 <div class="flex items-center gap-2">
-                  <TorqIcon icon="mdi:check-circle" :size="16" class="text-success-600 dark:text-success-400" />
+                  <TorqIcon icon="check-circle" :size="16" class="text-success-600 dark:text-success-400" />
                   <span>Busca em tempo real</span>
                 </div>
                 <div class="flex items-center gap-2">
-                  <TorqIcon icon="mdi:check-circle" :size="16" class="text-success-600 dark:text-success-400" />
+                  <TorqIcon icon="check-circle" :size="16" class="text-success-600 dark:text-success-400" />
                   <span>Virtualização para listas grandes</span>
                 </div>
                 <div class="flex items-center gap-2">
-                  <TorqIcon icon="mdi:check-circle" :size="16" class="text-success-600 dark:text-success-400" />
+                  <TorqIcon icon="check-circle" :size="16" class="text-success-600 dark:text-success-400" />
                   <span>Drag & drop para reorganizar</span>
                 </div>
                 <div class="flex items-center gap-2">
-                  <TorqIcon icon="mdi:check-circle" :size="16" class="text-success-600 dark:text-success-400" />
+                  <TorqIcon icon="check-circle" :size="16" class="text-success-600 dark:text-success-400" />
                   <span>Seleção e ativação de nós</span>
                 </div>
                 <div class="flex items-center gap-2">
-                  <TorqIcon icon="mdi:check-circle" :size="16" class="text-success-600 dark:text-success-400" />
+                  <TorqIcon icon="check-circle" :size="16" class="text-success-600 dark:text-success-400" />
                   <span>Navegação por teclado</span>
                 </div>
                 <div class="flex items-center gap-2">
-                  <TorqIcon icon="mdi:check-circle" :size="16" class="text-success-600 dark:text-success-400" />
+                  <TorqIcon icon="check-circle" :size="16" class="text-success-600 dark:text-success-400" />
                   <span>Carregamento assíncrono</span>
                 </div>
                 <div class="flex items-center gap-2">
-                  <TorqIcon icon="mdi:check-circle" :size="16" class="text-success-600 dark:text-success-400" />
+                  <TorqIcon icon="check-circle" :size="16" class="text-success-600 dark:text-success-400" />
                   <span>Slots personalizáveis</span>
                 </div>
               </div>

@@ -92,15 +92,15 @@ function handleOk(): void {
 <template>
   <Teleport to="body">
     <div
-      v-show="props.modelValue"
+      v-show="modelValue"
       data-testid="torq-dialog-overlay"
       class="fixed inset-0 z-40 bg-black"
-      :style="{ opacity: props.overlayOpacity || 0.46 }"
+      :style="{ opacity: overlayOpacity || 0.46 }"
       @click="state.handleOverlayClick"
     ></div>
 
     <div
-      v-show="props.modelValue"
+      v-show="modelValue"
       data-testid="torq-dialog-container"
       class="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-4 sm:p-6 lg:p-8 overflow-y-auto"
     >
@@ -121,34 +121,34 @@ function handleOk(): void {
             <path stroke-linecap="round" stroke-linejoin="round" d="M11 11V17M11 7H11.01M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10Z" />
           </svg>
           <h2 :id="titleId" data-testid="torq-dialog-title" class="text-lg sm:text-xl font-semibold text-gray-900 dark:text-gray-100 flex-1">
-            {{ props.titulo }}
+            {{ titulo }}
           </h2>
         </div>
 
-        <div v-if="props.html" class="px-6 py-5 bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-300" v-html="props.html"></div>
+        <div v-if="html" class="px-6 py-5 text-gray-600 dark:text-gray-400" v-html="html"></div>
 
-        <div data-testid="torq-dialog-content" class="px-6 py-5 bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-300 max-h-[60vh] overflow-y-auto">
+        <div data-testid="torq-dialog-content" class="px-6 py-5 text-gray-600 dark:text-gray-400 max-h-[60vh] overflow-y-auto">
           <slot />
         </div>
 
-        <div v-if="props.showActions && !$slots.footer" class="flex flex-col-reverse sm:flex-row items-stretch sm:items-center gap-3 px-6 py-4 bg-gray-50 dark:bg-gray-800 rounded-b-2xl w-full border-t border-gray-200 dark:border-gray-700">
+        <div v-if="showActions && !$slots.footer" class="flex flex-col-reverse sm:flex-row items-stretch sm:items-center gap-3 px-6 py-4 bg-gray-50 dark:bg-gray-800 rounded-b-2xl w-full border-t border-gray-200 dark:border-gray-700">
           <div class="flex-grow"></div>
 
           <button
-            v-if="props.botaoExtra"
+            v-if="botaoExtra"
             data-testid="torq-dialog-btn-extra"
             class="px-5 py-3 text-sm font-medium text-gray-900 dark:text-gray-100 rounded-lg border-2 border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700 hover:border-gray-400 dark:hover:border-gray-500 disabled:opacity-60 disabled:cursor-not-allowed transition-all duration-200 min-h-[44px]"
-            :disabled="props.disableButtons"
+            :disabled="disableButtons"
             @click="emit('click:extra')"
           >
-            {{ props.botaoExtra }}
+            {{ botaoExtra }}
           </button>
 
-          <template v-if="props.simNao">
+          <template v-if="simNao">
             <button
               data-testid="torq-dialog-btn-nao"
               class="px-5 py-3 text-sm font-medium text-gray-900 dark:text-gray-100 rounded-lg border-2 border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700 hover:border-gray-400 dark:hover:border-gray-500 disabled:opacity-60 disabled:cursor-not-allowed transition-all duration-200 min-h-[44px]"
-              :disabled="props.disableButtons"
+              :disabled="disableButtons"
               @click="handleNao"
             >
               {{ t('common.no') }}
@@ -156,7 +156,7 @@ function handleOk(): void {
             <button
               data-testid="torq-dialog-btn-sim"
               class="px-5 py-3 text-sm font-medium rounded-lg bg-primary-600 dark:bg-primary-500 text-white hover:bg-primary-700 dark:hover:bg-primary-600 hover:shadow-lg disabled:opacity-60 disabled:cursor-not-allowed transition-all duration-200 min-h-[44px]"
-              :disabled="props.disableButtons"
+              :disabled="disableButtons"
               @click="handleSim"
             >
               {{ t('common.yes') }}
@@ -165,23 +165,23 @@ function handleOk(): void {
 
           <template v-else>
             <button
-              v-if="!props.somenteOk"
+              v-if="!somenteOk"
               data-testid="torq-dialog-btn-cancelar"
               class="px-5 py-3 text-sm font-medium text-gray-900 dark:text-gray-100 rounded-lg border-2 border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700 hover:border-gray-400 dark:hover:border-gray-500 disabled:opacity-60 disabled:cursor-not-allowed transition-all duration-200 min-h-[44px] w-full sm:w-auto"
-              :disabled="props.disableButtons"
+              :disabled="disableButtons"
               @click="state.close"
             >
               {{ t('common.cancel') }}
             </button>
 
             <button
-              v-if="!props.somenteCancelar"
+              v-if="!somenteCancelar"
               data-testid="torq-dialog-btn-ok"
               class="px-5 py-3 text-sm font-medium rounded-lg bg-primary-600 dark:bg-primary-500 text-white hover:bg-primary-700 dark:hover:bg-primary-600 hover:shadow-lg disabled:opacity-60 disabled:cursor-not-allowed transition-all duration-200 min-h-[44px] w-full sm:w-auto"
-              :disabled="props.disableButtons"
+              :disabled="disableButtons"
               @click="handleOk"
             >
-              {{ props.textoOk || t('common.ok') }}
+              {{ textoOk || t('common.ok') }}
             </button>
           </template>
         </div>

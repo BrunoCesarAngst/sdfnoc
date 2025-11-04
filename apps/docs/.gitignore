@@ -36,6 +36,3 @@ lerna-debug.log*
 # Chromatic
 .chromatic/
 
-# Arquivos de configuração grandes/corrompidos
-tailwind.config.js
-

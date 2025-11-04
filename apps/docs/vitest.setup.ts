@@ -3,7 +3,6 @@
 
 import "@torq/ds/style.css";
 import "@torq/tokens/theme.css";
-import "@testing-library/jest-dom/vitest";
 
 // Configuração do DOM para testes
 import { beforeAll } from "vitest";

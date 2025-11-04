@@ -113,16 +113,16 @@ const buttonClasses = computed(() => {
       "focus-visible:ring-primary-300",
       "border-0",
     ],
-    // PERIGO: Ações destrutivas (vermelho 700 para contraste WCAG AA)
+    // PERIGO: Ações destrutivas (vermelho 600)
     danger: [
-      "bg-danger-700",
+      "bg-danger-600",
       "text-white",
       "shadow-md",
-      "hover:bg-danger-800", // Escurece ~10%
+      "hover:bg-danger-700", // Escurece ~10%
       "hover:shadow-lg",
       "hover:-translate-y-0.5",
       "active:translate-y-0",
-      "active:bg-danger-900",
+      "active:bg-danger-800",
       "active:shadow-md",
       "focus-visible:ring-danger-300",
       "border-0",

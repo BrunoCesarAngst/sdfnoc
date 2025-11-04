@@ -1,17 +1,8 @@
 /**
  * icon-registry.ts
  *
- * Registro de ícones para casos específicos/customizados
- *
- * Este registry é usado para ícones que:
- * - São específicos do projeto
- * - Precisam de customização especial
- * - Não estão disponíveis no Iconify
- *
- * Para ícones padrão, use Iconify diretamente no TorqIcon:
- * <TorqIcon icon="mdi:folder" /> ou <TorqIcon icon="heroicons:home" />
- *
- * O TorqIcon busca primeiro neste registry, depois no Iconify automaticamente.
+ * Registro de ícones Material Design Icons
+ * Permite buscar ícones por nome ou alias
  */
 
 // Tipo para armazenar caminhos SVG
