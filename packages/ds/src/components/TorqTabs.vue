@@ -248,7 +248,7 @@ watch(
       type="button"
       @click="scrollLeft"
     >
-      <TorqIcon icon="mdi:chevron-left" :size="16" />
+      <TorqIcon icon="chevron-left" :size="16" />
     </button>
 
     <!-- Tabs Container -->
@@ -286,7 +286,7 @@ watch(
         >
           <!-- Pinned indicator -->
           <span v-if="tab.pinned" class="inline-flex text-gray-500 dark:text-gray-400" aria-label="Pinned">
-            <TorqIcon icon="mdi:pin" :size="12" />
+            <TorqIcon icon="pin" :size="12" />
           </span>
 
           <!-- Tab Icon -->
@@ -308,7 +308,7 @@ watch(
 
           <!-- Modified indicator -->
           <span v-if="tab.modified" class="inline-flex text-primary-600" aria-label="Modified">
-            <TorqIcon icon="mdi:circle" :size="8" />
+            <TorqIcon icon="circle" :size="8" />
           </span>
 
           <!-- Close Button -->
@@ -319,7 +319,7 @@ watch(
             type="button"
             @click.stop="handleTabClose(tab, index)"
           >
-            <TorqIcon icon="mdi:close" :size="14" />
+            <TorqIcon icon="close" :size="14" />
           </button>
         </div>
 
@@ -332,7 +332,7 @@ watch(
           data-testid="torq-tabs-add"
           @click="handleAddTab"
         >
-          <TorqIcon icon="mdi:plus" :size="16" />
+          <TorqIcon icon="plus" :size="16" />
         </button>
       </div>
     </div>
@@ -345,7 +345,7 @@ watch(
       type="button"
       @click="scrollRight"
     >
-      <TorqIcon icon="mdi:chevron-right" :size="16" />
+      <TorqIcon icon="chevron-right" :size="16" />
     </button>
 
     <!-- Overflow Menu -->
@@ -358,7 +358,7 @@ watch(
       data-testid="torq-tabs-overflow"
       @click="toggleOverflowMenu"
     >
-      <TorqIcon icon="mdi:dots-horizontal" :size="16" />
+      <TorqIcon icon="dots-horizontal" :size="16" />
     </button>
 
     <!-- Overflow Dropdown -->

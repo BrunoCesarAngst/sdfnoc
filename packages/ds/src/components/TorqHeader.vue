@@ -45,7 +45,7 @@ function handleToggle() {
           @click="handleToggle"
         >
           <slot name="toggle-icon">
-            <TorqIcon icon="mdi:moon-waning-crescent" size="20" :aria-hidden="true" />
+            <TorqIcon icon="moon" size="20" :aria-hidden="true" />
           </slot>
         </button>
       </div>

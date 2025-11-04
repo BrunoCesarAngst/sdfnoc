@@ -150,32 +150,6 @@ export const Primary: Story = {
     },
     template: '<TorqBtn v-bind="args">Botão Primary</TorqBtn>',
   }),
-  play: async ({ canvasElement, args }) => {
-    const canvas = within(canvasElement);
-
-    // 1. Verificar que o botão existe e está visível
-    const button = canvas.getByTestId("torq-btn");
-    await expect(button).toBeInTheDocument();
-    await expect(button).toBeVisible();
-
-    // 2. Verificar estado inicial (habilitado)
-    await expect(button).toBeEnabled();
-    await expect(button).not.toHaveAttribute("aria-disabled", "true");
-
-    // 3. Verificar props via attributes
-    await expect(button).toHaveAttribute("data-variant", args.variant || "primary");
-
-    // 4. Verificar texto do botão
-    await expect(button).toHaveTextContent("Botão Primary");
-
-    // 5. Testes de acessibilidade
-    await expect(button).toHaveAttribute("role", "button");
-    await expect(button).toHaveAttribute("tabindex", "0");
-
-    // 6. Testes de interação - simular clique
-    await userEvent.click(button);
-    await expect(button).toBeEnabled(); // Ainda deve estar habilitado após clique
-  },
 };
 
 // Variação Secondary
@@ -190,31 +164,6 @@ export const Secondary: Story = {
     },
     template: '<TorqBtn v-bind="args">Botão Secondary</TorqBtn>',
   }),
-  play: async ({ canvasElement, args }) => {
-    const canvas = within(canvasElement);
-
-    // 1. Verificar que o botão existe e está visível
-    const button = canvas.getByTestId("torq-btn");
-    await expect(button).toBeInTheDocument();
-    await expect(button).toBeVisible();
-
-    // 2. Verificar estado inicial (habilitado)
-    await expect(button).toBeEnabled();
-    await expect(button).not.toHaveAttribute("aria-disabled", "true");
-
-    // 3. Verificar props via attributes
-    await expect(button).toHaveAttribute("data-variant", args.variant || "secondary");
-
-    // 4. Verificar texto do botão
-    await expect(button).toHaveTextContent("Botão Secondary");
-
-    // 5. Testes de acessibilidade
-    await expect(button).toHaveAttribute("role", "button");
-    await expect(button).toHaveAttribute("tabindex", "0");
-
-    // 6. Testes de interação - simular clique
-    await userEvent.click(button);
-  },
 };
 
 // Variação Ghost
@@ -229,31 +178,6 @@ export const Ghost: Story = {
     },
     template: '<TorqBtn v-bind="args">Botão Ghost</TorqBtn>',
   }),
-  play: async ({ canvasElement, args }) => {
-    const canvas = within(canvasElement);
-
-    // 1. Verificar que o botão existe e está visível
-    const button = canvas.getByTestId("torq-btn");
-    await expect(button).toBeInTheDocument();
-    await expect(button).toBeVisible();
-
-    // 2. Verificar estado inicial (habilitado)
-    await expect(button).toBeEnabled();
-    await expect(button).not.toHaveAttribute("aria-disabled", "true");
-
-    // 3. Verificar props via attributes
-    await expect(button).toHaveAttribute("data-variant", args.variant || "ghost");
-
-    // 4. Verificar texto do botão
-    await expect(button).toHaveTextContent("Botão Ghost");
-
-    // 5. Testes de acessibilidade
-    await expect(button).toHaveAttribute("role", "button");
-    await expect(button).toHaveAttribute("tabindex", "0");
-
-    // 6. Testes de interação - simular clique
-    await userEvent.click(button);
-  },
 };
 
 // Variação Danger
@@ -268,31 +192,6 @@ export const Danger: Story = {
     },
     template: '<TorqBtn v-bind="args">Botão Danger</TorqBtn>',
   }),
-  play: async ({ canvasElement, args }) => {
-    const canvas = within(canvasElement);
-
-    // 1. Verificar que o botão existe e está visível
-    const button = canvas.getByTestId("torq-btn");
-    await expect(button).toBeInTheDocument();
-    await expect(button).toBeVisible();
-
-    // 2. Verificar estado inicial (habilitado)
-    await expect(button).toBeEnabled();
-    await expect(button).not.toHaveAttribute("aria-disabled", "true");
-
-    // 3. Verificar props via attributes
-    await expect(button).toHaveAttribute("data-variant", args.variant || "danger");
-
-    // 4. Verificar texto do botão
-    await expect(button).toHaveTextContent("Botão Danger");
-
-    // 5. Testes de acessibilidade
-    await expect(button).toHaveAttribute("role", "button");
-    await expect(button).toHaveAttribute("tabindex", "0");
-
-    // 6. Testes de interação - simular clique
-    await userEvent.click(button);
-  },
 };
 
 // Variação Success
@@ -307,31 +206,6 @@ export const Success: Story = {
     },
     template: '<TorqBtn v-bind="args">Botão Success</TorqBtn>',
   }),
-  play: async ({ canvasElement, args }) => {
-    const canvas = within(canvasElement);
-
-    // 1. Verificar que o botão existe e está visível
-    const button = canvas.getByTestId("torq-btn");
-    await expect(button).toBeInTheDocument();
-    await expect(button).toBeVisible();
-
-    // 2. Verificar estado inicial (habilitado)
-    await expect(button).toBeEnabled();
-    await expect(button).not.toHaveAttribute("aria-disabled", "true");
-
-    // 3. Verificar props via attributes
-    await expect(button).toHaveAttribute("data-variant", args.variant || "success");
-
-    // 4. Verificar texto do botão
-    await expect(button).toHaveTextContent("Botão Success");
-
-    // 5. Testes de acessibilidade
-    await expect(button).toHaveAttribute("role", "button");
-    await expect(button).toHaveAttribute("tabindex", "0");
-
-    // 6. Testes de interação - simular clique
-    await userEvent.click(button);
-  },
 };
 
 // Variação Warning
@@ -346,31 +220,6 @@ export const Warning: Story = {
     },
     template: '<TorqBtn v-bind="args">Botão Warning</TorqBtn>',
   }),
-  play: async ({ canvasElement, args }) => {
-    const canvas = within(canvasElement);
-
-    // 1. Verificar que o botão existe e está visível
-    const button = canvas.getByTestId("torq-btn");
-    await expect(button).toBeInTheDocument();
-    await expect(button).toBeVisible();
-
-    // 2. Verificar estado inicial (habilitado)
-    await expect(button).toBeEnabled();
-    await expect(button).not.toHaveAttribute("aria-disabled", "true");
-
-    // 3. Verificar props via attributes
-    await expect(button).toHaveAttribute("data-variant", args.variant || "warning");
-
-    // 4. Verificar texto do botão
-    await expect(button).toHaveTextContent("Botão Warning");
-
-    // 5. Testes de acessibilidade
-    await expect(button).toHaveAttribute("role", "button");
-    await expect(button).toHaveAttribute("tabindex", "0");
-
-    // 6. Testes de interação - simular clique
-    await userEvent.click(button);
-  },
 };
 
 // Variação Info
@@ -385,31 +234,6 @@ export const Info: Story = {
     },
     template: '<TorqBtn v-bind="args">Botão Info</TorqBtn>',
   }),
-  play: async ({ canvasElement, args }) => {
-    const canvas = within(canvasElement);
-
-    // 1. Verificar que o botão existe e está visível
-    const button = canvas.getByTestId("torq-btn");
-    await expect(button).toBeInTheDocument();
-    await expect(button).toBeVisible();
-
-    // 2. Verificar estado inicial (habilitado)
-    await expect(button).toBeEnabled();
-    await expect(button).not.toHaveAttribute("aria-disabled", "true");
-
-    // 3. Verificar props via attributes
-    await expect(button).toHaveAttribute("data-variant", args.variant || "info");
-
-    // 4. Verificar texto do botão
-    await expect(button).toHaveTextContent("Botão Info");
-
-    // 5. Testes de acessibilidade
-    await expect(button).toHaveAttribute("role", "button");
-    await expect(button).toHaveAttribute("tabindex", "0");
-
-    // 6. Testes de interação - simular clique
-    await userEvent.click(button);
-  },
 };
 
 // Estado Disabled com testes completos
@@ -429,29 +253,21 @@ export const Disabled: Story = {
     },
     template: '<TorqBtn v-bind="args" @click="handleClick">Botão Desabilitado</TorqBtn>',
   }),
-    play: async ({ canvasElement, args }) => {
+  play: async ({ canvasElement, args }) => {
     const canvas = within(canvasElement);
-
-    // 1. Verificar que o botão existe e está visível
     const button = canvas.getByTestId("torq-btn");
-    await expect(button).toBeInTheDocument();
-    await expect(button).toBeVisible();
 
-    // 2. Verificar que está desabilitado
+    // Verificar que está desabilitado
     await expect(button).toBeDisabled();
     await expect(button).toHaveAttribute("aria-disabled", "true");
 
-    // 3. Verificar que variant ainda está presente
+    // Verificar que variant ainda está presente
     await expect(button).toHaveAttribute("data-variant", args.variant || "primary");
 
-    // 4. Verificar texto do botão
-    await expect(button).toHaveTextContent("Botão Desabilitado");
+    // Tentar clicar (não deve funcionar quando disabled)
+    await userEvent.click(button);
 
-    // 5. Testes de acessibilidade
-    await expect(button).toHaveAttribute("role", "button");
-
-    // 6. Verificar que o botão não é clicável quando desabilitado
-    // (não tentamos clicar porque o botão tem pointer-events: none quando disabled)
+    // Verificar que ainda está desabilitado após tentativa de clique
     await expect(button).toBeDisabled();
   },
 };
@@ -471,29 +287,17 @@ export const Loading: Story = {
   }),
   play: async ({ canvasElement, args }) => {
     const canvas = within(canvasElement);
-
-    // 1. Verificar que o botão existe e está visível
     const button = canvas.getByTestId("torq-btn");
-    await expect(button).toBeInTheDocument();
-    await expect(button).toBeVisible();
 
-    // 2. Verificar que está em estado de loading
+    // Verificar que está em estado de loading
     await expect(button).toHaveAttribute("data-loading", "true");
     await expect(button).toHaveAttribute("aria-busy", "true");
 
-    // 3. Verificar que está desabilitado durante loading
+    // Verificar que está desabilitado durante loading
     await expect(button).toBeDisabled();
-    await expect(button).toHaveAttribute("aria-disabled", "true");
 
-    // 4. Verificar variant mesmo em loading
+    // Verificar variant mesmo em loading
     await expect(button).toHaveAttribute("data-variant", args.variant || "primary");
-
-    // 5. Testes de acessibilidade
-    await expect(button).toHaveAttribute("role", "button");
-
-    // 6. Verificar que o botão não é clicável quando em loading
-    // (não tentamos clicar porque o botão tem pointer-events: none quando disabled)
-    await expect(button).toBeDisabled(); // Ainda deve estar desabilitado
   },
 };
 

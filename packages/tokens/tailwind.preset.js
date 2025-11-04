@@ -22,8 +22,8 @@ export default {
           50: "oklch(0.98 0 0)",
           100: "oklch(0.96 0 0)",
           200: "oklch(0.92 0 0)",
-          300: "oklch(0.65 0 0)", // Ajustado para contraste WCAG 4.5:1 quando usado como texto
-          400: "oklch(0.52 0 0)", // Ajustado para contraste WCAG 4.5:1 quando usado como texto
+          300: "oklch(0.87 0 0)",
+          400: "oklch(0.75 0 0)",
           500: "oklch(0.6 0 0)",
           600: "oklch(0.45 0 0)",
           700: "oklch(0.35 0 0)",
@@ -37,9 +37,9 @@ export default {
           100: "oklch(0.90 0.04 140)",
           200: "oklch(0.85 0.06 140)",
           300: "oklch(0.75 0.08 140)",
-          500: "oklch(0.52 0.12 140)", // Ajustado para contraste WCAG 4.5:1 quando usado como texto
-          600: "oklch(0.48 0.12 140)", // Ajustado para contraste WCAG 4.5:1 com texto branco
-          700: "oklch(0.40 0.1 140)", // Ajustado para contraste WCAG 4.5:1 quando usado como texto
+          500: "oklch(0.6 0.12 140)",
+          600: "oklch(0.55 0.12 140)",
+          700: "oklch(0.45 0.1 140)",
           800: "oklch(0.35 0.08 140)",
           900: "oklch(0.25 0.06 140)",
           950: "oklch(0.15 0.04 140)",
@@ -52,7 +52,7 @@ export default {
           300: "oklch(0.75 0.08 60)",
           500: "oklch(0.7 0.12 60)",
           600: "oklch(0.65 0.12 60)",
-          700: "oklch(0.52 0.1 60)", // Ajustado para contraste WCAG 4.5:1 quando usado como texto
+          700: "oklch(0.55 0.1 60)",
           800: "oklch(0.45 0.08 60)",
           900: "oklch(0.35 0.06 60)",
           950: "oklch(0.25 0.04 60)",
@@ -63,9 +63,8 @@ export default {
           100: "oklch(0.90 0.04 20)",
           200: "oklch(0.85 0.04 20)",
           300: "oklch(0.75 0.06 20)",
-          400: "oklch(0.52 0.12 20)", // Ajustado para contraste WCAG 4.5:1 quando usado como texto
-          500: "oklch(0.55 0.12 20)",
-          600: "oklch(0.48 0.12 20)", // Ajustado para contraste WCAG 4.5:1 com texto branco
+          500: "oklch(0.6 0.12 20)",
+          600: "oklch(0.55 0.12 20)",
           700: "oklch(0.45 0.1 20)",
           800: "oklch(0.35 0.08 20)",
           900: "oklch(0.25 0.06 20)",
@@ -76,9 +75,8 @@ export default {
           100: "oklch(0.90 0.04 20)",
           200: "oklch(0.85 0.04 20)",
           300: "oklch(0.75 0.06 20)",
-          400: "oklch(0.52 0.12 20)", // Ajustado para contraste WCAG 4.5:1 quando usado como texto
-          500: "oklch(0.55 0.12 20)",
-          600: "oklch(0.48 0.12 20)", // Ajustado para contraste WCAG 4.5:1 com texto branco
+          500: "oklch(0.6 0.12 20)",
+          600: "oklch(0.55 0.12 20)",
           700: "oklch(0.45 0.1 20)",
           800: "oklch(0.35 0.08 20)",
           900: "oklch(0.25 0.06 20)",

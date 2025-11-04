@@ -21,12 +21,8 @@
   --color-gray-50: oklch(0.98 0 0);
   --color-gray-100: oklch(0.96 0 0);
   --color-gray-200: oklch(0.92 0 0);
-  --color-gray-300: oklch(
-    0.65 0 0
-  ); /* Ajustado para contraste WCAG 4.5:1 quando usado como texto */
-  --color-gray-400: oklch(
-    0.52 0 0
-  ); /* Ajustado para contraste WCAG 4.5:1 quando usado como texto */
+  --color-gray-300: oklch(0.87 0 0);
+  --color-gray-400: oklch(0.75 0 0);
   --color-gray-500: oklch(0.6 0 0);
   --color-gray-600: oklch(0.45 0 0);
   --color-gray-700: oklch(0.35 0 0);
@@ -39,15 +35,9 @@
   --color-success-100: oklch(0.9 0.04 140);
   --color-success-200: oklch(0.85 0.06 140);
   --color-success-300: oklch(0.75 0.08 140);
-  --color-success-500: oklch(
-    0.52 0.12 140
-  ); /* Ajustado para contraste WCAG 4.5:1 quando usado como texto */
-  --color-success-600: oklch(
-    0.48 0.12 140
-  ); /* Ajustado para contraste WCAG 4.5:1 com texto branco */
-  --color-success-700: oklch(
-    0.4 0.1 140
-  ); /* Ajustado para contraste WCAG 4.5:1 quando usado como texto */
+  --color-success-500: oklch(0.6 0.12 140);
+  --color-success-600: oklch(0.55 0.12 140);
+  --color-success-700: oklch(0.45 0.1 140);
   --color-success-800: oklch(0.35 0.08 140);
   --color-success-900: oklch(0.25 0.06 140);
   --color-success-950: oklch(0.15 0.04 140);
@@ -58,9 +48,7 @@
   --color-warning-300: oklch(0.75 0.08 60);
   --color-warning-500: oklch(0.7 0.12 60);
   --color-warning-600: oklch(0.65 0.12 60);
-  --color-warning-700: oklch(
-    0.52 0.1 60
-  ); /* Ajustado para contraste WCAG 4.5:1 quando usado como texto */
+  --color-warning-700: oklch(0.55 0.1 60);
   --color-warning-800: oklch(0.45 0.08 60);
   --color-warning-900: oklch(0.35 0.06 60);
   --color-warning-950: oklch(0.25 0.04 60);
@@ -69,11 +57,8 @@
   --color-error-100: oklch(0.9 0.04 20);
   --color-error-200: oklch(0.85 0.04 20);
   --color-error-300: oklch(0.75 0.06 20);
-  --color-error-400: oklch(
-    0.52 0.12 20
-  ); /* Ajustado para contraste WCAG 4.5:1 quando usado como texto */
-  --color-error-500: oklch(0.55 0.12 20);
-  --color-error-600: oklch(0.48 0.12 20); /* Ajustado para contraste WCAG 4.5:1 com texto branco */
+  --color-error-500: oklch(0.6 0.12 20);
+  --color-error-600: oklch(0.55 0.12 20);
   --color-error-700: oklch(0.45 0.1 20);
   --color-error-800: oklch(0.35 0.08 20);
   --color-error-900: oklch(0.25 0.06 20);
@@ -83,11 +68,8 @@
   --color-danger-100: oklch(0.9 0.04 20);
   --color-danger-200: oklch(0.85 0.04 20);
   --color-danger-300: oklch(0.75 0.06 20);
-  --color-danger-400: oklch(
-    0.52 0.12 20
-  ); /* Ajustado para contraste WCAG 4.5:1 quando usado como texto */
-  --color-danger-500: oklch(0.55 0.12 20);
-  --color-danger-600: oklch(0.48 0.12 20); /* Ajustado para contraste WCAG 4.5:1 com texto branco */
+  --color-danger-500: oklch(0.6 0.12 20);
+  --color-danger-600: oklch(0.55 0.12 20);
   --color-danger-700: oklch(0.45 0.1 20);
   --color-danger-800: oklch(0.35 0.08 20);
   --color-danger-900: oklch(0.25 0.06 20);
@@ -267,12 +249,8 @@
   --color-gray-50: oklch(0.98 0 0);
   --color-gray-100: oklch(0.96 0 0);
   --color-gray-200: oklch(0.92 0 0);
-  --color-gray-300: oklch(
-    0.65 0 0
-  ); /* Ajustado para contraste WCAG 4.5:1 quando usado como texto */
-  --color-gray-400: oklch(
-    0.52 0 0
-  ); /* Ajustado para contraste WCAG 4.5:1 quando usado como texto */
+  --color-gray-300: oklch(0.87 0 0);
+  --color-gray-400: oklch(0.75 0 0);
   --color-gray-500: oklch(0.6 0 0);
   --color-gray-600: oklch(0.45 0 0);
   --color-gray-700: oklch(0.35 0 0);
@@ -285,15 +263,9 @@
   --color-success-100: oklch(0.9 0.04 140);
   --color-success-200: oklch(0.85 0.06 140);
   --color-success-300: oklch(0.75 0.08 140);
-  --color-success-500: oklch(
-    0.52 0.12 140
-  ); /* Ajustado para contraste WCAG 4.5:1 quando usado como texto */
-  --color-success-600: oklch(
-    0.48 0.12 140
-  ); /* Ajustado para contraste WCAG 4.5:1 com texto branco */
-  --color-success-700: oklch(
-    0.4 0.1 140
-  ); /* Ajustado para contraste WCAG 4.5:1 quando usado como texto */
+  --color-success-500: oklch(0.6 0.12 140);
+  --color-success-600: oklch(0.55 0.12 140);
+  --color-success-700: oklch(0.45 0.1 140);
   --color-success-800: oklch(0.35 0.08 140);
   --color-success-900: oklch(0.25 0.06 140);
   --color-success-950: oklch(0.15 0.04 140);
@@ -304,9 +276,7 @@
   --color-warning-300: oklch(0.75 0.08 60);
   --color-warning-500: oklch(0.7 0.12 60);
   --color-warning-600: oklch(0.65 0.12 60);
-  --color-warning-700: oklch(
-    0.52 0.1 60
-  ); /* Ajustado para contraste WCAG 4.5:1 quando usado como texto */
+  --color-warning-700: oklch(0.55 0.1 60);
   --color-warning-800: oklch(0.45 0.08 60);
   --color-warning-900: oklch(0.35 0.06 60);
   --color-warning-950: oklch(0.25 0.04 60);
@@ -315,11 +285,8 @@
   --color-error-100: oklch(0.9 0.04 20);
   --color-error-200: oklch(0.85 0.04 20);
   --color-error-300: oklch(0.75 0.06 20);
-  --color-error-400: oklch(
-    0.52 0.12 20
-  ); /* Ajustado para contraste WCAG 4.5:1 quando usado como texto */
-  --color-error-500: oklch(0.55 0.12 20);
-  --color-error-600: oklch(0.48 0.12 20); /* Ajustado para contraste WCAG 4.5:1 com texto branco */
+  --color-error-500: oklch(0.6 0.12 20);
+  --color-error-600: oklch(0.55 0.12 20);
   --color-error-700: oklch(0.45 0.1 20);
   --color-error-800: oklch(0.35 0.08 20);
   --color-error-900: oklch(0.25 0.06 20);
@@ -329,11 +296,8 @@
   --color-danger-100: oklch(0.9 0.04 20);
   --color-danger-200: oklch(0.85 0.04 20);
   --color-danger-300: oklch(0.75 0.06 20);
-  --color-danger-400: oklch(
-    0.52 0.12 20
-  ); /* Ajustado para contraste WCAG 4.5:1 quando usado como texto */
-  --color-danger-500: oklch(0.55 0.12 20);
-  --color-danger-600: oklch(0.48 0.12 20); /* Ajustado para contraste WCAG 4.5:1 com texto branco */
+  --color-danger-500: oklch(0.6 0.12 20);
+  --color-danger-600: oklch(0.55 0.12 20);
   --color-danger-700: oklch(0.45 0.1 20);
   --color-danger-800: oklch(0.35 0.08 20);
   --color-danger-900: oklch(0.25 0.06 20);
