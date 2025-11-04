@@ -1,6 +1,6 @@
-import { expect, userEvent, within } from "@storybook/test";
+import { expect, within } from "@storybook/test";
 import type { Meta, StoryObj } from "@storybook/vue3";
-import { ref } from "vue";
+
 import { TorqAlert } from "@torq/ds";
 
 const meta: Meta<typeof TorqAlert> = {
@@ -69,14 +69,14 @@ export const Default: Story = {
     variant: "info",
     closable: false,
   },
-  render: (args) => ({
+  render: (args: Story['args']) => ({
     components: { TorqAlert },
     setup() {
       return { args };
     },
     template: '<TorqAlert v-bind="args">Conteúdo</TorqAlert>',
   }),
-  play: async ({ canvasElement, args }) => {
+  play: async ({ canvasElement, args }: { canvasElement: HTMLElement; args: Story['args'] }) => {
     const canvas = within(canvasElement);
 
     // 1. Verificar que o componente existe e está visível
@@ -98,14 +98,14 @@ export const Info: Story = {
   args: {
     variant: "info",
   },
-  render: (args) => ({
+  render: (args: Story['args']) => ({
     components: { TorqAlert },
     setup() {
       return { args };
     },
     template: '<TorqAlert v-bind="args">Info</TorqAlert>',
   }),
-  play: async ({ canvasElement, args }) => {
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
     const canvas = within(canvasElement);
 
     const element = canvas.getByTestId("torq-alert");
@@ -119,14 +119,14 @@ export const Success: Story = {
   args: {
     variant: "success",
   },
-  render: (args) => ({
+  render: (args: Story['args']) => ({
     components: { TorqAlert },
     setup() {
       return { args };
     },
     template: '<TorqAlert v-bind="args">Success</TorqAlert>',
   }),
-  play: async ({ canvasElement, args }) => {
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
     const canvas = within(canvasElement);
 
     const element = canvas.getByTestId("torq-alert");
@@ -140,14 +140,14 @@ export const Warning: Story = {
   args: {
     variant: "warning",
   },
-  render: (args) => ({
+  render: (args: Story['args']) => ({
     components: { TorqAlert },
     setup() {
       return { args };
     },
     template: '<TorqAlert v-bind="args">Warning</TorqAlert>',
   }),
-  play: async ({ canvasElement, args }) => {
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
     const canvas = within(canvasElement);
 
     const element = canvas.getByTestId("torq-alert");
@@ -161,14 +161,14 @@ export const Error: Story = {
   args: {
     variant: "error",
   },
-  render: (args) => ({
+  render: (args: Story['args']) => ({
     components: { TorqAlert },
     setup() {
       return { args };
     },
     template: '<TorqAlert v-bind="args">Error</TorqAlert>',
   }),
-  play: async ({ canvasElement, args }) => {
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
     const canvas = within(canvasElement);
 
     const element = canvas.getByTestId("torq-alert");
@@ -190,7 +190,7 @@ export const AllVariants: Story = {
       </div>
     `,
   }),
-  play: async ({ canvasElement }) => {
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
     const canvas = within(canvasElement);
     const elements = canvas.getAllByTestId("torq-alert");
 

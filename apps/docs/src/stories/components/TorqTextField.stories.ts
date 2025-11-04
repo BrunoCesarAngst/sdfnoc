@@ -162,7 +162,7 @@ export const Default: Story = {
     },
     template: '<TorqTextField v-model="value" v-bind="args" />',
   }),
-  play: async ({ canvasElement, args }: { canvasElement: HTMLElement; args: Story['args'] }) => {
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
     const canvas = within(canvasElement);
 
     // 1. Verificar que o campo existe
@@ -248,7 +248,7 @@ export const Warning: Story = {
     },
     template: '<TorqTextField v-model="value" v-bind="args" />',
   }),
-  play: async ({ canvasElement, args }: { canvasElement: HTMLElement; args: Story['args'] }) => {
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
     const canvas = within(canvasElement);
 
     // 1. Verificar que o campo existe

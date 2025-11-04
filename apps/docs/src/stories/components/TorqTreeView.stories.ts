@@ -165,14 +165,14 @@ export const Default: Story = {
   args: {
     items: fileSystemTree,
   },
-  render: (args) => ({
+  render: (args: Story['args']) => ({
     components: { TorqTreeView },
     setup() {
       return { args };
     },
     template: '<TorqTreeView v-bind="args" />',
   }),
-  play: async ({ canvasElement }) => {
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
     const canvas = within(canvasElement);
 
     // 1. Verificar que a árvore existe
@@ -194,7 +194,7 @@ export const Expanded: Story = {
     items: fileSystemTree,
     open: ["root", "docs"],
   },
-  render: (args) => ({
+  render: (args: Story['args']) => ({
     components: { TorqTreeView },
     setup() {
       const openItems = ref(args.open || []);
@@ -202,7 +202,7 @@ export const Expanded: Story = {
     },
     template: '<TorqTreeView v-bind="args" v-model:open="openItems" />',
   }),
-  play: async ({ canvasElement }) => {
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
     const canvas = within(canvasElement);
 
     // Aguardar árvore renderizar
@@ -234,14 +234,14 @@ export const OpenAll: Story = {
     items: fileSystemTree,
     openAll: true,
   },
-  render: (args) => ({
+  render: (args: Story['args']) => ({
     components: { TorqTreeView },
     setup() {
       return { args };
     },
     template: '<TorqTreeView v-bind="args" />',
   }),
-  play: async ({ canvasElement }) => {
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
     const canvas = within(canvasElement);
 
     // Aguardar árvore renderizar
@@ -271,7 +271,7 @@ export const WithActive: Story = {
     active: ["doc1"],
     open: ["root", "docs"],
   },
-  render: (args) => ({
+  render: (args: Story['args']) => ({
     components: { TorqTreeView },
     setup() {
       const activeItems = ref(args.active || []);
@@ -279,7 +279,7 @@ export const WithActive: Story = {
     },
     template: '<TorqTreeView v-bind="args" v-model:active="activeItems" />',
   }),
-  play: async ({ canvasElement }) => {
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
     const canvas = within(canvasElement);
 
     // Aguardar árvore renderizar
@@ -311,7 +311,7 @@ export const WithSearch: Story = {
     search: "Arquivo",
     openAll: true,
   },
-  render: (args) => ({
+  render: (args: Story['args']) => ({
     components: { TorqTreeView },
     setup() {
       const searchQuery = ref(args.search || "");
@@ -319,7 +319,7 @@ export const WithSearch: Story = {
     },
     template: '<TorqTreeView v-bind="args" :search="searchQuery" />',
   }),
-  play: async ({ canvasElement }) => {
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
     const canvas = within(canvasElement);
     await new Promise((resolve) => setTimeout(resolve, 400));
 
@@ -336,14 +336,14 @@ export const Virtualized: Story = {
     containerHeight: 400,
     itemHeight: 32,
   },
-  render: (args) => ({
+  render: (args: Story['args']) => ({
     components: { TorqTreeView },
     setup() {
       return { args };
     },
     template: '<TorqTreeView v-bind="args" />',
   }),
-  play: async ({ canvasElement }) => {
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
     const canvas = within(canvasElement);
 
     const treeview = canvas.getByTestId("torq-treeview");
@@ -357,14 +357,14 @@ export const NotActivatable: Story = {
     items: fileSystemTree,
     activatable: false,
   },
-  render: (args) => ({
+  render: (args: Story['args']) => ({
     components: { TorqTreeView },
     setup() {
       return { args };
     },
     template: '<TorqTreeView v-bind="args" />',
   }),
-  play: async ({ canvasElement }) => {
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
     const canvas = within(canvasElement);
 
     // Aguardar árvore renderizar
@@ -393,14 +393,14 @@ export const Dense: Story = {
     items: fileSystemTree,
     dense: true,
   },
-  render: (args) => ({
+  render: (args: Story['args']) => ({
     components: { TorqTreeView },
     setup() {
       return { args };
     },
     template: '<TorqTreeView v-bind="args" />',
   }),
-  play: async ({ canvasElement }) => {
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
     const canvas = within(canvasElement);
 
     // Aguardar árvore renderizar
@@ -477,7 +477,7 @@ export const FileSystemExample: Story = {
       </div>
     `,
   }),
-  play: async ({ canvasElement }) => {
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
     const canvas = within(canvasElement);
     await new Promise((resolve) => setTimeout(resolve, 200));
 

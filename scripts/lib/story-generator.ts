@@ -123,17 +123,19 @@ function generateStoryCode(
   stories: GeneratedStory[],
   component: ComponentInfo
 ): string {
-  const hasModelValue = component.hasModelValue;
+    const hasModelValue = component.hasModelValue;
   const testId = `torq-${componentName.replace(/^Torq/, "").toLowerCase()}`;
 
   const argTypesStr = JSON.stringify(argTypes, null, 2).replace(/"([^"]+)":/g, "$1:");
   const componentNameWithoutTorq = componentName.replace(/^Torq/, "");
   const vModelAttr = hasModelValue ? ` v-model="valor"` : "";
 
-  let code = `import { expect, userEvent, within } from "@storybook/test";
+  // Importar ref apenas se necessário
+  const vueImports = hasModelValue ? "import { ref } from \"vue\";\n" : "";
+
+  let code = `import { expect, within } from "@storybook/test";
 import type { Meta, StoryObj } from "@storybook/vue3";
-import { ref } from "vue";
-import { ${componentName} } from "@torq/ds";
+${vueImports}import { ${componentName} } from "@torq/ds";
 
 const meta: Meta<typeof ${componentName}> = {
   title: "Components/${componentName}",
@@ -210,13 +212,13 @@ export const Default: Story = {
   args: {
 ${argsStr}
   },
-  render: (args) => ({
+  render: (args: Story['args']) => ({
     components: { ${componentName} },
     setup() {${setupCode}
     },
     template: ${templateCode},
   }),
-  play: async ({ canvasElement, args }) => {
+  play: async ({ canvasElement, args }: { canvasElement: HTMLElement; args: Story['args'] }) => {
     const canvas = within(canvasElement);
 
     // 1. Verificar que o componente existe e está visível
@@ -225,9 +227,9 @@ ${argsStr}
     await expect(element).toBeVisible();
 
     // 2. Verificar estado inicial (se aplicável)
-    if (args.disabled) {
+    if (args?.disabled) {
       await expect(element).toBeDisabled();
-    } else if (args.disabled !== true) {
+    } else if (args?.disabled !== true) {
       await expect(element).not.toBeDisabled();
     }
   },
@@ -261,13 +263,13 @@ export const ${storyName}: Story = {
   args: {
 ${argsStr}
   },
-  render: (args) => ({
+  render: (args: Story['args']) => ({
     components: { ${componentName} },
     setup() {${setupCode}
     },
     template: ${templateCode},
   }),
-  play: async ({ canvasElement, args }) => {
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
     const canvas = within(canvasElement);
 
     const element = canvas.getByTestId("${testId}");
@@ -304,7 +306,7 @@ export const AllVariants: Story = {
       </div>
     \`,
   }),
-  play: async ({ canvasElement }) => {
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
     const canvas = within(canvasElement);
     const elements = canvas.getAllByTestId("${testId}");
 
@@ -340,7 +342,7 @@ export const DifferentSizes: Story = {
       </div>
     \`,
   }),
-  play: async ({ canvasElement }) => {
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
     const canvas = within(canvasElement);
     const elements = canvas.getAllByTestId("${testId}");
 

@@ -1,6 +1,6 @@
-import { expect, userEvent, within } from "@storybook/test";
+import { expect, within } from "@storybook/test";
 import type { Meta, StoryObj } from "@storybook/vue3";
-import { ref } from "vue";
+
 import { TorqToolbar } from "@torq/ds";
 
 const meta: Meta<typeof TorqToolbar> = {
@@ -36,14 +36,14 @@ type Story = StoryObj<typeof meta>;
 // Story básica com testes completos
 export const Default: Story = {
   args: {},
-  render: (args) => ({
+  render: (args: Story['args']) => ({
     components: { TorqToolbar },
     setup() {
       return { args };
     },
     template: '<TorqToolbar v-bind="args">Conteúdo</TorqToolbar>',
   }),
-  play: async ({ canvasElement, args }) => {
+  play: async ({ canvasElement, args }: { canvasElement: HTMLElement; args: Story['args'] }) => {
     const canvas = within(canvasElement);
 
     // 1. Verificar que o componente existe e está visível

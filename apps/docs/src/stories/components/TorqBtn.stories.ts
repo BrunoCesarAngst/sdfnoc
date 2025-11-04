@@ -99,7 +99,7 @@ export const Default: Story = {
     disabled: false,
     loading: false,
   },
-  render: (args) => ({
+  render: (args: Story['args']) => ({
     components: { TorqBtn },
     setup() {
       const clickCount = ref(0);
@@ -110,7 +110,7 @@ export const Default: Story = {
     },
     template: '<TorqBtn v-bind="args" @click="handleClick">Botão Padrão</TorqBtn>',
   }),
-  play: async ({ canvasElement, args }) => {
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
     const canvas = within(canvasElement);
 
     // 1. Verificar que o botão existe e está visível
@@ -143,14 +143,14 @@ export const Primary: Story = {
   args: {
     variant: "primary",
   },
-  render: (args) => ({
+  render: (args: Story['args']) => ({
     components: { TorqBtn },
     setup() {
       return { args };
     },
     template: '<TorqBtn v-bind="args">Botão Primary</TorqBtn>',
   }),
-  play: async ({ canvasElement, args }) => {
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
     const canvas = within(canvasElement);
 
     // 1. Verificar que o botão existe e está visível
@@ -183,14 +183,14 @@ export const Secondary: Story = {
   args: {
     variant: "secondary",
   },
-  render: (args) => ({
+  render: (args: Story['args']) => ({
     components: { TorqBtn },
     setup() {
       return { args };
     },
     template: '<TorqBtn v-bind="args">Botão Secondary</TorqBtn>',
   }),
-  play: async ({ canvasElement, args }) => {
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
     const canvas = within(canvasElement);
 
     // 1. Verificar que o botão existe e está visível
@@ -222,14 +222,14 @@ export const Ghost: Story = {
   args: {
     variant: "ghost",
   },
-  render: (args) => ({
+  render: (args: Story['args']) => ({
     components: { TorqBtn },
     setup() {
       return { args };
     },
     template: '<TorqBtn v-bind="args">Botão Ghost</TorqBtn>',
   }),
-  play: async ({ canvasElement, args }) => {
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
     const canvas = within(canvasElement);
 
     // 1. Verificar que o botão existe e está visível
@@ -261,14 +261,14 @@ export const Danger: Story = {
   args: {
     variant: "danger",
   },
-  render: (args) => ({
+  render: (args: Story['args']) => ({
     components: { TorqBtn },
     setup() {
       return { args };
     },
     template: '<TorqBtn v-bind="args">Botão Danger</TorqBtn>',
   }),
-  play: async ({ canvasElement, args }) => {
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
     const canvas = within(canvasElement);
 
     // 1. Verificar que o botão existe e está visível
@@ -300,14 +300,14 @@ export const Success: Story = {
   args: {
     variant: "success",
   },
-  render: (args) => ({
+  render: (args: Story['args']) => ({
     components: { TorqBtn },
     setup() {
       return { args };
     },
     template: '<TorqBtn v-bind="args">Botão Success</TorqBtn>',
   }),
-  play: async ({ canvasElement, args }) => {
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
     const canvas = within(canvasElement);
 
     // 1. Verificar que o botão existe e está visível
@@ -339,14 +339,14 @@ export const Warning: Story = {
   args: {
     variant: "warning",
   },
-  render: (args) => ({
+  render: (args: Story['args']) => ({
     components: { TorqBtn },
     setup() {
       return { args };
     },
     template: '<TorqBtn v-bind="args">Botão Warning</TorqBtn>',
   }),
-  play: async ({ canvasElement, args }) => {
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
     const canvas = within(canvasElement);
 
     // 1. Verificar que o botão existe e está visível
@@ -378,14 +378,14 @@ export const Info: Story = {
   args: {
     variant: "info",
   },
-  render: (args) => ({
+  render: (args: Story['args']) => ({
     components: { TorqBtn },
     setup() {
       return { args };
     },
     template: '<TorqBtn v-bind="args">Botão Info</TorqBtn>',
   }),
-  play: async ({ canvasElement, args }) => {
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
     const canvas = within(canvasElement);
 
     // 1. Verificar que o botão existe e está visível
@@ -418,7 +418,7 @@ export const Disabled: Story = {
     variant: "primary",
     disabled: true,
   },
-  render: (args) => ({
+  render: (args: Story['args']) => ({
     components: { TorqBtn },
     setup() {
       const clickAttempted = ref(false);
@@ -429,7 +429,7 @@ export const Disabled: Story = {
     },
     template: '<TorqBtn v-bind="args" @click="handleClick">Botão Desabilitado</TorqBtn>',
   }),
-    play: async ({ canvasElement, args }) => {
+    play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
     const canvas = within(canvasElement);
 
     // 1. Verificar que o botão existe e está visível
@@ -462,14 +462,14 @@ export const Loading: Story = {
     variant: "primary",
     loading: true,
   },
-  render: (args) => ({
+  render: (args: Story['args']) => ({
     components: { TorqBtn },
     setup() {
       return { args };
     },
     template: '<TorqBtn v-bind="args">Carregando...</TorqBtn>',
   }),
-  play: async ({ canvasElement, args }) => {
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
     const canvas = within(canvasElement);
 
     // 1. Verificar que o botão existe e está visível
@@ -515,7 +515,7 @@ export const AllVariants: Story = {
       </div>
     `,
   }),
-  play: async ({ canvasElement }) => {
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
     const canvas = within(canvasElement);
     const buttons = canvas.getAllByTestId("torq-btn");
 
@@ -546,7 +546,7 @@ export const CompleteTestStory: Story = {
     loading: false,
     block: false,
   },
-  render: (args) => ({
+  render: (args: Story['args']) => ({
     components: { TorqBtn },
     setup() {
       const clickEvents = ref<string[]>([]);
@@ -566,7 +566,7 @@ export const CompleteTestStory: Story = {
       </div>
     `,
   }),
-  play: async ({ canvasElement, args }) => {
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
     const canvas = within(canvasElement);
 
     // 1. Verificar existência e visibilidade
@@ -706,7 +706,7 @@ export const LoginFormExample: Story = {
       </div>
     `,
   }),
-  play: async ({ canvasElement }) => {
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
     const canvas = within(canvasElement);
     const buttons = canvas.getAllByTestId("torq-btn");
     await expect(buttons).toHaveLength(2);

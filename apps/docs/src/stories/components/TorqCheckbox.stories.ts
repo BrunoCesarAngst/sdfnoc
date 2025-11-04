@@ -1,6 +1,6 @@
-import { expect, userEvent, within } from "@storybook/test";
+import { expect, within } from "@storybook/test";
 import type { Meta, StoryObj } from "@storybook/vue3";
-import { ref } from "vue";
+
 import { TorqCheckbox } from "@torq/ds";
 
 const meta: Meta<typeof TorqCheckbox> = {
@@ -36,14 +36,14 @@ type Story = StoryObj<typeof meta>;
 // Story básica com testes completos
 export const Default: Story = {
   args: {},
-  render: (args) => ({
+  render: (args: Story['args']) => ({
     components: { TorqCheckbox },
     setup() {
       return { args };
     },
     template: '<TorqCheckbox v-bind="args">Conteúdo</TorqCheckbox>',
   }),
-  play: async ({ canvasElement, args }) => {
+  play: async ({ canvasElement, args }: { canvasElement: HTMLElement; args: Story['args'] }) => {
     const canvas = within(canvasElement);
 
     // 1. Verificar que o componente existe e está visível
