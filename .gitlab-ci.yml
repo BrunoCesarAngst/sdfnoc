@@ -98,7 +98,7 @@ test:storybook:
     - pnpm build-storybook
     # Instalar binários do Playwright (necessário para test-storybook)
     - echo "📦 Instalando binários do Playwright..."
-    - pnpm exec playwright install --with-deps chromium || pnpm exec playwright install chromium
+    - cd apps/docs && npx playwright install --with-deps chromium || npx playwright install chromium || pnpm exec playwright install chromium
     # Instalar serve globalmente e servir Storybook estático em background
     - |
       echo "🚀 Instalando serve para servir Storybook estático..."
