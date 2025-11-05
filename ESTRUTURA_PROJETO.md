@@ -536,4 +536,13 @@ torqvueapp (root)
 
 ---
 
-**Última atualização**: Documentação completa da estrutura do projeto com todos os componentes e composables listados
+## 📚 Documentação Relacionada
+
+- [README.md](./README.md) - Visão geral do projeto
+- [Guia de Desenvolvimento](./DESENVOLVIMENTO.md) - Como desenvolver no projeto
+- [Guia de Versionamento](./VERSIONAMENTO.md) - Processo de versionamento
+- [Changelog](./CHANGELOG.md) - Histórico de mudanças
+
+---
+
+**Última atualização**: 2025-11-05 - Documentação completa da estrutura do projeto com todos os componentes e composables listados

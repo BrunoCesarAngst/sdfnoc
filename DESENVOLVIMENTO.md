@@ -432,5 +432,7 @@ pnpm dev:setup
 
 - [README.md](./README.md) - Visão geral do projeto
 - [ESTRUTURA_PROJETO.md](./ESTRUTURA_PROJETO.md) - Arquitetura detalhada
+- [Guia de Versionamento](./VERSIONAMENTO.md) - Como versionar o projeto
+- [Changelog](./CHANGELOG.md) - Histórico de mudanças
 - [Scripts README](./scripts/README.md) - Documentação dos scripts
 - [Storybook](http://localhost:6006) - Documentação interativa dos componentes

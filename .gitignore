@@ -70,3 +70,6 @@ lerna-debug.log*
 tailwind.config.js
 apps/*/tailwind.config.js
 .eslintcache
+
+# Backup files
+*.backup

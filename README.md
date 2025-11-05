@@ -185,6 +185,8 @@ pnpm format:check           # Verificar formatação
 - [Fluxo de Trabalho](./scripts/README.md) - Scripts e workflows
 - [Estrutura do Projeto](./ESTRUTURA_PROJETO.md) - Arquitetura completa
 - [Guia de Desenvolvimento](./DESENVOLVIMENTO.md) - Desenvolvimento detalhado
+- [Guia de Versionamento](./VERSIONAMENTO.md) - Como versionar o projeto
+- [Changelog](./CHANGELOG.md) - Histórico de mudanças
 - [Storybook](http://localhost:6006) - Documentação interativa
 
 ## 🎯 Características
@@ -230,3 +232,11 @@ torqvueapp/
 ## 📝 Licença
 
 MIT
+
+---
+
+## 📌 Notas Importantes
+
+- **Versionamento**: Este projeto segue [Semantic Versioning](https://semver.org/lang/pt-BR/) e usa [Conventional Commits](https://www.conventionalcommits.org/). Consulte o [Guia de Versionamento](./VERSIONAMENTO.md) para mais detalhes.
+- **Changelog**: Todas as mudanças são documentadas no [CHANGELOG.md](./CHANGELOG.md).
+- **Contribuindo**: Sempre crie branches a partir de `develop` e use Merge Requests no GitLab.

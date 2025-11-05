@@ -74,3 +74,6 @@ export type {
   CurrencyFormatOptions,
 } from "./types";
 export { ptBR, enUS } from "./messages";
+
+// exportar safelist Tailwind
+export { safelist } from "./safelist";

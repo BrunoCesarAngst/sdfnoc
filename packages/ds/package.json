@@ -18,7 +18,11 @@
       "import": "./dist/index.js",
       "style": "./dist/index.css"
     },
-    "./style.css": "./dist/index.css"
+    "./style.css": "./dist/index.css",
+    "./safelist": {
+      "types": "./dist/safelist.d.ts",
+      "import": "./dist/safelist.js"
+    }
   },
   "scripts": {
     "build": "vite build && node -e \"const fs=require('fs');fs.copyFileSync('src/typography.css','dist/typography.css')\"",

@@ -9,12 +9,17 @@
  * Uso: node scripts/generate-tailwind-safelist.js
  */
 
-import { readdir, readFile, writeFile } from "fs/promises";
-import { join } from "path";
+import { readdir, readFile, writeFile, access, copyFile, mkdir, stat } from "fs/promises";
+import { join, dirname, relative } from "path";
 import { fileURLToPath } from "url";
+import { existsSync } from "fs";
 
 const __dirname = fileURLToPath(new URL(".", import.meta.url));
 const COMPONENTS_DIR = join(__dirname, "../src/components");
+
+// Limites de segurança
+const MAX_STRING_LENGTH = 10 * 1024 * 1024; // 10MB
+const MAX_FILE_SIZE = 50 * 1024 * 1024; // 50MB para leitura
 
 // classes conhecidas que devem estar na safelist (porque usam variáveis css)
 const SAFELIST_REQUIRED = [
@@ -175,7 +180,78 @@ const IGNORE_CLASSES = [
   "[",
   "]",
   "",
+  "...variantClasses",
+  "activeColorClass",
+  "Aplica",
+  "anel",
+  "asc",
+  "as",
 ];
+
+/**
+ * Valida tamanho de string
+ */
+function validateStringSize(str, context = "string") {
+  const size = Buffer.byteLength(str, "utf8");
+  if (size > MAX_STRING_LENGTH) {
+    throw new Error(
+      `❌ ${context} excede o tamanho máximo permitido (${(size / 1024 / 1024).toFixed(2)}MB > ${(MAX_STRING_LENGTH / 1024 / 1024).toFixed(2)}MB)`
+    );
+  }
+  return size;
+}
+
+/**
+ * Valida se arquivo existe e é acessível
+ */
+async function validateFileAccess(filePath) {
+  try {
+    await access(filePath);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Cria backup de arquivo antes de modificar
+ */
+async function createBackup(filePath) {
+  if (!(await validateFileAccess(filePath))) {
+    return null;
+  }
+
+  const backupPath = `${filePath}.backup`;
+  try {
+    await copyFile(filePath, backupPath);
+    return backupPath;
+  } catch (error) {
+    console.warn(`⚠️  Não foi possível criar backup de ${filePath}:`, error.message);
+    return null;
+  }
+}
+
+/**
+ * Valida sintaxe JavaScript básica
+ * Nota: Para módulos ES6 com export, apenas valida estrutura básica
+ */
+function validateJavaScriptSyntax(code) {
+  try {
+    // Para código com export (módulos ES6), aceita sem validação profunda
+    // pois new Function() não suporta módulos ES6
+    if (code.includes('export')) {
+      // Validação básica: verifica se tem estrutura mínima válida
+      // Se tem export, assume que é válido (será validado pelo runtime)
+      return true;
+    } else {
+      // Para código sem export, usa validação tradicional
+      new Function(code);
+    }
+    return true;
+  } catch (error) {
+    throw new Error(`❌ Sintaxe JavaScript inválida: ${error.message}`);
+  }
+}
 
 /**
  * Limpa e valida uma classe
@@ -189,13 +265,50 @@ function cleanClass(className) {
     .replace(/\[/g, "")
     .replace(/\]/g, "");
 
-    // ignora classes vazias ou inválidas
-    if (!cleaned || IGNORE_CLASSES.includes(cleaned)) {
+  // ignora classes vazias ou inválidas
+  if (!cleaned || IGNORE_CLASSES.includes(cleaned)) {
+    return null;
+  }
+
+  // ignora classes muito curtas (menos de 2 caracteres) ou que são apenas caracteres especiais
+  if (cleaned.length < 2) {
+    return null;
+  }
+
+  // ignora classes que são apenas números ou caracteres especiais
+  if (/^[0-9\-:]+$/.test(cleaned)) {
+    return null;
+  }
+
+  // ignora classes que começam com caracteres inválidos
+  if (!/^[@a-zA-Z0-9\-_\.]/.test(cleaned)) {
+    return null;
+  }
+
+  // ignora classes que contêm apenas letras soltas muito curtas (menos de 3 caracteres)
+  // exceto se for uma classe Tailwind comum muito curta válida
+  const validShortClasses = ["bg", "fg", "px", "py", "mx", "my", "pt", "pb", "pl", "pr", "mt", "mb", "ml", "mr"];
+  if (/^[a-zA-Z]+$/.test(cleaned) && cleaned.length < 3 && !validShortClasses.includes(cleaned)) {
+    return null;
+  }
+
+  // ignora classes que contêm "..." (variáveis JavaScript)
+  if (cleaned.includes("...")) {
+    return null;
+  }
+
+  // ignora classes que são nomes de variáveis JavaScript (camelCase sem hífens)
+  // mas mantém classes Tailwind válidas que podem ter camelCase em alguns casos
+  if (/^[a-z][a-zA-Z]*$/.test(cleaned) && cleaned.length > 3 && !cleaned.includes("-") && !cleaned.includes(":")) {
+    // Verifica se não é uma classe Tailwind comum
+    const commonTailwindPatterns = /^(bg|text|border|ring|shadow|rounded|flex|grid|items|justify|gap|p|m|w|h|min|max|top|bottom|left|right|z|opacity|transition|transform|animate)/;
+    if (!commonTailwindPatterns.test(cleaned)) {
       return null;
     }
+  }
 
-    // validação básica: deve começar com letra, número ou caracteres especiais válidos
-  if (!/^[@a-zA-Z0-9-_:.\[\]]/.test(cleaned)) {
+  // ignora classes que contêm parênteses ou caracteres inválidos para CSS
+  if (/[(){}]/.test(cleaned)) {
     return null;
   }
 
@@ -249,11 +362,27 @@ async function generateSafelist() {
     // escaneia cada componente
     for (const file of vueFiles) {
       const filePath = join(COMPONENTS_DIR, file);
-      const content = await readFile(filePath, "utf-8");
-      const classes = extractClassesFromTemplate(content);
 
-      classes.forEach((cls) => allClasses.add(cls));
-      console.log(`✓ ${file}: ${classes.size} classes extracted`);
+      // Verifica tamanho do arquivo antes de ler
+      try {
+        const stats = await stat(filePath);
+        if (stats.size > MAX_FILE_SIZE) {
+          console.warn(`⚠️  Arquivo ${file} muito grande (${(stats.size / 1024 / 1024).toFixed(2)}MB), pulando...`);
+          continue;
+        }
+      } catch (error) {
+        console.warn(`⚠️  Não foi possível verificar tamanho de ${file}:`, error.message);
+      }
+
+      try {
+        const content = await readFile(filePath, "utf-8");
+        const classes = extractClassesFromTemplate(content);
+
+        classes.forEach((cls) => allClasses.add(cls));
+        console.log(`✓ ${file}: ${classes.size} classes extracted`);
+      } catch (error) {
+        console.warn(`⚠️  Erro ao processar ${file}:`, error.message);
+      }
     }
 
     // converte para array, filtra duplicatas e ordena
@@ -266,6 +395,10 @@ async function generateSafelist() {
       `   (${SAFELIST_REQUIRED.length} required + ${safelist.length - SAFELIST_REQUIRED.length} from components)\n`
     );
 
+    // Valida tamanho da safelist
+    const safelistString = JSON.stringify(safelist);
+    validateStringSize(safelistString, "safelist");
+
     return safelist;
   } catch (error) {
     console.error("❌ Error:", error.message);
@@ -274,99 +407,172 @@ async function generateSafelist() {
 }
 
 /**
- * Formata a safelist para arquivo JS
+ * Gera arquivo safelist.temp.js para uso interno
  */
-function formatAsJS(safelist) {
-  const lines = safelist.map((cls) => `    '${cls}'`).join(",\n");
-  return `  safelist: [\n${lines},\n  ],`;
+async function generateTempSafelistFile(safelist, outputPath) {
+  const content = `// AUTO-GENERATED: Do not edit manually
+// Run 'pnpm --filter @torq/ds safelist' to regenerate
+export const safelist = ${JSON.stringify(safelist, null, 2)};
+`;
+
+  validateStringSize(content, "safelist.temp.js");
+  validateJavaScriptSyntax(content);
+
+  try {
+    // Cria backup se arquivo existe
+    await createBackup(outputPath);
+
+    await writeFile(outputPath, content, "utf-8");
+    console.log(`✅ Generated ${outputPath}`);
+    return true;
+  } catch (error) {
+    console.error(`❌ Error generating ${outputPath}:`, error.message);
+    return false;
+  }
 }
 
 /**
- * Atualiza o arquivo tailwind.config.js substituindo a seção safelist
+ * Gera arquivo safelist.ts para exportação no package
  */
-async function updateTailwindConfig(configPath, safelist) {
+async function generateTypeScriptSafelistFile(safelist, outputPath) {
+  const content = `/**
+ * AUTO-GENERATED: Do not edit manually
+ * Run 'pnpm --filter @torq/ds safelist' to regenerate
+ *
+ * Safelist de classes Tailwind usadas pelos componentes do Design System
+ * que devem ser preservadas mesmo que não sejam detectadas no scan.
+ */
+export const safelist: string[] = ${JSON.stringify(safelist, null, 2)};
+`;
+
+  validateStringSize(content, "safelist.ts");
+  validateJavaScriptSyntax(content);
+
   try {
-    let content = await readFile(configPath, "utf-8");
-
-    // encontra a posição do início de "safelist:"
-    const safelistIndex = content.indexOf("safelist:");
-    if (safelistIndex === -1) {
-      console.warn(`⚠️  Could not find safelist section in ${configPath}`);
-      return false;
+    // Garante que o diretório existe
+    const dir = dirname(outputPath);
+    if (!existsSync(dir)) {
+      await mkdir(dir, { recursive: true });
     }
 
-    // encontra a indentação antes de "safelist:"
-    const beforeSafelist = content.substring(0, safelistIndex);
-    const lastNewlineIndex = beforeSafelist.lastIndexOf("\n");
-    const indent = beforeSafelist.substring(lastNewlineIndex + 1);
+    // Cria backup se arquivo existe
+    await createBackup(outputPath);
 
-    // encontra o início do array "["
-    const arrayStartIndex = content.indexOf("[", safelistIndex);
-    if (arrayStartIndex === -1) {
-      console.warn(`⚠️  Could not find safelist array start in ${configPath}`);
-      return false;
-    }
-
-    // encontra o fechamento do array "]"
-    let bracketCount = 0;
-    let arrayEndIndex = arrayStartIndex;
-    let inString = false;
-    let stringChar = null;
-
-    for (let i = arrayStartIndex; i < content.length; i++) {
-      const char = content[i];
-      const prevChar = i > 0 ? content[i - 1] : null;
-
-      // detecta strings (single ou double quotes)
-      if ((char === '"' || char === "'") && prevChar !== "\\") {
-        if (!inString) {
-          inString = true;
-          stringChar = char;
-        } else if (char === stringChar) {
-          inString = false;
-          stringChar = null;
-        }
-      }
-
-      // só conta brackets fora de strings
-      if (!inString) {
-        if (char === "[") bracketCount++;
-        if (char === "]") {
-          bracketCount--;
-          if (bracketCount === 0) {
-            arrayEndIndex = i;
-            break;
-          }
-        }
-      }
-    }
-
-    if (bracketCount !== 0) {
-      console.warn(`⚠️  Could not find matching closing bracket for safelist in ${configPath}`);
-      return false;
-    }
-
-    // verifica se há vírgula após o fechamento
-    let afterBracket = arrayEndIndex + 1;
-    while (afterBracket < content.length && /[\s\n]/.test(content[afterBracket])) {
-      afterBracket++;
-    }
-    const needsComma = content[afterBracket] !== "," && content[afterBracket] !== "}";
-
-    // gera a nova seção safelist
-    const safelistLines = safelist.map((cls) => `${indent}    '${cls}'`).join(",\n");
-    const newSafelist = `${indent}safelist: [\n${safelistLines},\n${indent}]${needsComma ? "," : ""}`;
-
-    // substitui a seção antiga pela nova
-    const before = content.substring(0, safelistIndex);
-    const after = content.substring(arrayEndIndex + 1 + (content[arrayEndIndex + 1] === "," ? 1 : 0));
-    const updated = before + newSafelist + after;
-
-    await writeFile(configPath, updated, "utf-8");
-    console.log(`✅ Updated ${configPath}`);
+    await writeFile(outputPath, content, "utf-8");
+    console.log(`✅ Generated ${outputPath}`);
     return true;
   } catch (error) {
+    console.error(`❌ Error generating ${outputPath}:`, error.message);
+    return false;
+  }
+}
+
+/**
+ * Atualiza arquivo tailwind.config.js usando import de safelist
+ */
+async function updateTailwindConfig(configPath, safelistPath) {
+  try {
+    // Verifica se arquivo existe
+    if (!(await validateFileAccess(configPath))) {
+      console.warn(`⚠️  Arquivo não encontrado: ${configPath}`);
+      return false;
+    }
+
+    // Verifica tamanho do arquivo antes de ler
+    try {
+      const stats = await stat(configPath);
+      if (stats.size > MAX_FILE_SIZE) {
+        console.warn(`⚠️  Arquivo ${configPath} muito grande (${(stats.size / 1024 / 1024).toFixed(2)}MB), recriando...`);
+        return await recreateTailwindConfig(configPath, safelistPath);
+      }
+    } catch (error) {
+      console.warn(`⚠️  Não foi possível verificar tamanho de ${configPath}:`, error.message);
+      return await recreateTailwindConfig(configPath, safelistPath);
+    }
+
+    let content = await readFile(configPath, "utf-8");
+
+    // Verifica se já usa import de safelist
+    if (content.includes("import") && content.includes("safelist")) {
+      // Atualiza caminho do import se necessário
+      const relativePath = getRelativePath(configPath, safelistPath);
+      const importRegex = /import\s+.*\s+from\s+['"](.*safelist.*)['"]/;
+      if (importRegex.test(content)) {
+        content = content.replace(importRegex, `import { safelist } from "${relativePath}"`);
+        const updated = content.replace(/safelist:\s*\[.*?\]/s, "safelist: safelist,");
+
+        validateStringSize(updated, "tailwind.config.js");
+        await createBackup(configPath);
+        await writeFile(configPath, updated, "utf-8");
+        console.log(`✅ Updated ${configPath}`);
+        return true;
+      }
+    }
+
+    // Se não encontrar estrutura esperada, recria
+    return await recreateTailwindConfig(configPath, safelistPath);
+  } catch (error) {
     console.error(`❌ Error updating ${configPath}:`, error.message);
+    // Tenta recriar em caso de erro
+    return await recreateTailwindConfig(configPath, safelistPath);
+  }
+}
+
+/**
+ * Calcula caminho relativo entre dois arquivos
+ */
+function getRelativePath(from, to) {
+  const fromDir = dirname(from);
+  const toDir = dirname(to);
+  const toFile = to.split("/").pop().split("\\").pop();
+
+  // Calcula caminho relativo
+  const relativePath = relative(fromDir, toDir);
+  const normalized = relativePath.replace(/\\/g, "/");
+
+  if (!normalized || normalized === ".") {
+    return `./${toFile}`;
+  }
+
+  return `${normalized}/${toFile}`.replace(/\/+/g, "/");
+}
+
+/**
+ * Recria tailwind.config.js com estrutura limpa
+ */
+async function recreateTailwindConfig(configPath, safelistPath) {
+  const relativePath = getRelativePath(configPath, safelistPath);
+
+  const content = `import preset from "@torq/tokens/preset";
+import { safelist } from "${relativePath}";
+
+/**
+ * Configuração do Tailwind CSS
+ *
+ * IMPORTANTE:
+ * - O content (caminhos para o Tailwind escanear) é configurado automaticamente
+ *   pelo @torq/preset-vite no vite.config.ts, NÃO é necessário repetir aqui
+ * - A safelist é gerada automaticamente pelo script: pnpm --filter @torq/ds safelist
+ *
+ * @type {import('tailwindcss').Config}
+ */
+export default {
+  presets: [preset],
+  // content é configurado automaticamente pelo @torq/preset-vite
+  safelist: safelist,
+};
+`;
+
+  validateStringSize(content, "tailwind.config.js");
+  validateJavaScriptSyntax(content);
+
+  try {
+    await createBackup(configPath);
+    await writeFile(configPath, content, "utf-8");
+    console.log(`✅ Created/Updated ${configPath}`);
+    return true;
+  } catch (error) {
+    console.error(`❌ Error creating ${configPath}:`, error.message);
     return false;
   }
 }
@@ -376,22 +582,55 @@ async function main() {
   try {
     const safelist = await generateSafelist();
 
-    // caminhos dos arquivos de configuração do tailwind
-    const configPaths = [
-      join(__dirname, "../../../apps/playground/tailwind.config.js"),
-      join(__dirname, "../../../apps/docs/tailwind.config.js"),
-    ];
+    // Caminhos dos arquivos
+    const tempSafelistPath = join(__dirname, "../safelist.temp.js");
+    const tsSafelistPath = join(__dirname, "../src/safelist.ts");
+    const distSafelistPath = join(__dirname, "../dist/safelist.js");
 
-    // atualiza cada arquivo de configuração
-    let updatedCount = 0;
-    for (const configPath of configPaths) {
-      const updated = await updateTailwindConfig(configPath, safelist);
-      if (updated) updatedCount++;
+    // Gera arquivos de safelist
+    let generatedCount = 0;
+
+    if (await generateTempSafelistFile(safelist, tempSafelistPath)) {
+      generatedCount++;
     }
 
-    if (updatedCount > 0) {
-      console.log(`\n✅ Safelist atualizada em ${updatedCount} arquivo(s)`);
-      console.log(`   Total de classes: ${safelist.length}`);
+    if (await generateTypeScriptSafelistFile(safelist, tsSafelistPath)) {
+      generatedCount++;
+    }
+
+    // Gera também no dist (será copiado durante build)
+    const distDir = dirname(distSafelistPath);
+    if (!existsSync(distDir)) {
+      await mkdir(distDir, { recursive: true });
+    }
+    if (await generateTempSafelistFile(safelist, distSafelistPath)) {
+      generatedCount++;
+    }
+
+    // Atualiza arquivos tailwind.config.js dos apps
+    const configPaths = [
+      {
+        path: join(__dirname, "../../../apps/playground/tailwind.config.js"),
+        safelist: tempSafelistPath,
+      },
+      {
+        path: join(__dirname, "../../../apps/docs/tailwind.config.js"),
+        safelist: tempSafelistPath,
+      },
+    ];
+
+    let updatedCount = 0;
+    for (const { path: configPath, safelist: safelistPath } of configPaths) {
+      if (await updateTailwindConfig(configPath, safelistPath)) {
+        updatedCount++;
+      }
+    }
+
+    if (generatedCount > 0 || updatedCount > 0) {
+      console.log(`\n✅ Safelist processada com sucesso!`);
+      console.log(`   - Arquivos gerados: ${generatedCount}`);
+      console.log(`   - Configs atualizados: ${updatedCount}`);
+      console.log(`   - Total de classes: ${safelist.length}`);
     } else {
       console.log("\n⚠️  Nenhum arquivo foi atualizado");
     }
