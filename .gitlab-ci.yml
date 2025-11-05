@@ -11,9 +11,10 @@ cache:
   key: ${CI_COMMIT_REF_SLUG}
   paths:
     - .pnpm-store
-    - node_modules/
-    - packages/*/node_modules/
-    - apps/*/node_modules/
+    # Não cachear node_modules para evitar problemas com caches antigos
+    # - node_modules/
+    # - packages/*/node_modules/
+    # - apps/*/node_modules/
 
 stages:
   - lint
@@ -95,12 +96,24 @@ test:storybook:
   <<: *install-deps
   script:
     - pnpm build:packages
+    # Limpar TODOS os caches antes de regenerar safelist
+    - echo "🧹 Limpando todos os caches (Vite, Tailwind, Storybook, node_modules)..."
+    - rm -rf apps/docs/storybook-static apps/docs/.storybook-static 2>/dev/null || true
+    - rm -rf apps/docs/.vite apps/docs/node_modules/.vite 2>/dev/null || true
+    - rm -rf apps/docs/node_modules/.cache 2>/dev/null || true
+    - rm -rf node_modules/.vite node_modules/.cache 2>/dev/null || true
+    - rm -rf packages/*/node_modules/.vite packages/*/node_modules/.cache 2>/dev/null || true
+    - rm -rf .turbo 2>/dev/null || true
+    - rm -rf packages/ds/src/safelist.temp.js 2>/dev/null || true
+    # Forçar reinstalação do preset do Tailwind para garantir que está atualizado
+    - echo "🔄 Reinstalando preset do Tailwind para garantir versão atualizada..."
+    - pnpm --filter @torq/tokens build || true
     # Regenerar safelist para garantir que classes dinâmicas estão incluídas
     - echo "🔄 Regenerando safelist do Tailwind..."
     - pnpm --filter @torq/ds safelist
-    # Limpar cache do Storybook para garantir build limpo
-    - echo "🧹 Limpando cache do Storybook..."
-    - rm -rf apps/docs/storybook-static apps/docs/.storybook-static 2>/dev/null || true
+    # Verificar se o preset foi atualizado
+    - echo "📋 Verificando preset do Tailwind..."
+    - grep -A 5 "blue:" packages/tokens/tailwind.preset.js | head -6 || echo "⚠️ Preset não encontrado ou sem blue"
     - pnpm build-storybook
     # Instalar binários do Playwright (necessário para test-storybook)
     - echo "📦 Instalando binários do Playwright..."
@@ -173,12 +186,24 @@ build:storybook:
     - build:packages
   script:
     - pnpm build:packages
+    # Limpar TODOS os caches antes de regenerar safelist
+    - echo "🧹 Limpando todos os caches (Vite, Tailwind, Storybook, node_modules)..."
+    - rm -rf apps/docs/storybook-static apps/docs/.storybook-static 2>/dev/null || true
+    - rm -rf apps/docs/.vite apps/docs/node_modules/.vite 2>/dev/null || true
+    - rm -rf apps/docs/node_modules/.cache 2>/dev/null || true
+    - rm -rf node_modules/.vite node_modules/.cache 2>/dev/null || true
+    - rm -rf packages/*/node_modules/.vite packages/*/node_modules/.cache 2>/dev/null || true
+    - rm -rf .turbo 2>/dev/null || true
+    - rm -rf packages/ds/src/safelist.temp.js 2>/dev/null || true
+    # Forçar reinstalação do preset do Tailwind para garantir que está atualizado
+    - echo "🔄 Reinstalando preset do Tailwind para garantir versão atualizada..."
+    - pnpm --filter @torq/tokens build || true
     # Regenerar safelist para garantir que classes dinâmicas estão incluídas
     - echo "🔄 Regenerando safelist do Tailwind..."
     - pnpm --filter @torq/ds safelist
-    # Limpar cache do Storybook para garantir build limpo
-    - echo "🧹 Limpando cache do Storybook..."
-    - rm -rf apps/docs/storybook-static apps/docs/.storybook-static 2>/dev/null || true
+    # Verificar se o preset foi atualizado
+    - echo "📋 Verificando preset do Tailwind..."
+    - grep -A 5 "blue:" packages/tokens/tailwind.preset.js | head -6 || echo "⚠️ Preset não encontrado ou sem blue"
     - pnpm build-storybook
   artifacts:
     name: "torq-storybook-$CI_COMMIT_SHORT_SHA"
@@ -199,12 +224,24 @@ visual-test:chromatic:
   <<: *install-deps
   script:
     - pnpm build:packages
+    # Limpar TODOS os caches antes de regenerar safelist
+    - echo "🧹 Limpando todos os caches (Vite, Tailwind, Storybook, node_modules)..."
+    - rm -rf apps/docs/storybook-static apps/docs/.storybook-static 2>/dev/null || true
+    - rm -rf apps/docs/.vite apps/docs/node_modules/.vite 2>/dev/null || true
+    - rm -rf apps/docs/node_modules/.cache 2>/dev/null || true
+    - rm -rf node_modules/.vite node_modules/.cache 2>/dev/null || true
+    - rm -rf packages/*/node_modules/.vite packages/*/node_modules/.cache 2>/dev/null || true
+    - rm -rf .turbo 2>/dev/null || true
+    - rm -rf packages/ds/src/safelist.temp.js 2>/dev/null || true
+    # Forçar reinstalação do preset do Tailwind para garantir que está atualizado
+    - echo "🔄 Reinstalando preset do Tailwind para garantir versão atualizada..."
+    - pnpm --filter @torq/tokens build || true
     # Regenerar safelist para garantir que classes dinâmicas estão incluídas
     - echo "🔄 Regenerando safelist do Tailwind..."
     - pnpm --filter @torq/ds safelist
-    # Limpar cache do Storybook para garantir build limpo
-    - echo "🧹 Limpando cache do Storybook..."
-    - rm -rf apps/docs/storybook-static apps/docs/.storybook-static 2>/dev/null || true
+    # Verificar se o preset foi atualizado
+    - echo "📋 Verificando preset do Tailwind..."
+    - grep -A 5 "blue:" packages/tokens/tailwind.preset.js | head -6 || echo "⚠️ Preset não encontrado ou sem blue"
     - |
       if [ -n "$CHROMATIC_PROJECT_TOKEN" ]; then
         export CHROMATIC_PROJECT_TOKEN="$CHROMATIC_PROJECT_TOKEN"
