@@ -110,7 +110,7 @@ export const Default: Story = {
     },
     template: '<TorqBtn v-bind="args" @click="handleClick">Botão Padrão</TorqBtn>',
   }),
-  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+  play: async ({ canvasElement, args }: { canvasElement: HTMLElement; args: Story["args"] }) => {
     const canvas = within(canvasElement);
 
     // 1. Verificar que o botão existe e está visível
@@ -119,7 +119,7 @@ export const Default: Story = {
     await expect(button).toBeVisible();
 
     // 2. Verificar props iniciais via attributes
-    await expect(button).toHaveAttribute("data-variant", args.variant || "primary");
+    await expect(button).toHaveAttribute("data-variant", args?.variant || "primary");
     await expect(button).toHaveAttribute("data-loading", "false");
 
     // 3. Verificar estado inicial (habilitado)
@@ -150,7 +150,7 @@ export const Primary: Story = {
     },
     template: '<TorqBtn v-bind="args">Botão Primary</TorqBtn>',
   }),
-  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+  play: async ({ canvasElement, args }: { canvasElement: HTMLElement; args: Story["args"] }) => {
     const canvas = within(canvasElement);
 
     // 1. Verificar que o botão existe e está visível
@@ -163,7 +163,7 @@ export const Primary: Story = {
     await expect(button).not.toHaveAttribute("aria-disabled", "true");
 
     // 3. Verificar props via attributes
-    await expect(button).toHaveAttribute("data-variant", args.variant || "primary");
+    await expect(button).toHaveAttribute("data-variant", args?.variant || "primary");
 
     // 4. Verificar texto do botão
     await expect(button).toHaveTextContent("Botão Primary");
@@ -190,7 +190,7 @@ export const Secondary: Story = {
     },
     template: '<TorqBtn v-bind="args">Botão Secondary</TorqBtn>',
   }),
-  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+  play: async ({ canvasElement, args }: { canvasElement: HTMLElement; args: Story["args"] }) => {
     const canvas = within(canvasElement);
 
     // 1. Verificar que o botão existe e está visível
@@ -203,7 +203,7 @@ export const Secondary: Story = {
     await expect(button).not.toHaveAttribute("aria-disabled", "true");
 
     // 3. Verificar props via attributes
-    await expect(button).toHaveAttribute("data-variant", args.variant || "secondary");
+    await expect(button).toHaveAttribute("data-variant", args?.variant || "secondary");
 
     // 4. Verificar texto do botão
     await expect(button).toHaveTextContent("Botão Secondary");
@@ -229,7 +229,7 @@ export const Ghost: Story = {
     },
     template: '<TorqBtn v-bind="args">Botão Ghost</TorqBtn>',
   }),
-  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+  play: async ({ canvasElement, args }: { canvasElement: HTMLElement; args: Story["args"] }) => {
     const canvas = within(canvasElement);
 
     // 1. Verificar que o botão existe e está visível
@@ -242,7 +242,7 @@ export const Ghost: Story = {
     await expect(button).not.toHaveAttribute("aria-disabled", "true");
 
     // 3. Verificar props via attributes
-    await expect(button).toHaveAttribute("data-variant", args.variant || "ghost");
+    await expect(button).toHaveAttribute("data-variant", args?.variant || "ghost");
 
     // 4. Verificar texto do botão
     await expect(button).toHaveTextContent("Botão Ghost");
@@ -268,7 +268,7 @@ export const Danger: Story = {
     },
     template: '<TorqBtn v-bind="args">Botão Danger</TorqBtn>',
   }),
-  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+  play: async ({ canvasElement, args }: { canvasElement: HTMLElement; args: Story["args"] }) => {
     const canvas = within(canvasElement);
 
     // 1. Verificar que o botão existe e está visível
@@ -281,7 +281,7 @@ export const Danger: Story = {
     await expect(button).not.toHaveAttribute("aria-disabled", "true");
 
     // 3. Verificar props via attributes
-    await expect(button).toHaveAttribute("data-variant", args.variant || "danger");
+    await expect(button).toHaveAttribute("data-variant", args?.variant || "danger");
 
     // 4. Verificar texto do botão
     await expect(button).toHaveTextContent("Botão Danger");
@@ -307,7 +307,7 @@ export const Success: Story = {
     },
     template: '<TorqBtn v-bind="args">Botão Success</TorqBtn>',
   }),
-  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+  play: async ({ canvasElement, args }: { canvasElement: HTMLElement; args: Story["args"] }) => {
     const canvas = within(canvasElement);
 
     // 1. Verificar que o botão existe e está visível
@@ -320,7 +320,7 @@ export const Success: Story = {
     await expect(button).not.toHaveAttribute("aria-disabled", "true");
 
     // 3. Verificar props via attributes
-    await expect(button).toHaveAttribute("data-variant", args.variant || "success");
+    await expect(button).toHaveAttribute("data-variant", args?.variant || "success");
 
     // 4. Verificar texto do botão
     await expect(button).toHaveTextContent("Botão Success");
@@ -346,7 +346,7 @@ export const Warning: Story = {
     },
     template: '<TorqBtn v-bind="args">Botão Warning</TorqBtn>',
   }),
-  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+  play: async ({ canvasElement, args }: { canvasElement: HTMLElement; args: Story["args"] }) => {
     const canvas = within(canvasElement);
 
     // 1. Verificar que o botão existe e está visível
@@ -359,7 +359,7 @@ export const Warning: Story = {
     await expect(button).not.toHaveAttribute("aria-disabled", "true");
 
     // 3. Verificar props via attributes
-    await expect(button).toHaveAttribute("data-variant", args.variant || "warning");
+    await expect(button).toHaveAttribute("data-variant", args?.variant || "warning");
 
     // 4. Verificar texto do botão
     await expect(button).toHaveTextContent("Botão Warning");
@@ -385,7 +385,7 @@ export const Info: Story = {
     },
     template: '<TorqBtn v-bind="args">Botão Info</TorqBtn>',
   }),
-  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+  play: async ({ canvasElement, args }: { canvasElement: HTMLElement; args: Story["args"] }) => {
     const canvas = within(canvasElement);
 
     // 1. Verificar que o botão existe e está visível
@@ -398,7 +398,7 @@ export const Info: Story = {
     await expect(button).not.toHaveAttribute("aria-disabled", "true");
 
     // 3. Verificar props via attributes
-    await expect(button).toHaveAttribute("data-variant", args.variant || "info");
+    await expect(button).toHaveAttribute("data-variant", args?.variant || "info");
 
     // 4. Verificar texto do botão
     await expect(button).toHaveTextContent("Botão Info");
@@ -429,7 +429,7 @@ export const Disabled: Story = {
     },
     template: '<TorqBtn v-bind="args" @click="handleClick">Botão Desabilitado</TorqBtn>',
   }),
-  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+  play: async ({ canvasElement, args }: { canvasElement: HTMLElement; args: Story["args"] }) => {
     const canvas = within(canvasElement);
 
     // 1. Verificar que o botão existe e está visível
@@ -442,7 +442,7 @@ export const Disabled: Story = {
     await expect(button).toHaveAttribute("aria-disabled", "true");
 
     // 3. Verificar que variant ainda está presente
-    await expect(button).toHaveAttribute("data-variant", args.variant || "primary");
+    await expect(button).toHaveAttribute("data-variant", args?.variant || "primary");
 
     // 4. Verificar texto do botão
     await expect(button).toHaveTextContent("Botão Desabilitado");
@@ -469,7 +469,7 @@ export const Loading: Story = {
     },
     template: '<TorqBtn v-bind="args">Carregando...</TorqBtn>',
   }),
-  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+  play: async ({ canvasElement, args }: { canvasElement: HTMLElement; args: Story["args"] }) => {
     const canvas = within(canvasElement);
 
     // 1. Verificar que o botão existe e está visível
@@ -486,7 +486,7 @@ export const Loading: Story = {
     await expect(button).toHaveAttribute("aria-disabled", "true");
 
     // 4. Verificar variant mesmo em loading
-    await expect(button).toHaveAttribute("data-variant", args.variant || "primary");
+    await expect(button).toHaveAttribute("data-variant", args?.variant || "primary");
 
     // 5. Testes de acessibilidade
     await expect(button).toHaveAttribute("role", "button");
@@ -566,7 +566,7 @@ export const CompleteTestStory: Story = {
       </div>
     `,
   }),
-  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+  play: async ({ canvasElement, args }: { canvasElement: HTMLElement; args: Story["args"] }) => {
     const canvas = within(canvasElement);
 
     // 1. Verificar existência e visibilidade
@@ -575,9 +575,9 @@ export const CompleteTestStory: Story = {
     await expect(button).toBeVisible();
 
     // 2. Verificar props iniciais via data attributes
-    await expect(button).toHaveAttribute("data-variant", args.variant || "primary");
-    await expect(button).toHaveAttribute("data-size", args.size || "md");
-    await expect(button).toHaveAttribute("data-loading", String(args.loading || false));
+    await expect(button).toHaveAttribute("data-variant", args?.variant || "primary");
+    await expect(button).toHaveAttribute("data-size", args?.size || "md");
+    await expect(button).toHaveAttribute("data-loading", String(args?.loading || false));
 
     // 3. Verificar estado inicial
     await expect(button).toBeEnabled();
@@ -599,7 +599,7 @@ export const CompleteTestStory: Story = {
     await expect(button).toBeEnabled();
 
     // 8. Verificar variantes alternativas via args
-    if (args.variant === "primary") {
+    if (args?.variant === "primary") {
       await expect(button).toHaveClass(/bg-primary/);
     }
   },

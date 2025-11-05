@@ -147,7 +147,7 @@ export const Default: Story = {
     },
     template: '<TorqInput v-model="value" v-bind="args" />',
   }),
-  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+  play: async ({ canvasElement, args }: { canvasElement: HTMLElement; args: Story["args"] }) => {
     const canvas = within(canvasElement);
 
     // 1. Verificar que o input existe e está visível
@@ -160,18 +160,18 @@ export const Default: Story = {
     await expect(input).not.toHaveAttribute("disabled");
 
     // 3. Verificar placeholder
-    if (args.placeholder) {
+    if (args?.placeholder) {
       await expect(input).toHaveAttribute("placeholder", args.placeholder);
     }
 
     // 4. Verificar tipo
-    await expect(input).toHaveAttribute("type", args.type || "text");
+    await expect(input).toHaveAttribute("type", args?.type || "text");
 
     // 5. Testes de acessibilidade
     await expect(input).toHaveAttribute("role", "textbox");
 
     // Verificar que não está required (já que args.required é false)
-    if (!args.required) {
+    if (!args?.required) {
       await expect(input).not.toHaveAttribute("aria-required", "true");
     }
 
@@ -199,7 +199,7 @@ export const Success: Story = {
     },
     template: '<TorqInput v-model="value" v-bind="args" />',
   }),
-  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+  play: async ({ canvasElement, args }: { canvasElement: HTMLElement; args: Story["args"] }) => {
     const canvas = within(canvasElement);
 
     // 1. Verificar que o input existe e está visível
@@ -212,7 +212,7 @@ export const Success: Story = {
     await expect(input).not.toHaveAttribute("disabled");
 
     // 3. Verificar placeholder
-    if (args.placeholder) {
+    if (args?.placeholder) {
       await expect(input).toHaveAttribute("placeholder", args.placeholder);
     }
 
@@ -221,7 +221,7 @@ export const Success: Story = {
 
     // 5. Testes de acessibilidade
     await expect(input).toHaveAttribute("role", "textbox");
-    await expect(input).toHaveAttribute("type", args.type || "text");
+    await expect(input).toHaveAttribute("type", args?.type || "text");
 
     // 6. Testes de interação - simular digitação
     await userEvent.clear(input);
@@ -244,7 +244,7 @@ export const Warning: Story = {
     },
     template: '<TorqInput v-model="value" v-bind="args" />',
   }),
-  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+  play: async ({ canvasElement, args }: { canvasElement: HTMLElement; args: Story["args"] }) => {
     const canvas = within(canvasElement);
 
     // 1. Verificar que o input existe e está visível
@@ -257,7 +257,7 @@ export const Warning: Story = {
     await expect(input).not.toHaveAttribute("disabled");
 
     // 3. Verificar placeholder
-    if (args.placeholder) {
+    if (args?.placeholder) {
       await expect(input).toHaveAttribute("placeholder", args.placeholder);
     }
 
@@ -266,7 +266,7 @@ export const Warning: Story = {
 
     // 5. Testes de acessibilidade
     await expect(input).toHaveAttribute("role", "textbox");
-    await expect(input).toHaveAttribute("type", args.type || "text");
+    await expect(input).toHaveAttribute("type", args?.type || "text");
 
     // 6. Testes de interação - simular digitação
     await userEvent.type(input, "Teste warning");
@@ -288,7 +288,7 @@ export const Error: Story = {
     },
     template: '<TorqInput v-model="value" v-bind="args" />',
   }),
-  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+  play: async ({ canvasElement, args }: { canvasElement: HTMLElement; args: Story["args"] }) => {
     const canvas = within(canvasElement);
 
     // 1. Verificar que o input existe e está visível
@@ -301,7 +301,7 @@ export const Error: Story = {
     await expect(input).not.toHaveAttribute("disabled");
 
     // 3. Verificar placeholder
-    if (args.placeholder) {
+    if (args?.placeholder) {
       await expect(input).toHaveAttribute("placeholder", args.placeholder);
     }
 
@@ -310,7 +310,7 @@ export const Error: Story = {
 
     // 5. Testes de acessibilidade
     await expect(input).toHaveAttribute("role", "textbox");
-    await expect(input).toHaveAttribute("type", args.type || "text");
+    await expect(input).toHaveAttribute("type", args?.type || "text");
     await expect(input).toHaveAttribute("aria-invalid", "true");
 
     // 6. Testes de interação - simular digitação
@@ -334,7 +334,7 @@ export const Disabled: Story = {
     },
     template: '<TorqInput v-model="value" v-bind="args" />',
   }),
-  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+  play: async ({ canvasElement, args }: { canvasElement: HTMLElement; args: Story["args"] }) => {
     const canvas = within(canvasElement);
 
     // 1. Verificar que o input existe e está visível
@@ -351,7 +351,7 @@ export const Disabled: Story = {
     await expect(input).toHaveAttribute("aria-disabled", "true");
 
     // 4. Verificar placeholder se existir
-    if (args.placeholder) {
+    if (args?.placeholder) {
       await expect(input).toHaveAttribute("placeholder", args.placeholder);
     }
 
@@ -375,7 +375,7 @@ export const Readonly: Story = {
     },
     template: '<TorqInput v-model="value" v-bind="args" />',
   }),
-  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+  play: async ({ canvasElement, args }: { canvasElement: HTMLElement; args: Story["args"] }) => {
     const canvas = within(canvasElement);
 
     // 1. Verificar que o input existe e está visível
@@ -394,7 +394,7 @@ export const Readonly: Story = {
 
     // 4. Testes de acessibilidade
     await expect(input).toHaveAttribute("role", "textbox");
-    await expect(input).toHaveAttribute("type", args.type || "text");
+    await expect(input).toHaveAttribute("type", args?.type || "text");
     await expect(input).toHaveAttribute("aria-readonly", "true");
 
     // 5. Testes de interação - tentar digitar (não deve alterar valor)
@@ -418,7 +418,7 @@ export const Required: Story = {
     },
     template: '<TorqInput v-model="value" v-bind="args" />',
   }),
-  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+  play: async ({ canvasElement, args }: { canvasElement: HTMLElement; args: Story["args"] }) => {
     const canvas = within(canvasElement);
 
     // 1. Verificar que o input existe e está visível
@@ -431,7 +431,7 @@ export const Required: Story = {
     await expect(input).not.toHaveAttribute("disabled");
 
     // 3. Verificar placeholder
-    if (args.placeholder) {
+    if (args?.placeholder) {
       await expect(input).toHaveAttribute("placeholder", args.placeholder);
     }
 
@@ -441,7 +441,7 @@ export const Required: Story = {
 
     // 5. Testes de acessibilidade
     await expect(input).toHaveAttribute("role", "textbox");
-    await expect(input).toHaveAttribute("type", args.type || "text");
+    await expect(input).toHaveAttribute("type", args?.type || "text");
 
     // 6. Testes de interação - simular digitação e blur para validação
     await userEvent.type(input, "Valor teste");

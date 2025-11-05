@@ -32,8 +32,11 @@ const variantClasses = {
 
 <template>
   <div
+    :data-testid="'torq-alert'"
     :class="['flex items-start gap-3 p-4 rounded-md', variantClasses[variant]]"
     :data-variant="variant"
+    :role="variant === 'error' || variant === 'warning' ? 'alert' : 'status'"
+    :aria-live="variant === 'error' || variant === 'warning' ? 'assertive' : 'polite'"
   >
     <div class="flex-1">
       <slot />

@@ -200,7 +200,7 @@ export const Expanded: Story = {
     },
     template: '<TorqTreeView v-bind="args" v-model:open="openItems" />',
   }),
-  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+  play: async ({ canvasElement, args }: { canvasElement: HTMLElement; args: Story["args"] }) => {
     const canvas = within(canvasElement);
 
     // Aguardar árvore renderizar
@@ -219,7 +219,7 @@ export const Expanded: Story = {
 
     // 4. Verificar que itens especificados em open estão expandidos
     // Dependendo da implementação, podemos verificar se os nós filhos estão visíveis
-    if (args.open && args.open.length > 0) {
+    if (args?.open && args.open.length > 0) {
       // A estrutura pode variar, mas normalmente itens expandidos mostram seus filhos
       // Por enquanto, verificamos que a árvore foi renderizada com o estado de abertura
     }
@@ -277,7 +277,7 @@ export const WithActive: Story = {
     },
     template: '<TorqTreeView v-bind="args" v-model:active="activeItems" />',
   }),
-  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+  play: async ({ canvasElement, args }: { canvasElement: HTMLElement; args: Story["args"] }) => {
     const canvas = within(canvasElement);
 
     // Aguardar árvore renderizar
@@ -296,7 +296,7 @@ export const WithActive: Story = {
 
     // 4. Verificar que itens ativos foram aplicados
     // Com active especificado, o item deve estar destacado/selecionado
-    if (args.active && args.active.length > 0) {
+    if (args?.active && args.active.length > 0) {
       // A estrutura pode variar, mas verificamos que a árvore foi renderizada com itens ativos
     }
   },

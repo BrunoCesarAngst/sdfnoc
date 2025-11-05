@@ -259,13 +259,13 @@ export const Overview: Story = {
       <div class="min-h-screen bg-gray-50 dark:bg-gray-900 p-8 lg:p-12">
         <div class="max-w-7xl mx-auto space-y-12">
           <!-- Hero Section -->
-          <div class="text-center space-y-6 py-12">
-            <h1 class="text-5xl font-bold text-gray-900 dark:text-white">Design Tokens</h1>
+          <header class="text-center space-y-6 py-12" role="banner">
+            <h1 class="text-5xl font-bold text-gray-900 dark:text-white" role="heading" aria-level="1">Design Tokens</h1>
             <p class="text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">
               Sistema completo de tokens que define a identidade visual do Torq Design System.
               Garante consistência, escalabilidade e facilita manutenção.
             </p>
-          </div>
+          </header>
 
           <!-- Stats Cards -->
           <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
@@ -455,14 +455,14 @@ Algumas cores são aliases (primary=brand, error=danger, info=brand) mas estão 
       <div class="min-h-screen bg-gray-50 dark:bg-gray-900 p-6 lg:p-12">
         <div class="max-w-7xl mx-auto space-y-12">
           <!-- Header -->
-          <div class="space-y-4">
-            <h1 class="text-4xl font-bold text-gray-900 dark:text-white">Paleta de Cores</h1>
+          <header class="space-y-4" role="banner">
+            <h1 class="text-4xl font-bold text-gray-900 dark:text-white" role="heading" aria-level="1">Paleta de Cores</h1>
             <p class="text-lg text-gray-600 dark:text-gray-400 max-w-3xl">
               Sistema de cores completo com 11 tons cada (50-950). As cores são agrupadas em:
               <strong class="text-gray-900 dark:text-white">cores principais</strong> (únicas) e
               <strong class="text-gray-900 dark:text-white">aliases</strong> (semânticos que referenciam cores base).
             </p>
-          </div>
+          </header>
 
           <!-- Aliases Info -->
           <div class="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-xl p-6">
@@ -477,11 +477,11 @@ Algumas cores são aliases (primary=brand, error=danger, info=brand) mas estão 
           <!-- Cores Principais -->
           <div class="space-y-8">
             <div>
-              <h2 class="text-2xl font-semibold mb-4 text-gray-900 dark:text-white">Cores Principais</h2>
+              <h2 class="text-2xl font-semibold mb-4 text-gray-900 dark:text-white" role="heading" aria-level="2">Cores Principais</h2>
               <div class="space-y-12">
                 <div v-for="color in primaryColors" :key="color.name" class="space-y-4">
                   <div class="flex items-center gap-3">
-                    <h3 class="text-xl font-semibold capitalize text-gray-900 dark:text-white">
+                    <h3 class="text-xl font-semibold capitalize text-gray-900 dark:text-white" role="heading" aria-level="3">
                       {{ color.name }}
                     </h3>
                     <span class="text-sm text-gray-500 dark:text-gray-400">
@@ -536,11 +536,11 @@ Algumas cores são aliases (primary=brand, error=danger, info=brand) mas estão 
 
             <!-- Aliases -->
             <div>
-              <h2 class="text-2xl font-semibold mb-4 text-gray-900 dark:text-white">Aliases Semânticos</h2>
+              <h2 class="text-2xl font-semibold mb-4 text-gray-900 dark:text-white" role="heading" aria-level="2">Aliases Semânticos</h2>
               <div class="space-y-12">
                 <div v-for="color in colorAliases" :key="color.name" class="space-y-4">
                   <div class="flex items-center gap-3">
-                    <h3 class="text-xl font-semibold capitalize text-gray-900 dark:text-white">
+                    <h3 class="text-xl font-semibold capitalize text-gray-900 dark:text-white" role="heading" aria-level="3">
                       {{ color.name }}
                     </h3>
                     <span class="text-sm text-gray-500 dark:text-gray-400">
@@ -920,7 +920,7 @@ export const BorderRadius: Story = {
       <div class="min-h-screen bg-white dark:bg-gray-900 p-8">
         <div class="max-w-7xl mx-auto space-y-8">
           <div class="space-y-2">
-            <h2 class="text-3xl font-bold text-gray-900 dark:text-white">Border Radius</h2>
+            <h2 class="text-3xl font-bold text-gray-900 dark:text-white" role="heading" aria-level="2">Border Radius</h2>
             <p class="text-gray-600 dark:text-gray-400">
               Use as classes <code class="bg-gray-100 dark:bg-gray-800 px-2 py-1 rounded font-mono text-sm">rounded-{size}</code>
               para aplicar bordas arredondadas nos elementos.

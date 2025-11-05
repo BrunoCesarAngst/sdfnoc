@@ -456,10 +456,10 @@ export const CompleteExample: Story = {
 
         <template #footer>
           <div class="flex justify-end gap-2">
-            <button class="px-4 py-2 text-sm bg-gray-100 hover:bg-gray-200 rounded">
+            <button class="px-4 py-2 text-sm bg-gray-100 hover:bg-gray-200 rounded" aria-label="Cancelar ação">
               Cancelar
             </button>
-            <button class="px-4 py-2 text-sm bg-primary-600 text-white hover:bg-primary-700 rounded">
+            <button class="px-4 py-2 text-sm bg-primary-600 text-white hover:bg-primary-700 rounded" aria-label="Executar ação">
               Ação
             </button>
           </div>

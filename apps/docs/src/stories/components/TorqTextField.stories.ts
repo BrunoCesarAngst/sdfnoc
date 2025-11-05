@@ -162,7 +162,7 @@ export const Default: Story = {
     },
     template: '<TorqTextField v-model="value" v-bind="args" />',
   }),
-  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+  play: async ({ canvasElement, args }: { canvasElement: HTMLElement; args: Story["args"] }) => {
     const canvas = within(canvasElement);
 
     // 1. Verificar que o campo existe
@@ -171,7 +171,7 @@ export const Default: Story = {
     await expect(wrapper).toBeVisible();
 
     // 2. Verificar label
-    if (args.label) {
+    if (args?.label) {
       const label = canvas.getByText(args.label);
       await expect(label).toBeInTheDocument();
     }
@@ -248,7 +248,7 @@ export const Warning: Story = {
     },
     template: '<TorqTextField v-model="value" v-bind="args" />',
   }),
-  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+  play: async ({ canvasElement, args }: { canvasElement: HTMLElement; args: Story["args"] }) => {
     const canvas = within(canvasElement);
 
     // 1. Verificar que o campo existe
@@ -257,7 +257,7 @@ export const Warning: Story = {
     await expect(wrapper).toBeVisible();
 
     // 2. Verificar label
-    if (args.label) {
+    if (args?.label) {
       const label = canvas.getByText(args.label);
       await expect(label).toBeInTheDocument();
     }

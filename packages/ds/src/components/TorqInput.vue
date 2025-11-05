@@ -135,7 +135,9 @@ defineExpose({
     :aria-required="state.isRequired.value"
     :aria-readonly="state.isReadonly.value ? 'true' : undefined"
     :aria-disabled="state.isDisabled.value ? 'true' : undefined"
-    :aria-describedby="state.hasError.value ? `${state.id}-error` : undefined"
+    :aria-describedby="
+      attrs['aria-describedby'] || (state.hasError.value ? `${state.id}-error` : undefined)
+    "
     :role="inputRole"
     :class="inputClasses"
     :data-testid="testId"
