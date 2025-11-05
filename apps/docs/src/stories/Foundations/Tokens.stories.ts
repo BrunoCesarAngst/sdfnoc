@@ -465,12 +465,12 @@ Algumas cores são aliases (primary=brand, error=danger, info=brand) mas estão 
           </header>
 
           <!-- Aliases Info -->
-          <div class="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-xl p-6">
-            <h3 class="text-lg font-semibold mb-3 text-blue-900 dark:text-blue-200">ℹ️ Sobre Aliases</h3>
-            <ul class="space-y-2 text-sm text-blue-800 dark:text-blue-300">
-              <li>• <code class="bg-blue-100 dark:bg-blue-800 px-2 py-1 rounded font-mono text-xs">primary</code> = <code class="bg-blue-100 dark:bg-blue-800 px-2 py-1 rounded font-mono text-xs">brand</code> (mesma cor, uso semântico)</li>
-              <li>• <code class="bg-blue-100 dark:bg-blue-800 px-2 py-1 rounded font-mono text-xs">error</code> = <code class="bg-blue-100 dark:bg-blue-800 px-2 py-1 rounded font-mono text-xs">danger</code> (mesma cor, uso semântico)</li>
-              <li>• <code class="bg-blue-100 dark:bg-blue-800 px-2 py-1 rounded font-mono text-xs">info</code> = <code class="bg-blue-100 dark:bg-blue-800 px-2 py-1 rounded font-mono text-xs">brand</code> (mesma cor, não possui tom 400)</li>
+          <div class="bg-brand-50 dark:bg-brand-900/20 border border-brand-200 dark:border-brand-800 rounded-xl p-6">
+            <h3 class="text-lg font-semibold mb-3 text-brand-900 dark:text-brand-200">ℹ️ Sobre Aliases</h3>
+            <ul class="space-y-2 text-sm text-brand-800 dark:text-brand-300">
+              <li>• <code class="bg-brand-100 dark:bg-brand-800 px-2 py-1 rounded font-mono text-xs">primary</code> = <code class="bg-brand-100 dark:bg-brand-800 px-2 py-1 rounded font-mono text-xs">brand</code> (mesma cor, uso semântico)</li>
+              <li>• <code class="bg-brand-100 dark:bg-brand-800 px-2 py-1 rounded font-mono text-xs">error</code> = <code class="bg-brand-100 dark:bg-brand-800 px-2 py-1 rounded font-mono text-xs">danger</code> (mesma cor, uso semântico)</li>
+              <li>• <code class="bg-brand-100 dark:bg-brand-800 px-2 py-1 rounded font-mono text-xs">info</code> = <code class="bg-brand-100 dark:bg-brand-800 px-2 py-1 rounded font-mono text-xs">brand</code> (mesma cor, não possui tom 400)</li>
             </ul>
           </div>
 
