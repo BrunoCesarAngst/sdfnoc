@@ -233,15 +233,22 @@ visual-test:chromatic:
     - rm -rf packages/*/node_modules/.vite packages/*/node_modules/.cache 2>/dev/null || true
     - rm -rf .turbo 2>/dev/null || true
     - rm -rf packages/ds/src/safelist.temp.js 2>/dev/null || true
-    # Forçar reinstalação do preset do Tailwind para garantir que está atualizado
-    - echo "🔄 Reinstalando preset do Tailwind para garantir versão atualizada..."
+    # Forçar reconstrução do pacote de tokens para garantir preset atualizado
+    - echo "🔄 Reconstruindo pacote @torq/tokens para garantir preset atualizado..."
     - pnpm --filter @torq/tokens build || true
+    # Verificar se o preset tem a definição de blue (evita erro TDZ)
+    - echo "📋 Verificando se preset do Tailwind tem definição de blue..."
+    - |
+      if grep -q "blue:" packages/tokens/tailwind.preset.js; then
+        echo "✅ Preset tem definição de blue"
+        grep -A 3 "blue:" packages/tokens/tailwind.preset.js | head -4
+      else
+        echo "❌ ERRO: Preset NÃO tem definição de blue!"
+        exit 1
+      fi
     # Regenerar safelist para garantir que classes dinâmicas estão incluídas
     - echo "🔄 Regenerando safelist do Tailwind..."
     - pnpm --filter @torq/ds safelist
-    # Verificar se o preset foi atualizado
-    - echo "📋 Verificando preset do Tailwind..."
-    - grep -A 5 "blue:" packages/tokens/tailwind.preset.js | head -6 || echo "⚠️ Preset não encontrado ou sem blue"
     - |
       if [ -n "$CHROMATIC_PROJECT_TOKEN" ]; then
         export CHROMATIC_PROJECT_TOKEN="$CHROMATIC_PROJECT_TOKEN"
