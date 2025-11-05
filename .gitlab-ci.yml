@@ -173,6 +173,12 @@ build:storybook:
     - build:packages
   script:
     - pnpm build:packages
+    # Regenerar safelist para garantir que classes dinâmicas estão incluídas
+    - echo "🔄 Regenerando safelist do Tailwind..."
+    - pnpm --filter @torq/ds safelist
+    # Limpar cache do Storybook para garantir build limpo
+    - echo "🧹 Limpando cache do Storybook..."
+    - rm -rf apps/docs/storybook-static apps/docs/.storybook-static 2>/dev/null || true
     - pnpm build-storybook
   artifacts:
     name: "torq-storybook-$CI_COMMIT_SHORT_SHA"
