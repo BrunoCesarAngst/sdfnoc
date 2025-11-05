@@ -66,6 +66,7 @@
   },
   "lint-staged": {
     "*.{ts,tsx,vue,js,cjs,mjs}": [
+      "prettier --write",
       "eslint --fix --cache --cache-location .eslintcache"
     ],
     "*.{json,md,mdx,yml,yaml,css,scss,html}": [
@@ -73,7 +74,8 @@
     ],
     "packages/ds/src/components/**/*.vue": [
       "pnpm --filter @torq/ds safelist",
-      "git add apps/playground/tailwind.config.js apps/docs/tailwind.config.js"
+      "prettier --write packages/ds/src/safelist.ts",
+      "git add apps/playground/tailwind.config.js apps/docs/tailwind.config.js packages/ds/src/safelist.ts"
     ]
   },
   "volta": {

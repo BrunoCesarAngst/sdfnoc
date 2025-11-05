@@ -17,6 +17,26 @@ import { existsSync } from "fs";
 const __dirname = fileURLToPath(new URL(".", import.meta.url));
 const COMPONENTS_DIR = join(__dirname, "../src/components");
 
+/**
+ * Normaliza line endings para LF (Unix) para garantir consistência
+ * @param {string} content - Conteúdo a ser normalizado
+ * @returns {string} - Conteúdo com line endings LF
+ */
+function normalizeLineEndings(content) {
+  return content.replace(/\r\n/g, "\n").replace(/\r/g, "\n");
+}
+
+/**
+ * Escreve arquivo com line endings normalizados (LF)
+ * @param {string} path - Caminho do arquivo
+ * @param {string} content - Conteúdo a ser escrito
+ * @param {string} encoding - Encoding (padrão: utf-8)
+ */
+async function writeFileWithLF(path, content, encoding = "utf-8") {
+  const normalized = normalizeLineEndings(content);
+  await writeFile(path, normalized, { encoding, flag: "w" });
+}
+
 // Limites de segurança
 const MAX_STRING_LENGTH = 10 * 1024 * 1024; // 10MB
 const MAX_FILE_SIZE = 50 * 1024 * 1024; // 50MB para leitura
@@ -445,7 +465,7 @@ export const safelist = ${JSON.stringify(safelist, null, 2)};
     // Cria backup se arquivo existe
     await createBackup(outputPath);
 
-    await writeFile(outputPath, content, "utf-8");
+    await writeFileWithLF(outputPath, content);
     console.log(`✅ Generated ${outputPath}`);
     return true;
   } catch (error) {
@@ -481,7 +501,7 @@ export const safelist: string[] = ${JSON.stringify(safelist, null, 2)};
     // Cria backup se arquivo existe
     await createBackup(outputPath);
 
-    await writeFile(outputPath, content, "utf-8");
+    await writeFileWithLF(outputPath, content);
     console.log(`✅ Generated ${outputPath}`);
     return true;
   } catch (error) {
@@ -528,7 +548,7 @@ async function updateTailwindConfig(configPath, safelistPath) {
 
         validateStringSize(updated, "tailwind.config.js");
         await createBackup(configPath);
-        await writeFile(configPath, updated, "utf-8");
+        await writeFileWithLF(configPath, updated);
         console.log(`✅ Updated ${configPath}`);
         return true;
       }
@@ -593,7 +613,7 @@ export default {
 
   try {
     await createBackup(configPath);
-    await writeFile(configPath, content, "utf-8");
+    await writeFileWithLF(configPath, content);
     console.log(`✅ Created/Updated ${configPath}`);
     return true;
   } catch (error) {
