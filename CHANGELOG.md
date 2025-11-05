@@ -13,6 +13,28 @@ Mudanças que estão sendo desenvolvidas e serão incluídas na próxima release
 
 ---
 
+## [0.2.0] - 2025-11-05
+
+### Changed
+
+- Refatora geração de safelist do Tailwind para TypeScript (safelist.ts)
+- Melhora script `generate-tailwind-safelist.js` com melhor validação e tratamento de erros
+- Simplifica configurações Tailwind removendo código duplicado
+
+### Added
+
+- Adiciona `CHANGELOG.md` para documentação de mudanças
+- Adiciona `VERSIONAMENTO.md` com guia completo de versionamento
+- Adiciona `*.backup` ao `.gitignore` para arquivos temporários
+- Adiciona export de safelist TypeScript no pacote `@torq/ds`
+
+### Updated
+
+- Atualiza documentação (README.md, DESENVOLVIMENTO.md, ESTRUTURA_PROJETO.md)
+- Melhora estrutura de documentação do projeto
+
+---
+
 ## [0.1.0] - 2025-11-05
 
 ### 🎉 Lançamento Inicial
