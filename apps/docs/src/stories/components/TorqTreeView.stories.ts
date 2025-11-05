@@ -489,6 +489,12 @@ export const FileSystemExample: Story = {
 
 // Story de Referência para Testes
 export const TestingReference: Story = {
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const canvas = within(canvasElement);
+    await new Promise((resolve) => setTimeout(resolve, 200));
+    const treeview = canvas.getByTestId("torq-treeview");
+    await expect(treeview).toBeInTheDocument();
+  },
   parameters: {
     docs: {
       description: {

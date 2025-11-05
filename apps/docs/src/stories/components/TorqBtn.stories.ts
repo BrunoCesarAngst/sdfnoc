@@ -607,6 +607,11 @@ export const CompleteTestStory: Story = {
 
 // Com ícones
 export const WithIcons: Story = {
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const canvas = within(canvasElement);
+    const buttons = canvas.getAllByTestId("torq-btn");
+    await expect(buttons.length).toBeGreaterThan(0);
+  },
   render: () => ({
     components: { TorqBtn },
     template: `
@@ -642,6 +647,11 @@ export const WithIcons: Story = {
 
 // Tamanhos diferentes
 export const DifferentSizes: Story = {
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const canvas = within(canvasElement);
+    const buttons = canvas.getAllByTestId("torq-btn");
+    await expect(buttons).toHaveLength(3);
+  },
   render: () => ({
     components: { TorqBtn },
     template: `
@@ -723,6 +733,11 @@ export const LoginFormExample: Story = {
 
 // Story de Referência para Testes
 export const TestingReference: Story = {
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const canvas = within(canvasElement);
+    const buttons = canvas.getAllByTestId("torq-btn");
+    await expect(buttons.length).toBeGreaterThan(0);
+  },
   parameters: {
     docs: {
       description: {

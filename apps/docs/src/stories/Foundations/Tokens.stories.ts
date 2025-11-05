@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/vue3";
+import { expect, within } from "@storybook/test";
 
 const meta: Meta = {
   title: "Foundations/Tokens",
@@ -464,6 +465,11 @@ export const Overview: Story = {
       },
     },
   },
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const canvas = within(canvasElement);
+    const heading = canvas.getByRole("heading", { level: 1, name: /Design Tokens/i });
+    await expect(heading).toBeInTheDocument();
+  },
   render: () => ({
     setup() {
       return {
@@ -665,6 +671,11 @@ Algumas cores são aliases (primary=brand, error=danger, info=brand) mas estão 
         `,
       },
     },
+  },
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const canvas = within(canvasElement);
+    const heading = canvas.getByRole("heading", { level: 1, name: /Paleta de Cores/i });
+    await expect(heading).toBeInTheDocument();
   },
   render: () => ({
     setup() {
@@ -870,6 +881,11 @@ export const Typography: Story = {
       },
     },
   },
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const canvas = within(canvasElement);
+    const heading = canvas.getByRole("heading", { level: 1, name: /Tipografia/i });
+    await expect(heading).toBeInTheDocument();
+  },
   render: () => ({
     setup() {
       return { typographySizes, fontWeights, lineHeights };
@@ -986,6 +1002,11 @@ Use com classes como \`p-{size}\`, \`m-{size}\`, \`gap-{size}\`, etc.
         `,
       },
     },
+  },
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const canvas = within(canvasElement);
+    const heading = canvas.getByRole("heading", { level: 2, name: /Sistema de Espaçamento/i });
+    await expect(heading).toBeInTheDocument();
   },
   render: () => ({
     setup() {
@@ -1131,6 +1152,11 @@ export const BorderRadius: Story = {
       },
     },
   },
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const canvas = within(canvasElement);
+    const heading = canvas.getByRole("heading", { level: 2, name: /Border Radius/i });
+    await expect(heading).toBeInTheDocument();
+  },
   render: () => ({
     setup() {
       return { radiusValues };
@@ -1211,6 +1237,11 @@ export const Shadows: Story = {
         story: "Sistema de sombras para criar hierarquia visual e profundidade.",
       },
     },
+  },
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const canvas = within(canvasElement);
+    const heading = canvas.getByRole("heading", { level: 1, name: /Sistema de Sombras/i });
+    await expect(heading).toBeInTheDocument();
   },
   render: () => ({
     setup() {
@@ -1302,6 +1333,11 @@ export const SemanticTokens: Story = {
         story: "Tokens semânticos que facilitam o uso contextual e garantem consistência.",
       },
     },
+  },
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const canvas = within(canvasElement);
+    const heading = canvas.getByRole("heading", { level: 1, name: /Tokens Semânticos/i });
+    await expect(heading).toBeInTheDocument();
   },
   render: () => ({
     setup() {

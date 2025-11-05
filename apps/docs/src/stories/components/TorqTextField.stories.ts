@@ -702,6 +702,11 @@ export const RegistrationFormExample: Story = {
 
 // Story de Referência para Testes
 export const TestingReference: Story = {
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const canvas = within(canvasElement);
+    const wrapper = canvas.getByTestId("torq-textfield-wrapper");
+    await expect(wrapper).toBeInTheDocument();
+  },
   parameters: {
     docs: {
       description: {

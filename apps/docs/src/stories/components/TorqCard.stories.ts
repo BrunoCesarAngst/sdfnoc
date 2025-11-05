@@ -785,6 +785,11 @@ export const DividerExamples: Story = {
 
 // Story de Referência para Testes
 export const TestingReference: Story = {
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const canvas = within(canvasElement);
+    const element = canvas.getByTestId("torq-card");
+    await expect(element).toBeInTheDocument();
+  },
   parameters: {
     docs: {
       description: {

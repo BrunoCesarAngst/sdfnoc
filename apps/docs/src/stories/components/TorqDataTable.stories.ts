@@ -365,6 +365,12 @@ export const UsersListExample: Story = {
 
 // Story de Referência para Testes
 export const TestingReference: Story = {
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const canvas = within(canvasElement);
+    await new Promise((resolve) => setTimeout(resolve, 100));
+    const datatable = canvas.getByTestId("torq-datatable");
+    await expect(datatable).toBeInTheDocument();
+  },
   parameters: {
     docs: {
       description: {

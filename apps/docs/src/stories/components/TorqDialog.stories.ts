@@ -611,6 +611,12 @@ export const DeleteConfirmationExample: Story = {
 
 // Story de Referência para Testes
 export const TestingReference: Story = {
+  play: async () => {
+    await new Promise((resolve) => setTimeout(resolve, 100));
+    const body = within(document.body);
+    const dialog = body.getByTestId("torq-dialog");
+    await expect(dialog).toBeInTheDocument();
+  },
   parameters: {
     docs: {
       description: {
