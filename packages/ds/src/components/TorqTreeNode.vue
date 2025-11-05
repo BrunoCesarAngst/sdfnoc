@@ -48,7 +48,7 @@ const props = withDefaults(defineProps<Props>(), {
   types: () => ({}),
   dense: false,
   activatable: true,
-  color: "blue",
+  color: "brand",
 });
 
 const emit = defineEmits<{
@@ -88,15 +88,25 @@ const badgeValue = computed((): string | number | null => {
 
 const activeColorClass = computed((): string => {
   const colorMap: Readonly<Record<string, string>> = {
-    blue: "bg-primary/10 text-high font-medium",
+    // Tokens do Design System
+    brand: "bg-brand/10 text-high font-medium",
+    primary: "bg-primary/10 text-high font-medium",
+    success: "bg-success/10 text-high font-medium",
+    warning: "bg-warning/10 text-high font-medium",
+    danger: "bg-danger/10 text-high font-medium",
+    error: "bg-error/10 text-high font-medium",
+    info: "bg-info/10 text-high font-medium",
+    gray: "bg-gray/10 text-high font-medium",
+    // Compatibilidade com nomes antigos (deprecated)
+    blue: "bg-primary/10 text-high font-medium", // mapeia para primary/brand
     green: "bg-success/10 text-high font-medium",
     red: "bg-danger/10 text-high font-medium",
     yellow: "bg-warning/10 text-high font-medium",
-    purple: "bg-accent/10 text-high font-medium",
-    gray: "bg-elevated text-high font-medium",
+    purple: "bg-primary/10 text-high font-medium", // mapeia para primary/brand
+    orange: "bg-warning/10 text-high font-medium",
   };
 
-  return colorMap[props.color] || colorMap.blue;
+  return colorMap[props.color] || colorMap.brand;
 });
 
 // verifica se o ícone está registrado no iconRegistry
@@ -107,13 +117,22 @@ const isRegisteredIcon = computed((): boolean => {
 // métodos (usando CSS variables para cores dinâmicas)
 function getColorValue(color: string): string {
   const colorMap: Readonly<Record<string, string>> = {
-    blue: "var(--color-primary)",
+    // Tokens do Design System
+    brand: "var(--color-brand)",
+    primary: "var(--color-primary)",
+    success: "var(--color-success)",
+    warning: "var(--color-warning)",
+    danger: "var(--color-danger)",
+    error: "var(--color-error)",
+    info: "var(--color-info)",
+    gray: "var(--color-gray)",
+    // Compatibilidade com nomes antigos (deprecated)
+    blue: "var(--color-primary)", // mapeia para primary/brand
     green: "var(--color-success)",
     red: "var(--color-danger)",
     yellow: "var(--color-warning)",
-    purple: "var(--color-primary)", // accent não existe, usando primary
+    purple: "var(--color-primary)", // mapeia para primary/brand
     orange: "var(--color-warning)",
-    gray: "var(--color-fg-secondary)", // text-medium não existe, usando fg-secondary
   };
 
   return colorMap[color] || color;

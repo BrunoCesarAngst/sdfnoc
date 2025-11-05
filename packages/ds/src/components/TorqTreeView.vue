@@ -34,7 +34,7 @@ const props = withDefaults(defineProps<Props>(), {
   activatable: true,
   active: () => [],
   returnObject: false,
-  color: "blue",
+  color: "brand",
   dense: false,
   types: () => ({}),
   virtual: false,

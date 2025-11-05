@@ -19,7 +19,7 @@
 
   Vue:
   - Ícone do registry (caso específico):
-    <TorqIcon icon="mdi:folder" size="24" color="blue" />
+    <TorqIcon icon="mdi:folder" size="24" color="var(--color-brand)" />
 
   - Ícone do Iconify (formato: collection:icon-name):
     <TorqIcon icon="mdi:folder" size="24" />
