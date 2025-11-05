@@ -277,20 +277,30 @@ describe("TorqTreeView - Testes Unitários", () => {
 
       await wrapper.vm.$nextTick();
 
-      // Encontrar o item clicável e clicar nele
-      // O item tem um data-tree-item-key
-      const treeItem = wrapper.find('[data-tree-item-key="1"]');
+      // O TorqTreeNode emite "activate" quando clicamos no div principal
+      // O botão de toggle tem @click.stop, então precisamos clicar fora dele
+      // Vamos encontrar o componente TorqTreeNode e clicar no elemento raiz dele
+      const treeNodes = wrapper.findAllComponents({ name: "TorqTreeNode" });
 
-      if (treeItem.exists()) {
-        // Clicar no item (não no botão de toggle)
-        // O item tem um handler @click que chama handleClick, que emite activate
-        await treeItem.trigger("click");
+      if (treeNodes.length > 0) {
+        // Pegar o primeiro TreeNode (que corresponde ao primeiro item)
+        const firstNode = treeNodes[0];
+
+        // Encontrar o div principal que tem o handler @click="handleClick"
+        // Este div não tem um data-testid específico, então vamos procurar pelo elemento raiz
+        const rootElement = firstNode.element as HTMLElement;
+
+        // Criar um evento de clique e dispará-lo no elemento raiz
+        // Isso simula um clique no item (não no botão de toggle)
+        const clickEvent = new MouseEvent("click", { bubbles: true, cancelable: true });
+        rootElement.dispatchEvent(clickEvent);
+
         await wrapper.vm.$nextTick();
 
         // Verificar que evento foi emitido
         expect(wrapper.emitted("update:active")).toBeTruthy();
       } else {
-        // Se não encontrar o item, tentar acessar o state diretamente
+        // Se não encontrar o componente, tentar acessar o state diretamente
         const componentInstance = wrapper.vm as any;
         const state = componentInstance.state || componentInstance.$.setupState?.state;
 
