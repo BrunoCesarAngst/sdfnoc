@@ -13,6 +13,10 @@ import { readdir, readFile, writeFile, access, copyFile, mkdir, stat } from "fs/
 import { join, dirname, relative } from "path";
 import { fileURLToPath } from "url";
 import { existsSync } from "fs";
+import { exec } from "child_process";
+import { promisify } from "util";
+
+const execAsync = promisify(exec);
 
 const __dirname = fileURLToPath(new URL(".", import.meta.url));
 const COMPONENTS_DIR = join(__dirname, "../src/components");
@@ -503,6 +507,14 @@ export const safelist: string[] = ${JSON.stringify(safelist, null, 2)};
 
     await writeFileWithLF(outputPath, content);
     console.log(`✅ Generated ${outputPath}`);
+
+    // Formata o arquivo com Prettier se disponível (silenciosamente)
+    try {
+      await execAsync(`npx prettier --write "${outputPath}"`, { cwd: join(__dirname, "../..") });
+    } catch (prettierError) {
+      // Ignora erro se prettier não estiver disponível
+    }
+
     return true;
   } catch (error) {
     console.error(`❌ Error generating ${outputPath}:`, error.message);

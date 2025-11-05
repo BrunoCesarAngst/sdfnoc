@@ -37,6 +37,8 @@ lint:format:
   stage: lint
   <<: *install-deps
   script:
+    # Formata safelist.ts gerado durante postinstall (se existir)
+    - pnpm prettier --write packages/ds/src/safelist.ts 2>/dev/null || true
     - pnpm format:check
   only:
     - merge_requests
