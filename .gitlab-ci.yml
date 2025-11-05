@@ -96,10 +96,12 @@ test:storybook:
   script:
     - pnpm build:packages
     - pnpm build-storybook
-    # Servir Storybook estático em background e executar testes
+    # Instalar serve globalmente e servir Storybook estático em background
     - |
+      echo "🚀 Instalando serve para servir Storybook estático..."
+      npm install -g serve || pnpm add -g serve || echo "⚠️ serve já instalado ou não disponível, tentando npx..."
       echo "🚀 Iniciando servidor HTTP para Storybook estático..."
-      npx serve -s apps/docs/storybook-static -l 6006 > /dev/null 2>&1 &
+      npx --yes serve -s apps/docs/storybook-static -l 6006 > /dev/null 2>&1 &
       SERVE_PID=$!
       echo "⏳ Aguardando servidor iniciar..."
       sleep 5
@@ -111,14 +113,19 @@ test:storybook:
         fi
         if [ $i -eq 30 ]; then
           echo "❌ Servidor não iniciou após 30 tentativas"
+          ps aux | grep serve || true
           exit 1
         fi
+        echo "⏳ Tentativa $i/30..."
         sleep 1
       done
       # Executar testes
+      echo "🧪 Executando testes do Storybook..."
       pnpm test-storybook:ci || TEST_EXIT=$?
       # Parar servidor
+      echo "🛑 Parando servidor..."
       kill $SERVE_PID 2>/dev/null || true
+      wait $SERVE_PID 2>/dev/null || true
       exit ${TEST_EXIT:-0}
   artifacts:
     paths:
