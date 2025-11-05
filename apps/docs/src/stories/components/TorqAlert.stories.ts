@@ -69,14 +69,14 @@ export const Default: Story = {
     variant: "info",
     closable: false,
   },
-  render: (args: Story['args']) => ({
+  render: (args: Story["args"]) => ({
     components: { TorqAlert },
     setup() {
       return { args };
     },
     template: '<TorqAlert v-bind="args">Conteúdo</TorqAlert>',
   }),
-  play: async ({ canvasElement, args }: { canvasElement: HTMLElement; args: Story['args'] }) => {
+  play: async ({ canvasElement, args }: { canvasElement: HTMLElement; args: Story["args"] }) => {
     const canvas = within(canvasElement);
 
     // 1. Verificar que o componente existe e está visível
@@ -98,7 +98,7 @@ export const Info: Story = {
   args: {
     variant: "info",
   },
-  render: (args: Story['args']) => ({
+  render: (args: Story["args"]) => ({
     components: { TorqAlert },
     setup() {
       return { args };
@@ -119,7 +119,7 @@ export const Success: Story = {
   args: {
     variant: "success",
   },
-  render: (args: Story['args']) => ({
+  render: (args: Story["args"]) => ({
     components: { TorqAlert },
     setup() {
       return { args };
@@ -140,7 +140,7 @@ export const Warning: Story = {
   args: {
     variant: "warning",
   },
-  render: (args: Story['args']) => ({
+  render: (args: Story["args"]) => ({
     components: { TorqAlert },
     setup() {
       return { args };
@@ -161,7 +161,7 @@ export const Error: Story = {
   args: {
     variant: "error",
   },
-  render: (args: Story['args']) => ({
+  render: (args: Story["args"]) => ({
     components: { TorqAlert },
     setup() {
       return { args };

@@ -154,7 +154,7 @@ export const Default: Story = {
     hint: "Digite seu nome completo",
     habilitado: true,
   },
-  render: (args: Story['args']) => ({
+  render: (args: Story["args"]) => ({
     components: { TorqTextField },
     setup() {
       const value = ref("");
@@ -195,7 +195,7 @@ export const WithLabel: Story = {
     label: "Email",
     hint: "seu@email.com",
   },
-  render: (args: Story['args']) => ({
+  render: (args: Story["args"]) => ({
     components: { TorqTextField },
     setup() {
       const value = ref("");
@@ -203,7 +203,7 @@ export const WithLabel: Story = {
     },
     template: '<TorqTextField v-model="value" v-bind="args" />',
   }),
-  play: async ({ canvasElement }: { canvasElement: HTMLElement }  ) => {
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
     const canvas = within(canvasElement);
     const label = canvas.getByText("Email");
     await expect(label).toBeInTheDocument();
@@ -218,7 +218,7 @@ export const Success: Story = {
     modelValue: "Valor válido",
     habilitado: true,
   },
-  render: (args: Story['args']) => ({
+  render: (args: Story["args"]) => ({
     components: { TorqTextField },
     setup() {
       const value = ref(args.modelValue || "");
@@ -240,7 +240,7 @@ export const Warning: Story = {
     label: "Atenção",
     habilitado: true,
   },
-  render: (args: Story['args']) => ({
+  render: (args: Story["args"]) => ({
     components: { TorqTextField },
     setup() {
       const value = ref("");
@@ -282,7 +282,7 @@ export const Error: Story = {
     variant: "danger",
     label: "Campo com erro",
   },
-  render: (args: Story['args']) => ({
+  render: (args: Story["args"]) => ({
     components: { TorqTextField },
     setup() {
       const value = ref("");
@@ -327,7 +327,7 @@ export const Disabled: Story = {
     label: "Campo desabilitado",
     modelValue: "Valor bloqueado",
   },
-  render: (args: Story['args']) => ({
+  render: (args: Story["args"]) => ({
     components: { TorqTextField },
     setup() {
       const value = ref(args.modelValue || "");
@@ -354,7 +354,7 @@ export const Readonly: Story = {
     label: "Campo somente leitura",
     modelValue: "Valor somente leitura",
   },
-  render: (args: Story['args']) => ({
+  render: (args: Story["args"]) => ({
     components: { TorqTextField },
     setup() {
       const value = ref(args.modelValue || "");
@@ -376,7 +376,7 @@ export const Required: Story = {
     label: "Nome completo",
     hint: "Campo obrigatório",
   },
-  render: (args: Story['args']) => ({
+  render: (args: Story["args"]) => ({
     components: { TorqTextField },
     setup() {
       const value = ref("");
@@ -398,7 +398,7 @@ export const WithPrefix: Story = {
     prefix: "R$",
     modelValue: "100,00",
   },
-  render: (args: Story['args']) => ({
+  render: (args: Story["args"]) => ({
     components: { TorqTextField },
     setup() {
       const value = ref(args.modelValue || "");
@@ -420,7 +420,7 @@ export const WithSuffix: Story = {
     suffix: "kg",
     modelValue: "75",
   },
-  render: (args: Story['args']) => ({
+  render: (args: Story["args"]) => ({
     components: { TorqTextField },
     setup() {
       const value = ref(args.modelValue || "");
@@ -442,7 +442,7 @@ export const Clearable: Story = {
     clearable: true,
     habilitado: true,
   },
-  render: (args: Story['args']) => ({
+  render: (args: Story["args"]) => ({
     components: { TorqTextField },
     setup() {
       const value = ref("Texto para limpar");
@@ -450,7 +450,7 @@ export const Clearable: Story = {
     },
     template: '<TorqTextField v-model="value" v-bind="args" />',
   }),
-  play: async ({ canvasElement }: { canvasElement: HTMLElement }  ) => {
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
     const canvas = within(canvasElement);
     const input = canvas.getByTestId("torq-textfield-input");
     await expect(input).toHaveValue("Texto para limpar");
@@ -470,7 +470,7 @@ export const WithErrorMessage: Story = {
     label: "Email",
     hint: "Digite seu email",
   },
-  render: (args: Story['args']) => ({
+  render: (args: Story["args"]) => ({
     components: { TorqTextField },
     setup() {
       const value = ref("");
@@ -514,7 +514,7 @@ export const WithWarningMessage: Story = {
     label: "Senha",
     hint: "Digite sua senha",
   },
-  render: (args: Story['args']) => ({
+  render: (args: Story["args"]) => ({
     components: { TorqTextField },
     setup() {
       const value = ref("123");
@@ -558,7 +558,7 @@ export const WithCharacterCount: Story = {
     maxlength: 100,
     exibir_limitador_caracteres: true,
   },
-  render: (args: Story['args']) => ({
+  render: (args: Story["args"]) => ({
     components: { TorqTextField },
     setup() {
       const value = ref("Texto de exemplo");
@@ -576,7 +576,7 @@ export const WithCharacterCount: Story = {
 
 // Tamanhos
 export const Sizes: Story = {
-  render: (args: Story['args']) => ({
+  render: (args: Story["args"]) => ({
     components: { TorqTextField },
     setup() {
       const valueSm = ref("");
@@ -606,7 +606,7 @@ export const Sizes: Story = {
 
 // Todos os Variantes
 export const AllVariants: Story = {
-  render: (args: Story['args']) => ({
+  render: (args: Story["args"]) => ({
     components: { TorqTextField },
     setup() {
       const values = {
@@ -641,7 +641,7 @@ export const AllVariants: Story = {
 
 // Exemplo prático: Formulário de Cadastro
 export const RegistrationFormExample: Story = {
-  render: (args: Story['args']) => ({
+  render: (args: Story["args"]) => ({
     components: { TorqTextField },
     setup() {
       const form = {
@@ -687,7 +687,7 @@ export const RegistrationFormExample: Story = {
       </div>
     `,
   }),
-  play: async ({ canvasElement }: { canvasElement: HTMLElement }  ) => {
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
     const canvas = within(canvasElement);
     const inputs = canvas.getAllByTestId("torq-textfield-input");
 
@@ -726,7 +726,7 @@ Esta story documenta os \`data-testid\` disponíveis no componente.
       },
     },
   },
-  render: (args: Story['args']  ) => ({
+  render: (args: Story["args"]) => ({
     components: { TorqTextField },
     setup() {
       return { args };
@@ -747,4 +747,3 @@ Esta story documenta os \`data-testid\` disponíveis no componente.
     `,
   }),
 };
-

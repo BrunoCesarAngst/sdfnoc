@@ -1,5 +1,5 @@
-import { ref, computed } from 'vue';
-import type { Ref } from 'vue';
+import { ref, computed } from "vue";
+import type { Ref } from "vue";
 
 export interface TabItem {
   /** ID único da tab */
@@ -115,7 +115,7 @@ export function useTorqTabs(options: UseTorqTabsOptions = {}): UseTorqTabsReturn
 
   // helper para obter id da tab
   const getTabId = (tab: TabItem): string | number => {
-    return (tab.id ?? tab.key ?? tab.label ?? '') as string | number;
+    return (tab.id ?? tab.key ?? tab.label ?? "") as string | number;
   };
 
   // métodos
@@ -344,29 +344,29 @@ export function createTabsFromItems<T>(
  * Helper para criar tab a partir de um arquivo
  */
 export function createFileTab(filePath: string, options: Partial<TabItem> = {}): TabItem {
-  const fileName = filePath.split('/').pop() || filePath;
-  const extension = fileName.split('.').pop()?.toLowerCase();
+  const fileName = filePath.split("/").pop() || filePath;
+  const extension = fileName.split(".").pop()?.toLowerCase();
 
   // Mapear extensões para ícones
   const iconMap: Record<string, string> = {
-    vue: 'vuejs',
-    js: 'language-javascript',
-    ts: 'language-typescript',
-    jsx: 'language-javascript',
-    tsx: 'language-typescript',
-    html: 'language-html5',
-    css: 'language-css3',
-    scss: 'sass',
-    json: 'code-json',
-    md: 'language-markdown',
-    py: 'language-python',
-    java: 'language-java',
-    go: 'language-go',
-    rs: 'language-rust',
-    txt: 'file-document',
+    vue: "vuejs",
+    js: "language-javascript",
+    ts: "language-typescript",
+    jsx: "language-javascript",
+    tsx: "language-typescript",
+    html: "language-html5",
+    css: "language-css3",
+    scss: "sass",
+    json: "code-json",
+    md: "language-markdown",
+    py: "language-python",
+    java: "language-java",
+    go: "language-go",
+    rs: "language-rust",
+    txt: "file-document",
   };
 
-  const icon = extension ? iconMap[extension] || 'file-code' : 'file';
+  const icon = extension ? iconMap[extension] || "file-code" : "file";
 
   return {
     id: filePath,
@@ -381,10 +381,14 @@ export function createFileTab(filePath: string, options: Partial<TabItem> = {}):
  */
 export function createTreeTab(node: unknown, options: Partial<TabItem> = {}): TabItem {
   return {
-    id: ((node as Record<string, unknown>).id || (node as Record<string, unknown>).key) as string | number | undefined,
-    label: ((node as Record<string, unknown>).label || (node as Record<string, unknown>).name || (node as Record<string, unknown>).title) as string | undefined,
+    id: ((node as Record<string, unknown>).id || (node as Record<string, unknown>).key) as
+      | string
+      | number
+      | undefined,
+    label: ((node as Record<string, unknown>).label ||
+      (node as Record<string, unknown>).name ||
+      (node as Record<string, unknown>).title) as string | undefined,
     icon: (node as Record<string, unknown>).icon as string | undefined,
     ...options,
   };
 }
-

@@ -52,8 +52,9 @@ export function useTorqMoneyField(
   });
 
   const decimalSep = computed<string>(() => {
-    if (props.separadorDecimal === "." || props.separadorDecimal === ",") return props.separadorDecimal;
-    const loc = props.locale || (navigator?.language || "pt-BR");
+    if (props.separadorDecimal === "." || props.separadorDecimal === ",")
+      return props.separadorDecimal;
+    const loc = props.locale || navigator?.language || "pt-BR";
     return loc.startsWith("pt") ? "," : ".";
   });
 
@@ -137,18 +138,24 @@ export function useTorqMoneyField(
     display.value = sanitizeAndFormat(raw);
     emit("input", internalNumber.value);
     emit("update:modelValue", internalNumber.value);
-    if (props.atributoRegras) emit("alterouCampoRegras", internalNumber.value, props.atributoRegras);
+    if (props.atributoRegras)
+      emit("alterouCampoRegras", internalNumber.value, props.atributoRegras);
   }
 
   // Formata mantendo no máximo um separador decimal e agrupando milhares
   function sanitizeAndFormat(text: string): string {
     if (!text) return "";
     // remove tudo exceto dígitos, separadores, sinal
-    let s = text.replace(new RegExp(`[^0-9\\${decimalSep.value}\\${thousandSep.value}+-]`, "g"), "");
+    let s = text.replace(
+      new RegExp(`[^0-9\\${decimalSep.value}\\${thousandSep.value}+-]`, "g"),
+      ""
+    );
     // substitui múltiplos separadores decimais por um
     const firstDec = s.indexOf(decimalSep.value);
     if (firstDec !== -1) {
-      const left = s.slice(0, firstDec + 1).replace(new RegExp(`\\${decimalSep.value}`, "g"), decimalSep.value);
+      const left = s
+        .slice(0, firstDec + 1)
+        .replace(new RegExp(`\\${decimalSep.value}`, "g"), decimalSep.value);
       const right = s.slice(firstDec + 1).replace(new RegExp(`\\${decimalSep.value}`, "g"), "");
       s = left + right;
     }
@@ -161,7 +168,11 @@ export function useTorqMoneyField(
     const intClean = intDigits.replace(/[+-]/g, "").replace(/^0+(?=\d)/, "");
     const grouped = intClean.replace(/\B(?=(\d{3})+(?!\d))/g, thousandSep.value);
     const frac = parts[1]?.replace(/[^0-9]/g, "").slice(0, decimals.value) || "";
-    return sign + grouped + (decimals.value > 0 && (firstDec !== -1 || frac) ? decimalSep.value + frac : "");
+    return (
+      sign +
+      grouped +
+      (decimals.value > 0 && (firstDec !== -1 || frac) ? decimalSep.value + frac : "")
+    );
   }
 
   function handleBlur(): void {
@@ -247,5 +258,3 @@ export function useTorqMoneyField(
     validate,
   } as const;
 }
-
-

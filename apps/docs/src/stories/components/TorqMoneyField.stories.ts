@@ -36,14 +36,14 @@ type Story = StoryObj<typeof meta>;
 // Story básica com testes completos
 export const Default: Story = {
   args: {},
-  render: (args: Story['args']) => ({
+  render: (args: Story["args"]) => ({
     components: { TorqMoneyField },
     setup() {
       return { args };
     },
     template: '<TorqMoneyField v-bind="args">Conteúdo</TorqMoneyField>',
   }),
-  play: async ({ canvasElement, args }: { canvasElement: HTMLElement; args: Story['args'] }) => {
+  play: async ({ canvasElement, args }: { canvasElement: HTMLElement; args: Story["args"] }) => {
     const canvas = within(canvasElement);
 
     // 1. Verificar que o componente existe e está visível

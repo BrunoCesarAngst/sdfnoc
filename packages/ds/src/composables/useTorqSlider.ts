@@ -1,6 +1,6 @@
-import { ref, watch, onMounted, computed } from 'vue';
-import type { Ref, ComputedRef } from 'vue';
-import { z, type ZodSchema } from 'zod';
+import { ref, watch, onMounted, computed } from "vue";
+import type { Ref, ComputedRef } from "vue";
+import { z, type ZodSchema } from "zod";
 
 export interface SliderMark {
   value: number;
@@ -25,8 +25,8 @@ export interface UseTorqSliderProps {
 }
 
 export interface UseTorqSliderEmits {
-  (e: 'update:modelValue', value: number | [number, number]): void;
-  (e: 'change', value: number | [number, number]): void;
+  (e: "update:modelValue", value: number | [number, number]): void;
+  (e: "change", value: number | [number, number]): void;
 }
 
 export interface UseTorqSliderReturn {
@@ -62,12 +62,10 @@ export function useTorqSlider(
   // estado
   const id = `torq-slider-${Math.random().toString(36).slice(2)}`;
   const value = ref<number | [number, number]>(
-    props.modelValue ?? (props.range
-      ? [props.min ?? 0, props.max ?? 100]
-      : (props.min ?? 0))
+    props.modelValue ?? (props.range ? [props.min ?? 0, props.max ?? 100] : (props.min ?? 0))
   );
   const initialValue = ref<number | [number, number]>(value.value);
-  const error = ref('');
+  const error = ref("");
   const isDragging = ref(false);
   const showTooltip = ref(false);
 
@@ -107,14 +105,14 @@ export function useTorqSlider(
 
   // Validação
   function validate(): boolean {
-    error.value = '';
+    error.value = "";
 
     // Validação obrigatório
     if (props.required) {
       if (props.range) {
         const [start, end] = value.value as [number, number];
         if (start === minValue.value && end === maxValue.value) {
-          error.value = `${props.label || 'Este campo'} é obrigatório`;
+          error.value = `${props.label || "Este campo"} é obrigatório`;
           return false;
         }
       }
@@ -126,7 +124,7 @@ export function useTorqSlider(
         props.zodSchema.parse(value.value);
       } catch (zodError) {
         if (zodError instanceof z.ZodError) {
-          error.value = zodError.issues[0]?.message || 'Erro de validação';
+          error.value = zodError.issues[0]?.message || "Erro de validação";
           return false;
         }
       }
@@ -148,8 +146,8 @@ export function useTorqSlider(
     }
 
     validate();
-    emit('update:modelValue', value.value);
-    emit('change', value.value);
+    emit("update:modelValue", value.value);
+    emit("change", value.value);
   }
 
   // arredondar para o step mais próximo
@@ -173,7 +171,7 @@ export function useTorqSlider(
   // resetar
   function reset(): void {
     value.value = initialValue.value;
-    error.value = '';
+    error.value = "";
   }
 
   // manipuladores de mouse
@@ -233,4 +231,3 @@ export function useTorqSlider(
     onMouseLeave,
   };
 }
-

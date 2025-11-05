@@ -1,4 +1,4 @@
-import { watch, onMounted, onUnmounted } from 'vue';
+import { watch, onMounted, onUnmounted } from "vue";
 
 export interface UseTorqDialogProps {
   modelValue: boolean;
@@ -9,8 +9,8 @@ export interface UseTorqDialogProps {
 }
 
 export interface UseTorqDialogEmits {
-  (e: 'update:modelValue', v: boolean): void;
-  (e: 'close'): void;
+  (e: "update:modelValue", v: boolean): void;
+  (e: "close"): void;
 }
 
 export function useTorqDialog(
@@ -19,8 +19,8 @@ export function useTorqDialog(
 ) {
   function close(): void {
     if (props.persistent) return;
-    emit('update:modelValue', false);
-    emit('close');
+    emit("update:modelValue", false);
+    emit("close");
   }
 
   function handleOverlayClick(event: MouseEvent): void {
@@ -30,7 +30,7 @@ export function useTorqDialog(
   }
 
   function handleEscapeKey(event: KeyboardEvent): void {
-    if (event.key === 'Escape' && props.modelValue) {
+    if (event.key === "Escape" && props.modelValue) {
       close();
     }
   }
@@ -39,20 +39,20 @@ export function useTorqDialog(
     () => props.modelValue,
     (isOpen) => {
       if (isOpen) {
-        document.body.style.overflow = 'hidden';
+        document.body.style.overflow = "hidden";
       } else {
-        document.body.style.overflow = '';
+        document.body.style.overflow = "";
       }
     }
   );
 
   onMounted(() => {
-    document.addEventListener('keydown', handleEscapeKey);
+    document.addEventListener("keydown", handleEscapeKey);
   });
 
   onUnmounted(() => {
-    document.removeEventListener('keydown', handleEscapeKey);
-    document.body.style.overflow = '';
+    document.removeEventListener("keydown", handleEscapeKey);
+    document.body.style.overflow = "";
   });
 
   return {
@@ -61,5 +61,3 @@ export function useTorqDialog(
     handleEscapeKey,
   };
 }
-
-

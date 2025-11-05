@@ -1,5 +1,5 @@
-import { ref, watch, onMounted, computed } from 'vue';
-import { z, type ZodSchema } from 'zod';
+import { ref, watch, onMounted, computed } from "vue";
+import { z, type ZodSchema } from "zod";
 
 export interface UseTorqSwitchProps {
   modelValue?: boolean;
@@ -10,12 +10,12 @@ export interface UseTorqSwitchProps {
   required?: boolean;
   loading?: boolean;
   zodSchema?: ZodSchema;
-  size?: 'sm' | 'md' | 'lg';
+  size?: "sm" | "md" | "lg";
 }
 
 export interface UseTorqSwitchEmits {
-  (e: 'update:modelValue', value: boolean): void;
-  (e: 'change', value: boolean): void;
+  (e: "update:modelValue", value: boolean): void;
+  (e: "change", value: boolean): void;
 }
 
 export function useTorqSwitch(
@@ -26,7 +26,7 @@ export function useTorqSwitch(
   const id = `torq-switch-${Math.random().toString(36).slice(2)}`;
   const checked = ref(props.modelValue ?? false);
   const initialValue = ref(props.modelValue ?? false);
-  const error = ref('');
+  const error = ref("");
   const isFocused = ref(false);
 
   // computado
@@ -49,31 +49,31 @@ export function useTorqSwitch(
   const sizeClasses = computed(() => {
     const sizes = {
       sm: {
-        container: 'w-9 h-5',
-        thumb: 'w-4 h-4',
-        translate: 'translate-x-4',
+        container: "w-9 h-5",
+        thumb: "w-4 h-4",
+        translate: "translate-x-4",
       },
       md: {
-        container: 'w-11 h-6',
-        thumb: 'w-5 h-5',
-        translate: 'translate-x-5',
+        container: "w-11 h-6",
+        thumb: "w-5 h-5",
+        translate: "translate-x-5",
       },
       lg: {
-        container: 'w-14 h-7',
-        thumb: 'w-6 h-6',
-        translate: 'translate-x-7',
+        container: "w-14 h-7",
+        thumb: "w-6 h-6",
+        translate: "translate-x-7",
       },
     };
-    return sizes[props.size || 'md'];
+    return sizes[props.size || "md"];
   });
 
   // Validação
   function validate(): boolean {
-    error.value = '';
+    error.value = "";
 
     // Validação obrigatório
     if (props.required && !checked.value) {
-      error.value = `${props.label || 'Este campo'} é obrigatório`;
+      error.value = `${props.label || "Este campo"} é obrigatório`;
       return false;
     }
 
@@ -83,7 +83,7 @@ export function useTorqSwitch(
         props.zodSchema.parse(checked.value);
       } catch (zodError) {
         if (zodError instanceof z.ZodError) {
-          error.value = zodError.issues[0]?.message || 'Erro de validação';
+          error.value = zodError.issues[0]?.message || "Erro de validação";
           return false;
         }
       }
@@ -99,14 +99,14 @@ export function useTorqSwitch(
     checked.value = !checked.value;
 
     validate();
-    emit('update:modelValue', checked.value);
-    emit('change', checked.value);
+    emit("update:modelValue", checked.value);
+    emit("change", checked.value);
   }
 
   // reset
   function reset(): void {
     checked.value = initialValue.value;
-    error.value = '';
+    error.value = "";
   }
 
   // definir valor
@@ -116,15 +116,15 @@ export function useTorqSwitch(
     checked.value = value;
 
     validate();
-    emit('update:modelValue', checked.value);
-    emit('change', checked.value);
+    emit("update:modelValue", checked.value);
+    emit("change", checked.value);
   }
 
   // manipulador de teclado
   function onKeydown(e: KeyboardEvent): void {
     if (!isInteractive.value) return;
 
-    if (e.key === ' ' || e.key === 'Enter') {
+    if (e.key === " " || e.key === "Enter") {
       e.preventDefault();
       toggle();
     }
@@ -179,4 +179,3 @@ export function useTorqSwitch(
     onBlur,
   };
 }
-

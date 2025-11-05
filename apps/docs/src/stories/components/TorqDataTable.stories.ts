@@ -132,7 +132,7 @@ export const Default: Story = {
     columns: userColumns,
     height: 400,
   },
-  render: (args: Story['args']) => ({
+  render: (args: Story["args"]) => ({
     components: { TorqDataTable },
     setup() {
       return { args };
@@ -173,7 +173,7 @@ export const Selectable: Story = {
     columns: userColumns,
     selectable: true,
   },
-  render: (args: Story['args']) => ({
+  render: (args: Story["args"]) => ({
     components: { TorqDataTable },
     setup() {
       const selectedRows = ref([]);
@@ -207,7 +207,7 @@ export const WithSearch: Story = {
     columns: userColumns,
     hideSearch: false,
   },
-  render: (args: Story['args']) => ({
+  render: (args: Story["args"]) => ({
     components: { TorqDataTable },
     setup() {
       return { args };
@@ -233,7 +233,7 @@ export const WithPagination: Story = {
     itemsPerPage: 10,
     hidePagination: false,
   },
-  render: (args: Story['args']) => ({
+  render: (args: Story["args"]) => ({
     components: { TorqDataTable },
     setup() {
       return { args };
@@ -256,7 +256,7 @@ export const WithoutToolbar: Story = {
     columns: userColumns,
     hideToolbar: true,
   },
-  render: (args: Story['args']) => ({
+  render: (args: Story["args"]) => ({
     components: { TorqDataTable },
     setup() {
       return { args };
@@ -278,7 +278,7 @@ export const Loading: Story = {
     columns: userColumns,
     loading: true,
   },
-  render: (args: Story['args']) => ({
+  render: (args: Story["args"]) => ({
     components: { TorqDataTable },
     setup() {
       return { args };
@@ -409,4 +409,3 @@ Esta story documenta os \`data-testid\` disponíveis no componente.
     `,
   }),
 };
-

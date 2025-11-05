@@ -258,7 +258,12 @@ defineExpose({
         class="text-xs text-danger-700 flex items-start gap-1"
         data-testid="torq-textfield-error"
       >
-        <TorqIcon icon="mdi:alert-circle" size="14" class="mt-0.5 flex-shrink-0" :aria-hidden="true" />
+        <TorqIcon
+          icon="mdi:alert-circle"
+          size="14"
+          class="mt-0.5 flex-shrink-0"
+          :aria-hidden="true"
+        />
         <span>{{ state.error.value }}</span>
       </p>
     </div>

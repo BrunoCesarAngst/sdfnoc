@@ -1,5 +1,5 @@
-import { ref, computed, watch } from 'vue';
-import type { Ref } from 'vue';
+import { ref, computed, watch } from "vue";
+import type { Ref } from "vue";
 
 export interface UseTorqToolbarOptions {
   /** Densidade inicial */
@@ -41,9 +41,9 @@ export interface UseTorqToolbarReturn {
 export function useTorqToolbar(options: UseTorqToolbarOptions = {}): UseTorqToolbarReturn {
   const {
     initialDense = false,
-    initialSearchQuery = '',
+    initialSearchQuery = "",
     persistDensity = false,
-    storageKey = 'torq-toolbar',
+    storageKey = "torq-toolbar",
     onDensityChange,
     onSearch,
     searchDebounce = 300,
@@ -51,7 +51,7 @@ export function useTorqToolbar(options: UseTorqToolbarOptions = {}): UseTorqTool
 
   // carregar densidade persistida
   const loadDensity = (): boolean => {
-    if (!persistDensity || typeof window === 'undefined') {
+    if (!persistDensity || typeof window === "undefined") {
       return initialDense;
     }
     try {
@@ -84,11 +84,11 @@ export function useTorqToolbar(options: UseTorqToolbarOptions = {}): UseTorqTool
   };
 
   const clearSearch = (): void => {
-    searchQuery.value = '';
+    searchQuery.value = "";
   };
 
   // observar densidade para persistência
-  if (persistDensity && typeof window !== 'undefined') {
+  if (persistDensity && typeof window !== "undefined") {
     watch(dense, (newValue) => {
       try {
         localStorage.setItem(`${storageKey}:density`, JSON.stringify(newValue));
@@ -151,8 +151,10 @@ export interface UseTorqToolbarSearchReturn {
   canSearch: Ref<boolean>;
 }
 
-export function useTorqToolbarSearch(options: UseTorqToolbarSearchOptions = {}): UseTorqToolbarSearchReturn {
-  const { initialQuery = '', onSearch, debounce = 300, minLength = 0 } = options;
+export function useTorqToolbarSearch(
+  options: UseTorqToolbarSearchOptions = {}
+): UseTorqToolbarSearchReturn {
+  const { initialQuery = "", onSearch, debounce = 300, minLength = 0 } = options;
 
   const query = ref(initialQuery);
   let searchTimeout: ReturnType<typeof setTimeout> | null = null;
@@ -166,7 +168,7 @@ export function useTorqToolbarSearch(options: UseTorqToolbarSearchOptions = {}):
   };
 
   const clear = (): void => {
-    query.value = '';
+    query.value = "";
   };
 
   // observar com debounce
@@ -175,7 +177,7 @@ export function useTorqToolbarSearch(options: UseTorqToolbarSearchOptions = {}):
       if (searchTimeout) {
         clearTimeout(searchTimeout);
       }
-      if (canSearch.value || newQuery === '') {
+      if (canSearch.value || newQuery === "") {
         searchTimeout = setTimeout(() => {
           onSearch(newQuery);
         }, debounce);
@@ -236,7 +238,9 @@ export interface UseTorqToolbarActionsReturn {
   updateAction: (id: string, updates: Partial<TorqToolbarAction>) => boolean;
 }
 
-export function useTorqToolbarActions(options: UseTorqToolbarActionsOptions = {}): UseTorqToolbarActionsReturn {
+export function useTorqToolbarActions(
+  options: UseTorqToolbarActionsOptions = {}
+): UseTorqToolbarActionsReturn {
   const { initialActions = [], maxVisible = Infinity } = options;
 
   const actions = ref<TorqToolbarAction[]>([...initialActions]);
@@ -296,4 +300,3 @@ export function useTorqToolbarActions(options: UseTorqToolbarActionsOptions = {}
     updateAction,
   };
 }
-

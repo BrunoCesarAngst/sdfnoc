@@ -239,7 +239,7 @@ function validateJavaScriptSyntax(code) {
   try {
     // Para código com export (módulos ES6), aceita sem validação profunda
     // pois new Function() não suporta módulos ES6
-    if (code.includes('export')) {
+    if (code.includes("export")) {
       // Validação básica: verifica se tem estrutura mínima válida
       // Se tem export, assume que é válido (será validado pelo runtime)
       return true;
@@ -287,7 +287,22 @@ function cleanClass(className) {
 
   // ignora classes que contêm apenas letras soltas muito curtas (menos de 3 caracteres)
   // exceto se for uma classe Tailwind comum muito curta válida
-  const validShortClasses = ["bg", "fg", "px", "py", "mx", "my", "pt", "pb", "pl", "pr", "mt", "mb", "ml", "mr"];
+  const validShortClasses = [
+    "bg",
+    "fg",
+    "px",
+    "py",
+    "mx",
+    "my",
+    "pt",
+    "pb",
+    "pl",
+    "pr",
+    "mt",
+    "mb",
+    "ml",
+    "mr",
+  ];
   if (/^[a-zA-Z]+$/.test(cleaned) && cleaned.length < 3 && !validShortClasses.includes(cleaned)) {
     return null;
   }
@@ -299,9 +314,15 @@ function cleanClass(className) {
 
   // ignora classes que são nomes de variáveis JavaScript (camelCase sem hífens)
   // mas mantém classes Tailwind válidas que podem ter camelCase em alguns casos
-  if (/^[a-z][a-zA-Z]*$/.test(cleaned) && cleaned.length > 3 && !cleaned.includes("-") && !cleaned.includes(":")) {
+  if (
+    /^[a-z][a-zA-Z]*$/.test(cleaned) &&
+    cleaned.length > 3 &&
+    !cleaned.includes("-") &&
+    !cleaned.includes(":")
+  ) {
     // Verifica se não é uma classe Tailwind comum
-    const commonTailwindPatterns = /^(bg|text|border|ring|shadow|rounded|flex|grid|items|justify|gap|p|m|w|h|min|max|top|bottom|left|right|z|opacity|transition|transform|animate)/;
+    const commonTailwindPatterns =
+      /^(bg|text|border|ring|shadow|rounded|flex|grid|items|justify|gap|p|m|w|h|min|max|top|bottom|left|right|z|opacity|transition|transform|animate)/;
     if (!commonTailwindPatterns.test(cleaned)) {
       return null;
     }
@@ -367,7 +388,9 @@ async function generateSafelist() {
       try {
         const stats = await stat(filePath);
         if (stats.size > MAX_FILE_SIZE) {
-          console.warn(`⚠️  Arquivo ${file} muito grande (${(stats.size / 1024 / 1024).toFixed(2)}MB), pulando...`);
+          console.warn(
+            `⚠️  Arquivo ${file} muito grande (${(stats.size / 1024 / 1024).toFixed(2)}MB), pulando...`
+          );
           continue;
         }
       } catch (error) {
@@ -482,7 +505,9 @@ async function updateTailwindConfig(configPath, safelistPath) {
     try {
       const stats = await stat(configPath);
       if (stats.size > MAX_FILE_SIZE) {
-        console.warn(`⚠️  Arquivo ${configPath} muito grande (${(stats.size / 1024 / 1024).toFixed(2)}MB), recriando...`);
+        console.warn(
+          `⚠️  Arquivo ${configPath} muito grande (${(stats.size / 1024 / 1024).toFixed(2)}MB), recriando...`
+        );
         return await recreateTailwindConfig(configPath, safelistPath);
       }
     } catch (error) {

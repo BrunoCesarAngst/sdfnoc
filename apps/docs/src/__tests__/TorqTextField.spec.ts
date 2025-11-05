@@ -41,7 +41,7 @@ describe("TorqTextField - Testes Unitários", () => {
           hint: "Digite seu nome completo",
         },
       });
-      const input = wrapper.find('input');
+      const input = wrapper.find("input");
       expect(input.attributes("placeholder")).toBe("Digite seu nome completo");
       wrapper.unmount();
     });
@@ -52,7 +52,7 @@ describe("TorqTextField - Testes Unitários", () => {
           modelValue: "valor inicial",
         },
       });
-      const input = wrapper.find('input').element as HTMLInputElement;
+      const input = wrapper.find("input").element as HTMLInputElement;
       expect(input.value).toBe("valor inicial");
       wrapper.unmount();
     });
@@ -144,7 +144,7 @@ describe("TorqTextField - Testes Unitários", () => {
           disabled: true,
         },
       });
-      const input = wrapper.find('input');
+      const input = wrapper.find("input");
       expect(input.attributes("disabled")).toBeDefined();
       wrapper.unmount();
     });
@@ -155,7 +155,7 @@ describe("TorqTextField - Testes Unitários", () => {
           readonly: true,
         },
       });
-      const input = wrapper.find('input');
+      const input = wrapper.find("input");
       expect(input.attributes("readonly")).toBeDefined();
       wrapper.unmount();
     });
@@ -292,7 +292,7 @@ describe("TorqTextField - Testes Unitários", () => {
   describe("Eventos", () => {
     test("deve emitir update:modelValue ao digitar", async () => {
       const wrapper = mount(TorqTextField);
-      const input = wrapper.find('input');
+      const input = wrapper.find("input");
 
       // Verificar que o input existe
       expect(input.exists()).toBe(true);
@@ -300,7 +300,7 @@ describe("TorqTextField - Testes Unitários", () => {
       // Definir valor e disparar evento input diretamente no DOM
       const inputElement = input.element as HTMLInputElement;
       inputElement.value = "novo valor";
-      inputElement.dispatchEvent(new Event('input', { bubbles: true }));
+      inputElement.dispatchEvent(new Event("input", { bubbles: true }));
 
       await wrapper.vm.$nextTick();
       await new Promise((resolve) => setTimeout(resolve, 50));
@@ -312,7 +312,7 @@ describe("TorqTextField - Testes Unitários", () => {
 
     test("deve emitir input ao digitar", async () => {
       const wrapper = mount(TorqTextField);
-      const input = wrapper.find('input');
+      const input = wrapper.find("input");
 
       // Verificar que o input existe
       expect(input.exists()).toBe(true);
@@ -320,7 +320,7 @@ describe("TorqTextField - Testes Unitários", () => {
       // Definir valor e disparar evento input diretamente no DOM
       const inputElement = input.element as HTMLInputElement;
       inputElement.value = "texto digitado";
-      inputElement.dispatchEvent(new Event('input', { bubbles: true }));
+      inputElement.dispatchEvent(new Event("input", { bubbles: true }));
 
       await wrapper.vm.$nextTick();
       await new Promise((resolve) => setTimeout(resolve, 50));
@@ -331,7 +331,7 @@ describe("TorqTextField - Testes Unitários", () => {
 
     test("deve emitir change ao mudar valor", async () => {
       const wrapper = mount(TorqTextField);
-      const input = wrapper.find('input');
+      const input = wrapper.find("input");
 
       // Verificar que o input existe
       expect(input.exists()).toBe(true);
@@ -339,7 +339,7 @@ describe("TorqTextField - Testes Unitários", () => {
       // Definir valor e disparar evento change diretamente no DOM
       const inputElement = input.element as HTMLInputElement;
       inputElement.value = "valor mudado";
-      inputElement.dispatchEvent(new Event('change', { bubbles: true }));
+      inputElement.dispatchEvent(new Event("change", { bubbles: true }));
 
       await wrapper.vm.$nextTick();
       await new Promise((resolve) => setTimeout(resolve, 50));
@@ -350,17 +350,17 @@ describe("TorqTextField - Testes Unitários", () => {
 
     test("deve emitir blur ao perder foco", async () => {
       const wrapper = mount(TorqTextField);
-      const input = wrapper.find('input');
+      const input = wrapper.find("input");
 
       // Verificar que o input existe
       expect(input.exists()).toBe(true);
 
       // Disparar eventos diretamente no elemento DOM
       const inputElement = input.element as HTMLInputElement;
-      inputElement.dispatchEvent(new FocusEvent('focus', { bubbles: true }));
+      inputElement.dispatchEvent(new FocusEvent("focus", { bubbles: true }));
       await wrapper.vm.$nextTick();
 
-      inputElement.dispatchEvent(new FocusEvent('blur', { bubbles: true }));
+      inputElement.dispatchEvent(new FocusEvent("blur", { bubbles: true }));
       await wrapper.vm.$nextTick();
       await new Promise((resolve) => setTimeout(resolve, 50));
 
@@ -370,14 +370,14 @@ describe("TorqTextField - Testes Unitários", () => {
 
     test("deve emitir focus ao receber foco", async () => {
       const wrapper = mount(TorqTextField);
-      const input = wrapper.find('input');
+      const input = wrapper.find("input");
 
       // Verificar que o input existe
       expect(input.exists()).toBe(true);
 
       // Disparar evento focus diretamente no elemento DOM
       const inputElement = input.element as HTMLInputElement;
-      inputElement.dispatchEvent(new FocusEvent('focus', { bubbles: true }));
+      inputElement.dispatchEvent(new FocusEvent("focus", { bubbles: true }));
 
       await wrapper.vm.$nextTick();
       await new Promise((resolve) => setTimeout(resolve, 50));
@@ -593,7 +593,7 @@ describe("TorqTextField - Testes Unitários", () => {
       });
 
       const label = wrapper.find("label");
-      const input = wrapper.find('input');
+      const input = wrapper.find("input");
 
       expect(label.attributes("for")).toBe(input.attributes("id"));
       wrapper.unmount();
@@ -613,7 +613,7 @@ describe("TorqTextField - Testes Unitários", () => {
 
       await wrapper.vm.$nextTick();
 
-      const input = wrapper.find('input');
+      const input = wrapper.find("input");
       const errorMessage = wrapper.find('[data-testid="torq-textfield-error"]');
 
       expect(errorMessage.exists()).toBe(true);
@@ -646,7 +646,7 @@ describe("TorqTextField - Testes Unitários", () => {
 
       await wrapper.setProps({ modelValue: "valor atualizado" });
 
-      const input = wrapper.find('input').element as HTMLInputElement;
+      const input = wrapper.find("input").element as HTMLInputElement;
       expect(input.value).toBe("valor atualizado");
       wrapper.unmount();
     });
@@ -670,7 +670,7 @@ describe("TorqTextField - Testes Unitários", () => {
       expect(clearButton.exists()).toBe(true);
 
       // Verificar o valor inicial
-      const inputBefore = wrapper.find('input').element as HTMLInputElement;
+      const inputBefore = wrapper.find("input").element as HTMLInputElement;
       expect(inputBefore.value).toBe("valor");
 
       await clearButton.trigger("click");
@@ -681,7 +681,7 @@ describe("TorqTextField - Testes Unitários", () => {
       expect(wrapper.emitted("clear")).toBeTruthy();
 
       // Verificar se o valor interno foi atualizado
-      const inputAfter = wrapper.find('input').element as HTMLInputElement;
+      const inputAfter = wrapper.find("input").element as HTMLInputElement;
       expect(inputAfter.value).toBe("");
 
       wrapper.unmount();
@@ -782,4 +782,3 @@ describe("TorqTextField - Testes Unitários", () => {
     });
   });
 });
-

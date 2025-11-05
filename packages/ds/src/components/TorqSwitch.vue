@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { computed } from 'vue';
-import { useTorqSwitch, type UseTorqSwitchProps } from '../composables/useTorqSwitch';
+import { computed } from "vue";
+import { useTorqSwitch, type UseTorqSwitchProps } from "../composables/useTorqSwitch";
 
 defineOptions({
-  name: 'TorqSwitch',
+  name: "TorqSwitch",
 });
 
 export interface TorqSwitchProps extends UseTorqSwitchProps {
@@ -50,29 +50,29 @@ const props = withDefaults(defineProps<TorqSwitchProps>(), {
   readonly: false,
   required: false,
   loading: false,
-  size: 'md',
-  label: '',
-  labelOn: '',
-  labelOff: '',
-  description: '',
-  descriptionOn: '',
-  descriptionOff: '',
+  size: "md",
+  label: "",
+  labelOn: "",
+  labelOff: "",
+  description: "",
+  descriptionOn: "",
+  descriptionOff: "",
 });
 
 const emit = defineEmits<{
   /**
    * Emitido quando o valor muda
    */
-  (e: 'update:modelValue', value: boolean): void;
+  (e: "update:modelValue", value: boolean): void;
   /**
    * Emitido quando o valor muda (após update:modelValue)
    */
-  (e: 'change', value: boolean): void;
+  (e: "change", value: boolean): void;
 }>();
 
 const state = useTorqSwitch(props, (event: string, ...args: unknown[]) => {
-  if (event === 'update:modelValue') emit('update:modelValue', args[0] as boolean);
-  if (event === 'change') emit('change', args[0] as boolean);
+  if (event === "update:modelValue") emit("update:modelValue", args[0] as boolean);
+  if (event === "change") emit("change", args[0] as boolean);
 });
 
 // computed para label inteligente
@@ -213,7 +213,14 @@ defineExpose({
               fill="none"
               viewBox="0 0 24 24"
             >
-              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" />
+              <circle
+                class="opacity-25"
+                cx="12"
+                cy="12"
+                r="10"
+                stroke="currentColor"
+                stroke-width="4"
+              />
               <path
                 class="opacity-75"
                 fill="currentColor"
@@ -272,4 +279,3 @@ defineExpose({
     </p>
   </div>
 </template>
-

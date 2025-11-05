@@ -240,7 +240,9 @@ describe("TorqDialog - Testes Unitários", () => {
 
       await wrapper.vm.$nextTick();
 
-      const okButton = document.querySelector('[data-testid="torq-dialog-btn-ok"]') as HTMLButtonElement;
+      const okButton = document.querySelector(
+        '[data-testid="torq-dialog-btn-ok"]'
+      ) as HTMLButtonElement;
       expect(okButton?.disabled).toBe(true);
       wrapper.unmount();
     });
@@ -277,7 +279,9 @@ describe("TorqDialog - Testes Unitários", () => {
 
       await wrapper.vm.$nextTick();
 
-      const okButton = document.querySelector('[data-testid="torq-dialog-btn-ok"]') as HTMLButtonElement;
+      const okButton = document.querySelector(
+        '[data-testid="torq-dialog-btn-ok"]'
+      ) as HTMLButtonElement;
       await okButton?.click();
 
       expect(wrapper.emitted("click:ok")).toBeTruthy();
@@ -297,7 +301,9 @@ describe("TorqDialog - Testes Unitários", () => {
 
       await wrapper.vm.$nextTick();
 
-      const cancelButton = document.querySelector('[data-testid="torq-dialog-btn-cancelar"]') as HTMLButtonElement;
+      const cancelButton = document.querySelector(
+        '[data-testid="torq-dialog-btn-cancelar"]'
+      ) as HTMLButtonElement;
       await cancelButton?.click();
       await wrapper.vm.$nextTick();
       await new Promise((resolve) => setTimeout(resolve, 50));
@@ -320,7 +326,9 @@ describe("TorqDialog - Testes Unitários", () => {
 
       await wrapper.vm.$nextTick();
 
-      const simButton = document.querySelector('[data-testid="torq-dialog-btn-sim"]') as HTMLButtonElement;
+      const simButton = document.querySelector(
+        '[data-testid="torq-dialog-btn-sim"]'
+      ) as HTMLButtonElement;
       await simButton?.click();
 
       expect(wrapper.emitted("click:sim")).toBeTruthy();
@@ -340,7 +348,9 @@ describe("TorqDialog - Testes Unitários", () => {
 
       await wrapper.vm.$nextTick();
 
-      const naoButton = document.querySelector('[data-testid="torq-dialog-btn-nao"]') as HTMLButtonElement;
+      const naoButton = document.querySelector(
+        '[data-testid="torq-dialog-btn-nao"]'
+      ) as HTMLButtonElement;
       await naoButton?.click();
 
       expect(wrapper.emitted("click:nao")).toBeTruthy();
@@ -360,7 +370,9 @@ describe("TorqDialog - Testes Unitários", () => {
 
       await wrapper.vm.$nextTick();
 
-      const extraButton = document.querySelector('[data-testid="torq-dialog-btn-extra"]') as HTMLButtonElement;
+      const extraButton = document.querySelector(
+        '[data-testid="torq-dialog-btn-extra"]'
+      ) as HTMLButtonElement;
       await extraButton?.click();
 
       expect(wrapper.emitted("click:extra")).toBeTruthy();
@@ -378,7 +390,9 @@ describe("TorqDialog - Testes Unitários", () => {
 
       await wrapper.vm.$nextTick();
 
-      const cancelButton = document.querySelector('[data-testid="torq-dialog-btn-cancelar"]') as HTMLButtonElement;
+      const cancelButton = document.querySelector(
+        '[data-testid="torq-dialog-btn-cancelar"]'
+      ) as HTMLButtonElement;
       await cancelButton?.click();
 
       expect(wrapper.emitted("close")).toBeTruthy();
@@ -679,4 +693,3 @@ describe("TorqDialog - Testes Unitários", () => {
     });
   });
 });
-

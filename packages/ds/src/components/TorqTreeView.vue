@@ -1,16 +1,16 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue';
+import { ref, computed } from "vue";
 import {
   useTorqTreeView,
   type UseTorqTreeViewProps,
   type TorqTreeItem,
-} from '../composables/useTorqTreeView';
-import { useTorqVirtualScroll, flattenTree } from '../composables/useTorqVirtualScroll';
-import { useTorqTreeKeyboard } from '../composables/useTorqTreeKeyboard';
-import TorqTreeNode from './TorqTreeNode.vue';
+} from "../composables/useTorqTreeView";
+import { useTorqVirtualScroll, flattenTree } from "../composables/useTorqVirtualScroll";
+import { useTorqTreeKeyboard } from "../composables/useTorqTreeKeyboard";
+import TorqTreeNode from "./TorqTreeNode.vue";
 
 defineOptions({
-  name: 'TorqTreeView',
+  name: "TorqTreeView",
 });
 
 interface Props extends UseTorqTreeViewProps {
@@ -25,16 +25,16 @@ interface Props extends UseTorqTreeViewProps {
 }
 
 const props = withDefaults(defineProps<Props>(), {
-  itemKey: 'id',
-  itemText: 'name',
-  itemChildren: 'children',
+  itemKey: "id",
+  itemText: "name",
+  itemChildren: "children",
   open: () => [],
   openAll: false,
-  search: '',
+  search: "",
   activatable: true,
   active: () => [],
   returnObject: false,
-  color: 'blue',
+  color: "blue",
   dense: false,
   types: () => ({}),
   virtual: false,
@@ -45,10 +45,10 @@ const props = withDefaults(defineProps<Props>(), {
 });
 
 const emit = defineEmits<{
-  (e: 'update:open', value: readonly (string | number)[]): void;
-  (e: 'update:active', value: readonly (string | number)[]): void;
-  (e: 'contextmenu', event: MouseEvent, item: TorqTreeItem): void;
-  (e: 'load-error', error: unknown, item: TorqTreeItem): void;
+  (e: "update:open", value: readonly (string | number)[]): void;
+  (e: "update:active", value: readonly (string | number)[]): void;
+  (e: "contextmenu", event: MouseEvent, item: TorqTreeItem): void;
+  (e: "load-error", error: unknown, item: TorqTreeItem): void;
 }>();
 
 // refs
@@ -56,15 +56,15 @@ const treeContainer = ref<globalThis.HTMLElement | null>(null);
 
 // lógica headless (gerenciamento de estado)
 const state = useTorqTreeView(props, (event: string, ...args: unknown[]) => {
-  if (event === 'update:open') emit('update:open', args[0] as readonly (string | number)[]);
-  if (event === 'update:active') emit('update:active', args[0] as readonly (string | number)[]);
-  if (event === 'contextmenu') emit('contextmenu', args[0] as MouseEvent, args[1] as TorqTreeItem);
-  if (event === 'load-error') emit('load-error', args[0] as unknown, args[1] as TorqTreeItem);
+  if (event === "update:open") emit("update:open", args[0] as readonly (string | number)[]);
+  if (event === "update:active") emit("update:active", args[0] as readonly (string | number)[]);
+  if (event === "contextmenu") emit("contextmenu", args[0] as MouseEvent, args[1] as TorqTreeItem);
+  if (event === "load-error") emit("load-error", args[0] as unknown, args[1] as TorqTreeItem);
 });
 
 // indicador de busca ativa
 const isSearching = computed(() => {
-  return props.search !== state.debouncedSearch.value && props.search !== '';
+  return props.search !== state.debouncedSearch.value && props.search !== "";
 });
 
 // virtualização (quando habilitada) - precisa estar antes de keyboardState
@@ -112,7 +112,12 @@ const virtualScroll = useTorqVirtualScroll(flatNodes, {
 });
 
 const visibleItems = computed(() => {
-  if (!props.virtual || !virtualScroll || !virtualScroll.visibleItems || !Array.isArray(virtualScroll.visibleItems.value)) {
+  if (
+    !props.virtual ||
+    !virtualScroll ||
+    !virtualScroll.visibleItems ||
+    !Array.isArray(virtualScroll.visibleItems.value)
+  ) {
     return [];
   }
   const items = virtualScroll.visibleItems.value
@@ -151,7 +156,11 @@ function handleScroll(event: Event): void {
     data-testid="torq-treeview"
     tabindex="0"
     role="tree"
-    :aria-activedescendant="keyboardState.focusedItem.value ? `tree-item-${state.getItemKey(keyboardState.focusedItem.value)}` : undefined"
+    :aria-activedescendant="
+      keyboardState.focusedItem.value
+        ? `tree-item-${state.getItemKey(keyboardState.focusedItem.value)}`
+        : undefined
+    "
     @keydown="keyboardState.handleKeydown"
   >
     <!-- Loading indicator para search debounce -->
@@ -183,7 +192,13 @@ function handleScroll(event: Event): void {
         :data-tree-item-key="state.getItemKey(item)"
         :draggable="draggable"
         :aria-level="1"
-        :aria-expanded="state.getItemChildren(item)?.length ? (state.openItemsSet.value.has(state.getItemKey(item)) ? 'true' : 'false') : undefined"
+        :aria-expanded="
+          state.getItemChildren(item)?.length
+            ? state.openItemsSet.value.has(state.getItemKey(item))
+              ? 'true'
+              : 'false'
+            : undefined
+        "
         :aria-selected="state.activeItemsSet.value.has(state.getItemKey(item))"
         @toggle="state.handleToggle"
         @activate="state.handleActivate"
@@ -231,7 +246,13 @@ function handleScroll(event: Event): void {
               :data-tree-item-key="state.getItemKey(item)"
               :draggable="draggable"
               :aria-level="1"
-              :aria-expanded="state.getItemChildren(item)?.length ? (state.openItemsSet.value.has(state.getItemKey(item)) ? 'true' : 'false') : undefined"
+              :aria-expanded="
+                state.getItemChildren(item)?.length
+                  ? state.openItemsSet.value.has(state.getItemKey(item))
+                    ? 'true'
+                    : 'false'
+                  : undefined
+              "
               :aria-selected="state.activeItemsSet.value.has(state.getItemKey(item))"
               @toggle="state.handleToggle"
               @activate="state.handleActivate"

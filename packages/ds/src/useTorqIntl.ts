@@ -2,9 +2,9 @@
  * Composable para formatação usando Intl API
  * Formata números, datas e moedas de acordo com o locale
  */
-import { computed } from 'vue';
-import { useI18n } from './i18n';
-import type { NumberFormatOptions, DateFormatOptions, CurrencyFormatOptions } from './types';
+import { computed } from "vue";
+import { useI18n } from "./i18n";
+import type { NumberFormatOptions, DateFormatOptions, CurrencyFormatOptions } from "./types";
 
 export function useTorqIntl() {
   const { locale } = useI18n();
@@ -16,7 +16,7 @@ export function useTorqIntl() {
     try {
       return new Intl.NumberFormat(localeToUse, options).format(value);
     } catch (error) {
-      console.warn('[useIntl] Erro ao formatar número:', error);
+      console.warn("[useIntl] Erro ao formatar número:", error);
       return String(value);
     }
   };
@@ -27,7 +27,7 @@ export function useTorqIntl() {
     try {
       return new Intl.DateTimeFormat(localeToUse, options).format(date);
     } catch (error) {
-      console.warn('[useIntl] Erro ao formatar data:', error);
+      console.warn("[useIntl] Erro ao formatar data:", error);
       return String(value);
     }
   };
@@ -36,11 +36,11 @@ export function useTorqIntl() {
     const localeToUse = options.locale || intlLocale.value;
     try {
       return new Intl.NumberFormat(localeToUse, {
-        style: 'currency',
+        style: "currency",
         ...options,
       }).format(value);
     } catch (error) {
-      console.warn('[useIntl] Erro ao formatar moeda:', error);
+      console.warn("[useIntl] Erro ao formatar moeda:", error);
       return String(value);
     }
   };
@@ -49,11 +49,11 @@ export function useTorqIntl() {
     const localeToUse = options?.locale || intlLocale.value;
     try {
       return new Intl.NumberFormat(localeToUse, {
-        style: 'percent',
+        style: "percent",
         ...options,
       }).format(value);
     } catch (error) {
-      console.warn('[useIntl] Erro ao formatar porcentagem:', error);
+      console.warn("[useIntl] Erro ao formatar porcentagem:", error);
       return String(value);
     }
   };
@@ -75,14 +75,14 @@ export function useTorqIntl() {
 
     try {
       const rtf = new Intl.RelativeTimeFormat(localeToUse, options);
-      if (Math.abs(diffInYears) >= 1) return rtf.format(-diffInYears, 'year');
-      if (Math.abs(diffInMonths) >= 1) return rtf.format(-diffInMonths, 'month');
-      if (Math.abs(diffInDays) >= 1) return rtf.format(-diffInDays, 'day');
-      if (Math.abs(diffInHours) >= 1) return rtf.format(-diffInHours, 'hour');
-      if (Math.abs(diffInMinutes) >= 1) return rtf.format(-diffInMinutes, 'minute');
-      return rtf.format(-diffInSeconds, 'second');
+      if (Math.abs(diffInYears) >= 1) return rtf.format(-diffInYears, "year");
+      if (Math.abs(diffInMonths) >= 1) return rtf.format(-diffInMonths, "month");
+      if (Math.abs(diffInDays) >= 1) return rtf.format(-diffInDays, "day");
+      if (Math.abs(diffInHours) >= 1) return rtf.format(-diffInHours, "hour");
+      if (Math.abs(diffInMinutes) >= 1) return rtf.format(-diffInMinutes, "minute");
+      return rtf.format(-diffInSeconds, "second");
     } catch (error) {
-      console.warn('[useIntl] Erro ao formatar data relativa:', error);
+      console.warn("[useIntl] Erro ao formatar data relativa:", error);
       return formatDate(date);
     }
   };
@@ -98,7 +98,7 @@ export function useTorqIntl() {
     try {
       return new Intl.DateTimeFormat(localeToUse, options).formatRange(start, end);
     } catch (error) {
-      console.warn('[useIntl] Erro ao formatar intervalo de datas:', error);
+      console.warn("[useIntl] Erro ao formatar intervalo de datas:", error);
       return `${formatDate(start, options)} - ${formatDate(end, options)}`;
     }
   };
@@ -107,25 +107,22 @@ export function useTorqIntl() {
     const localeToUse = options?.locale || intlLocale.value;
     try {
       return new Intl.NumberFormat(localeToUse, {
-        notation: 'compact',
+        notation: "compact",
         ...options,
       }).format(value);
     } catch (error) {
-      console.warn('[useIntl] Erro ao formatar número compacto:', error);
+      console.warn("[useIntl] Erro ao formatar número compacto:", error);
       return formatNumber(value, options);
     }
   };
 
-  const formatList = (
-    items: string[],
-    options?: any & { locale?: string }
-  ): string => {
+  const formatList = (items: string[], options?: any & { locale?: string }): string => {
     const localeToUse = (options?.locale as string) || intlLocale.value;
     try {
       return new Intl.ListFormat(localeToUse, options).format(items);
     } catch (error) {
-      console.warn('[useIntl] Erro ao formatar lista:', error);
-      return items.join(', ');
+      console.warn("[useIntl] Erro ao formatar lista:", error);
+      return items.join(", ");
     }
   };
 
@@ -141,6 +138,3 @@ export function useTorqIntl() {
     formatList,
   };
 }
-
-
-

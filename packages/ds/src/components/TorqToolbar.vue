@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { computed } from 'vue';
+import { computed } from "vue";
 
 defineOptions({
-  name: 'TorqToolbar',
+  name: "TorqToolbar",
 });
 
 export interface TorqToolbarProps {
@@ -11,7 +11,7 @@ export interface TorqToolbarProps {
   /** Densidade */
   dense?: boolean;
   /** Variante visual */
-  variant?: 'flat' | 'elevated';
+  variant?: "flat" | "elevated";
   /** Se é sticky */
   sticky?: boolean;
   /** Se tem borda */
@@ -25,43 +25,41 @@ export interface TorqToolbarProps {
 const props = withDefaults(defineProps<TorqToolbarProps>(), {
   title: undefined,
   dense: false,
-  variant: 'flat',
+  variant: "flat",
   sticky: false,
   bordered: true,
   height: undefined,
-  ariaLabel: 'Toolbar',
+  ariaLabel: "Toolbar",
 });
 
 const emit = defineEmits<{
-  'update:dense': [value: boolean];
+  "update:dense": [value: boolean];
 }>();
 
 // computado
 const customStyle = computed(() => {
   const style: Record<string, string> = {};
   if (props.height) {
-    style.height = typeof props.height === 'number' ? `${props.height}px` : props.height;
+    style.height = typeof props.height === "number" ? `${props.height}px` : props.height;
   }
   return style;
 });
 
 const toolbarClasses = computed(() => {
   const baseClasses = [
-    'flex items-center justify-between gap-4 px-4 py-3 relative z-10 bg-white dark:bg-gray-900',
+    "flex items-center justify-between gap-4 px-4 py-3 relative z-10 bg-white dark:bg-gray-900",
   ];
 
   const variantClasses = {
-    elevated: ['shadow-[0_2px_4px_rgba(0,0,0,0.1)]'],
+    elevated: ["shadow-[0_2px_4px_rgba(0,0,0,0.1)]"],
     flat: [],
   };
 
-  const sizeClasses = props.dense ? ['min-h-[48px] py-2 px-3 gap-3'] : ['min-h-[64px]'];
+  const sizeClasses = props.dense ? ["min-h-[48px] py-2 px-3 gap-3"] : ["min-h-[64px]"];
 
-  const borderClasses = props.bordered
-    ? ['border-b border-gray-200 dark:border-gray-700']
-    : [];
+  const borderClasses = props.bordered ? ["border-b border-gray-200 dark:border-gray-700"] : [];
 
-  const stickyClasses = props.sticky ? ['sticky top-0 z-[100]'] : [];
+  const stickyClasses = props.sticky ? ["sticky top-0 z-[100]"] : [];
 
   return [
     ...baseClasses,
@@ -69,18 +67,18 @@ const toolbarClasses = computed(() => {
     ...sizeClasses,
     ...borderClasses,
     ...stickyClasses,
-  ].join(' ');
+  ].join(" ");
 });
 
 const titleClasses = computed(() => {
   return props.dense
-    ? 'text-lg font-semibold text-gray-900 dark:text-gray-100 whitespace-nowrap overflow-hidden text-ellipsis m-0'
-    : 'text-xl font-semibold text-gray-900 dark:text-gray-100 whitespace-nowrap overflow-hidden text-ellipsis m-0';
+    ? "text-lg font-semibold text-gray-900 dark:text-gray-100 whitespace-nowrap overflow-hidden text-ellipsis m-0"
+    : "text-xl font-semibold text-gray-900 dark:text-gray-100 whitespace-nowrap overflow-hidden text-ellipsis m-0";
 });
 
 // métodos
 const toggleDensity = (): void => {
-  emit('update:dense', !props.dense);
+  emit("update:dense", !props.dense);
 };
 
 // expor
@@ -90,7 +88,13 @@ defineExpose({
 </script>
 
 <template>
-  <div :class="toolbarClasses" :style="customStyle" role="toolbar" :aria-label="props.ariaLabel" data-testid="torq-toolbar">
+  <div
+    :class="toolbarClasses"
+    :style="customStyle"
+    role="toolbar"
+    :aria-label="props.ariaLabel"
+    data-testid="torq-toolbar"
+  >
     <!-- Left Section -->
     <div v-if="$slots.left || $slots.title" class="flex items-center gap-3 flex-[0_1_auto] min-w-0">
       <!-- Title/Left Content -->
@@ -122,7 +126,11 @@ defineExpose({
       class="flex items-center gap-3 flex-[0_1_auto]"
     >
       <!-- Actions Slot -->
-      <div v-if="$slots.actions" class="flex items-center" :class="props.dense ? 'gap-1.5' : 'gap-2'">
+      <div
+        v-if="$slots.actions"
+        class="flex items-center"
+        :class="props.dense ? 'gap-1.5' : 'gap-2'"
+      >
         <slot name="actions" :dense="props.dense" />
       </div>
 
@@ -140,4 +148,3 @@ defineExpose({
     </div>
   </div>
 </template>
-

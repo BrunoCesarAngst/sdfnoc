@@ -1,48 +1,43 @@
 <script setup lang="ts">
-import { useTorqDateField, type UseTorqDateFieldProps } from '../composables/useTorqDateField';
-import { useI18n } from '../i18n';
-
+import { useTorqDateField, type UseTorqDateFieldProps } from "../composables/useTorqDateField";
+import { useI18n } from "../i18n";
 
 interface Props extends UseTorqDateFieldProps {
   locale?: string;
 }
 
-
 const props = withDefaults(defineProps<Props>(), {
-  value: '',
+  value: "",
   habilitado: false,
   somenteLeitura: false,
-  label: '',
-  visualizar: '',
-  editar: '',
+  label: "",
+  visualizar: "",
+  editar: "",
   obrigatorio: false,
   clearable: false,
-  locale: 'pt-BR',
+  locale: "pt-BR",
   showShortcuts: false,
 });
 
-
 const emit = defineEmits<{
-  (e: 'update:modelValue', v: string): void;
-  (e: 'input', v: string): void;
-  (e: 'change', v: string): void;
-  (e: 'alterouCampoRegras', v: string, atributo: unknown): void;
-  (e: 'click', event?: MouseEvent): void;
-  (e: 'clear', event?: MouseEvent): void;
+  (e: "update:modelValue", v: string): void;
+  (e: "input", v: string): void;
+  (e: "change", v: string): void;
+  (e: "alterouCampoRegras", v: string, atributo: unknown): void;
+  (e: "click", event?: MouseEvent): void;
+  (e: "clear", event?: MouseEvent): void;
 }>();
-
 
 const { t } = useI18n();
 
-
 // lógica headless (gerenciamento de estado)
 const state = useTorqDateField(props, (event: string, ...args: unknown[]) => {
-  if (event === 'update:modelValue') emit('update:modelValue', args[0] as string);
-  if (event === 'input') emit('input', args[0] as string);
-  if (event === 'change') emit('change', args[0] as string);
-  if (event === 'alterouCampoRegras') emit('alterouCampoRegras', args[0] as string, args[1]);
-  if (event === 'click') emit('click', args[0] as MouseEvent | undefined);
-  if (event === 'clear') emit('clear', args[0] as MouseEvent | undefined);
+  if (event === "update:modelValue") emit("update:modelValue", args[0] as string);
+  if (event === "input") emit("input", args[0] as string);
+  if (event === "change") emit("change", args[0] as string);
+  if (event === "alterouCampoRegras") emit("alterouCampoRegras", args[0] as string, args[1]);
+  if (event === "click") emit("click", args[0] as MouseEvent | undefined);
+  if (event === "clear") emit("clear", args[0] as MouseEvent | undefined);
 });
 </script>
 
@@ -139,42 +134,42 @@ const state = useTorqDateField(props, (event: string, ...args: unknown[]) => {
         class="absolute right-0 z-50 mt-2 w-56 rounded-xl border border-base bg-base shadow-xl p-2"
       >
         <h3 class="text-xs font-semibold text-medium px-2 py-1 mb-1">
-          {{ t('dateField.shortcuts') }}
+          {{ t("dateField.shortcuts") }}
         </h3>
         <button
           type="button"
           class="w-full text-left px-3 py-2 text-sm text-medium hover:bg-indigo-50 hover:text-indigo-700 rounded-lg transition-colors"
           @click="state.applyShortcut('today')"
         >
-          {{ t('dateField.today') }}
+          {{ t("dateField.today") }}
         </button>
         <button
           type="button"
           class="w-full text-left px-3 py-2 text-sm text-medium hover:bg-indigo-50 hover:text-indigo-700 rounded-lg transition-colors"
           @click="state.applyShortcut('tomorrow')"
         >
-          {{ t('dateField.tomorrow') }}
+          {{ t("dateField.tomorrow") }}
         </button>
         <button
           type="button"
           class="w-full text-left px-3 py-2 text-sm text-medium hover:bg-indigo-50 hover:text-indigo-700 rounded-lg transition-colors"
           @click="state.applyShortcut('yesterday')"
         >
-          {{ t('dateField.yesterday') }}
+          {{ t("dateField.yesterday") }}
         </button>
         <button
           type="button"
           class="w-full text-left px-3 py-2 text-sm text-medium hover:bg-indigo-50 hover:text-indigo-700 rounded-lg transition-colors"
           @click="state.applyShortcut('next-week')"
         >
-          +7d ({{ t('dateField.nextWeek') }})
+          +7d ({{ t("dateField.nextWeek") }})
         </button>
         <button
           type="button"
           class="w-full text-left px-3 py-2 text-sm text-medium hover:bg-indigo-50 hover:text-indigo-700 rounded-lg transition-colors"
           @click="state.applyShortcut('next-month')"
         >
-          +30d ({{ t('dateField.nextMonth') }})
+          +30d ({{ t("dateField.nextMonth") }})
         </button>
       </div>
 
@@ -184,7 +179,7 @@ const state = useTorqDateField(props, (event: string, ...args: unknown[]) => {
         class="absolute right-0 z-50 mt-2 w-56 rounded-xl border border-base bg-base shadow-xl p-4"
       >
         <h3 class="text-sm font-semibold text-gray-800 mb-3">
-          {{ t('dateField.addDays') }}
+          {{ t("dateField.addDays") }}
         </h3>
         <input
           v-model.number="state.diasParaAdicionar.value"
@@ -199,14 +194,14 @@ const state = useTorqDateField(props, (event: string, ...args: unknown[]) => {
             class="text-medium hover:text-high text-sm"
             @click="state.adicionaDiasMenu.value = false"
           >
-            {{ t('common.cancel') }}
+            {{ t("common.cancel") }}
           </button>
           <button
             type="button"
             class="text-indigo-600 font-semibold text-sm hover:text-indigo-800"
             @click="state.adicionarDiasAData"
           >
-            {{ t('common.ok') }}
+            {{ t("common.ok") }}
           </button>
         </div>
       </div>
@@ -229,5 +224,3 @@ const state = useTorqDateField(props, (event: string, ...args: unknown[]) => {
     <p v-if="state.erro.value" class="text-xs text-red-600 mt-1">{{ state.erro.value }}</p>
   </div>
 </template>
-
-

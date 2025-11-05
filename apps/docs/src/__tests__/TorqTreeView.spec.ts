@@ -2,7 +2,12 @@ import { describe, expect, test, beforeEach, afterEach } from "vitest";
 import { mount } from "@vue/test-utils";
 import { render } from "@testing-library/vue";
 import { axe } from "vitest-axe";
-import { TorqTreeView, useTorqTreeView, type UseTorqTreeViewProps, type TorqTreeItem } from "@torq/ds";
+import {
+  TorqTreeView,
+  useTorqTreeView,
+  type UseTorqTreeViewProps,
+  type TorqTreeItem,
+} from "@torq/ds";
 
 const mockTreeData: TorqTreeItem[] = [
   {
@@ -521,4 +526,3 @@ describe("TorqTreeView - Testes Unitários", () => {
     });
   });
 });
-

@@ -2,12 +2,12 @@
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-ignore - componente recursivo com pass-through de slot causa erros de tipo
 defineOptions({
-  name: 'TorqTreeNode',
+  name: "TorqTreeNode",
 });
 
-import { computed } from 'vue';
-import TorqIcon from './TorqIcon.vue';
-import { iconRegistry } from '../utils/icon-registry';
+import { computed } from "vue";
+import TorqIcon from "./TorqIcon.vue";
+import { iconRegistry } from "../utils/icon-registry";
 
 export interface TorqTreeItem {
   readonly [key: string]: unknown;
@@ -48,13 +48,13 @@ const props = withDefaults(defineProps<Props>(), {
   types: () => ({}),
   dense: false,
   activatable: true,
-  color: 'blue',
+  color: "blue",
 });
 
 const emit = defineEmits<{
-  (e: 'toggle', item: TorqTreeItem): void;
-  (e: 'activate', item: TorqTreeItem): void;
-  (e: 'contextmenu', event: MouseEvent, item: TorqTreeItem): void;
+  (e: "toggle", item: TorqTreeItem): void;
+  (e: "activate", item: TorqTreeItem): void;
+  (e: "contextmenu", event: MouseEvent, item: TorqTreeItem): void;
 }>();
 
 // computado
@@ -63,7 +63,9 @@ const children = computed((): readonly TorqTreeItem[] | undefined => {
   return Array.isArray(value) ? value : undefined;
 });
 
-const hasChildren = computed((): boolean => children.value !== undefined && children.value.length > 0);
+const hasChildren = computed(
+  (): boolean => children.value !== undefined && children.value.length > 0
+);
 
 const isOpen = computed((): boolean => props.openItems.has(getItemKey(props.item)));
 
@@ -71,27 +73,27 @@ const isActive = computed((): boolean => props.activeItems.has(getItemKey(props.
 
 const currentType = computed((): TorqTreeItemType | undefined => {
   const typeKey = props.item.type;
-  return typeof typeKey === 'string' && props.types ? props.types[typeKey] : undefined;
+  return typeof typeKey === "string" && props.types ? props.types[typeKey] : undefined;
 });
 
 const defaultText = computed((): string => {
   const value = props.item[props.itemText];
-  return typeof value === 'string' ? value : '';
+  return typeof value === "string" ? value : "";
 });
 
 const badgeValue = computed((): string | number | null => {
   if (!currentType.value?.badge) return null;
-  return typeof currentType.value.badge === 'function' ? currentType.value.badge(props.item) : null;
+  return typeof currentType.value.badge === "function" ? currentType.value.badge(props.item) : null;
 });
 
 const activeColorClass = computed((): string => {
   const colorMap: Readonly<Record<string, string>> = {
-    blue: 'bg-primary/10 text-high font-medium',
-    green: 'bg-success/10 text-high font-medium',
-    red: 'bg-danger/10 text-high font-medium',
-    yellow: 'bg-warning/10 text-high font-medium',
-    purple: 'bg-accent/10 text-high font-medium',
-    gray: 'bg-elevated text-high font-medium',
+    blue: "bg-primary/10 text-high font-medium",
+    green: "bg-success/10 text-high font-medium",
+    red: "bg-danger/10 text-high font-medium",
+    yellow: "bg-warning/10 text-high font-medium",
+    purple: "bg-accent/10 text-high font-medium",
+    gray: "bg-elevated text-high font-medium",
   };
 
   return colorMap[props.color] || colorMap.blue;
@@ -105,13 +107,13 @@ const isRegisteredIcon = computed((): boolean => {
 // métodos (usando CSS variables para cores dinâmicas)
 function getColorValue(color: string): string {
   const colorMap: Readonly<Record<string, string>> = {
-    blue: 'var(--color-primary)',
-    green: 'var(--color-success)',
-    red: 'var(--color-danger)',
-    yellow: 'var(--color-warning)',
-    purple: 'var(--color-primary)', // accent não existe, usando primary
-    orange: 'var(--color-warning)',
-    gray: 'var(--color-fg-secondary)', // text-medium não existe, usando fg-secondary
+    blue: "var(--color-primary)",
+    green: "var(--color-success)",
+    red: "var(--color-danger)",
+    yellow: "var(--color-warning)",
+    purple: "var(--color-primary)", // accent não existe, usando primary
+    orange: "var(--color-warning)",
+    gray: "var(--color-fg-secondary)", // text-medium não existe, usando fg-secondary
   };
 
   return colorMap[color] || color;
@@ -119,7 +121,7 @@ function getColorValue(color: string): string {
 
 function getItemKey(item: TorqTreeItem, index?: number): string | number {
   const value = item[props.itemKey];
-  if (value !== undefined && (typeof value === 'string' || typeof value === 'number')) {
+  if (value !== undefined && (typeof value === "string" || typeof value === "number")) {
     return value;
   }
   return index ?? 0;
@@ -127,7 +129,7 @@ function getItemKey(item: TorqTreeItem, index?: number): string | number {
 
 function handleClick(): void {
   if (props.activatable) {
-    emit('activate', props.item);
+    emit("activate", props.item);
   }
 }
 </script>
@@ -194,7 +196,9 @@ function handleClick(): void {
       <!-- Label slot -->
       <div
         class="flex-1 flex items-center gap-2 min-w-0"
-        :class="typeof currentType?.class === 'function' ? currentType.class(item) : currentType?.class"
+        :class="
+          typeof currentType?.class === 'function' ? currentType.class(item) : currentType?.class
+        "
         data-testid="torq-tree-label"
       >
         <slot name="label" :item="item" :type="currentType">

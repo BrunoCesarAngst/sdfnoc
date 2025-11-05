@@ -2,9 +2,9 @@
  * Sistema de internacionalização (i18n)
  * Gerencia locale global e mensagens
  */
-import { ref, computed, type Ref } from 'vue';
-import type { Locale, Messages, I18nConfig, MessageKey } from './types';
-import { ptBR, enUS } from './messages';
+import { ref, computed, type Ref } from "vue";
+import type { Locale, Messages, I18nConfig, MessageKey } from "./types";
+import { ptBR, enUS } from "./messages";
 
 /**
  * Estado global do i18n (singleton)
@@ -16,14 +16,14 @@ class I18nState {
   public messages: Record<Locale, Messages>;
 
   private constructor(config?: Partial<I18nConfig>) {
-    this.locale = ref<Locale>(config?.locale || config?.defaultLocale || 'pt-BR');
-    this.fallbackLocale = config?.fallbackLocale || 'pt-BR';
+    this.locale = ref<Locale>(config?.locale || config?.defaultLocale || "pt-BR");
+    this.fallbackLocale = config?.fallbackLocale || "pt-BR";
     this.messages = config?.messages || {
-      'pt-BR': ptBR,
-      'en-US': enUS,
-      'es-ES': ptBR, // Fallback temporário
-      'fr-FR': enUS, // Fallback temporário
-      'de-DE': enUS, // Fallback temporário
+      "pt-BR": ptBR,
+      "en-US": enUS,
+      "es-ES": ptBR, // Fallback temporário
+      "fr-FR": enUS, // Fallback temporário
+      "de-DE": enUS, // Fallback temporário
     };
   }
 
@@ -45,7 +45,7 @@ class I18nState {
 
     if (params) {
       Object.entries(params).forEach(([param, value]) => {
-        message = message.replace(new RegExp(`\\{${param}\\}`, 'g'), String(value));
+        message = message.replace(new RegExp(`\\{${param}\\}`, "g"), String(value));
       });
     }
     return message;
@@ -86,5 +86,3 @@ export function useI18n() {
 
 // export interno para testes se necessário
 export const __I18nState = I18nState;
-
-

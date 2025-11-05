@@ -2,7 +2,12 @@ import { describe, expect, test, beforeEach, afterEach } from "vitest";
 import { mount } from "@vue/test-utils";
 import { render } from "@testing-library/vue";
 import { axe } from "vitest-axe";
-import { TorqDataTable, useTorqDataTable, type UseTorqDataTableProps, type DataTableColumn } from "@torq/ds";
+import {
+  TorqDataTable,
+  useTorqDataTable,
+  type UseTorqDataTableProps,
+  type DataTableColumn,
+} from "@torq/ds";
 
 const mockData = [
   { id: 1, name: "João Silva", email: "joao@email.com", age: 30 },
@@ -230,7 +235,9 @@ describe("TorqDataTable - Testes Unitários", () => {
 
       await wrapper.vm.$nextTick();
 
-      const headerCheckbox = wrapper.find('[data-testid="torq-datatable-checkbox-header"] input[type="checkbox"]');
+      const headerCheckbox = wrapper.find(
+        '[data-testid="torq-datatable-checkbox-header"] input[type="checkbox"]'
+      );
       if (headerCheckbox.exists()) {
         await headerCheckbox.setValue(true);
 
@@ -516,4 +523,3 @@ describe("TorqDataTable - Testes Unitários", () => {
     });
   });
 });
-

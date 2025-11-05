@@ -99,7 +99,7 @@ export const Default: Story = {
     disabled: false,
     loading: false,
   },
-  render: (args: Story['args']) => ({
+  render: (args: Story["args"]) => ({
     components: { TorqBtn },
     setup() {
       const clickCount = ref(0);
@@ -143,7 +143,7 @@ export const Primary: Story = {
   args: {
     variant: "primary",
   },
-  render: (args: Story['args']) => ({
+  render: (args: Story["args"]) => ({
     components: { TorqBtn },
     setup() {
       return { args };
@@ -183,7 +183,7 @@ export const Secondary: Story = {
   args: {
     variant: "secondary",
   },
-  render: (args: Story['args']) => ({
+  render: (args: Story["args"]) => ({
     components: { TorqBtn },
     setup() {
       return { args };
@@ -222,7 +222,7 @@ export const Ghost: Story = {
   args: {
     variant: "ghost",
   },
-  render: (args: Story['args']) => ({
+  render: (args: Story["args"]) => ({
     components: { TorqBtn },
     setup() {
       return { args };
@@ -261,7 +261,7 @@ export const Danger: Story = {
   args: {
     variant: "danger",
   },
-  render: (args: Story['args']) => ({
+  render: (args: Story["args"]) => ({
     components: { TorqBtn },
     setup() {
       return { args };
@@ -300,7 +300,7 @@ export const Success: Story = {
   args: {
     variant: "success",
   },
-  render: (args: Story['args']) => ({
+  render: (args: Story["args"]) => ({
     components: { TorqBtn },
     setup() {
       return { args };
@@ -339,7 +339,7 @@ export const Warning: Story = {
   args: {
     variant: "warning",
   },
-  render: (args: Story['args']) => ({
+  render: (args: Story["args"]) => ({
     components: { TorqBtn },
     setup() {
       return { args };
@@ -378,7 +378,7 @@ export const Info: Story = {
   args: {
     variant: "info",
   },
-  render: (args: Story['args']) => ({
+  render: (args: Story["args"]) => ({
     components: { TorqBtn },
     setup() {
       return { args };
@@ -418,7 +418,7 @@ export const Disabled: Story = {
     variant: "primary",
     disabled: true,
   },
-  render: (args: Story['args']) => ({
+  render: (args: Story["args"]) => ({
     components: { TorqBtn },
     setup() {
       const clickAttempted = ref(false);
@@ -429,7 +429,7 @@ export const Disabled: Story = {
     },
     template: '<TorqBtn v-bind="args" @click="handleClick">Botão Desabilitado</TorqBtn>',
   }),
-    play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
     const canvas = within(canvasElement);
 
     // 1. Verificar que o botão existe e está visível
@@ -462,7 +462,7 @@ export const Loading: Story = {
     variant: "primary",
     loading: true,
   },
-  render: (args: Story['args']) => ({
+  render: (args: Story["args"]) => ({
     components: { TorqBtn },
     setup() {
       return { args };
@@ -546,7 +546,7 @@ export const CompleteTestStory: Story = {
     loading: false,
     block: false,
   },
-  render: (args: Story['args']) => ({
+  render: (args: Story["args"]) => ({
     components: { TorqBtn },
     setup() {
       const clickEvents = ref<string[]>([]);

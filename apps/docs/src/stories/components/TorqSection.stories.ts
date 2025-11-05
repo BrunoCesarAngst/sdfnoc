@@ -84,14 +84,14 @@ export const Default: Story = {
     description: "",
     spacing: "md",
   },
-  render: (args: Story['args']) => ({
+  render: (args: Story["args"]) => ({
     components: { TorqSection },
     setup() {
       return { args };
     },
     template: '<TorqSection v-bind="args">Conteúdo</TorqSection>',
   }),
-  play: async ({ canvasElement, args }: { canvasElement: HTMLElement; args: Story['args'] }) => {
+  play: async ({ canvasElement, args }: { canvasElement: HTMLElement; args: Story["args"] }) => {
     const canvas = within(canvasElement);
 
     // 1. Verificar que o componente existe e está visível

@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { computed } from 'vue';
-import { useTorqSlider, type UseTorqSliderProps } from '../composables/useTorqSlider';
+import { computed } from "vue";
+import { useTorqSlider, type UseTorqSliderProps } from "../composables/useTorqSlider";
 
 defineOptions({
-  name: 'TorqSlider',
+  name: "TorqSlider",
 });
 
 export interface TorqSliderProps extends UseTorqSliderProps {}
@@ -22,14 +22,14 @@ const props = withDefaults(defineProps<TorqSliderProps>(), {
 });
 
 const emit = defineEmits<{
-  (e: 'update:modelValue', value: number | [number, number]): void;
-  (e: 'change', value: number | [number, number]): void;
+  (e: "update:modelValue", value: number | [number, number]): void;
+  (e: "change", value: number | [number, number]): void;
 }>();
 
 const state = useTorqSlider(props, (event: string, ...args: unknown[]) => {
-  if (event === 'update:modelValue')
-    emit('update:modelValue', args[0] as number | [number, number]);
-  if (event === 'change') emit('change', args[0] as number | [number, number]);
+  if (event === "update:modelValue")
+    emit("update:modelValue", args[0] as number | [number, number]);
+  if (event === "change") emit("change", args[0] as number | [number, number]);
 });
 
 function handleInput(e: Event): void {
@@ -57,32 +57,39 @@ const displayValue = computed(() => {
     <!-- Label -->
     <div v-if="props.label || props.showValue" class="flex justify-between items-center mb-2">
       <label
-v-if="props.label" :for="state.id" :class="[
-        'text-sm font-medium select-none transition-all duration-200',
-        {
-          'text-gray-900 dark:text-gray-100': !state.isDisabled.value,
-          'text-gray-500 dark:text-gray-500': state.isDisabled.value,
-        }
-      ]"
->
+        v-if="props.label"
+        :for="state.id"
+        :class="[
+          'text-sm font-medium select-none transition-all duration-200',
+          {
+            'text-gray-900 dark:text-gray-100': !state.isDisabled.value,
+            'text-gray-500 dark:text-gray-500': state.isDisabled.value,
+          },
+        ]"
+      >
         {{ props.label }}
         <span v-if="props.required" class="text-danger-600 ml-0.5">*</span>
       </label>
       <span
-v-if="props.showValue" :class="[
-        'text-sm font-medium',
-        {
-          'text-gray-700 dark:text-gray-300': !state.isDisabled.value,
-          'text-gray-400 dark:text-gray-500': state.isDisabled.value,
-        }
-      ]"
->
+        v-if="props.showValue"
+        :class="[
+          'text-sm font-medium',
+          {
+            'text-gray-700 dark:text-gray-300': !state.isDisabled.value,
+            'text-gray-400 dark:text-gray-500': state.isDisabled.value,
+          },
+        ]"
+      >
         {{ displayValue }}
       </span>
     </div>
 
     <!-- Description -->
-    <p v-if="props.description" :id="`${state.id}-description`" class="text-sm text-gray-600 dark:text-gray-400 mb-3">
+    <p
+      v-if="props.description"
+      :id="`${state.id}-description`"
+      class="text-sm text-gray-600 dark:text-gray-400 mb-3"
+    >
       {{ props.description }}
     </p>
 
@@ -101,7 +108,9 @@ v-if="props.showValue" :class="[
         :aria-describedby="props.description ? `${state.id}-description` : undefined"
         :aria-valuemin="state.minValue.value"
         :aria-valuemax="state.maxValue.value"
-        :aria-valuenow="props.range ? (state.value.value as [number, number])[1] : (state.value.value as number)"
+        :aria-valuenow="
+          props.range ? (state.value.value as [number, number])[1] : (state.value.value as number)
+        "
         :aria-invalid="!!state.error.value"
         :class="[
           'torq-slider w-full h-2 bg-gray-200 dark:bg-gray-700 rounded-lg appearance-none cursor-pointer outline-none transition-all duration-200',
@@ -109,7 +118,7 @@ v-if="props.showValue" :class="[
             'opacity-60 cursor-not-allowed': state.isDisabled.value,
             'cursor-default': state.isReadonly.value,
             'hover:bg-gray-300 dark:hover:bg-gray-600': state.isInteractive.value,
-          }
+          },
         ]"
         @input="handleInput"
         @change="handleChange"
@@ -129,14 +138,20 @@ v-if="props.showValue" :class="[
         }"
       >
         <div class="w-0.5 h-2 bg-gray-300 dark:bg-gray-600"></div>
-        <span v-if="mark.label" class="block text-xs text-gray-600 dark:text-gray-400 mt-1 text-center">
+        <span
+          v-if="mark.label"
+          class="block text-xs text-gray-600 dark:text-gray-400 mt-1 text-center"
+        >
           {{ mark.label }}
         </span>
       </div>
     </div>
 
     <!-- Error message -->
-    <p v-if="state.error.value" class="text-sm text-danger-600 mt-1 font-medium flex items-center gap-1.5">
+    <p
+      v-if="state.error.value"
+      class="text-sm text-danger-600 mt-1 font-medium flex items-center gap-1.5"
+    >
       <svg class="w-4 h-4 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
         <path
           fill-rule="evenodd"
@@ -148,4 +163,3 @@ v-if="props.showValue" :class="[
     </p>
   </div>
 </template>
-

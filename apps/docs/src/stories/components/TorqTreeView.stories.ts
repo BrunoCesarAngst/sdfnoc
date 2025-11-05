@@ -20,9 +20,7 @@ const fileSystemTree: TorqTreeItem[] = [
             id: "subfolder",
             name: "Subpasta",
             type: "folder",
-            children: [
-              { id: "doc3", name: "Arquivo 3.txt", type: "file" },
-            ],
+            children: [{ id: "doc3", name: "Arquivo 3.txt", type: "file" }],
           },
         ],
       },
@@ -165,7 +163,7 @@ export const Default: Story = {
   args: {
     items: fileSystemTree,
   },
-  render: (args: Story['args']) => ({
+  render: (args: Story["args"]) => ({
     components: { TorqTreeView },
     setup() {
       return { args };
@@ -194,7 +192,7 @@ export const Expanded: Story = {
     items: fileSystemTree,
     open: ["root", "docs"],
   },
-  render: (args: Story['args']) => ({
+  render: (args: Story["args"]) => ({
     components: { TorqTreeView },
     setup() {
       const openItems = ref(args.open || []);
@@ -234,7 +232,7 @@ export const OpenAll: Story = {
     items: fileSystemTree,
     openAll: true,
   },
-  render: (args: Story['args']) => ({
+  render: (args: Story["args"]) => ({
     components: { TorqTreeView },
     setup() {
       return { args };
@@ -271,7 +269,7 @@ export const WithActive: Story = {
     active: ["doc1"],
     open: ["root", "docs"],
   },
-  render: (args: Story['args']) => ({
+  render: (args: Story["args"]) => ({
     components: { TorqTreeView },
     setup() {
       const activeItems = ref(args.active || []);
@@ -311,7 +309,7 @@ export const WithSearch: Story = {
     search: "Arquivo",
     openAll: true,
   },
-  render: (args: Story['args']) => ({
+  render: (args: Story["args"]) => ({
     components: { TorqTreeView },
     setup() {
       const searchQuery = ref(args.search || "");
@@ -336,7 +334,7 @@ export const Virtualized: Story = {
     containerHeight: 400,
     itemHeight: 32,
   },
-  render: (args: Story['args']) => ({
+  render: (args: Story["args"]) => ({
     components: { TorqTreeView },
     setup() {
       return { args };
@@ -357,7 +355,7 @@ export const NotActivatable: Story = {
     items: fileSystemTree,
     activatable: false,
   },
-  render: (args: Story['args']) => ({
+  render: (args: Story["args"]) => ({
     components: { TorqTreeView },
     setup() {
       return { args };
@@ -393,7 +391,7 @@ export const Dense: Story = {
     items: fileSystemTree,
     dense: true,
   },
-  render: (args: Story['args']) => ({
+  render: (args: Story["args"]) => ({
     components: { TorqTreeView },
     setup() {
       return { args };
@@ -431,7 +429,7 @@ export const FileSystemExample: Story = {
     setup() {
       const openItems = ref<string[]>([]);
       const activeItems = ref<string[]>([]);
-      const searchQuery = ref('');
+      const searchQuery = ref("");
 
       const handleOpenChange = (items: readonly (string | number)[]) => {
         openItems.value = [...items] as string[];
@@ -551,4 +549,3 @@ it('deve encontrar treeview por data-testid', () => {
     },
   }),
 };
-

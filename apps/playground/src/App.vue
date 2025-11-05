@@ -29,7 +29,15 @@ import {
 import { ref } from "vue";
 
 const { toggle, isDark } = useTorqDarkMode();
-const currentComponent = ref<"overview" | "components" | "examples" | "validation" | "toolbar-page" | "datatable-page" | "treeview-page">("overview");
+const currentComponent = ref<
+  | "overview"
+  | "components"
+  | "examples"
+  | "validation"
+  | "toolbar-page"
+  | "datatable-page"
+  | "treeview-page"
+>("overview");
 const selectedComponent = ref<
   | "button"
   | "input"
@@ -199,26 +207,266 @@ const toolbarPageNotifications = ref(8);
 
 // estados da página de tabela de dados
 const datatablePageData = ref([
-  { id: 1, nome: "João Silva", email: "joao.silva@empresa.com", idade: 28, cargo: "Desenvolvedor Senior", salario: 12500, ativo: true, departamento: "TI", dataAdmissao: "2020-03-15", cidade: "São Paulo", telefone: "(11) 98765-4321" },
-  { id: 2, nome: "Maria Santos", email: "maria.santos@empresa.com", idade: 32, cargo: "Designer UX/UI", salario: 9800, ativo: true, departamento: "Design", dataAdmissao: "2019-07-20", cidade: "Rio de Janeiro", telefone: "(21) 97654-3210" },
-  { id: 3, nome: "Pedro Costa", email: "pedro.costa@empresa.com", idade: 25, cargo: "Analista de Sistemas", salario: 7500, ativo: false, departamento: "TI", dataAdmissao: "2021-11-10", cidade: "Belo Horizonte", telefone: "(31) 96543-2109" },
-  { id: 4, nome: "Ana Oliveira", email: "ana.oliveira@empresa.com", idade: 29, cargo: "Gerente de Projetos", salario: 15200, ativo: true, departamento: "Gestão", dataAdmissao: "2018-05-12", cidade: "São Paulo", telefone: "(11) 95432-1098" },
-  { id: 5, nome: "Carlos Souza", email: "carlos.souza@empresa.com", idade: 35, cargo: "Desenvolvedor Full Stack", salario: 13800, ativo: true, departamento: "TI", dataAdmissao: "2017-09-25", cidade: "Curitiba", telefone: "(41) 94321-0987" },
-  { id: 6, nome: "Julia Pereira", email: "julia.pereira@empresa.com", idade: 27, cargo: "Designer Gráfico", salario: 8200, ativo: true, departamento: "Design", dataAdmissao: "2022-01-08", cidade: "Porto Alegre", telefone: "(51) 93210-9876" },
-  { id: 7, nome: "Lucas Ferreira", email: "lucas.ferreira@empresa.com", idade: 31, cargo: "Analista de Negócios", salario: 11000, ativo: false, departamento: "Gestão", dataAdmissao: "2020-06-18", cidade: "São Paulo", telefone: "(11) 92109-8765" },
-  { id: 8, nome: "Fernanda Lima", email: "fernanda.lima@empresa.com", idade: 26, cargo: "Desenvolvedor Frontend", salario: 9200, ativo: true, departamento: "TI", dataAdmissao: "2021-04-03", cidade: "Rio de Janeiro", telefone: "(21) 91098-7654" },
-  { id: 9, nome: "Ricardo Alves", email: "ricardo.alves@empresa.com", idade: 33, cargo: "Diretor de Tecnologia", salario: 28000, ativo: true, departamento: "TI", dataAdmissao: "2015-02-14", cidade: "São Paulo", telefone: "(11) 90987-6543" },
-  { id: 10, nome: "Beatriz Rocha", email: "beatriz.rocha@empresa.com", idade: 30, cargo: "Product Designer", salario: 13200, ativo: true, departamento: "Design", dataAdmissao: "2019-10-30", cidade: "Belo Horizonte", telefone: "(31) 89876-5432" },
-  { id: 11, nome: "Rafael Mendes", email: "rafael.mendes@empresa.com", idade: 29, cargo: "Desenvolvedor Backend", salario: 11800, ativo: true, departamento: "TI", dataAdmissao: "2020-08-22", cidade: "São Paulo", telefone: "(11) 88765-4321" },
-  { id: 12, nome: "Larissa Campos", email: "larissa.campos@empresa.com", idade: 28, cargo: "Analista de Qualidade", salario: 8800, ativo: true, departamento: "TI", dataAdmissao: "2021-03-17", cidade: "Curitiba", telefone: "(41) 87654-3210" },
-  { id: 13, nome: "Thiago Ribeiro", email: "thiago.ribeiro@empresa.com", idade: 34, cargo: "Arquiteto de Software", salario: 16500, ativo: true, departamento: "TI", dataAdmissao: "2016-12-05", cidade: "São Paulo", telefone: "(11) 86543-2109" },
-  { id: 14, nome: "Patricia Almeida", email: "patricia.almeida@empresa.com", idade: 31, cargo: "UX Researcher", salario: 11200, ativo: true, departamento: "Design", dataAdmissao: "2020-02-28", cidade: "Rio de Janeiro", telefone: "(21) 85432-1098" },
-  { id: 15, nome: "Gabriel Martins", email: "gabriel.martins@empresa.com", idade: 27, cargo: "Desenvolvedor Mobile", salario: 10200, ativo: false, departamento: "TI", dataAdmissao: "2022-07-11", cidade: "São Paulo", telefone: "(11) 84321-0987" },
-  { id: 16, nome: "Isabela Cardoso", email: "isabela.cardoso@empresa.com", idade: 26, cargo: "UI Designer", salario: 7900, ativo: true, departamento: "Design", dataAdmissao: "2022-05-09", cidade: "Belo Horizonte", telefone: "(31) 83210-9876" },
-  { id: 17, nome: "Marcos Dias", email: "marcos.dias@empresa.com", idade: 36, cargo: "Gerente de TI", salario: 18500, ativo: true, departamento: "TI", dataAdmissao: "2014-08-20", cidade: "São Paulo", telefone: "(11) 82109-8765" },
-  { id: 18, nome: "Camila Nunes", email: "camila.nunes@empresa.com", idade: 29, cargo: "Analista de Dados", salario: 9600, ativo: true, departamento: "TI", dataAdmissao: "2021-09-14", cidade: "Porto Alegre", telefone: "(51) 81098-7654" },
-  { id: 19, nome: "Bruno Carvalho", email: "bruno.carvalho@empresa.com", idade: 32, cargo: "DevOps Engineer", salario: 14500, ativo: true, departamento: "TI", dataAdmissao: "2018-04-07", cidade: "São Paulo", telefone: "(11) 80987-6543" },
-  { id: 20, nome: "Mariana Freitas", email: "mariana.freitas@empresa.com", idade: 28, cargo: "Designer de Produto", salario: 10800, ativo: true, departamento: "Design", dataAdmissao: "2020-11-23", cidade: "Rio de Janeiro", telefone: "(21) 79876-5432" },
+  {
+    id: 1,
+    nome: "João Silva",
+    email: "joao.silva@empresa.com",
+    idade: 28,
+    cargo: "Desenvolvedor Senior",
+    salario: 12500,
+    ativo: true,
+    departamento: "TI",
+    dataAdmissao: "2020-03-15",
+    cidade: "São Paulo",
+    telefone: "(11) 98765-4321",
+  },
+  {
+    id: 2,
+    nome: "Maria Santos",
+    email: "maria.santos@empresa.com",
+    idade: 32,
+    cargo: "Designer UX/UI",
+    salario: 9800,
+    ativo: true,
+    departamento: "Design",
+    dataAdmissao: "2019-07-20",
+    cidade: "Rio de Janeiro",
+    telefone: "(21) 97654-3210",
+  },
+  {
+    id: 3,
+    nome: "Pedro Costa",
+    email: "pedro.costa@empresa.com",
+    idade: 25,
+    cargo: "Analista de Sistemas",
+    salario: 7500,
+    ativo: false,
+    departamento: "TI",
+    dataAdmissao: "2021-11-10",
+    cidade: "Belo Horizonte",
+    telefone: "(31) 96543-2109",
+  },
+  {
+    id: 4,
+    nome: "Ana Oliveira",
+    email: "ana.oliveira@empresa.com",
+    idade: 29,
+    cargo: "Gerente de Projetos",
+    salario: 15200,
+    ativo: true,
+    departamento: "Gestão",
+    dataAdmissao: "2018-05-12",
+    cidade: "São Paulo",
+    telefone: "(11) 95432-1098",
+  },
+  {
+    id: 5,
+    nome: "Carlos Souza",
+    email: "carlos.souza@empresa.com",
+    idade: 35,
+    cargo: "Desenvolvedor Full Stack",
+    salario: 13800,
+    ativo: true,
+    departamento: "TI",
+    dataAdmissao: "2017-09-25",
+    cidade: "Curitiba",
+    telefone: "(41) 94321-0987",
+  },
+  {
+    id: 6,
+    nome: "Julia Pereira",
+    email: "julia.pereira@empresa.com",
+    idade: 27,
+    cargo: "Designer Gráfico",
+    salario: 8200,
+    ativo: true,
+    departamento: "Design",
+    dataAdmissao: "2022-01-08",
+    cidade: "Porto Alegre",
+    telefone: "(51) 93210-9876",
+  },
+  {
+    id: 7,
+    nome: "Lucas Ferreira",
+    email: "lucas.ferreira@empresa.com",
+    idade: 31,
+    cargo: "Analista de Negócios",
+    salario: 11000,
+    ativo: false,
+    departamento: "Gestão",
+    dataAdmissao: "2020-06-18",
+    cidade: "São Paulo",
+    telefone: "(11) 92109-8765",
+  },
+  {
+    id: 8,
+    nome: "Fernanda Lima",
+    email: "fernanda.lima@empresa.com",
+    idade: 26,
+    cargo: "Desenvolvedor Frontend",
+    salario: 9200,
+    ativo: true,
+    departamento: "TI",
+    dataAdmissao: "2021-04-03",
+    cidade: "Rio de Janeiro",
+    telefone: "(21) 91098-7654",
+  },
+  {
+    id: 9,
+    nome: "Ricardo Alves",
+    email: "ricardo.alves@empresa.com",
+    idade: 33,
+    cargo: "Diretor de Tecnologia",
+    salario: 28000,
+    ativo: true,
+    departamento: "TI",
+    dataAdmissao: "2015-02-14",
+    cidade: "São Paulo",
+    telefone: "(11) 90987-6543",
+  },
+  {
+    id: 10,
+    nome: "Beatriz Rocha",
+    email: "beatriz.rocha@empresa.com",
+    idade: 30,
+    cargo: "Product Designer",
+    salario: 13200,
+    ativo: true,
+    departamento: "Design",
+    dataAdmissao: "2019-10-30",
+    cidade: "Belo Horizonte",
+    telefone: "(31) 89876-5432",
+  },
+  {
+    id: 11,
+    nome: "Rafael Mendes",
+    email: "rafael.mendes@empresa.com",
+    idade: 29,
+    cargo: "Desenvolvedor Backend",
+    salario: 11800,
+    ativo: true,
+    departamento: "TI",
+    dataAdmissao: "2020-08-22",
+    cidade: "São Paulo",
+    telefone: "(11) 88765-4321",
+  },
+  {
+    id: 12,
+    nome: "Larissa Campos",
+    email: "larissa.campos@empresa.com",
+    idade: 28,
+    cargo: "Analista de Qualidade",
+    salario: 8800,
+    ativo: true,
+    departamento: "TI",
+    dataAdmissao: "2021-03-17",
+    cidade: "Curitiba",
+    telefone: "(41) 87654-3210",
+  },
+  {
+    id: 13,
+    nome: "Thiago Ribeiro",
+    email: "thiago.ribeiro@empresa.com",
+    idade: 34,
+    cargo: "Arquiteto de Software",
+    salario: 16500,
+    ativo: true,
+    departamento: "TI",
+    dataAdmissao: "2016-12-05",
+    cidade: "São Paulo",
+    telefone: "(11) 86543-2109",
+  },
+  {
+    id: 14,
+    nome: "Patricia Almeida",
+    email: "patricia.almeida@empresa.com",
+    idade: 31,
+    cargo: "UX Researcher",
+    salario: 11200,
+    ativo: true,
+    departamento: "Design",
+    dataAdmissao: "2020-02-28",
+    cidade: "Rio de Janeiro",
+    telefone: "(21) 85432-1098",
+  },
+  {
+    id: 15,
+    nome: "Gabriel Martins",
+    email: "gabriel.martins@empresa.com",
+    idade: 27,
+    cargo: "Desenvolvedor Mobile",
+    salario: 10200,
+    ativo: false,
+    departamento: "TI",
+    dataAdmissao: "2022-07-11",
+    cidade: "São Paulo",
+    telefone: "(11) 84321-0987",
+  },
+  {
+    id: 16,
+    nome: "Isabela Cardoso",
+    email: "isabela.cardoso@empresa.com",
+    idade: 26,
+    cargo: "UI Designer",
+    salario: 7900,
+    ativo: true,
+    departamento: "Design",
+    dataAdmissao: "2022-05-09",
+    cidade: "Belo Horizonte",
+    telefone: "(31) 83210-9876",
+  },
+  {
+    id: 17,
+    nome: "Marcos Dias",
+    email: "marcos.dias@empresa.com",
+    idade: 36,
+    cargo: "Gerente de TI",
+    salario: 18500,
+    ativo: true,
+    departamento: "TI",
+    dataAdmissao: "2014-08-20",
+    cidade: "São Paulo",
+    telefone: "(11) 82109-8765",
+  },
+  {
+    id: 18,
+    nome: "Camila Nunes",
+    email: "camila.nunes@empresa.com",
+    idade: 29,
+    cargo: "Analista de Dados",
+    salario: 9600,
+    ativo: true,
+    departamento: "TI",
+    dataAdmissao: "2021-09-14",
+    cidade: "Porto Alegre",
+    telefone: "(51) 81098-7654",
+  },
+  {
+    id: 19,
+    nome: "Bruno Carvalho",
+    email: "bruno.carvalho@empresa.com",
+    idade: 32,
+    cargo: "DevOps Engineer",
+    salario: 14500,
+    ativo: true,
+    departamento: "TI",
+    dataAdmissao: "2018-04-07",
+    cidade: "São Paulo",
+    telefone: "(11) 80987-6543",
+  },
+  {
+    id: 20,
+    nome: "Mariana Freitas",
+    email: "mariana.freitas@empresa.com",
+    idade: 28,
+    cargo: "Designer de Produto",
+    salario: 10800,
+    ativo: true,
+    departamento: "Design",
+    dataAdmissao: "2020-11-23",
+    cidade: "Rio de Janeiro",
+    telefone: "(21) 79876-5432",
+  },
 ]);
 
 const datatablePageColumns = [
@@ -645,16 +893,96 @@ function handleContextMenuClick(event: MouseEvent) {
 
 // dados para TorqDataTable
 const tableData = ref([
-  { id: 1, nome: "João Silva", email: "joao@example.com", idade: 28, cargo: "Desenvolvedor", salario: 8500, ativo: true },
-  { id: 2, nome: "Maria Santos", email: "maria@example.com", idade: 32, cargo: "Designer", salario: 7200, ativo: true },
-  { id: 3, nome: "Pedro Costa", email: "pedro@example.com", idade: 25, cargo: "Analista", salario: 6500, ativo: false },
-  { id: 4, nome: "Ana Oliveira", email: "ana@example.com", idade: 29, cargo: "Gerente", salario: 12000, ativo: true },
-  { id: 5, nome: "Carlos Souza", email: "carlos@example.com", idade: 35, cargo: "Desenvolvedor", salario: 9500, ativo: true },
-  { id: 6, nome: "Julia Pereira", email: "julia@example.com", idade: 27, cargo: "Designer", salario: 6800, ativo: true },
-  { id: 7, nome: "Lucas Ferreira", email: "lucas@example.com", idade: 31, cargo: "Analista", salario: 7800, ativo: false },
-  { id: 8, nome: "Fernanda Lima", email: "fernanda@example.com", idade: 26, cargo: "Desenvolvedor", salario: 8200, ativo: true },
-  { id: 9, nome: "Ricardo Alves", email: "ricardo@example.com", idade: 33, cargo: "Gerente", salario: 13500, ativo: true },
-  { id: 10, nome: "Beatriz Rocha", email: "beatriz@example.com", idade: 30, cargo: "Designer", salario: 7500, ativo: true },
+  {
+    id: 1,
+    nome: "João Silva",
+    email: "joao@example.com",
+    idade: 28,
+    cargo: "Desenvolvedor",
+    salario: 8500,
+    ativo: true,
+  },
+  {
+    id: 2,
+    nome: "Maria Santos",
+    email: "maria@example.com",
+    idade: 32,
+    cargo: "Designer",
+    salario: 7200,
+    ativo: true,
+  },
+  {
+    id: 3,
+    nome: "Pedro Costa",
+    email: "pedro@example.com",
+    idade: 25,
+    cargo: "Analista",
+    salario: 6500,
+    ativo: false,
+  },
+  {
+    id: 4,
+    nome: "Ana Oliveira",
+    email: "ana@example.com",
+    idade: 29,
+    cargo: "Gerente",
+    salario: 12000,
+    ativo: true,
+  },
+  {
+    id: 5,
+    nome: "Carlos Souza",
+    email: "carlos@example.com",
+    idade: 35,
+    cargo: "Desenvolvedor",
+    salario: 9500,
+    ativo: true,
+  },
+  {
+    id: 6,
+    nome: "Julia Pereira",
+    email: "julia@example.com",
+    idade: 27,
+    cargo: "Designer",
+    salario: 6800,
+    ativo: true,
+  },
+  {
+    id: 7,
+    nome: "Lucas Ferreira",
+    email: "lucas@example.com",
+    idade: 31,
+    cargo: "Analista",
+    salario: 7800,
+    ativo: false,
+  },
+  {
+    id: 8,
+    nome: "Fernanda Lima",
+    email: "fernanda@example.com",
+    idade: 26,
+    cargo: "Desenvolvedor",
+    salario: 8200,
+    ativo: true,
+  },
+  {
+    id: 9,
+    nome: "Ricardo Alves",
+    email: "ricardo@example.com",
+    idade: 33,
+    cargo: "Gerente",
+    salario: 13500,
+    ativo: true,
+  },
+  {
+    id: 10,
+    nome: "Beatriz Rocha",
+    email: "beatriz@example.com",
+    idade: 30,
+    cargo: "Designer",
+    salario: 7500,
+    ativo: true,
+  },
 ]);
 
 const tableColumns = [
@@ -746,8 +1074,13 @@ function handleClear() {
     >
       <div class="mx-auto max-w-7xl px-6 py-4">
         <div class="flex items-center justify-between">
-          <div class="flex items-center gap-3 cursor-pointer transition-opacity hover:opacity-80" @click="currentComponent = 'overview'">
-            <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-primary-600 shadow-lg">
+          <div
+            class="flex items-center gap-3 cursor-pointer transition-opacity hover:opacity-80"
+            @click="currentComponent = 'overview'"
+          >
+            <div
+              class="flex h-10 w-10 items-center justify-center rounded-xl bg-primary-600 shadow-lg"
+            >
               <svg
                 class="h-8 w-8 text-white"
                 viewBox="0 0 873 718"
@@ -758,7 +1091,10 @@ function handleClear() {
                 <circle cx="318.652" cy="472.717" r="61.3829" fill="currentColor" />
                 <circle cx="580.66" cy="215.519" r="61.3829" fill="currentColor" />
                 <circle cx="61.3829" cy="258.003" r="61.3829" fill="currentColor" />
-                <path d="M617.805 610.974L280.641 717.584V475.139H351.463V620.914L546.986 559.089V371.202H617.805V610.974ZM351.463 176.927V356.626H280.641V247.746H176.633V176.927H351.463ZM872.478 247.746H617.805V247.797H546.986V176.927H801.655V71.5986H96.79V176.927H96.8408V247.746H25.9707V0.779297H872.478V247.746Z" fill="currentColor" />
+                <path
+                  d="M617.805 610.974L280.641 717.584V475.139H351.463V620.914L546.986 559.089V371.202H617.805V610.974ZM351.463 176.927V356.626H280.641V247.746H176.633V176.927H351.463ZM872.478 247.746H617.805V247.797H546.986V176.927H801.655V71.5986H96.79V176.927H96.8408V247.746H25.9707V0.779297H872.478V247.746Z"
+                  fill="currentColor"
+                />
               </svg>
             </div>
             <div>
@@ -834,24 +1170,42 @@ function handleClear() {
             class="absolute inset-0 bg-grid-primary-200/20 dark:bg-grid-primary-700/20 [mask-image:linear-gradient(0deg,transparent,white)]"
           ></div>
           <!-- Pattern decorativo -->
-          <div class="absolute top-0 right-0 h-96 w-96 rounded-full bg-primary-300/30 dark:bg-primary-700/30 blur-3xl transition-all duration-500"></div>
-          <div class="absolute bottom-0 left-0 h-96 w-96 rounded-full bg-success-200/40 dark:bg-success-800/40 blur-3xl transition-all duration-500"></div>
+          <div
+            class="absolute top-0 right-0 h-96 w-96 rounded-full bg-primary-300/30 dark:bg-primary-700/30 blur-3xl transition-all duration-500"
+          ></div>
+          <div
+            class="absolute bottom-0 left-0 h-96 w-96 rounded-full bg-success-200/40 dark:bg-success-800/40 blur-3xl transition-all duration-500"
+          ></div>
 
           <div class="relative px-10 py-24 text-center">
             <div
               class="mb-6 inline-flex items-center gap-2.5 rounded-full border border-primary-300/50 dark:border-primary-600/50 bg-primary-50/80 dark:bg-primary-900/80 px-5 py-2.5 backdrop-blur-md transition-all duration-300"
             >
-              <TorqChip label="Novo" variant="success" class="!bg-success-400 dark:!bg-success-500 !text-white" />
-              <span class="text-sm font-semibold text-primary-700 dark:text-primary-200 transition-colors">Design System v0.1.0</span>
+              <TorqChip
+                label="Novo"
+                variant="success"
+                class="!bg-success-400 dark:!bg-success-500 !text-white"
+              />
+              <span
+                class="text-sm font-semibold text-primary-700 dark:text-primary-200 transition-colors"
+                >Design System v0.1.0</span>
             </div>
-            <h1 class="mb-6 text-6xl font-extrabold leading-tight text-primary-900 dark:text-primary-50 drop-shadow-lg transition-colors duration-300">
+            <h1
+              class="mb-6 text-6xl font-extrabold leading-tight text-primary-900 dark:text-primary-50 drop-shadow-lg transition-colors duration-300"
+            >
               Design System
-              <span class="block pt-2 text-5xl font-black text-primary-600 dark:text-success-400 transition-colors duration-300">Torq</span>
+              <span
+                class="block pt-2 text-5xl font-black text-primary-600 dark:text-success-400 transition-colors duration-300"
+                >Torq</span>
             </h1>
-            <p class="mx-auto mb-12 max-w-2xl text-xl leading-relaxed text-primary-700 dark:text-primary-200 transition-colors duration-300">
-              Design System completo e moderno com <span class="font-bold text-primary-900 dark:text-primary-100">Vue 3</span>,
+            <p
+              class="mx-auto mb-12 max-w-2xl text-xl leading-relaxed text-primary-700 dark:text-primary-200 transition-colors duration-300"
+            >
+              Design System completo e moderno com
+              <span class="font-bold text-primary-900 dark:text-primary-100">Vue 3</span>,
               <span class="font-bold text-primary-900 dark:text-primary-100">Tailwind CSS v4</span>,
-              <span class="font-bold text-primary-900 dark:text-primary-100">TypeScript</span> e acessibilidade
+              <span class="font-bold text-primary-900 dark:text-primary-100">TypeScript</span> e
+              acessibilidade
               <span class="font-bold text-primary-900 dark:text-primary-100">WCAG AA</span>.
             </p>
             <div class="flex flex-wrap justify-center gap-4">
@@ -881,9 +1235,7 @@ function handleClear() {
             padding="lg"
             class="group transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-primary-100"
           >
-            <div
-              class="mb-6 inline-flex rounded-2xl bg-primary-100 p-4 text-primary-700 shadow-md"
-            >
+            <div class="mb-6 inline-flex rounded-2xl bg-primary-100 p-4 text-primary-700 shadow-md">
               <svg class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path
                   stroke-linecap="round"
@@ -904,9 +1256,7 @@ function handleClear() {
             padding="lg"
             class="group transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-brand-100"
           >
-            <div
-              class="mb-6 inline-flex rounded-2xl bg-brand-100 p-4 text-brand-700 shadow-md"
-            >
+            <div class="mb-6 inline-flex rounded-2xl bg-brand-100 p-4 text-brand-700 shadow-md">
               <svg class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path
                   stroke-linecap="round"
@@ -927,9 +1277,7 @@ function handleClear() {
             padding="lg"
             class="group transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-info-100"
           >
-            <div
-              class="mb-6 inline-flex rounded-2xl bg-info-100 p-4 text-info-700 shadow-md"
-            >
+            <div class="mb-6 inline-flex rounded-2xl bg-info-100 p-4 text-info-700 shadow-md">
               <svg class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path
                   stroke-linecap="round"
@@ -941,51 +1289,33 @@ function handleClear() {
             </div>
             <h3 class="mb-3 text-xl font-bold text-fg">21 Composables</h3>
             <p class="text-base leading-relaxed text-fg-secondary">
-              Composables Vue reutilizáveis para lógica compartilhada entre componentes com API consistente.
+              Composables Vue reutilizáveis para lógica compartilhada entre componentes com API
+              consistente.
             </p>
           </TorqCard>
         </div>
 
         <!-- Quick Stats com animações -->
-        <TorqCard
-          padding="lg"
-          class="border-2 border-primary-200/50 bg-bg shadow-xl"
-        >
+        <TorqCard padding="lg" class="border-2 border-primary-200/50 bg-bg shadow-xl">
           <div class="grid grid-cols-2 gap-12 text-center md:grid-cols-4">
             <div class="group transition-all duration-300 hover:scale-110">
-              <div
-                class="mb-3 text-6xl font-black text-primary-600"
-              >
-                24
-              </div>
+              <div class="mb-3 text-6xl font-black text-primary-600">24</div>
               <div class="text-sm font-bold uppercase tracking-widest text-fg-secondary">
                 Componentes
               </div>
             </div>
             <div class="group transition-all duration-300 hover:scale-110">
-              <div
-                class="mb-3 text-6xl font-black text-success-600"
-              >
-                100%
-              </div>
+              <div class="mb-3 text-6xl font-black text-success-600">100%</div>
               <div class="text-sm font-bold uppercase tracking-widest text-fg-secondary">
                 Acessível
               </div>
             </div>
             <div class="group transition-all duration-300 hover:scale-110">
-              <div
-                class="mb-3 text-6xl font-black text-brand-600"
-              >
-                WCAG
-              </div>
+              <div class="mb-3 text-6xl font-black text-brand-600">WCAG</div>
               <div class="text-sm font-bold uppercase tracking-widest text-fg-secondary">AA</div>
             </div>
             <div class="group transition-all duration-300 hover:scale-110">
-              <div
-                class="mb-3 text-6xl font-black text-info-600"
-              >
-                21
-              </div>
+              <div class="mb-3 text-6xl font-black text-info-600">21</div>
               <div class="text-sm font-bold uppercase tracking-widest text-fg-secondary">
                 Composables
               </div>
@@ -996,13 +1326,9 @@ function handleClear() {
         <!-- Component Showcase com visual aprimorado -->
         <div class="space-y-12">
           <div class="flex items-center gap-6">
-            <div
-              class="h-0.5 flex-1 bg-primary-400"
-            ></div>
+            <div class="h-0.5 flex-1 bg-primary-400"></div>
             <h2 class="text-4xl font-bold text-fg">Biblioteca de Componentes</h2>
-            <div
-              class="h-0.5 flex-1 bg-primary-400"
-            ></div>
+            <div class="h-0.5 flex-1 bg-primary-400"></div>
           </div>
 
           <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
@@ -1205,7 +1531,13 @@ function handleClear() {
               <p class="mb-8 text-base leading-relaxed text-fg-secondary">
                 Campo de texto avançado com formatação automática, máscaras e validação integrada.
               </p>
-              <TorqTextField label="CPF" hint="Formatação automática" cpf :habilitado="true" :clearable="true" />
+              <TorqTextField
+                label="CPF"
+                hint="Formatação automática"
+                cpf
+                :habilitado="true"
+                :clearable="true"
+              />
             </TorqCard>
 
             <TorqCard
@@ -1381,9 +1713,7 @@ function handleClear() {
       <!-- Components Detail -->
       <div v-else-if="currentComponent === 'components'" class="mb-16 space-y-12">
         <!-- Navigation -->
-        <TorqCard
-          class="border-2 border-primary-100 bg-primary-50"
-        >
+        <TorqCard class="border-2 border-primary-100 bg-primary-50">
           <div class="flex flex-wrap gap-3">
             <TorqBtn
               variant="secondary"
@@ -1576,55 +1906,53 @@ function handleClear() {
               <!-- Variantes -->
               <div>
                 <h3 class="mb-8 inline-flex items-center gap-4 text-2xl font-bold text-fg">
-                  <div
-                    class="h-1.5 w-16 rounded-full bg-primary-600"
-                  ></div>
+                  <div class="h-1.5 w-16 rounded-full bg-primary-600"></div>
                   Variantes
                 </h3>
                 <div class="space-y-8">
-                  <div
-                    class="rounded-2xl bg-primary-50 dark:bg-primary-900/20 p-8 shadow-inner"
-                  >
+                  <div class="rounded-2xl bg-primary-50 dark:bg-primary-900/20 p-8 shadow-inner">
                     <div class="flex flex-wrap gap-3 mb-4">
                       <TorqBtn variant="primary">Primary</TorqBtn>
                       <TorqBtn variant="primary" :loading="true">Loading</TorqBtn>
                       <TorqBtn variant="primary" :disabled="true">Disabled</TorqBtn>
                     </div>
-                    <p class="text-sm font-semibold text-fg">Para ações principais e chamadas de ação (CTAs)</p>
+                    <p class="text-sm font-semibold text-fg">
+                      Para ações principais e chamadas de ação (CTAs)
+                    </p>
                   </div>
 
-                  <div
-                    class="rounded-2xl bg-gray-50 dark:bg-gray-800/30 p-8 shadow-inner"
-                  >
+                  <div class="rounded-2xl bg-gray-50 dark:bg-gray-800/30 p-8 shadow-inner">
                     <div class="flex flex-wrap gap-3 mb-4">
                       <TorqBtn variant="secondary">Secundário</TorqBtn>
                       <TorqBtn variant="secondary" :loading="true">Carregando</TorqBtn>
                       <TorqBtn variant="secondary" :disabled="true">Desabilitado</TorqBtn>
                     </div>
-                    <p class="text-sm font-semibold text-fg">Para ações secundárias e alternativas</p>
+                    <p class="text-sm font-semibold text-fg">
+                      Para ações secundárias e alternativas
+                    </p>
                   </div>
 
-                  <div
-                    class="rounded-2xl bg-brand-50 dark:bg-brand-900/20 p-8 shadow-inner"
-                  >
+                  <div class="rounded-2xl bg-brand-50 dark:bg-brand-900/20 p-8 shadow-inner">
                     <div class="flex flex-wrap gap-3 mb-4">
                       <TorqBtn variant="ghost">Ghost</TorqBtn>
                       <TorqBtn variant="ghost" :loading="true">Carregando</TorqBtn>
                       <TorqBtn variant="ghost" :disabled="true">Desabilitado</TorqBtn>
                     </div>
-                    <p class="text-sm font-semibold text-fg">Para ações sutis sem fundo destacado</p>
+                    <p class="text-sm font-semibold text-fg">
+                      Para ações sutis sem fundo destacado
+                    </p>
                   </div>
 
-                  <div
-                    class="rounded-2xl bg-success-50 dark:bg-success-900/20 p-8 shadow-inner"
-                  >
+                  <div class="rounded-2xl bg-success-50 dark:bg-success-900/20 p-8 shadow-inner">
                     <div class="grid grid-cols-2 gap-3 mb-4">
                       <TorqBtn variant="success">Sucesso</TorqBtn>
                       <TorqBtn variant="warning">Atenção</TorqBtn>
                       <TorqBtn variant="danger">Perigo</TorqBtn>
                       <TorqBtn variant="info">Info</TorqBtn>
                     </div>
-                    <p class="text-sm font-semibold text-fg">Para ações específicas de status e feedback</p>
+                    <p class="text-sm font-semibold text-fg">
+                      Para ações específicas de status e feedback
+                    </p>
                   </div>
                 </div>
               </div>
@@ -1632,9 +1960,7 @@ function handleClear() {
               <!-- Tamanhos -->
               <div>
                 <h3 class="mb-8 inline-flex items-center gap-4 text-2xl font-bold text-fg">
-                  <div
-                    class="h-1.5 w-16 rounded-full bg-primary-600"
-                  ></div>
+                  <div class="h-1.5 w-16 rounded-full bg-primary-600"></div>
                   Tamanhos
                 </h3>
                 <div class="space-y-6">
@@ -1644,7 +1970,9 @@ function handleClear() {
                       <TorqBtn size="md">Médio</TorqBtn>
                       <TorqBtn size="lg">Grande</TorqBtn>
                     </div>
-                    <p class="text-xs text-fg-secondary mt-3">Pequeno (sm): 44px | Médio (md): 48px | Grande (lg): 56px</p>
+                    <p class="text-xs text-fg-secondary mt-3">
+                      Pequeno (sm): 44px | Médio (md): 48px | Grande (lg): 56px
+                    </p>
                   </div>
 
                   <div class="rounded-xl bg-gray-50 dark:bg-gray-800/30 p-6">
@@ -1660,9 +1988,7 @@ function handleClear() {
               <!-- Block -->
               <div>
                 <h3 class="mb-8 inline-flex items-center gap-4 text-2xl font-bold text-fg">
-                  <div
-                    class="h-1.5 w-16 rounded-full bg-primary-600"
-                  ></div>
+                  <div class="h-1.5 w-16 rounded-full bg-primary-600"></div>
                   Modo Block
                 </h3>
                 <div class="space-y-3">
@@ -1670,15 +1996,15 @@ function handleClear() {
                   <TorqBtn variant="primary" block>Block Principal</TorqBtn>
                   <TorqBtn variant="secondary" block>Block Secundário</TorqBtn>
                 </div>
-                <p class="text-sm text-fg-secondary mt-3">O botão ocupa 100% da largura disponível</p>
+                <p class="text-sm text-fg-secondary mt-3">
+                  O botão ocupa 100% da largura disponível
+                </p>
               </div>
 
               <!-- Com Ícones (Slots) -->
               <div>
                 <h3 class="mb-8 inline-flex items-center gap-4 text-2xl font-bold text-fg">
-                  <div
-                    class="h-1.5 w-16 rounded-full bg-primary-600"
-                  ></div>
+                  <div class="h-1.5 w-16 rounded-full bg-primary-600"></div>
                   Com Ícones
                 </h3>
                 <div class="space-y-6">
@@ -1747,9 +2073,7 @@ function handleClear() {
               <!-- Tipos de Botão -->
               <div>
                 <h3 class="mb-8 inline-flex items-center gap-4 text-2xl font-bold text-fg">
-                  <div
-                    class="h-1.5 w-16 rounded-full bg-primary-600"
-                  ></div>
+                  <div class="h-1.5 w-16 rounded-full bg-primary-600"></div>
                   Tipos de Botão HTML
                 </h3>
                 <div class="space-y-3">
@@ -1759,7 +2083,13 @@ function handleClear() {
                       <TorqBtn type="submit" variant="primary">Tipo Submit</TorqBtn>
                       <TorqBtn type="reset" variant="secondary">Tipo Reset</TorqBtn>
                     </div>
-                    <p class="text-sm text-fg-secondary">Use <code class="px-1.5 py-0.5 bg-gray-200 dark:bg-gray-700 rounded">type="submit"</code> em formulários e <code class="px-1.5 py-0.5 bg-gray-200 dark:bg-gray-700 rounded">type="reset"</code> para limpar campos</p>
+                    <p class="text-sm text-fg-secondary">
+                      Use
+                      <code class="px-1.5 py-0.5 bg-gray-200 dark:bg-gray-700 rounded">type="submit"</code>
+                      em formulários e
+                      <code class="px-1.5 py-0.5 bg-gray-200 dark:bg-gray-700 rounded">type="reset"</code>
+                      para limpar campos
+                    </p>
                   </div>
                 </div>
               </div>
@@ -1767,9 +2097,7 @@ function handleClear() {
               <!-- Estados Combinados -->
               <div>
                 <h3 class="mb-8 inline-flex items-center gap-4 text-2xl font-bold text-fg">
-                  <div
-                    class="h-1.5 w-16 rounded-full bg-primary-600"
-                  ></div>
+                  <div class="h-1.5 w-16 rounded-full bg-primary-600"></div>
                   Combinações e Estados
                 </h3>
                 <div class="space-y-6">
@@ -1815,7 +2143,9 @@ function handleClear() {
                 >
                   <code class="text-sm text-fg-secondary">&lt;TorqBtn variant="primary"&gt;Ação Principal&lt;/TorqBtn&gt;</code>
                 </div>
-                <p class="text-xs text-fg-secondary mt-2">Variantes disponíveis: primary, secondary, ghost, success, warning, danger, info</p>
+                <p class="text-xs text-fg-secondary mt-2">
+                  Variantes disponíveis: primary, secondary, ghost, success, warning, danger, info
+                </p>
               </div>
 
               <div>
@@ -1842,12 +2172,9 @@ function handleClear() {
                 <div
                   class="rounded-2xl border-2 border-primary-200 bg-primary-50 dark:bg-primary-900/20 p-6 shadow-inner"
                 >
-                  <code class="text-sm text-fg-secondary whitespace-pre">&lt;TorqBtn variant="primary"&gt;
-  &lt;template #prepend&gt;
-    &lt;TorqIcon icon="mdi:plus" :size="18" /&gt;
-  &lt;/template&gt;
-  Adicionar
-&lt;/TorqBtn&gt;</code>
+                  <code class="text-sm text-fg-secondary whitespace-pre">&lt;TorqBtn variant="primary"&gt; &lt;template #prepend&gt; &lt;TorqIcon
+                    icon="mdi:plus" :size="18" /&gt; &lt;/template&gt; Adicionar
+                    &lt;/TorqBtn&gt;</code>
                 </div>
               </div>
 
@@ -1856,12 +2183,9 @@ function handleClear() {
                 <div
                   class="rounded-2xl border-2 border-primary-200 bg-primary-50 dark:bg-primary-900/20 p-6 shadow-inner"
                 >
-                  <code class="text-sm text-fg-secondary whitespace-pre">&lt;TorqBtn variant="primary"&gt;
-  Salvar
-  &lt;template #append&gt;
-    &lt;TorqIcon icon="mdi:content-save" :size="18" /&gt;
-  &lt;/template&gt;
-&lt;/TorqBtn&gt;</code>
+                  <code class="text-sm text-fg-secondary whitespace-pre">&lt;TorqBtn variant="primary"&gt; Salvar &lt;template #append&gt; &lt;TorqIcon
+                    icon="mdi:content-save" :size="18" /&gt; &lt;/template&gt;
+                    &lt;/TorqBtn&gt;</code>
                 </div>
               </div>
 
@@ -1898,9 +2222,7 @@ function handleClear() {
               <!-- Tipos de Input -->
               <div>
                 <h3 class="mb-8 inline-flex items-center gap-4 text-2xl font-bold text-fg">
-                  <div
-                    class="h-1.5 w-16 rounded-full bg-primary-600"
-                  ></div>
+                  <div class="h-1.5 w-16 rounded-full bg-primary-600"></div>
                   Tipos de Input
                 </h3>
                 <div class="space-y-6">
@@ -1921,9 +2243,7 @@ function handleClear() {
               <!-- Tamanhos -->
               <div>
                 <h3 class="mb-8 inline-flex items-center gap-4 text-2xl font-bold text-fg">
-                  <div
-                    class="h-1.5 w-16 rounded-full bg-primary-600"
-                  ></div>
+                  <div class="h-1.5 w-16 rounded-full bg-primary-600"></div>
                   Tamanhos
                 </h3>
                 <div class="space-y-6">
@@ -1933,7 +2253,9 @@ function handleClear() {
                       <TorqInput size="md" placeholder="Médio (md)" />
                       <TorqInput size="lg" placeholder="Grande (lg)" />
                     </div>
-                    <p class="text-xs text-fg-secondary mt-3">Pequeno: 32px | Médio: 40px | Grande: 48px</p>
+                    <p class="text-xs text-fg-secondary mt-3">
+                      Pequeno: 32px | Médio: 40px | Grande: 48px
+                    </p>
                   </div>
                 </div>
               </div>
@@ -1941,9 +2263,7 @@ function handleClear() {
               <!-- Variantes e Estados -->
               <div>
                 <h3 class="mb-8 inline-flex items-center gap-4 text-2xl font-bold text-fg">
-                  <div
-                    class="h-1.5 w-16 rounded-full bg-primary-600"
-                  ></div>
+                  <div class="h-1.5 w-16 rounded-full bg-primary-600"></div>
                   Variantes e Estados
                 </h3>
                 <div class="space-y-6">
@@ -1970,19 +2290,27 @@ function handleClear() {
               <!-- Com Validação -->
               <div>
                 <h3 class="mb-8 inline-flex items-center gap-4 text-2xl font-bold text-fg">
-                  <div
-                    class="h-1.5 w-16 rounded-full bg-primary-600"
-                  ></div>
+                  <div class="h-1.5 w-16 rounded-full bg-primary-600"></div>
                   Com Validação
                 </h3>
                 <div class="space-y-6">
                   <div class="rounded-xl bg-gray-50 dark:bg-gray-800/30 p-6">
                     <div class="space-y-4">
-                      <TorqInput type="email" placeholder="email@exemplo.com" :validate-on-blur="true" />
-                      <TorqInput type="url" placeholder="https://exemplo.com" :validate-on-blur="true" />
+                      <TorqInput
+                        type="email"
+                        placeholder="email@exemplo.com"
+                        :validate-on-blur="true"
+                      />
+                      <TorqInput
+                        type="url"
+                        placeholder="https://exemplo.com"
+                        :validate-on-blur="true"
+                      />
                       <TorqInput type="number" placeholder="Número" :min="0" :max="100" />
                     </div>
-                    <p class="text-xs text-fg-secondary mt-3">Validação ocorre ao perder o foco (blur) ou durante a digitação</p>
+                    <p class="text-xs text-fg-secondary mt-3">
+                      Validação ocorre ao perder o foco (blur) ou durante a digitação
+                    </p>
                   </div>
                 </div>
               </div>
@@ -2005,9 +2333,12 @@ function handleClear() {
                 <div
                   class="rounded-2xl border-2 border-primary-200 bg-primary-50 dark:bg-primary-900/20 p-6 shadow-inner"
                 >
-                  <code class="text-sm text-fg-secondary">&lt;TorqInput type="email" v-model="email" placeholder="email@exemplo.com" /&gt;</code>
+                  <code class="text-sm text-fg-secondary">&lt;TorqInput type="email" v-model="email" placeholder="email@exemplo.com"
+                    /&gt;</code>
                 </div>
-                <p class="text-xs text-fg-secondary mt-2">Tipos disponíveis: text, email, password, number, tel, url, search, etc.</p>
+                <p class="text-xs text-fg-secondary mt-2">
+                  Tipos disponíveis: text, email, password, number, tel, url, search, etc.
+                </p>
               </div>
 
               <div>
@@ -2025,9 +2356,12 @@ function handleClear() {
                 <div
                   class="rounded-2xl border-2 border-primary-200 bg-primary-50 dark:bg-primary-900/20 p-6 shadow-inner"
                 >
-                  <code class="text-sm text-fg-secondary">&lt;TorqInput variant="success" v-model="valor" placeholder="Sucesso" /&gt;</code>
+                  <code class="text-sm text-fg-secondary">&lt;TorqInput variant="success" v-model="valor" placeholder="Sucesso"
+                    /&gt;</code>
                 </div>
-                <p class="text-xs text-fg-secondary mt-2">Variantes disponíveis: default, success, warning, error</p>
+                <p class="text-xs text-fg-secondary mt-2">
+                  Variantes disponíveis: default, success, warning, error
+                </p>
               </div>
 
               <div>
@@ -2035,9 +2369,9 @@ function handleClear() {
                 <div
                   class="rounded-2xl border-2 border-primary-200 bg-primary-50 dark:bg-primary-900/20 p-6 shadow-inner"
                 >
-                  <code class="text-sm text-fg-secondary whitespace-pre">&lt;TorqInput :disabled="true" placeholder="Desabilitado" /&gt;
-&lt;TorqInput :readonly="true" value="Somente leitura" /&gt;
-&lt;TorqInput :required="true" placeholder="Obrigatório" /&gt;</code>
+                  <code class="text-sm text-fg-secondary whitespace-pre">&lt;TorqInput :disabled="true" placeholder="Desabilitado" /&gt; &lt;TorqInput
+                    :readonly="true" value="Somente leitura" /&gt; &lt;TorqInput :required="true"
+                    placeholder="Obrigatório" /&gt;</code>
                 </div>
               </div>
 
@@ -2046,12 +2380,8 @@ function handleClear() {
                 <div
                   class="rounded-2xl border-2 border-primary-200 bg-primary-50 dark:bg-primary-900/20 p-6 shadow-inner"
                 >
-                  <code class="text-sm text-fg-secondary whitespace-pre">&lt;TorqInput
-  type="email"
-  v-model="email"
-  :validate-on-blur="true"
-  placeholder="email@exemplo.com"
-/&gt;</code>
+                  <code class="text-sm text-fg-secondary whitespace-pre">&lt;TorqInput type="email" v-model="email" :validate-on-blur="true"
+                    placeholder="email@exemplo.com" /&gt;</code>
                 </div>
               </div>
             </div>
@@ -2069,9 +2399,7 @@ function handleClear() {
             <div class="space-y-12">
               <div>
                 <h3 class="mb-8 inline-flex items-center gap-4 text-2xl font-bold text-fg">
-                  <div
-                    class="h-1.5 w-16 rounded-full bg-primary-600"
-                  ></div>
+                  <div class="h-1.5 w-16 rounded-full bg-primary-600"></div>
                   Exemplos Básicos
                 </h3>
                 <div class="space-y-5">
@@ -2094,9 +2422,7 @@ function handleClear() {
 
               <div>
                 <h3 class="mb-8 inline-flex items-center gap-4 text-2xl font-bold text-fg">
-                  <div
-                    class="h-1.5 w-16 rounded-full bg-primary-600"
-                  ></div>
+                  <div class="h-1.5 w-16 rounded-full bg-primary-600"></div>
                   Estados
                 </h3>
                 <div class="space-y-5">
@@ -2117,9 +2443,7 @@ function handleClear() {
 
               <div>
                 <h3 class="mb-8 inline-flex items-center gap-4 text-2xl font-bold text-fg">
-                  <div
-                    class="h-1.5 w-16 rounded-full bg-primary-600"
-                  ></div>
+                  <div class="h-1.5 w-16 rounded-full bg-primary-600"></div>
                   Com Clear
                 </h3>
                 <div class="space-y-5">
@@ -2138,18 +2462,14 @@ function handleClear() {
             <div class="space-y-8">
               <div>
                 <h4 class="mb-4 font-mono text-base font-bold text-fg">Básico</h4>
-                <div
-                  class="rounded-2xl border-2 border-primary-200 bg-primary-50 p-6 shadow-inner"
-                >
+                <div class="rounded-2xl border-2 border-primary-200 bg-primary-50 p-6 shadow-inner">
                   <code class="text-sm text-fg-secondary">&lt;TorqTextField label="Nome" :habilitado="true" /&gt;</code>
                 </div>
               </div>
 
               <div>
                 <h4 class="mb-4 font-mono text-base font-bold text-fg">Com CPF</h4>
-                <div
-                  class="rounded-2xl border-2 border-primary-200 bg-primary-50 p-6 shadow-inner"
-                >
+                <div class="rounded-2xl border-2 border-primary-200 bg-primary-50 p-6 shadow-inner">
                   <code class="text-sm text-fg-secondary">&lt;TorqTextField label="CPF" cpf :habilitado="true" :clearable="true"
                     /&gt;</code>
                 </div>
@@ -2157,9 +2477,7 @@ function handleClear() {
 
               <div>
                 <h4 class="mb-4 font-mono text-base font-bold text-fg">Com Validação</h4>
-                <div
-                  class="rounded-2xl border-2 border-primary-200 bg-primary-50 p-6 shadow-inner"
-                >
+                <div class="rounded-2xl border-2 border-primary-200 bg-primary-50 p-6 shadow-inner">
                   <code class="text-sm text-fg-secondary">&lt;TorqTextField label="Email" type="email" :obrigatorio="true"
                     :habilitado="true" /&gt;</code>
                 </div>
@@ -2179,9 +2497,7 @@ function handleClear() {
             <div class="space-y-12">
               <div>
                 <h3 class="mb-8 inline-flex items-center gap-4 text-2xl font-bold text-fg">
-                  <div
-                    class="h-1.5 w-16 rounded-full bg-primary-600"
-                  ></div>
+                  <div class="h-1.5 w-16 rounded-full bg-primary-600"></div>
                   Exemplos Básicos
                 </h3>
                 <div class="space-y-5">
@@ -2200,9 +2516,7 @@ function handleClear() {
 
               <div>
                 <h3 class="mb-8 inline-flex items-center gap-4 text-2xl font-bold text-fg">
-                  <div
-                    class="h-1.5 w-16 rounded-full bg-primary-600"
-                  ></div>
+                  <div class="h-1.5 w-16 rounded-full bg-primary-600"></div>
                   Estados
                 </h3>
                 <div class="space-y-5">
@@ -2233,9 +2547,7 @@ function handleClear() {
 
               <div>
                 <h3 class="mb-8 inline-flex items-center gap-4 text-2xl font-bold text-fg">
-                  <div
-                    class="h-1.5 w-16 rounded-full bg-primary-600"
-                  ></div>
+                  <div class="h-1.5 w-16 rounded-full bg-primary-600"></div>
                   Com Clear
                 </h3>
                 <div class="space-y-5">
@@ -2256,9 +2568,7 @@ function handleClear() {
             <div class="space-y-8">
               <div>
                 <h4 class="mb-4 font-mono text-base font-bold text-fg">Básico</h4>
-                <div
-                  class="rounded-2xl border-2 border-primary-200 bg-primary-50 p-6 shadow-inner"
-                >
+                <div class="rounded-2xl border-2 border-primary-200 bg-primary-50 p-6 shadow-inner">
                   <code class="text-sm text-fg-secondary">&lt;TorqComboField label="Cidade" :itens="cities" itemText="nome"
                     :habilitado="true" /&gt;</code>
                 </div>
@@ -2266,9 +2576,7 @@ function handleClear() {
 
               <div>
                 <h4 class="mb-4 font-mono text-base font-bold text-fg">Com Clear</h4>
-                <div
-                  class="rounded-2xl border-2 border-primary-200 bg-primary-50 p-6 shadow-inner"
-                >
+                <div class="rounded-2xl border-2 border-primary-200 bg-primary-50 p-6 shadow-inner">
                   <code class="text-sm text-fg-secondary">&lt;TorqComboField label="Cidade" :itens="cities" itemText="nome"
                     :habilitado="true" :clearable="true" /&gt;</code>
                 </div>
@@ -2276,9 +2584,7 @@ function handleClear() {
 
               <div>
                 <h4 class="mb-4 font-mono text-base font-bold text-fg">Com Dados Remotos</h4>
-                <div
-                  class="rounded-2xl border-2 border-primary-200 bg-primary-50 p-6 shadow-inner"
-                >
+                <div class="rounded-2xl border-2 border-primary-200 bg-primary-50 p-6 shadow-inner">
                   <code class="text-sm text-fg-secondary">&lt;TorqComboField remoteUrl="https://api.example.com/cities" itemText="nome"
                     :habilitado="true" /&gt;</code>
                 </div>
@@ -2298,9 +2604,7 @@ function handleClear() {
             <div class="space-y-12">
               <div>
                 <h3 class="mb-8 inline-flex items-center gap-4 text-2xl font-bold text-fg">
-                  <div
-                    class="h-1.5 w-16 rounded-full bg-primary-600"
-                  ></div>
+                  <div class="h-1.5 w-16 rounded-full bg-primary-600"></div>
                   Estados
                 </h3>
                 <div class="space-y-6">
@@ -2347,7 +2651,12 @@ function handleClear() {
             class="shadow-xl"
           >
             <div class="space-y-6">
-              <TorqDateField v-model="dateValue" label="Data" :habilitado="true" :clearable="true" />
+              <TorqDateField
+                v-model="dateValue"
+                label="Data"
+                :habilitado="true"
+                :clearable="true"
+              />
               <TorqDateField label="Data Obrigatória" :habilitado="true" :obrigatorio="true" />
               <TorqDateField label="Data Desabilitada" :habilitado="false" />
             </div>
@@ -2363,7 +2672,12 @@ function handleClear() {
             class="shadow-xl"
           >
             <div class="space-y-6">
-              <TorqMoneyField v-model="moneyValue" label="Valor" :habilitado="true" :clearable="true" />
+              <TorqMoneyField
+                v-model="moneyValue"
+                label="Valor"
+                :habilitado="true"
+                :clearable="true"
+              />
               <TorqMoneyField label="Valor Obrigatório" :habilitado="true" :obrigatorio="true" />
             </div>
           </TorqCard>
@@ -2433,9 +2747,7 @@ function handleClear() {
               <!-- Tabela Básica -->
               <div>
                 <h3 class="mb-8 inline-flex items-center gap-4 text-2xl font-bold text-fg">
-                  <div
-                    class="h-1.5 w-16 rounded-full bg-primary-600"
-                  ></div>
+                  <div class="h-1.5 w-16 rounded-full bg-primary-600"></div>
                   Tabela Básica
                 </h3>
                 <TorqDataTable
@@ -2449,13 +2761,15 @@ function handleClear() {
               <!-- Tabela com Seleção -->
               <div>
                 <h3 class="mb-8 inline-flex items-center gap-4 text-2xl font-bold text-fg">
-                  <div
-                    class="h-1.5 w-16 rounded-full bg-primary-600"
-                  ></div>
+                  <div class="h-1.5 w-16 rounded-full bg-primary-600"></div>
                   Com Seleção de Linhas
                 </h3>
                 <div class="mb-4">
-                  <TorqChip v-if="selectedRows.length > 0" :label="`${selectedRows.length} linha(s) selecionada(s)`" variant="primary" />
+                  <TorqChip
+                    v-if="selectedRows.length > 0"
+                    :label="`${selectedRows.length} linha(s) selecionada(s)`"
+                    variant="primary"
+                  />
                 </div>
                 <TorqDataTable
                   :data="tableData"
@@ -2470,9 +2784,7 @@ function handleClear() {
               <!-- Tabela com Edição Inline -->
               <div>
                 <h3 class="mb-8 inline-flex items-center gap-4 text-2xl font-bold text-fg">
-                  <div
-                    class="h-1.5 w-16 rounded-full bg-primary-600"
-                  ></div>
+                  <div class="h-1.5 w-16 rounded-full bg-primary-600"></div>
                   Edição Inline
                 </h3>
                 <p class="mb-4 text-sm text-fg-secondary">
@@ -2490,9 +2802,7 @@ function handleClear() {
               <!-- Tabela com Loading -->
               <div>
                 <h3 class="mb-8 inline-flex items-center gap-4 text-2xl font-bold text-fg">
-                  <div
-                    class="h-1.5 w-16 rounded-full bg-primary-600"
-                  ></div>
+                  <div class="h-1.5 w-16 rounded-full bg-primary-600"></div>
                   Estado de Carregamento
                 </h3>
                 <div class="mb-4">
@@ -2512,9 +2822,7 @@ function handleClear() {
               <!-- Tabela Sem Ferramentas -->
               <div>
                 <h3 class="mb-8 inline-flex items-center gap-4 text-2xl font-bold text-fg">
-                  <div
-                    class="h-1.5 w-16 rounded-full bg-primary-600"
-                  ></div>
+                  <div class="h-1.5 w-16 rounded-full bg-primary-600"></div>
                   Sem Barra de Ferramentas
                 </h3>
                 <TorqDataTable
@@ -2530,9 +2838,7 @@ function handleClear() {
               <!-- Recursos -->
               <div>
                 <h3 class="mb-8 inline-flex items-center gap-4 text-2xl font-bold text-fg">
-                  <div
-                    class="h-1.5 w-16 rounded-full bg-primary-600"
-                  ></div>
+                  <div class="h-1.5 w-16 rounded-full bg-primary-600"></div>
                   Recursos Disponíveis
                 </h3>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -2600,7 +2906,10 @@ function handleClear() {
                   {
                     id: 4,
                     name: 'Imagens',
-                    children: [{ id: 5, name: 'Foto1.jpg' }, { id: 6, name: 'Foto2.png' }],
+                    children: [
+                      { id: 5, name: 'Foto1.jpg' },
+                      { id: 6, name: 'Foto2.png' },
+                    ],
                   },
                 ]"
                 item-key="id"
@@ -2622,15 +2931,11 @@ function handleClear() {
             <div class="space-y-12">
               <div>
                 <h3 class="mb-8 inline-flex items-center gap-4 text-2xl font-bold text-fg">
-                  <div
-                    class="h-1.5 w-16 rounded-full bg-primary-600"
-                  ></div>
+                  <div class="h-1.5 w-16 rounded-full bg-primary-600"></div>
                   Variantes
                 </h3>
                 <div class="space-y-8">
-                  <div
-                    class="rounded-2xl bg-gray-50 p-8 shadow-inner"
-                  >
+                  <div class="rounded-2xl bg-gray-50 p-8 shadow-inner">
                     <div class="flex flex-wrap gap-3 mb-4">
                       <TorqChip label="Default" variant="default" />
                       <TorqChip label="Primary" variant="primary" />
@@ -2642,9 +2947,7 @@ function handleClear() {
                     <p class="text-sm font-semibold text-fg">Variantes de cores</p>
                   </div>
 
-                  <div
-                    class="rounded-2xl bg-primary-50 p-8 shadow-inner"
-                  >
+                  <div class="rounded-2xl bg-primary-50 p-8 shadow-inner">
                     <div class="flex flex-wrap gap-3 mb-4">
                       <TorqChip label="Ativo" variant="primary" :active="true" />
                       <TorqChip label="Normal" variant="success" :active="false" />
@@ -2656,9 +2959,7 @@ function handleClear() {
 
               <div>
                 <h3 class="mb-8 inline-flex items-center gap-4 text-2xl font-bold text-fg">
-                  <div
-                    class="h-1.5 w-16 rounded-full bg-primary-600"
-                  ></div>
+                  <div class="h-1.5 w-16 rounded-full bg-primary-600"></div>
                   Tamanhos
                 </h3>
                 <div class="flex flex-wrap items-center gap-3">
@@ -2670,15 +2971,11 @@ function handleClear() {
 
               <div>
                 <h3 class="mb-8 inline-flex items-center gap-4 text-2xl font-bold text-fg">
-                  <div
-                    class="h-1.5 w-16 rounded-full bg-primary-600"
-                  ></div>
+                  <div class="h-1.5 w-16 rounded-full bg-primary-600"></div>
                   Funcionalidades
                 </h3>
                 <div class="space-y-6">
-                  <div
-                    class="rounded-2xl bg-success-50 p-8 shadow-inner"
-                  >
+                  <div class="rounded-2xl bg-success-50 p-8 shadow-inner">
                     <div class="flex flex-wrap gap-3 mb-4">
                       <TorqChip label="Closable" :closable="true" variant="primary" />
                       <TorqChip label="Clickable" :clickable="true" variant="success" />
@@ -2687,9 +2984,7 @@ function handleClear() {
                     <p class="text-sm font-semibold text-fg">Chips com funcionalidades especiais</p>
                   </div>
 
-                  <div
-                    class="rounded-2xl bg-danger-50 p-8 shadow-inner"
-                  >
+                  <div class="rounded-2xl bg-danger-50 p-8 shadow-inner">
                     <div class="flex flex-wrap gap-3 mb-4">
                       <TorqChip label="Desabilitado" variant="primary" :disabled="true" />
                       <TorqChip label="Não Clickable" :clickable="false" variant="default" />
@@ -2705,27 +3000,21 @@ function handleClear() {
             <div class="space-y-8">
               <div>
                 <h4 class="mb-4 font-mono text-base font-bold text-fg">Básico</h4>
-                <div
-                  class="rounded-2xl border-2 border-primary-200 bg-primary-50 p-6 shadow-inner"
-                >
+                <div class="rounded-2xl border-2 border-primary-200 bg-primary-50 p-6 shadow-inner">
                   <code class="text-sm text-fg-secondary">&lt;TorqChip label="Tag" /&gt;</code>
                 </div>
               </div>
 
               <div>
                 <h4 class="mb-4 font-mono text-base font-bold text-fg">Com Variante</h4>
-                <div
-                  class="rounded-2xl border-2 border-primary-200 bg-primary-50 p-6 shadow-inner"
-                >
+                <div class="rounded-2xl border-2 border-primary-200 bg-primary-50 p-6 shadow-inner">
                   <code class="text-sm text-fg-secondary">&lt;TorqChip label="Primary" variant="primary" /&gt;</code>
                 </div>
               </div>
 
               <div>
                 <h4 class="mb-4 font-mono text-base font-bold text-fg">Com Funcionalidades</h4>
-                <div
-                  class="rounded-2xl border-2 border-primary-200 bg-primary-50 p-6 shadow-inner"
-                >
+                <div class="rounded-2xl border-2 border-primary-200 bg-primary-50 p-6 shadow-inner">
                   <code class="text-sm text-fg-secondary">&lt;TorqChip label="Closable" :closable="true" variant="primary" /&gt;</code>
                 </div>
               </div>
@@ -2744,25 +3033,29 @@ function handleClear() {
             <div class="space-y-12">
               <div>
                 <h3 class="mb-8 inline-flex items-center gap-4 text-2xl font-bold text-fg">
-                  <div
-                    class="h-1.5 w-16 rounded-full bg-primary-600"
-                  ></div>
+                  <div class="h-1.5 w-16 rounded-full bg-primary-600"></div>
                   Demonstração Interativa
                 </h3>
                 <div class="space-y-8">
-                  <div
-                    class="rounded-2xl bg-gray-50 p-8 shadow-inner"
-                  >
+                  <div class="rounded-2xl bg-gray-50 p-8 shadow-inner">
                     <div class="flex flex-wrap gap-4 mb-6">
                       <TorqBtn
                         variant="primary"
-                        @click="contextMenuVisible = true; contextMenuX = 200; contextMenuY = 100"
+                        @click="
+                          contextMenuVisible = true;
+                          contextMenuX = 200;
+                          contextMenuY = 100;
+                        "
                       >
                         Clique para abrir menu
                       </TorqBtn>
                       <TorqBtn
                         variant="secondary"
-                        @click="contextMenuVisible = true; contextMenuX = 300; contextMenuY = 150"
+                        @click="
+                          contextMenuVisible = true;
+                          contextMenuX = 300;
+                          contextMenuY = 150;
+                        "
                       >
                         Abrir em outra posição
                       </TorqBtn>
@@ -2785,20 +3078,23 @@ function handleClear() {
                           d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z"
                         />
                       </svg>
-                      <p class="text-base font-bold text-fg mb-2">Clique com o botão direito aqui</p>
-                      <p class="text-sm text-fg-secondary">Para abrir o menu de contexto na posição do clique</p>
+                      <p class="text-base font-bold text-fg mb-2">
+                        Clique com o botão direito aqui
+                      </p>
+                      <p class="text-sm text-fg-secondary">
+                        Para abrir o menu de contexto na posição do clique
+                      </p>
                     </div>
                   </div>
 
-                  <div
-                    class="rounded-2xl bg-primary-50 p-8 shadow-inner"
-                  >
+                  <div class="rounded-2xl bg-primary-50 p-8 shadow-inner">
                     <div class="space-y-4">
                       <h4 class="font-semibold text-fg mb-4">Características:</h4>
                       <ul class="space-y-2 text-sm text-fg-secondary">
                         <li class="flex items-start gap-2">
                           <span class="mt-1 text-primary-600">✓</span>
-                          <span>Navegação completa por teclado (Arrow Keys, Enter, Escape, Home, End)</span>
+                          <span>Navegação completa por teclado (Arrow Keys, Enter, Escape, Home,
+                            End)</span>
                         </li>
                         <li class="flex items-start gap-2">
                           <span class="mt-1 text-primary-600">✓</span>
@@ -2824,13 +3120,12 @@ function handleClear() {
 
               <div>
                 <h3 class="mb-8 inline-flex items-center gap-4 text-2xl font-bold text-fg">
-                  <div
-                    class="h-1.5 w-16 rounded-full bg-primary-600"
-                  ></div>
+                  <div class="h-1.5 w-16 rounded-full bg-primary-600"></div>
                   Código de Exemplo
                 </h3>
                 <div class="rounded-lg bg-gray-900 p-6 font-mono text-sm text-gray-100">
-                  <pre>&lt;TorqContextMenu
+                  <pre>
+&lt;TorqContextMenu
   :model-value="menuVisible"
   :x="200"
   :y="100"
@@ -2855,15 +3150,11 @@ function handleClear() {
             <div class="space-y-12">
               <div>
                 <h3 class="mb-8 inline-flex items-center gap-4 text-2xl font-bold text-fg">
-                  <div
-                    class="h-1.5 w-16 rounded-full bg-primary-600"
-                  ></div>
+                  <div class="h-1.5 w-16 rounded-full bg-primary-600"></div>
                   Demonstração Interativa
                 </h3>
                 <div class="space-y-8">
-                  <div
-                    class="rounded-2xl bg-gray-50 p-8 shadow-inner"
-                  >
+                  <div class="rounded-2xl bg-gray-50 p-8 shadow-inner">
                     <div class="flex flex-col gap-6">
                       <TorqSwitch v-model="switchValue" label="Switch Básico" />
                       <TorqSwitch
@@ -2882,9 +3173,7 @@ function handleClear() {
                     </div>
                   </div>
 
-                  <div
-                    class="rounded-2xl bg-primary-50 p-8 shadow-inner"
-                  >
+                  <div class="rounded-2xl bg-primary-50 p-8 shadow-inner">
                     <div class="space-y-6">
                       <h4 class="font-semibold text-fg mb-4">Estados e Variantes:</h4>
                       <div class="flex flex-col gap-4">
@@ -2902,13 +3191,12 @@ function handleClear() {
 
               <div>
                 <h3 class="mb-8 inline-flex items-center gap-4 text-2xl font-bold text-fg">
-                  <div
-                    class="h-1.5 w-16 rounded-full bg-primary-600"
-                  ></div>
+                  <div class="h-1.5 w-16 rounded-full bg-primary-600"></div>
                   Código de Exemplo
                 </h3>
                 <div class="rounded-lg bg-gray-900 p-6 font-mono text-sm text-gray-100">
-                  <pre>&lt;TorqSwitch
+                  <pre>
+&lt;TorqSwitch
   v-model="switchValue"
   label="Switch Básico"
   description="Descrição do switch"
@@ -2931,15 +3219,11 @@ function handleClear() {
             <div class="space-y-12">
               <div>
                 <h3 class="mb-8 inline-flex items-center gap-4 text-2xl font-bold text-fg">
-                  <div
-                    class="h-1.5 w-16 rounded-full bg-primary-600"
-                  ></div>
+                  <div class="h-1.5 w-16 rounded-full bg-primary-600"></div>
                   Demonstração Interativa
                 </h3>
                 <div class="space-y-8">
-                  <div
-                    class="rounded-2xl bg-gray-50 p-8 shadow-inner"
-                  >
+                  <div class="rounded-2xl bg-gray-50 p-8 shadow-inner">
                     <div class="flex flex-col gap-6 max-w-md">
                       <TorqSlider
                         v-model="sliderValue"
@@ -2973,9 +3257,7 @@ function handleClear() {
                     </div>
                   </div>
 
-                  <div
-                    class="rounded-2xl bg-primary-50 p-8 shadow-inner"
-                  >
+                  <div class="rounded-2xl bg-primary-50 p-8 shadow-inner">
                     <div class="space-y-6">
                       <h4 class="font-semibold text-fg mb-4">Estados:</h4>
                       <div class="flex flex-col gap-4 max-w-md">
@@ -3002,13 +3284,12 @@ function handleClear() {
 
               <div>
                 <h3 class="mb-8 inline-flex items-center gap-4 text-2xl font-bold text-fg">
-                  <div
-                    class="h-1.5 w-16 rounded-full bg-primary-600"
-                  ></div>
+                  <div class="h-1.5 w-16 rounded-full bg-primary-600"></div>
                   Código de Exemplo
                 </h3>
                 <div class="rounded-lg bg-gray-900 p-6 font-mono text-sm text-gray-100">
-                  <pre>&lt;TorqSlider
+                  <pre>
+&lt;TorqSlider
   v-model="sliderValue"
   label="Volume"
   description="Ajuste o volume"
@@ -3034,15 +3315,11 @@ function handleClear() {
             <div class="space-y-12">
               <div>
                 <h3 class="mb-8 inline-flex items-center gap-4 text-2xl font-bold text-fg">
-                  <div
-                    class="h-1.5 w-16 rounded-full bg-primary-600"
-                  ></div>
+                  <div class="h-1.5 w-16 rounded-full bg-primary-600"></div>
                   Demonstração Interativa
                 </h3>
                 <div class="space-y-8">
-                  <div
-                    class="rounded-2xl bg-gray-50 p-8 shadow-inner"
-                  >
+                  <div class="rounded-2xl bg-gray-50 p-8 shadow-inner">
                     <TorqTabs
                       v-model="activeTab"
                       :tabs="tabsItems"
@@ -3051,9 +3328,7 @@ function handleClear() {
                     />
                   </div>
 
-                  <div
-                    class="rounded-2xl bg-primary-50 p-8 shadow-inner"
-                  >
+                  <div class="rounded-2xl bg-primary-50 p-8 shadow-inner">
                     <TorqTabs
                       :tabs="[
                         { id: '1', label: 'Overview', icon: 'home' },
@@ -3064,9 +3339,7 @@ function handleClear() {
                     />
                   </div>
 
-                  <div
-                    class="rounded-2xl bg-success-50 p-8 shadow-inner"
-                  >
+                  <div class="rounded-2xl bg-success-50 p-8 shadow-inner">
                     <TorqTabs
                       :tabs="[
                         { id: 'a', label: 'Tab A', modified: true },
@@ -3082,13 +3355,12 @@ function handleClear() {
 
               <div>
                 <h3 class="mb-8 inline-flex items-center gap-4 text-2xl font-bold text-fg">
-                  <div
-                    class="h-1.5 w-16 rounded-full bg-primary-600"
-                  ></div>
+                  <div class="h-1.5 w-16 rounded-full bg-primary-600"></div>
                   Código de Exemplo
                 </h3>
                 <div class="rounded-lg bg-gray-900 p-6 font-mono text-sm text-gray-100">
-                  <pre>&lt;TorqTabs
+                  <pre>
+&lt;TorqTabs
   v-model="activeTab"
   :tabs="tabs"
   variant="tabs"
@@ -3114,9 +3386,7 @@ function handleClear() {
             <div class="space-y-12">
               <div>
                 <h3 class="mb-8 inline-flex items-center gap-4 text-2xl font-bold text-fg">
-                  <div
-                    class="h-1.5 w-16 rounded-full bg-primary-600"
-                  ></div>
+                  <div class="h-1.5 w-16 rounded-full bg-primary-600"></div>
                   Demonstração Interativa
                 </h3>
                 <div class="space-y-10">
@@ -3141,10 +3411,29 @@ function handleClear() {
                         <template #left>
                           <div class="flex items-center gap-2">
                             <TorqChip
-                              :label="filterStatus === 'all' ? 'Todos' : filterStatus === 'active' ? 'Ativos' : 'Arquivados'"
-                              :variant="filterStatus === 'all' ? 'primary' : filterStatus === 'active' ? 'success' : 'secondary'"
+                              :label="
+                                filterStatus === 'all'
+                                  ? 'Todos'
+                                  : filterStatus === 'active'
+                                    ? 'Ativos'
+                                    : 'Arquivados'
+                              "
+                              :variant="
+                                filterStatus === 'all'
+                                  ? 'primary'
+                                  : filterStatus === 'active'
+                                    ? 'success'
+                                    : 'secondary'
+                              "
                               class="cursor-pointer"
-                              @click="filterStatus = filterStatus === 'all' ? 'active' : filterStatus === 'active' ? 'archived' : 'all'"
+                              @click="
+                                filterStatus =
+                                  filterStatus === 'all'
+                                    ? 'active'
+                                    : filterStatus === 'active'
+                                      ? 'archived'
+                                      : 'all'
+                              "
                             />
                             <span class="text-sm text-gray-500 dark:text-gray-400">
                               1.234 clientes
@@ -3163,12 +3452,11 @@ function handleClear() {
                                 <TorqIcon icon="mdi:magnify" :size="20" class="text-gray-400" />
                               </template>
                             </TorqTextField>
-                            <div v-if="crmToolbar.hasSearch.value" class="absolute right-3 top-1/2 -translate-y-1/2">
-                              <TorqBtn
-                                variant="ghost"
-                                size="xs"
-                                @click="crmToolbar.clearSearch()"
-                              >
+                            <div
+                              v-if="crmToolbar.hasSearch.value"
+                              class="absolute right-3 top-1/2 -translate-y-1/2"
+                            >
+                              <TorqBtn variant="ghost" size="xs" @click="crmToolbar.clearSearch()">
                                 <TorqIcon icon="mdi:close" :size="16" />
                               </TorqBtn>
                             </div>
@@ -3179,7 +3467,11 @@ function handleClear() {
                           <TorqBtn
                             variant="ghost"
                             size="sm"
-                            :class="selectedView === 'grid' ? 'bg-primary-50 text-primary-600 dark:bg-primary-900/30 dark:text-primary-400' : ''"
+                            :class="
+                              selectedView === 'grid'
+                                ? 'bg-primary-50 text-primary-600 dark:bg-primary-900/30 dark:text-primary-400'
+                                : ''
+                            "
                             aria-label="Visualização em grade"
                             @click="selectedView = 'grid'"
                           >
@@ -3188,18 +3480,18 @@ function handleClear() {
                           <TorqBtn
                             variant="ghost"
                             size="sm"
-                            :class="selectedView === 'list' ? 'bg-primary-50 text-primary-600 dark:bg-primary-900/30 dark:text-primary-400' : ''"
+                            :class="
+                              selectedView === 'list'
+                                ? 'bg-primary-50 text-primary-600 dark:bg-primary-900/30 dark:text-primary-400'
+                                : ''
+                            "
                             aria-label="Visualização em lista"
                             @click="selectedView = 'list'"
                           >
                             <TorqIcon icon="mdi:view-list" :size="18" />
                           </TorqBtn>
                           <div class="h-6 w-px bg-gray-300 dark:bg-gray-600"></div>
-                          <TorqBtn
-                            variant="primary"
-                            size="sm"
-                            @click="alert('Novo cliente')"
-                          >
+                          <TorqBtn variant="primary" size="sm" @click="alert('Novo cliente')">
                             <TorqIcon icon="mdi:plus" :size="18" class="mr-1.5" />
                             Novo Cliente
                           </TorqBtn>
@@ -3219,10 +3511,10 @@ function handleClear() {
                             >
                               <TorqIcon icon="mdi:bell" :size="18" />
                               <span
-v-if="notificationsCount > 0"
+                                v-if="notificationsCount > 0"
                                 class="absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-danger-600 text-xs font-bold text-white"
->
-                                {{ notificationsCount > 9 ? '9+' : notificationsCount }}
+                              >
+                                {{ notificationsCount > 9 ? "9+" : notificationsCount }}
                               </span>
                             </TorqBtn>
                           </div>
@@ -3235,7 +3527,10 @@ v-if="notificationsCount > 0"
                             aria-label="Alternar densidade"
                             @click="crmToolbar.toggleDensity()"
                           >
-                            <TorqIcon :icon="crmToolbar.dense.value ? 'mdi:chevron-up' : 'mdi:chevron-down'" :size="18" />
+                            <TorqIcon
+                              :icon="crmToolbar.dense.value ? 'mdi:chevron-up' : 'mdi:chevron-down'"
+                              :size="18"
+                            />
                           </TorqBtn>
                         </template>
                       </TorqToolbar>
@@ -3261,7 +3556,11 @@ v-if="notificationsCount > 0"
                       >
                         <template #title>
                           <div class="flex items-center gap-3">
-                            <TorqIcon icon="mdi:file-document" :size="24" class="text-primary-600 dark:text-primary-400" />
+                            <TorqIcon
+                              icon="mdi:file-document"
+                              :size="24"
+                              class="text-primary-600 dark:text-primary-400"
+                            />
                             <div class="flex flex-col">
                               <input
                                 v-model="documentTitle"
@@ -3269,7 +3568,10 @@ v-if="notificationsCount > 0"
                               />
                               <div class="flex items-center gap-2 mt-0.5">
                                 <span class="text-xs text-gray-500 dark:text-gray-400">Última edição: há 5 minutos</span>
-                                <span v-if="isCollaborating" class="flex items-center gap-1 text-xs text-success-600 dark:text-success-400">
+                                <span
+                                  v-if="isCollaborating"
+                                  class="flex items-center gap-1 text-xs text-success-600 dark:text-success-400"
+                                >
                                   <TorqIcon icon="mdi:account-group" :size="12" />
                                   Colaborando
                                 </span>
@@ -3279,12 +3581,18 @@ v-if="notificationsCount > 0"
                         </template>
 
                         <template #center>
-                          <div class="flex items-center gap-1 bg-gray-100 dark:bg-gray-800 rounded-lg p-1">
+                          <div
+                            class="flex items-center gap-1 bg-gray-100 dark:bg-gray-800 rounded-lg p-1"
+                          >
                             <TorqBtn
                               variant="ghost"
                               size="xs"
                               class="px-3"
-                              :class="editorToolbar.dense.value ? 'bg-white dark:bg-gray-700 shadow-sm' : ''"
+                              :class="
+                                editorToolbar.dense.value
+                                  ? 'bg-white dark:bg-gray-700 shadow-sm'
+                                  : ''
+                              "
                             >
                               <TorqIcon icon="mdi:format-bold" :size="16" />
                             </TorqBtn>
@@ -3320,31 +3628,21 @@ v-if="notificationsCount > 0"
                             <TorqIcon icon="mdi:share-variant" :size="18" class="mr-1.5" />
                             Compartilhar
                           </TorqBtn>
-                          <TorqBtn
-                            variant="primary"
-                            size="sm"
-                            @click="alert('Salvando...')"
-                          >
+                          <TorqBtn variant="primary" size="sm" @click="alert('Salvando...')">
                             <TorqIcon icon="mdi:content-save" :size="18" class="mr-1.5" />
                             Salvar
                           </TorqBtn>
                           <div class="relative">
-                            <TorqBtn
-                              variant="ghost"
-                              size="sm"
-                              @click="alert('Comentários')"
-                            >
+                            <TorqBtn variant="ghost" size="sm" @click="alert('Comentários')">
                               <TorqIcon icon="mdi:comment-text" :size="18" />
-                              <span class="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-info-600 text-xs font-bold text-white">
+                              <span
+                                class="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-info-600 text-xs font-bold text-white"
+                              >
                                 3
                               </span>
                             </TorqBtn>
                           </div>
-                          <TorqBtn
-                            variant="ghost"
-                            size="sm"
-                            @click="alert('Mais opções')"
-                          >
+                          <TorqBtn variant="ghost" size="sm" @click="alert('Mais opções')">
                             <TorqIcon icon="mdi:dots-vertical" :size="18" />
                           </TorqBtn>
                         </template>
@@ -3356,13 +3654,21 @@ v-if="notificationsCount > 0"
                             aria-label="Alternar densidade"
                             @click="editorToolbar.toggleDensity()"
                           >
-                            <TorqIcon :icon="editorToolbar.dense.value ? 'mdi:chevron-up' : 'mdi:chevron-down'" :size="18" />
+                            <TorqIcon
+                              :icon="
+                                editorToolbar.dense.value ? 'mdi:chevron-up' : 'mdi:chevron-down'
+                              "
+                              :size="18"
+                            />
                           </TorqBtn>
                         </template>
                       </TorqToolbar>
 
                       <!-- Área de busca do editor -->
-                      <div v-if="editorSearch.hasQuery.value || editorToolbar.dense.value" class="mt-3 flex items-center gap-2">
+                      <div
+                        v-if="editorSearch.hasQuery.value || editorToolbar.dense.value"
+                        class="mt-3 flex items-center gap-2"
+                      >
                         <div class="flex-1">
                           <TorqTextField
                             v-model="editorSearch.query.value"
@@ -3396,13 +3702,12 @@ v-if="notificationsCount > 0"
 
               <div>
                 <h3 class="mb-8 inline-flex items-center gap-4 text-2xl font-bold text-fg">
-                  <div
-                    class="h-1.5 w-16 rounded-full bg-primary-600"
-                  ></div>
+                  <div class="h-1.5 w-16 rounded-full bg-primary-600"></div>
                   Código de Exemplo
                 </h3>
                 <div class="rounded-lg bg-gray-900 p-6 font-mono text-sm text-gray-100">
-                  <pre>&lt;TorqToolbar
+                  <pre>
+&lt;TorqToolbar
   title="Documentos"
   variant="flat"
   :bordered="true"
@@ -3433,21 +3738,23 @@ v-if="notificationsCount > 0"
               <!-- Variantes -->
               <div>
                 <h3 class="mb-8 inline-flex items-center gap-4 text-2xl font-bold text-fg">
-                  <div
-                    class="h-1.5 w-16 rounded-full bg-primary-600"
-                  ></div>
+                  <div class="h-1.5 w-16 rounded-full bg-primary-600"></div>
                   Variantes
                 </h3>
                 <div class="space-y-6">
                   <div class="rounded-xl bg-gray-50 dark:bg-gray-800/30 p-6">
                     <TorqCard variant="default" title="Card Padrão">
-                      <p class="text-fg-secondary">Este é um card com variante padrão e sombra suave</p>
+                      <p class="text-fg-secondary">
+                        Este é um card com variante padrão e sombra suave
+                      </p>
                     </TorqCard>
                   </div>
 
                   <div class="rounded-xl bg-gray-50 dark:bg-gray-800/30 p-6">
                     <TorqCard variant="elevated" title="Card Elevado">
-                      <p class="text-fg-secondary">Card com sombra mais pronunciada e efeito hover</p>
+                      <p class="text-fg-secondary">
+                        Card com sombra mais pronunciada e efeito hover
+                      </p>
                     </TorqCard>
                   </div>
 
@@ -3462,9 +3769,7 @@ v-if="notificationsCount > 0"
               <!-- Tamanhos de Padding -->
               <div>
                 <h3 class="mb-8 inline-flex items-center gap-4 text-2xl font-bold text-fg">
-                  <div
-                    class="h-1.5 w-16 rounded-full bg-primary-600"
-                  ></div>
+                  <div class="h-1.5 w-16 rounded-full bg-primary-600"></div>
                   Tamanhos de Padding
                 </h3>
                 <div class="space-y-6">
@@ -3497,9 +3802,7 @@ v-if="notificationsCount > 0"
               <!-- Com Título e Subtítulo -->
               <div>
                 <h3 class="mb-8 inline-flex items-center gap-4 text-2xl font-bold text-fg">
-                  <div
-                    class="h-1.5 w-16 rounded-full bg-primary-600"
-                  ></div>
+                  <div class="h-1.5 w-16 rounded-full bg-primary-600"></div>
                   Com Título e Subtítulo
                 </h3>
                 <div class="space-y-6">
@@ -3516,9 +3819,7 @@ v-if="notificationsCount > 0"
               <!-- Card Clicável -->
               <div>
                 <h3 class="mb-8 inline-flex items-center gap-4 text-2xl font-bold text-fg">
-                  <div
-                    class="h-1.5 w-16 rounded-full bg-primary-600"
-                  ></div>
+                  <div class="h-1.5 w-16 rounded-full bg-primary-600"></div>
                   Card Clicável
                 </h3>
                 <div class="space-y-6">
@@ -3538,9 +3839,7 @@ v-if="notificationsCount > 0"
               <!-- Com Slots -->
               <div>
                 <h3 class="mb-8 inline-flex items-center gap-4 text-2xl font-bold text-fg">
-                  <div
-                    class="h-1.5 w-16 rounded-full bg-primary-600"
-                  ></div>
+                  <div class="h-1.5 w-16 rounded-full bg-primary-600"></div>
                   Com Slots (Header e Footer)
                 </h3>
                 <div class="space-y-6">
@@ -3580,9 +3879,8 @@ v-if="notificationsCount > 0"
                 <div
                   class="rounded-2xl border-2 border-primary-200 bg-primary-50 dark:bg-primary-900/20 p-6 shadow-inner"
                 >
-                  <code class="text-sm text-fg-secondary">&lt;TorqCard title="Título" subtitle="Subtítulo" padding="lg"&gt;
-  Conteúdo do card
-&lt;/TorqCard&gt;</code>
+                  <code class="text-sm text-fg-secondary">&lt;TorqCard title="Título" subtitle="Subtítulo" padding="lg"&gt; Conteúdo do
+                    card &lt;/TorqCard&gt;</code>
                 </div>
               </div>
 
@@ -3591,11 +3889,11 @@ v-if="notificationsCount > 0"
                 <div
                   class="rounded-2xl border-2 border-primary-200 bg-primary-50 dark:bg-primary-900/20 p-6 shadow-inner"
                 >
-                  <code class="text-sm text-fg-secondary">&lt;TorqCard variant="elevated"&gt;
-  Conteúdo do card
-&lt;/TorqCard&gt;</code>
+                  <code class="text-sm text-fg-secondary">&lt;TorqCard variant="elevated"&gt; Conteúdo do card &lt;/TorqCard&gt;</code>
                 </div>
-                <p class="text-xs text-fg-secondary mt-2">Variantes disponíveis: default, elevated, outlined</p>
+                <p class="text-xs text-fg-secondary mt-2">
+                  Variantes disponíveis: default, elevated, outlined
+                </p>
               </div>
 
               <div>
@@ -3613,12 +3911,8 @@ v-if="notificationsCount > 0"
                 <div
                   class="rounded-2xl border-2 border-primary-200 bg-primary-50 dark:bg-primary-900/20 p-6 shadow-inner"
                 >
-                  <code class="text-sm text-fg-secondary whitespace-pre">&lt;TorqCard
-  :clickable="true"
-  @click="handleClick"
-&gt;
-  Conteúdo do card
-&lt;/TorqCard&gt;</code>
+                  <code class="text-sm text-fg-secondary whitespace-pre">&lt;TorqCard :clickable="true" @click="handleClick" &gt; Conteúdo do card
+                    &lt;/TorqCard&gt;</code>
                 </div>
               </div>
 
@@ -3627,15 +3921,10 @@ v-if="notificationsCount > 0"
                 <div
                   class="rounded-2xl border-2 border-primary-200 bg-primary-50 dark:bg-primary-900/20 p-6 shadow-inner"
                 >
-                  <code class="text-sm text-fg-secondary whitespace-pre">&lt;TorqCard padding="lg"&gt;
-  &lt;template #header&gt;
-    &lt;h3&gt;Header Customizado&lt;/h3&gt;
-  &lt;/template&gt;
-  Conteúdo principal
-  &lt;template #footer&gt;
-    &lt;TorqBtn&gt;Ação&lt;/TorqBtn&gt;
-  &lt;/template&gt;
-&lt;/TorqCard&gt;</code>
+                  <code class="text-sm text-fg-secondary whitespace-pre">&lt;TorqCard padding="lg"&gt; &lt;template #header&gt; &lt;h3&gt;Header
+                    Customizado&lt;/h3&gt; &lt;/template&gt; Conteúdo principal &lt;template
+                    #footer&gt; &lt;TorqBtn&gt;Ação&lt;/TorqBtn&gt; &lt;/template&gt;
+                    &lt;/TorqCard&gt;</code>
                 </div>
               </div>
             </div>
@@ -3654,9 +3943,7 @@ v-if="notificationsCount > 0"
               <!-- Variantes -->
               <div>
                 <h3 class="mb-8 inline-flex items-center gap-4 text-2xl font-bold text-fg">
-                  <div
-                    class="h-1.5 w-16 rounded-full bg-primary-600"
-                  ></div>
+                  <div class="h-1.5 w-16 rounded-full bg-primary-600"></div>
                   Variantes
                 </h3>
                 <div class="space-y-6">
@@ -3701,18 +3988,12 @@ v-if="notificationsCount > 0"
               <!-- Com Botão de Fechar -->
               <div>
                 <h3 class="mb-8 inline-flex items-center gap-4 text-2xl font-bold text-fg">
-                  <div
-                    class="h-1.5 w-16 rounded-full bg-primary-600"
-                  ></div>
+                  <div class="h-1.5 w-16 rounded-full bg-primary-600"></div>
                   Com Botão de Fechar
                 </h3>
                 <div class="space-y-6">
                   <div class="rounded-xl bg-gray-50 dark:bg-gray-800/30 p-6">
-                    <TorqAlert
-                      variant="info"
-                      :closable="true"
-                      @close="alert('Alert fechado!')"
-                    >
+                    <TorqAlert variant="info" :closable="true" @close="alert('Alert fechado!')">
                       <span>Esta mensagem pode ser fechada pelo usuário</span>
                     </TorqAlert>
                   </div>
@@ -3732,9 +4013,7 @@ v-if="notificationsCount > 0"
               <!-- Com Conteúdo Rico -->
               <div>
                 <h3 class="mb-8 inline-flex items-center gap-4 text-2xl font-bold text-fg">
-                  <div
-                    class="h-1.5 w-16 rounded-full bg-primary-600"
-                  ></div>
+                  <div class="h-1.5 w-16 rounded-full bg-primary-600"></div>
                   Com Conteúdo Rico
                 </h3>
                 <div class="space-y-6">
@@ -3742,7 +4021,8 @@ v-if="notificationsCount > 0"
                     <div class="space-y-2">
                       <div class="font-semibold text-fg">Atualização Disponível</div>
                       <p class="text-sm text-fg-secondary">
-                        Uma nova versão do sistema está disponível. Recomendamos atualizar para melhorar a segurança e performance.
+                        Uma nova versão do sistema está disponível. Recomendamos atualizar para
+                        melhorar a segurança e performance.
                       </p>
                       <div class="flex gap-2 mt-3">
                         <TorqBtn variant="primary" size="sm">Atualizar Agora</TorqBtn>
@@ -3762,9 +4042,7 @@ v-if="notificationsCount > 0"
                 <div
                   class="rounded-2xl border-2 border-primary-200 bg-primary-50 dark:bg-primary-900/20 p-6 shadow-inner"
                 >
-                  <code class="text-sm text-fg-secondary">&lt;TorqAlert variant="info"&gt;
-  Mensagem de alerta
-&lt;/TorqAlert&gt;</code>
+                  <code class="text-sm text-fg-secondary">&lt;TorqAlert variant="info"&gt; Mensagem de alerta &lt;/TorqAlert&gt;</code>
                 </div>
               </div>
 
@@ -3773,11 +4051,12 @@ v-if="notificationsCount > 0"
                 <div
                   class="rounded-2xl border-2 border-primary-200 bg-primary-50 dark:bg-primary-900/20 p-6 shadow-inner"
                 >
-                  <code class="text-sm text-fg-secondary">&lt;TorqAlert variant="success"&gt;
-  Operação realizada com sucesso!
-&lt;/TorqAlert&gt;</code>
+                  <code class="text-sm text-fg-secondary">&lt;TorqAlert variant="success"&gt; Operação realizada com sucesso!
+                    &lt;/TorqAlert&gt;</code>
                 </div>
-                <p class="text-xs text-fg-secondary mt-2">Variantes disponíveis: info, success, warning, error</p>
+                <p class="text-xs text-fg-secondary mt-2">
+                  Variantes disponíveis: info, success, warning, error
+                </p>
               </div>
 
               <div>
@@ -3785,13 +4064,8 @@ v-if="notificationsCount > 0"
                 <div
                   class="rounded-2xl border-2 border-primary-200 bg-primary-50 dark:bg-primary-900/20 p-6 shadow-inner"
                 >
-                  <code class="text-sm text-fg-secondary whitespace-pre">&lt;TorqAlert
-  variant="info"
-  :closable="true"
-  @close="handleClose"
-&gt;
-  Mensagem que pode ser fechada
-&lt;/TorqAlert&gt;</code>
+                  <code class="text-sm text-fg-secondary whitespace-pre">&lt;TorqAlert variant="info" :closable="true" @close="handleClose" &gt;
+                    Mensagem que pode ser fechada &lt;/TorqAlert&gt;</code>
                 </div>
               </div>
 
@@ -3800,12 +4074,9 @@ v-if="notificationsCount > 0"
                 <div
                   class="rounded-2xl border-2 border-primary-200 bg-primary-50 dark:bg-primary-900/20 p-6 shadow-inner"
                 >
-                  <code class="text-sm text-fg-secondary whitespace-pre">&lt;TorqAlert variant="success"&gt;
-  &lt;div class="flex items-center gap-2"&gt;
-    &lt;TorqIcon icon="mdi:check-circle" :size="20" /&gt;
-    &lt;span&gt;Sucesso!&lt;/span&gt;
-  &lt;/div&gt;
-&lt;/TorqAlert&gt;</code>
+                  <code class="text-sm text-fg-secondary whitespace-pre">&lt;TorqAlert variant="success"&gt; &lt;div class="flex items-center gap-2"&gt;
+                    &lt;TorqIcon icon="mdi:check-circle" :size="20" /&gt;
+                    &lt;span&gt;Sucesso!&lt;/span&gt; &lt;/div&gt; &lt;/TorqAlert&gt;</code>
                 </div>
               </div>
             </div>
@@ -3824,9 +4095,7 @@ v-if="notificationsCount > 0"
               <!-- Tamanhos -->
               <div>
                 <h3 class="mb-8 inline-flex items-center gap-4 text-2xl font-bold text-fg">
-                  <div
-                    class="h-1.5 w-16 rounded-full bg-primary-600"
-                  ></div>
+                  <div class="h-1.5 w-16 rounded-full bg-primary-600"></div>
                   Tamanhos
                 </h3>
                 <div class="space-y-6">
@@ -3839,7 +4108,9 @@ v-if="notificationsCount > 0"
                       <TorqIcon icon="mdi:star" :size="40" />
                       <TorqIcon icon="mdi:star" :size="48" />
                     </div>
-                    <p class="text-xs text-fg-secondary mt-3">16px | 20px | 24px (padrão) | 32px | 40px | 48px</p>
+                    <p class="text-xs text-fg-secondary mt-3">
+                      16px | 20px | 24px (padrão) | 32px | 40px | 48px
+                    </p>
                   </div>
                 </div>
               </div>
@@ -3847,9 +4118,7 @@ v-if="notificationsCount > 0"
               <!-- Ícones Populares -->
               <div>
                 <h3 class="mb-8 inline-flex items-center gap-4 text-2xl font-bold text-fg">
-                  <div
-                    class="h-1.5 w-16 rounded-full bg-primary-600"
-                  ></div>
+                  <div class="h-1.5 w-16 rounded-full bg-primary-600"></div>
                   Ícones Populares
                 </h3>
                 <div class="space-y-6">
@@ -3927,9 +4196,7 @@ v-if="notificationsCount > 0"
               <!-- Cores -->
               <div>
                 <h3 class="mb-8 inline-flex items-center gap-4 text-2xl font-bold text-fg">
-                  <div
-                    class="h-1.5 w-16 rounded-full bg-primary-600"
-                  ></div>
+                  <div class="h-1.5 w-16 rounded-full bg-primary-600"></div>
                   Cores
                 </h3>
                 <div class="space-y-6">
@@ -3963,9 +4230,7 @@ v-if="notificationsCount > 0"
               <!-- Transformações -->
               <div>
                 <h3 class="mb-8 inline-flex items-center gap-4 text-2xl font-bold text-fg">
-                  <div
-                    class="h-1.5 w-16 rounded-full bg-primary-600"
-                  ></div>
+                  <div class="h-1.5 w-16 rounded-full bg-primary-600"></div>
                   Transformações
                 </h3>
                 <div class="space-y-6">
@@ -3999,9 +4264,7 @@ v-if="notificationsCount > 0"
               <!-- Uso em Botões -->
               <div>
                 <h3 class="mb-8 inline-flex items-center gap-4 text-2xl font-bold text-fg">
-                  <div
-                    class="h-1.5 w-16 rounded-full bg-primary-600"
-                  ></div>
+                  <div class="h-1.5 w-16 rounded-full bg-primary-600"></div>
                   Uso em Botões
                 </h3>
                 <div class="space-y-6">
@@ -4068,7 +4331,9 @@ v-if="notificationsCount > 0"
                 >
                   <code class="text-sm text-fg-secondary">&lt;TorqIcon icon="mdi:arrow-right" :size="24" :rotate="90" /&gt;</code>
                 </div>
-                <p class="text-xs text-fg-secondary mt-2">Rotação disponível: 0, 45, 90, 135, 180, 225, 270, 315</p>
+                <p class="text-xs text-fg-secondary mt-2">
+                  Rotação disponível: 0, 45, 90, 135, 180, 225, 270, 315
+                </p>
               </div>
 
               <div>
@@ -4077,7 +4342,7 @@ v-if="notificationsCount > 0"
                   class="rounded-2xl border-2 border-primary-200 bg-primary-50 dark:bg-primary-900/20 p-6 shadow-inner"
                 >
                   <code class="text-sm text-fg-secondary whitespace-pre">&lt;TorqIcon icon="mdi:arrow-right" :size="24" :flip-h="true" /&gt;
-&lt;TorqIcon icon="mdi:arrow-right" :size="24" :flip-v="true" /&gt;</code>
+                    &lt;TorqIcon icon="mdi:arrow-right" :size="24" :flip-v="true" /&gt;</code>
                 </div>
               </div>
 
@@ -4086,11 +4351,7 @@ v-if="notificationsCount > 0"
                 <div
                   class="rounded-2xl border-2 border-primary-200 bg-primary-50 dark:bg-primary-900/20 p-6 shadow-inner"
                 >
-                  <code class="text-sm text-fg-secondary whitespace-pre">&lt;TorqIcon
-  icon="mdi:home"
-  :size="24"
-  aria-label="Ícone de casa"
-/&gt;</code>
+                  <code class="text-sm text-fg-secondary whitespace-pre">&lt;TorqIcon icon="mdi:home" :size="24" aria-label="Ícone de casa" /&gt;</code>
                 </div>
               </div>
 
@@ -4099,10 +4360,7 @@ v-if="notificationsCount > 0"
                 <div
                   class="rounded-2xl border-2 border-primary-200 bg-primary-50 dark:bg-primary-900/20 p-6 shadow-inner"
                 >
-                  <code class="text-sm text-fg-secondary whitespace-pre">&lt;TorqIcon
-  path="M12 2L2 7l10 5 10-5-10-5z"
-  :size="24"
-/&gt;</code>
+                  <code class="text-sm text-fg-secondary whitespace-pre">&lt;TorqIcon path="M12 2L2 7l10 5 10-5-10-5z" :size="24" /&gt;</code>
                 </div>
               </div>
             </div>
@@ -4113,10 +4371,7 @@ v-if="notificationsCount > 0"
       <!-- Examples -->
       <div v-else-if="currentComponent === 'examples'">
         <div class="space-y-12">
-          <TorqCard
-
-            class="border-2 border-primary-100 bg-primary-50"
-          >
+          <TorqCard class="border-2 border-primary-100 bg-primary-50">
             <div class="flex gap-3">
               <TorqBtn
                 variant="secondary"
@@ -4138,9 +4393,7 @@ v-if="notificationsCount > 0"
             <div class="grid gap-12 md:grid-cols-2">
               <div class="space-y-6">
                 <h3 class="inline-flex items-center gap-4 text-2xl font-bold text-fg">
-                  <div
-                    class="h-1.5 w-12 rounded-full bg-primary-600"
-                  ></div>
+                  <div class="h-1.5 w-12 rounded-full bg-primary-600"></div>
                   Formulário
                 </h3>
 
@@ -4197,24 +4450,22 @@ v-if="notificationsCount > 0"
                     block
                     class="shadow-lg transition-all hover:scale-[1.02]"
                     @click="handleSubmit"
-                    >
-Enviar Formulário
-</TorqBtn>
+                  >
+                    Enviar Formulário
+                  </TorqBtn>
                   <TorqBtn
                     variant="secondary"
                     class="shadow-lg transition-all hover:scale-[1.02]"
                     @click="handleClear"
-                    >
-Limpar
-</TorqBtn>
+                  >
+                    Limpar
+                  </TorqBtn>
                 </div>
               </div>
 
               <div class="space-y-6">
                 <h3 class="inline-flex items-center gap-4 text-2xl font-bold text-fg">
-                  <div
-                    class="h-1.5 w-12 rounded-full bg-primary-600"
-                  ></div>
+                  <div class="h-1.5 w-12 rounded-full bg-primary-600"></div>
                   Preview
                 </h3>
                 <div
@@ -4258,8 +4509,12 @@ Limpar
                     >
                       <div class="flex items-center justify-center">
                         <TorqChip
-                          :label="(name && email && selectedCity) ? '✓ Formulário Completo' : '○ Formulário Incompleto'"
-                          :variant="(name && email && selectedCity) ? 'success' : 'default'"
+                          :label="
+                            name && email && selectedCity
+                              ? '✓ Formulário Completo'
+                              : '○ Formulário Incompleto'
+                          "
+                          :variant="name && email && selectedCity ? 'success' : 'default'"
                           class="text-base font-bold"
                         />
                       </div>
@@ -4302,9 +4557,7 @@ Limpar
 
       <!-- Validation Page -->
       <div v-else-if="currentComponent === 'validation'" class="mb-16 space-y-12">
-        <TorqCard
-          class="border-2 border-primary-100 bg-primary-50"
-        >
+        <TorqCard class="border-2 border-primary-100 bg-primary-50">
           <div class="flex gap-3">
             <TorqBtn
               variant="secondary"
@@ -4314,591 +4567,622 @@ Limpar
             >
               ← Voltar
             </TorqBtn>
-            <TorqChip :label="`Tema: ${isDark ? 'Escuro' : 'Claro'}`" :variant="isDark ? 'info' : 'success'" class="ml-auto" />
+            <TorqChip
+              :label="`Tema: ${isDark ? 'Escuro' : 'Claro'}`"
+              :variant="isDark ? 'info' : 'success'"
+              class="ml-auto"
+            />
           </div>
         </TorqCard>
 
         <!-- Validação de Tokens CSS -->
 
-          <div class="space-y-12">
-            <!-- Nova Paleta de Cores Moderna -->
-            <div>
-              <h3 class="mb-6 text-2xl font-bold text-fg">🎨 Paleta de Cores Moderna e Profissional</h3>
-              <p class="mb-6 text-base leading-relaxed text-fg-secondary">
-                Paleta de 5 cores usada em SaaS e design systems de alto padrão, compatível com WCAG 2.1 AA.
-              </p>
-              <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-5">
-                <!-- Azul Real - Primária -->
-                <div class="rounded-xl border-2 border-border bg-bg p-6 shadow-lg transition-all hover:scale-105 hover:shadow-xl">
-                  <div class="mb-4 h-24 w-full rounded-lg bg-primary-600 shadow-md"></div>
-                  <h4 class="mb-2 text-lg font-bold text-fg">Azul Real</h4>
-                  <code class="mb-2 block text-sm font-mono text-primary-600">#2563EB</code>
-                  <code class="mb-2 block text-xs font-mono text-fg-tertiary">brand-600</code>
-                  <p class="text-xs leading-relaxed text-fg-secondary">
-                    Tecnologia, confiança e estabilidade. Cor primária.
-                  </p>
-                </div>
-
-                <!-- Cinza Carvão - Neutro Escuro -->
-                <div class="rounded-xl border-2 border-border bg-bg p-6 shadow-lg transition-all hover:scale-105 hover:shadow-xl">
-                  <div class="mb-4 h-24 w-full rounded-lg bg-gray-900 shadow-md"></div>
-                  <h4 class="mb-2 text-lg font-bold text-fg">Cinza Carvão</h4>
-                  <code class="mb-2 block text-sm font-mono text-gray-600">#1E1E1E</code>
-                  <code class="mb-2 block text-xs font-mono text-fg-tertiary">gray-900</code>
-                  <p class="text-xs leading-relaxed text-fg-secondary">
-                    Fundo escuro neutro para dark mode.
-                  </p>
-                </div>
-
-                <!-- Branco Gelo - Neutro Claro -->
-                <div class="rounded-xl border-2 border-border bg-bg p-6 shadow-lg transition-all hover:scale-105 hover:shadow-xl">
-                  <div class="mb-4 h-24 w-full rounded-lg bg-gray-50 border-2 border-gray-200 shadow-md"></div>
-                  <h4 class="mb-2 text-lg font-bold text-fg">Branco Gelo</h4>
-                  <code class="mb-2 block text-sm font-mono text-gray-600">#F9FAFB</code>
-                  <code class="mb-2 block text-xs font-mono text-fg-tertiary">gray-50</code>
-                  <p class="text-xs leading-relaxed text-fg-secondary">
-                    Clareza visual e contraste suave.
-                  </p>
-                </div>
-
-                <!-- Verde Esmeralda - Sucesso -->
-                <div class="rounded-xl border-2 border-border bg-bg p-6 shadow-lg transition-all hover:scale-105 hover:shadow-xl">
-                  <div class="mb-4 h-24 w-full rounded-lg bg-success-600 shadow-md"></div>
-                  <h4 class="mb-2 text-lg font-bold text-fg">Verde Esmeralda</h4>
-                  <code class="mb-2 block text-sm font-mono text-success-600">#10B981</code>
-                  <code class="mb-2 block text-xs font-mono text-fg-tertiary">success-600</code>
-                  <p class="text-xs leading-relaxed text-fg-secondary">
-                    Eficiência e sustentabilidade.
-                  </p>
-                </div>
-
-                <!-- Âmbar Quente - Aviso -->
-                <div class="rounded-xl border-2 border-border bg-bg p-6 shadow-lg transition-all hover:scale-105 hover:shadow-xl">
-                  <div class="mb-4 h-24 w-full rounded-lg bg-warning-600 shadow-md"></div>
-                  <h4 class="mb-2 text-lg font-bold text-fg">Âmbar Quente</h4>
-                  <code class="mb-2 block text-sm font-mono text-warning-600">#F59E0B</code>
-                  <code class="mb-2 block text-xs font-mono text-fg-tertiary">warning-600</code>
-                  <p class="text-xs leading-relaxed text-fg-secondary">
-                    Avisos sem agressividade.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <!-- Cores Semânticas -->
-            <div>
-              <h3 class="mb-6 text-2xl font-bold text-fg">Cores Semânticas (via CSS Variables)</h3>
-              <p class="mb-6 text-base leading-relaxed text-fg-secondary">
-                Tokens semânticos que mapeiam intenção para valores primitivos, adaptando-se automaticamente ao tema claro/escuro.
-              </p>
-
-              <!-- Backgrounds -->
-              <div class="mb-8">
-                <h4 class="mb-4 text-lg font-semibold text-fg">Backgrounds</h4>
-                <div class="grid gap-4 md:grid-cols-3">
-                  <div class="rounded-lg border border-border p-4">
-                    <div class="mb-2 h-16 w-full rounded border border-border bg-bg"></div>
-                    <code class="text-xs text-fg-secondary">bg-bg</code>
-                    <div class="mt-1 text-xs font-mono text-fg-tertiary">
-                      var(--color-bg)
-                    </div>
-                    <p class="mt-1 text-xs text-fg-tertiary">Branco Gelo (light) / Cinza Carvão (dark)</p>
-                  </div>
-                  <div class="rounded-lg border border-border p-4">
-                    <div class="mb-2 h-16 w-full rounded bg-bg-secondary"></div>
-                    <code class="text-xs text-fg-secondary">bg-bg-secondary</code>
-                    <div class="mt-1 text-xs font-mono text-fg-tertiary">
-                      var(--color-bg-secondary)
-                    </div>
-                  </div>
-                  <div class="rounded-lg border border-border p-4">
-                    <div class="mb-2 h-16 w-full rounded bg-bg-tertiary"></div>
-                    <code class="text-xs text-fg-secondary">bg-bg-tertiary</code>
-                    <div class="mt-1 text-xs font-mono text-fg-tertiary">
-                      var(--color-bg-tertiary)
-                    </div>
-                  </div>
-                </div>
+        <div class="space-y-12">
+          <!-- Nova Paleta de Cores Moderna -->
+          <div>
+            <h3 class="mb-6 text-2xl font-bold text-fg">
+              🎨 Paleta de Cores Moderna e Profissional
+            </h3>
+            <p class="mb-6 text-base leading-relaxed text-fg-secondary">
+              Paleta de 5 cores usada em SaaS e design systems de alto padrão, compatível com WCAG
+              2.1 AA.
+            </p>
+            <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-5">
+              <!-- Azul Real - Primária -->
+              <div
+                class="rounded-xl border-2 border-border bg-bg p-6 shadow-lg transition-all hover:scale-105 hover:shadow-xl"
+              >
+                <div class="mb-4 h-24 w-full rounded-lg bg-primary-600 shadow-md"></div>
+                <h4 class="mb-2 text-lg font-bold text-fg">Azul Real</h4>
+                <code class="mb-2 block text-sm font-mono text-primary-600">#2563EB</code>
+                <code class="mb-2 block text-xs font-mono text-fg-tertiary">brand-600</code>
+                <p class="text-xs leading-relaxed text-fg-secondary">
+                  Tecnologia, confiança e estabilidade. Cor primária.
+                </p>
               </div>
 
-              <!-- Textos -->
-              <div class="mb-8">
-                <h4 class="mb-4 text-lg font-semibold text-fg">Textos</h4>
-                <div class="grid gap-4 md:grid-cols-3">
-                  <div class="rounded-lg border border-border p-4">
-                    <div class="mb-2 h-16 w-full rounded text-fg flex items-center justify-center font-medium">
-                      Texto Principal
-                    </div>
-                    <code class="text-xs text-fg-secondary">text-fg</code>
-                    <div class="mt-1 text-xs font-mono text-fg-tertiary">
-                      var(--color-fg)
-                    </div>
-                  </div>
-                  <div class="rounded-lg border border-border p-4">
-                    <div class="mb-2 h-16 w-full rounded text-fg-secondary flex items-center justify-center font-medium">
-                      Texto Secundário
-                    </div>
-                    <code class="text-xs text-fg-secondary">text-fg-secondary</code>
-                    <div class="mt-1 text-xs font-mono text-fg-tertiary">
-                      var(--color-fg-secondary)
-                    </div>
-                  </div>
-                  <div class="rounded-lg border border-border p-4">
-                    <div class="mb-2 h-16 w-full rounded text-fg-tertiary flex items-center justify-center font-medium">
-                      Texto Terciário
-                    </div>
-                    <code class="text-xs text-fg-secondary">text-fg-tertiary</code>
-                    <div class="mt-1 text-xs font-mono text-fg-tertiary">
-                      var(--color-fg-tertiary)
-                    </div>
-                  </div>
-                </div>
+              <!-- Cinza Carvão - Neutro Escuro -->
+              <div
+                class="rounded-xl border-2 border-border bg-bg p-6 shadow-lg transition-all hover:scale-105 hover:shadow-xl"
+              >
+                <div class="mb-4 h-24 w-full rounded-lg bg-gray-900 shadow-md"></div>
+                <h4 class="mb-2 text-lg font-bold text-fg">Cinza Carvão</h4>
+                <code class="mb-2 block text-sm font-mono text-gray-600">#1E1E1E</code>
+                <code class="mb-2 block text-xs font-mono text-fg-tertiary">gray-900</code>
+                <p class="text-xs leading-relaxed text-fg-secondary">
+                  Fundo escuro neutro para dark mode.
+                </p>
               </div>
 
-              <!-- Bordas e Estados -->
-              <div class="mb-8">
-                <h4 class="mb-4 text-lg font-semibold text-fg">Bordas e Estados</h4>
-                <div class="grid gap-4 md:grid-cols-3">
-                  <div class="rounded-lg border border-border p-4">
-                    <div class="mb-2 h-16 w-full rounded border-2 border-border"></div>
-                    <code class="text-xs text-fg-secondary">border-border</code>
-                    <div class="mt-1 text-xs font-mono text-fg-tertiary">
-                      var(--color-border)
-                    </div>
-                  </div>
-                  <div class="rounded-lg border border-border p-4">
-                    <div class="mb-2 h-16 w-full rounded bg-muted"></div>
-                    <code class="text-xs text-fg-secondary">bg-muted</code>
-                    <div class="mt-1 text-xs font-mono text-fg-tertiary">
-                      var(--color-muted)
-                    </div>
-                  </div>
-                  <div class="rounded-lg border border-border p-4">
-                    <div class="mb-2 h-16 w-full rounded border-2 border-border-secondary"></div>
-                    <code class="text-xs text-fg-secondary">border-border-secondary</code>
-                    <div class="mt-1 text-xs font-mono text-fg-tertiary">
-                      var(--color-border-secondary)
-                    </div>
-                  </div>
-                </div>
+              <!-- Branco Gelo - Neutro Claro -->
+              <div
+                class="rounded-xl border-2 border-border bg-bg p-6 shadow-lg transition-all hover:scale-105 hover:shadow-xl"
+              >
+                <div
+                  class="mb-4 h-24 w-full rounded-lg bg-gray-50 border-2 border-gray-200 shadow-md"
+                ></div>
+                <h4 class="mb-2 text-lg font-bold text-fg">Branco Gelo</h4>
+                <code class="mb-2 block text-sm font-mono text-gray-600">#F9FAFB</code>
+                <code class="mb-2 block text-xs font-mono text-fg-tertiary">gray-50</code>
+                <p class="text-xs leading-relaxed text-fg-secondary">
+                  Clareza visual e contraste suave.
+                </p>
               </div>
 
-              <!-- Ações e Estados -->
-              <div>
-                <h4 class="mb-4 text-lg font-semibold text-fg">Ações e Estados</h4>
-                <div class="grid gap-4 md:grid-cols-3 lg:grid-cols-5">
-                  <div class="rounded-lg border border-border p-4">
-                    <div class="mb-2 h-16 w-full rounded bg-primary flex items-center justify-center text-white font-medium">
-                      Primary
-                    </div>
-                    <code class="text-xs text-fg-secondary">bg-primary</code>
-                    <div class="mt-1 text-xs font-mono text-fg-tertiary">
-                      var(--color-primary)
-                    </div>
-                    <p class="mt-1 text-xs text-fg-tertiary">Azul Real (#2563EB)</p>
-                  </div>
-                  <div class="rounded-lg border border-border p-4">
-                    <div class="mb-2 h-16 w-full rounded bg-success flex items-center justify-center text-white font-medium">
-                      Success
-                    </div>
-                    <code class="text-xs text-fg-secondary">bg-success</code>
-                    <div class="mt-1 text-xs font-mono text-fg-tertiary">
-                      var(--color-success)
-                    </div>
-                    <p class="mt-1 text-xs text-fg-tertiary">Verde Esmeralda (#10B981)</p>
-                  </div>
-                  <div class="rounded-lg border border-border p-4">
-                    <div class="mb-2 h-16 w-full rounded bg-warning flex items-center justify-center text-white font-medium">
-                      Warning
-                    </div>
-                    <code class="text-xs text-fg-secondary">bg-warning</code>
-                    <div class="mt-1 text-xs font-mono text-fg-tertiary">
-                      var(--color-warning)
-                    </div>
-                    <p class="mt-1 text-xs text-fg-tertiary">Âmbar Quente (#F59E0B)</p>
-                  </div>
-                  <div class="rounded-lg border border-border p-4">
-                    <div class="mb-2 h-16 w-full rounded bg-error flex items-center justify-center text-white font-medium">
-                      Error
-                    </div>
-                    <code class="text-xs text-fg-secondary">bg-error</code>
-                    <div class="mt-1 text-xs font-mono text-fg-tertiary">
-                      var(--color-error)
-                    </div>
-                  </div>
-                  <div class="rounded-lg border border-border p-4">
-                    <div class="mb-2 h-16 w-full rounded bg-info flex items-center justify-center text-white font-medium">
-                      Info
-                    </div>
-                    <code class="text-xs text-fg-secondary">bg-info</code>
-                    <div class="mt-1 text-xs font-mono text-fg-tertiary">
-                      var(--color-info)
-                    </div>
-                    <p class="mt-1 text-xs text-fg-tertiary">Azul Real</p>
-                  </div>
-                </div>
+              <!-- Verde Esmeralda - Sucesso -->
+              <div
+                class="rounded-xl border-2 border-border bg-bg p-6 shadow-lg transition-all hover:scale-105 hover:shadow-xl"
+              >
+                <div class="mb-4 h-24 w-full rounded-lg bg-success-600 shadow-md"></div>
+                <h4 class="mb-2 text-lg font-bold text-fg">Verde Esmeralda</h4>
+                <code class="mb-2 block text-sm font-mono text-success-600">#10B981</code>
+                <code class="mb-2 block text-xs font-mono text-fg-tertiary">success-600</code>
+                <p class="text-xs leading-relaxed text-fg-secondary">
+                  Eficiência e sustentabilidade.
+                </p>
               </div>
-            </div>
 
-            <!-- Cores de Estado -->
-            <div>
-              <h3 class="mb-6 text-2xl font-bold text-fg">Cores de Estado (Tailwind Classes)</h3>
-              <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-                <div class="rounded-lg border border-border p-4">
-                  <div class="mb-2 flex gap-2">
-                    <div class="h-12 flex-1 rounded bg-primary-600" title="#2563EB - Azul Real"></div>
-                    <div class="h-12 flex-1 rounded bg-primary-500"></div>
-                    <div class="h-12 flex-1 rounded bg-primary-400"></div>
-                  </div>
-                  <code class="text-xs text-fg-secondary">primary-*</code>
-                  <div class="mt-1 text-xs font-mono text-fg-tertiary">
-                    Azul Real (#2563EB)
-                  </div>
-                </div>
-                <div class="rounded-lg border border-border p-4">
-                  <div class="mb-2 flex gap-2">
-                    <div class="h-12 flex-1 rounded bg-success-600" title="#10B981 - Verde Esmeralda"></div>
-                    <div class="h-12 flex-1 rounded bg-success-500"></div>
-                    <div class="h-12 flex-1 rounded bg-success-400"></div>
-                  </div>
-                  <code class="text-xs text-fg-secondary">success-*</code>
-                  <div class="mt-1 text-xs font-mono text-fg-tertiary">
-                    Verde Esmeralda (#10B981)
-                  </div>
-                </div>
-                <div class="rounded-lg border border-border p-4">
-                  <div class="mb-2 flex gap-2">
-                    <div class="h-12 flex-1 rounded bg-warning-600" title="#F59E0B - Âmbar Quente"></div>
-                    <div class="h-12 flex-1 rounded bg-warning-500"></div>
-                    <div class="h-12 flex-1 rounded bg-warning-400"></div>
-                  </div>
-                  <code class="text-xs text-fg-secondary">warning-*</code>
-                  <div class="mt-1 text-xs font-mono text-fg-tertiary">
-                    Âmbar Quente (#F59E0B)
-                  </div>
-                </div>
-                <div class="rounded-lg border border-border p-4">
-                  <div class="mb-2 flex gap-2">
-                    <div class="h-12 flex-1 rounded bg-danger-600"></div>
-                    <div class="h-12 flex-1 rounded bg-danger-500"></div>
-                    <div class="h-12 flex-1 rounded bg-danger-400"></div>
-                  </div>
-                  <code class="text-xs text-fg-secondary">danger-*</code>
-                  <div class="mt-1 text-sm font-mono text-fg-tertiary">
-                    var(--color-danger-*)
-                  </div>
-                </div>
+              <!-- Âmbar Quente - Aviso -->
+              <div
+                class="rounded-xl border-2 border-border bg-bg p-6 shadow-lg transition-all hover:scale-105 hover:shadow-xl"
+              >
+                <div class="mb-4 h-24 w-full rounded-lg bg-warning-600 shadow-md"></div>
+                <h4 class="mb-2 text-lg font-bold text-fg">Âmbar Quente</h4>
+                <code class="mb-2 block text-sm font-mono text-warning-600">#F59E0B</code>
+                <code class="mb-2 block text-xs font-mono text-fg-tertiary">warning-600</code>
+                <p class="text-xs leading-relaxed text-fg-secondary">Avisos sem agressividade.</p>
               </div>
-            </div>
-
-            <!-- Tipografia -->
-            <div>
-              <h3 class="mb-6 text-2xl font-bold text-fg">Tipografia (Classes DS)</h3>
-              <div class="space-y-4 rounded-lg border border-border p-6">
-                <div>
-                  <p class="ds-text-h1 text-fg">Heading 1 - ds-text-h1</p>
-                  <code class="text-xs text-fg-secondary">var(--ds-text-h1)</code>
-                </div>
-                <div>
-                  <p class="ds-text-h2 text-fg">Heading 2 - ds-text-h2</p>
-                  <code class="text-xs text-fg-secondary">var(--ds-text-h2)</code>
-                </div>
-                <div>
-                  <p class="ds-text-h3 text-fg">Heading 3 - ds-text-h3</p>
-                  <code class="text-xs text-fg-secondary">var(--ds-text-h3)</code>
-                </div>
-                <div>
-                  <p class="ds-text-body text-fg">Body - ds-text-body</p>
-                  <code class="text-xs text-fg-secondary">var(--ds-text-body)</code>
-                </div>
-                <div>
-                  <p class="ds-text-body-sm text-fg">Body Small - ds-text-body-sm</p>
-                  <code class="text-xs text-fg-secondary">var(--ds-text-body-sm)</code>
-                </div>
-                <div>
-                  <p class="ds-text-caption text-fg">Caption - ds-text-caption</p>
-                  <code class="text-xs text-fg-secondary">var(--ds-text-caption)</code>
-                </div>
-              </div>
-            </div>
-
-            <!-- Espaçamentos -->
-            <div>
-              <h3 class="mb-6 text-2xl font-bold text-fg">Espaçamentos (Tailwind)</h3>
-              <div class="space-y-4 rounded-lg border border-border p-6">
-                <div class="flex items-center gap-4">
-                  <div class="bg-primary-200 rounded" style="padding: var(--spacing-1);"></div>
-                  <code class="text-sm text-fg-secondary">p-1 (4px / var(--spacing-1))</code>
-                </div>
-                <div class="flex items-center gap-4">
-                  <div class="bg-primary-300 rounded" style="padding: var(--spacing-2);"></div>
-                  <code class="text-sm text-fg-secondary">p-2 (8px / var(--spacing-2))</code>
-                </div>
-                <div class="flex items-center gap-4">
-                  <div class="bg-primary-400 rounded" style="padding: var(--spacing-4);"></div>
-                  <code class="text-sm text-fg-secondary">p-4 (16px / var(--spacing-4))</code>
-                </div>
-                <div class="flex items-center gap-4">
-                  <div class="bg-primary-500 rounded" style="padding: var(--spacing-6);"></div>
-                  <code class="text-sm text-fg-secondary">p-6 (24px / var(--spacing-6))</code>
-                </div>
-                <div class="flex items-center gap-4">
-                  <div class="bg-primary-600 rounded" style="padding: var(--spacing-8);"></div>
-                  <code class="text-sm text-fg-secondary">p-8 (32px / var(--spacing-8))</code>
-                </div>
-              </div>
-              <p class="mt-4 text-sm text-fg-secondary">
-                💡 Todos os espaçamentos vêm de tokens CSS primitivos (--spacing-*)
-              </p>
             </div>
           </div>
+
+          <!-- Cores Semânticas -->
+          <div>
+            <h3 class="mb-6 text-2xl font-bold text-fg">Cores Semânticas (via CSS Variables)</h3>
+            <p class="mb-6 text-base leading-relaxed text-fg-secondary">
+              Tokens semânticos que mapeiam intenção para valores primitivos, adaptando-se
+              automaticamente ao tema claro/escuro.
+            </p>
+
+            <!-- Backgrounds -->
+            <div class="mb-8">
+              <h4 class="mb-4 text-lg font-semibold text-fg">Backgrounds</h4>
+              <div class="grid gap-4 md:grid-cols-3">
+                <div class="rounded-lg border border-border p-4">
+                  <div class="mb-2 h-16 w-full rounded border border-border bg-bg"></div>
+                  <code class="text-xs text-fg-secondary">bg-bg</code>
+                  <div class="mt-1 text-xs font-mono text-fg-tertiary">var(--color-bg)</div>
+                  <p class="mt-1 text-xs text-fg-tertiary">
+                    Branco Gelo (light) / Cinza Carvão (dark)
+                  </p>
+                </div>
+                <div class="rounded-lg border border-border p-4">
+                  <div class="mb-2 h-16 w-full rounded bg-bg-secondary"></div>
+                  <code class="text-xs text-fg-secondary">bg-bg-secondary</code>
+                  <div class="mt-1 text-xs font-mono text-fg-tertiary">
+                    var(--color-bg-secondary)
+                  </div>
+                </div>
+                <div class="rounded-lg border border-border p-4">
+                  <div class="mb-2 h-16 w-full rounded bg-bg-tertiary"></div>
+                  <code class="text-xs text-fg-secondary">bg-bg-tertiary</code>
+                  <div class="mt-1 text-xs font-mono text-fg-tertiary">
+                    var(--color-bg-tertiary)
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Textos -->
+            <div class="mb-8">
+              <h4 class="mb-4 text-lg font-semibold text-fg">Textos</h4>
+              <div class="grid gap-4 md:grid-cols-3">
+                <div class="rounded-lg border border-border p-4">
+                  <div
+                    class="mb-2 h-16 w-full rounded text-fg flex items-center justify-center font-medium"
+                  >
+                    Texto Principal
+                  </div>
+                  <code class="text-xs text-fg-secondary">text-fg</code>
+                  <div class="mt-1 text-xs font-mono text-fg-tertiary">var(--color-fg)</div>
+                </div>
+                <div class="rounded-lg border border-border p-4">
+                  <div
+                    class="mb-2 h-16 w-full rounded text-fg-secondary flex items-center justify-center font-medium"
+                  >
+                    Texto Secundário
+                  </div>
+                  <code class="text-xs text-fg-secondary">text-fg-secondary</code>
+                  <div class="mt-1 text-xs font-mono text-fg-tertiary">
+                    var(--color-fg-secondary)
+                  </div>
+                </div>
+                <div class="rounded-lg border border-border p-4">
+                  <div
+                    class="mb-2 h-16 w-full rounded text-fg-tertiary flex items-center justify-center font-medium"
+                  >
+                    Texto Terciário
+                  </div>
+                  <code class="text-xs text-fg-secondary">text-fg-tertiary</code>
+                  <div class="mt-1 text-xs font-mono text-fg-tertiary">
+                    var(--color-fg-tertiary)
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bordas e Estados -->
+            <div class="mb-8">
+              <h4 class="mb-4 text-lg font-semibold text-fg">Bordas e Estados</h4>
+              <div class="grid gap-4 md:grid-cols-3">
+                <div class="rounded-lg border border-border p-4">
+                  <div class="mb-2 h-16 w-full rounded border-2 border-border"></div>
+                  <code class="text-xs text-fg-secondary">border-border</code>
+                  <div class="mt-1 text-xs font-mono text-fg-tertiary">var(--color-border)</div>
+                </div>
+                <div class="rounded-lg border border-border p-4">
+                  <div class="mb-2 h-16 w-full rounded bg-muted"></div>
+                  <code class="text-xs text-fg-secondary">bg-muted</code>
+                  <div class="mt-1 text-xs font-mono text-fg-tertiary">var(--color-muted)</div>
+                </div>
+                <div class="rounded-lg border border-border p-4">
+                  <div class="mb-2 h-16 w-full rounded border-2 border-border-secondary"></div>
+                  <code class="text-xs text-fg-secondary">border-border-secondary</code>
+                  <div class="mt-1 text-xs font-mono text-fg-tertiary">
+                    var(--color-border-secondary)
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Ações e Estados -->
+            <div>
+              <h4 class="mb-4 text-lg font-semibold text-fg">Ações e Estados</h4>
+              <div class="grid gap-4 md:grid-cols-3 lg:grid-cols-5">
+                <div class="rounded-lg border border-border p-4">
+                  <div
+                    class="mb-2 h-16 w-full rounded bg-primary flex items-center justify-center text-white font-medium"
+                  >
+                    Primary
+                  </div>
+                  <code class="text-xs text-fg-secondary">bg-primary</code>
+                  <div class="mt-1 text-xs font-mono text-fg-tertiary">var(--color-primary)</div>
+                  <p class="mt-1 text-xs text-fg-tertiary">Azul Real (#2563EB)</p>
+                </div>
+                <div class="rounded-lg border border-border p-4">
+                  <div
+                    class="mb-2 h-16 w-full rounded bg-success flex items-center justify-center text-white font-medium"
+                  >
+                    Success
+                  </div>
+                  <code class="text-xs text-fg-secondary">bg-success</code>
+                  <div class="mt-1 text-xs font-mono text-fg-tertiary">var(--color-success)</div>
+                  <p class="mt-1 text-xs text-fg-tertiary">Verde Esmeralda (#10B981)</p>
+                </div>
+                <div class="rounded-lg border border-border p-4">
+                  <div
+                    class="mb-2 h-16 w-full rounded bg-warning flex items-center justify-center text-white font-medium"
+                  >
+                    Warning
+                  </div>
+                  <code class="text-xs text-fg-secondary">bg-warning</code>
+                  <div class="mt-1 text-xs font-mono text-fg-tertiary">var(--color-warning)</div>
+                  <p class="mt-1 text-xs text-fg-tertiary">Âmbar Quente (#F59E0B)</p>
+                </div>
+                <div class="rounded-lg border border-border p-4">
+                  <div
+                    class="mb-2 h-16 w-full rounded bg-error flex items-center justify-center text-white font-medium"
+                  >
+                    Error
+                  </div>
+                  <code class="text-xs text-fg-secondary">bg-error</code>
+                  <div class="mt-1 text-xs font-mono text-fg-tertiary">var(--color-error)</div>
+                </div>
+                <div class="rounded-lg border border-border p-4">
+                  <div
+                    class="mb-2 h-16 w-full rounded bg-info flex items-center justify-center text-white font-medium"
+                  >
+                    Info
+                  </div>
+                  <code class="text-xs text-fg-secondary">bg-info</code>
+                  <div class="mt-1 text-xs font-mono text-fg-tertiary">var(--color-info)</div>
+                  <p class="mt-1 text-xs text-fg-tertiary">Azul Real</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cores de Estado -->
+          <div>
+            <h3 class="mb-6 text-2xl font-bold text-fg">Cores de Estado (Tailwind Classes)</h3>
+            <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+              <div class="rounded-lg border border-border p-4">
+                <div class="mb-2 flex gap-2">
+                  <div class="h-12 flex-1 rounded bg-primary-600" title="#2563EB - Azul Real"></div>
+                  <div class="h-12 flex-1 rounded bg-primary-500"></div>
+                  <div class="h-12 flex-1 rounded bg-primary-400"></div>
+                </div>
+                <code class="text-xs text-fg-secondary">primary-*</code>
+                <div class="mt-1 text-xs font-mono text-fg-tertiary">Azul Real (#2563EB)</div>
+              </div>
+              <div class="rounded-lg border border-border p-4">
+                <div class="mb-2 flex gap-2">
+                  <div
+                    class="h-12 flex-1 rounded bg-success-600"
+                    title="#10B981 - Verde Esmeralda"
+                  ></div>
+                  <div class="h-12 flex-1 rounded bg-success-500"></div>
+                  <div class="h-12 flex-1 rounded bg-success-400"></div>
+                </div>
+                <code class="text-xs text-fg-secondary">success-*</code>
+                <div class="mt-1 text-xs font-mono text-fg-tertiary">Verde Esmeralda (#10B981)</div>
+              </div>
+              <div class="rounded-lg border border-border p-4">
+                <div class="mb-2 flex gap-2">
+                  <div
+                    class="h-12 flex-1 rounded bg-warning-600"
+                    title="#F59E0B - Âmbar Quente"
+                  ></div>
+                  <div class="h-12 flex-1 rounded bg-warning-500"></div>
+                  <div class="h-12 flex-1 rounded bg-warning-400"></div>
+                </div>
+                <code class="text-xs text-fg-secondary">warning-*</code>
+                <div class="mt-1 text-xs font-mono text-fg-tertiary">Âmbar Quente (#F59E0B)</div>
+              </div>
+              <div class="rounded-lg border border-border p-4">
+                <div class="mb-2 flex gap-2">
+                  <div class="h-12 flex-1 rounded bg-danger-600"></div>
+                  <div class="h-12 flex-1 rounded bg-danger-500"></div>
+                  <div class="h-12 flex-1 rounded bg-danger-400"></div>
+                </div>
+                <code class="text-xs text-fg-secondary">danger-*</code>
+                <div class="mt-1 text-sm font-mono text-fg-tertiary">var(--color-danger-*)</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tipografia -->
+          <div>
+            <h3 class="mb-6 text-2xl font-bold text-fg">Tipografia (Classes DS)</h3>
+            <div class="space-y-4 rounded-lg border border-border p-6">
+              <div>
+                <p class="ds-text-h1 text-fg">Heading 1 - ds-text-h1</p>
+                <code class="text-xs text-fg-secondary">var(--ds-text-h1)</code>
+              </div>
+              <div>
+                <p class="ds-text-h2 text-fg">Heading 2 - ds-text-h2</p>
+                <code class="text-xs text-fg-secondary">var(--ds-text-h2)</code>
+              </div>
+              <div>
+                <p class="ds-text-h3 text-fg">Heading 3 - ds-text-h3</p>
+                <code class="text-xs text-fg-secondary">var(--ds-text-h3)</code>
+              </div>
+              <div>
+                <p class="ds-text-body text-fg">Body - ds-text-body</p>
+                <code class="text-xs text-fg-secondary">var(--ds-text-body)</code>
+              </div>
+              <div>
+                <p class="ds-text-body-sm text-fg">Body Small - ds-text-body-sm</p>
+                <code class="text-xs text-fg-secondary">var(--ds-text-body-sm)</code>
+              </div>
+              <div>
+                <p class="ds-text-caption text-fg">Caption - ds-text-caption</p>
+                <code class="text-xs text-fg-secondary">var(--ds-text-caption)</code>
+              </div>
+            </div>
+          </div>
+
+          <!-- Espaçamentos -->
+          <div>
+            <h3 class="mb-6 text-2xl font-bold text-fg">Espaçamentos (Tailwind)</h3>
+            <div class="space-y-4 rounded-lg border border-border p-6">
+              <div class="flex items-center gap-4">
+                <div class="bg-primary-200 rounded" style="padding: var(--spacing-1)"></div>
+                <code class="text-sm text-fg-secondary">p-1 (4px / var(--spacing-1))</code>
+              </div>
+              <div class="flex items-center gap-4">
+                <div class="bg-primary-300 rounded" style="padding: var(--spacing-2)"></div>
+                <code class="text-sm text-fg-secondary">p-2 (8px / var(--spacing-2))</code>
+              </div>
+              <div class="flex items-center gap-4">
+                <div class="bg-primary-400 rounded" style="padding: var(--spacing-4)"></div>
+                <code class="text-sm text-fg-secondary">p-4 (16px / var(--spacing-4))</code>
+              </div>
+              <div class="flex items-center gap-4">
+                <div class="bg-primary-500 rounded" style="padding: var(--spacing-6)"></div>
+                <code class="text-sm text-fg-secondary">p-6 (24px / var(--spacing-6))</code>
+              </div>
+              <div class="flex items-center gap-4">
+                <div class="bg-primary-600 rounded" style="padding: var(--spacing-8)"></div>
+                <code class="text-sm text-fg-secondary">p-8 (32px / var(--spacing-8))</code>
+              </div>
+            </div>
+            <p class="mt-4 text-sm text-fg-secondary">
+              💡 Todos os espaçamentos vêm de tokens CSS primitivos (--spacing-*)
+            </p>
+          </div>
+        </div>
 
         <!-- Validação de Dark Mode -->
 
-          <div class="space-y-8">
-            <div class="rounded-lg border-2 border-primary-200 bg-primary-50 p-6">
-              <div class="mb-4 flex items-center justify-between">
-                <div>
-                  <h4 class="text-lg font-bold text-fg">Alternar Tema</h4>
-                  <p class="text-sm text-fg-secondary">
-                    Use o botão no header ou clique abaixo para alternar entre tema claro e escuro
-                  </p>
-                </div>
-                <TorqBtn variant="primary" @click="toggle">
-                  {{ isDark ? "☀️ Modo Claro" : "🌙 Modo Escuro" }}
-                </TorqBtn>
+        <div class="space-y-8">
+          <div class="rounded-lg border-2 border-primary-200 bg-primary-50 p-6">
+            <div class="mb-4 flex items-center justify-between">
+              <div>
+                <h4 class="text-lg font-bold text-fg">Alternar Tema</h4>
+                <p class="text-sm text-fg-secondary">
+                  Use o botão no header ou clique abaixo para alternar entre tema claro e escuro
+                </p>
               </div>
-              <div class="mt-4 rounded border border-border bg-bg p-4">
-                <div class="font-mono text-xs text-fg-secondary">
-                  data-theme: <strong class="text-fg">{{ isDark ? '"dark"' : 'não definido (light)' }}</strong>
-                </div>
-              </div>
+              <TorqBtn variant="primary" @click="toggle">
+                {{ isDark ? "☀️ Modo Claro" : "🌙 Modo Escuro" }}
+              </TorqBtn>
             </div>
-
-            <div class="grid gap-6 md:grid-cols-2">
-              <div class="rounded-lg border border-border bg-bg p-6">
-                <h5 class="mb-2 font-bold text-fg">Background Principal</h5>
-                <div class="mb-2 h-12 w-full rounded bg-bg"></div>
-                <code class="text-xs text-fg-secondary">bg-bg</code>
-                <p class="mt-2 text-xs text-fg-tertiary">
-                  Branco Gelo (#F9FAFB) → Cinza Carvão (#1E1E1E)
-                </p>
+            <div class="mt-4 rounded border border-border bg-bg p-4">
+              <div class="font-mono text-xs text-fg-secondary">
+                data-theme:
+                <strong class="text-fg">{{ isDark ? '"dark"' : "não definido (light)" }}</strong>
               </div>
-              <div class="rounded-lg border border-border bg-bg-secondary p-6">
-                <h5 class="mb-2 font-bold text-fg">Background Secundário</h5>
-                <div class="mb-2 h-12 w-full rounded bg-bg-secondary"></div>
-                <code class="text-xs text-fg-secondary">bg-bg-secondary</code>
-                <p class="mt-2 text-xs text-fg-tertiary">
-                  Cinza claro → Cinza médio (dark)
-                </p>
-              </div>
-              <div class="rounded-lg border border-border p-6">
-                <h5 class="mb-2 font-bold text-fg">Texto Principal</h5>
-                <p class="text-fg">Este é um texto usando text-fg</p>
-                <code class="text-xs text-fg-secondary">text-fg</code>
-                <p class="mt-2 text-xs text-fg-tertiary">
-                  Cinza escuro (light) → Branco/cinza claro (dark)
-                </p>
-              </div>
-              <div class="rounded-lg border border-border p-6">
-                <h5 class="mb-2 font-bold text-fg">Texto Secundário</h5>
-                <p class="text-fg-secondary">Este é um texto usando text-fg-secondary</p>
-                <code class="text-xs text-fg-secondary">text-fg-secondary</code>
-                <p class="mt-2 text-xs text-fg-tertiary">
-                  Deve mudar de cinza médio (light) para cinza médio claro (dark)
-                </p>
-              </div>
-            </div>
-
-            <div class="rounded-lg border-2 border-success-200 bg-success-50 p-6">
-              <h5 class="mb-4 font-bold text-fg">✅ Checklist Dark Mode</h5>
-              <ul class="space-y-2 text-sm text-fg-secondary">
-                <li class="flex items-center gap-2">
-                  <span>✓</span>
-                  <span>Variáveis CSS mudam quando data-theme="dark" é aplicado</span>
-                </li>
-                <li class="flex items-center gap-2">
-                  <span>✓</span>
-                  <span>Componentes adaptam cores automaticamente</span>
-                </li>
-                <li class="flex items-center gap-2">
-                  <span>✓</span>
-                  <span>Estado persiste no localStorage</span>
-                </li>
-                <li class="flex items-center gap-2">
-                  <span>✓</span>
-                  <span>Transição suave entre temas</span>
-                </li>
-              </ul>
             </div>
           </div>
+
+          <div class="grid gap-6 md:grid-cols-2">
+            <div class="rounded-lg border border-border bg-bg p-6">
+              <h5 class="mb-2 font-bold text-fg">Background Principal</h5>
+              <div class="mb-2 h-12 w-full rounded bg-bg"></div>
+              <code class="text-xs text-fg-secondary">bg-bg</code>
+              <p class="mt-2 text-xs text-fg-tertiary">
+                Branco Gelo (#F9FAFB) → Cinza Carvão (#1E1E1E)
+              </p>
+            </div>
+            <div class="rounded-lg border border-border bg-bg-secondary p-6">
+              <h5 class="mb-2 font-bold text-fg">Background Secundário</h5>
+              <div class="mb-2 h-12 w-full rounded bg-bg-secondary"></div>
+              <code class="text-xs text-fg-secondary">bg-bg-secondary</code>
+              <p class="mt-2 text-xs text-fg-tertiary">Cinza claro → Cinza médio (dark)</p>
+            </div>
+            <div class="rounded-lg border border-border p-6">
+              <h5 class="mb-2 font-bold text-fg">Texto Principal</h5>
+              <p class="text-fg">Este é um texto usando text-fg</p>
+              <code class="text-xs text-fg-secondary">text-fg</code>
+              <p class="mt-2 text-xs text-fg-tertiary">
+                Cinza escuro (light) → Branco/cinza claro (dark)
+              </p>
+            </div>
+            <div class="rounded-lg border border-border p-6">
+              <h5 class="mb-2 font-bold text-fg">Texto Secundário</h5>
+              <p class="text-fg-secondary">Este é um texto usando text-fg-secondary</p>
+              <code class="text-xs text-fg-secondary">text-fg-secondary</code>
+              <p class="mt-2 text-xs text-fg-tertiary">
+                Deve mudar de cinza médio (light) para cinza médio claro (dark)
+              </p>
+            </div>
+          </div>
+
+          <div class="rounded-lg border-2 border-success-200 bg-success-50 p-6">
+            <h5 class="mb-4 font-bold text-fg">✅ Checklist Dark Mode</h5>
+            <ul class="space-y-2 text-sm text-fg-secondary">
+              <li class="flex items-center gap-2">
+                <span>✓</span>
+                <span>Variáveis CSS mudam quando data-theme="dark" é aplicado</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span>✓</span>
+                <span>Componentes adaptam cores automaticamente</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span>✓</span>
+                <span>Estado persiste no localStorage</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span>✓</span>
+                <span>Transição suave entre temas</span>
+              </li>
+            </ul>
+          </div>
+        </div>
 
         <!-- Validação de Componentes -->
 
-          <div class="space-y-12">
-            <!-- Botões -->
-            <div>
-              <h3 class="mb-6 text-2xl font-bold text-fg">TorqBtn - Botões</h3>
-              <div class="space-y-6 rounded-lg border border-border p-6">
-                <div>
-                  <h4 class="mb-3 font-semibold text-fg">Variantes</h4>
-                  <div class="flex flex-wrap gap-3">
-                    <TorqBtn variant="primary">Primary</TorqBtn>
-                    <TorqBtn variant="secondary">Secondary</TorqBtn>
-                    <TorqBtn variant="ghost">Ghost</TorqBtn>
-                    <TorqBtn variant="success">Success</TorqBtn>
-                    <TorqBtn variant="warning">Warning</TorqBtn>
-                    <TorqBtn variant="danger">Danger</TorqBtn>
-                    <TorqBtn variant="info">Info</TorqBtn>
-                  </div>
-                </div>
-                <div>
-                  <h4 class="mb-3 font-semibold text-fg">Estados</h4>
-                  <div class="flex flex-wrap gap-3">
-                    <TorqBtn variant="primary">Normal</TorqBtn>
-                    <TorqBtn variant="primary" :loading="true">Carregando</TorqBtn>
-                    <TorqBtn variant="primary" :disabled="true">Desabilitado</TorqBtn>
-                  </div>
-                </div>
-                <div>
-                  <h4 class="mb-3 font-semibold text-fg">Tamanhos</h4>
-                  <div class="flex flex-wrap items-center gap-3">
-                    <TorqBtn size="sm">Pequeno</TorqBtn>
-                    <TorqBtn size="md">Médio</TorqBtn>
-                    <TorqBtn size="lg">Grande</TorqBtn>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Inputs -->
-            <div>
-              <h3 class="mb-6 text-2xl font-bold text-fg">TorqInput - Campos de Entrada</h3>
-              <div class="space-y-6 rounded-lg border border-border p-6">
-                <TorqInput label="Nome" placeholder="Digite seu nome" />
-                <TorqInput label="Email" type="email" placeholder="seu@email.com" :required="true" />
-                <TorqInput label="Campo Desabilitado" placeholder="Não editável" :disabled="true" />
-              </div>
-            </div>
-
-            <!-- TextField -->
-            <div>
-              <h3 class="mb-6 text-2xl font-bold text-fg">TorqTextField - Campos de Texto Formatados</h3>
-              <div class="space-y-6 rounded-lg border border-border p-6">
-                <TorqTextField label="CPF" hint="Com formatação automática" cpf :habilitado="true" :clearable="true" />
-                <TorqTextField label="Telefone" hint="Com máscara de telefone" :habilitado="true" :clearable="true" />
-                <TorqTextField label="Campo Obrigatório" :obrigatorio="true" :habilitado="true" />
-              </div>
-            </div>
-
-            <!-- ComboField -->
-            <div>
-              <h3 class="mb-6 text-2xl font-bold text-fg">TorqComboField - Seleção</h3>
-              <div class="space-y-6 rounded-lg border border-border p-6">
-                <TorqComboField
-                  label="Cidade"
-                  hint="Selecione uma cidade"
-                  :itens="cities"
-                  item-text="nome"
-                  item-value="id"
-                  :habilitado="true"
-                  :clearable="true"
-                />
-              </div>
-            </div>
-
-            <!-- Cards -->
-            <div>
-              <h3 class="mb-6 text-2xl font-bold text-fg">TorqCard - Cards</h3>
-              <div class="grid gap-6 md:grid-cols-2">
-                <TorqCard title="Card Básico">
-                  <p class="text-fg-secondary">Este é um card básico com título e padding padrão (sm)</p>
-                </TorqCard>
-                <TorqCard title="Card com Subtítulo" subtitle="Subtítulo do card" padding="lg">
-                  <template #media>
-                    <div class="h-32 bg-gradient-to-br from-primary-400 to-primary-600 flex items-center justify-center">
-                      <TorqIcon icon="mdi:image" :size="48" class="text-white opacity-75" />
-                    </div>
-                  </template>
-                  <p class="text-fg-secondary">Card com título, subtítulo, padding grande e slot media</p>
-                </TorqCard>
-              </div>
-            </div>
-
-            <!-- Alerts -->
-            <div>
-              <h3 class="mb-6 text-2xl font-bold text-fg">TorqAlert - Alertas</h3>
-              <div class="space-y-4 rounded-lg border border-border p-6">
-                <TorqAlert variant="success">Mensagem de sucesso</TorqAlert>
-                <TorqAlert variant="error">Mensagem de erro</TorqAlert>
-                <TorqAlert variant="warning">Mensagem de aviso</TorqAlert>
-                <TorqAlert variant="info">Mensagem informativa</TorqAlert>
-              </div>
-            </div>
-
-            <!-- Chips (ex-badges) -->
-            <div>
-              <h3 class="mb-6 text-2xl font-bold text-fg">TorqChip - Chips</h3>
-              <div class="space-y-4 rounded-lg border border-border p-6">
+        <div class="space-y-12">
+          <!-- Botões -->
+          <div>
+            <h3 class="mb-6 text-2xl font-bold text-fg">TorqBtn - Botões</h3>
+            <div class="space-y-6 rounded-lg border border-border p-6">
+              <div>
+                <h4 class="mb-3 font-semibold text-fg">Variantes</h4>
                 <div class="flex flex-wrap gap-3">
-                  <TorqChip label="Primary" variant="primary" />
-                  <TorqChip label="Success" variant="success" />
-                  <TorqChip label="Warning" variant="warning" />
-                  <TorqChip label="Danger" variant="danger" />
-                  <TorqChip label="Info" variant="info" />
-                  <TorqChip label="Default" variant="default" />
+                  <TorqBtn variant="primary">Primary</TorqBtn>
+                  <TorqBtn variant="secondary">Secondary</TorqBtn>
+                  <TorqBtn variant="ghost">Ghost</TorqBtn>
+                  <TorqBtn variant="success">Success</TorqBtn>
+                  <TorqBtn variant="warning">Warning</TorqBtn>
+                  <TorqBtn variant="danger">Danger</TorqBtn>
+                  <TorqBtn variant="info">Info</TorqBtn>
                 </div>
               </div>
-            </div>
-
-            <!-- Resumo -->
-            <div class="rounded-lg border-2 border-success-200 bg-success-50 p-6">
-              <h5 class="mb-4 font-bold text-fg">✅ Checklist Componentes</h5>
-              <ul class="grid gap-2 text-sm text-fg-secondary md:grid-cols-2">
-                <li class="flex items-center gap-2">
-                  <span>✓</span>
-                  <span>TorqBtn renderiza todas as variantes corretamente</span>
-                </li>
-                <li class="flex items-center gap-2">
-                  <span>✓</span>
-                  <span>TorqInput funciona e valida</span>
-                </li>
-                <li class="flex items-center gap-2">
-                  <span>✓</span>
-                  <span>TorqTextField formata corretamente</span>
-                </li>
-                <li class="flex items-center gap-2">
-                  <span>✓</span>
-                  <span>TorqComboField permite seleção</span>
-                </li>
-                <li class="flex items-center gap-2">
-                  <span>✓</span>
-                  <span>TorqCard exibe conteúdo corretamente</span>
-                </li>
-                <li class="flex items-center gap-2">
-                  <span>✓</span>
-                  <span>TorqAlert mostra mensagens adequadas</span>
-                </li>
-                <li class="flex items-center gap-2">
-                  <span>✓</span>
-                  <span>TorqChip exibe variantes</span>
-                </li>
-                <li class="flex items-center gap-2">
-                  <span>✓</span>
-                  <span>Todos os componentes usam tokens CSS corretamente</span>
-                </li>
-              </ul>
+              <div>
+                <h4 class="mb-3 font-semibold text-fg">Estados</h4>
+                <div class="flex flex-wrap gap-3">
+                  <TorqBtn variant="primary">Normal</TorqBtn>
+                  <TorqBtn variant="primary" :loading="true">Carregando</TorqBtn>
+                  <TorqBtn variant="primary" :disabled="true">Desabilitado</TorqBtn>
+                </div>
+              </div>
+              <div>
+                <h4 class="mb-3 font-semibold text-fg">Tamanhos</h4>
+                <div class="flex flex-wrap items-center gap-3">
+                  <TorqBtn size="sm">Pequeno</TorqBtn>
+                  <TorqBtn size="md">Médio</TorqBtn>
+                  <TorqBtn size="lg">Grande</TorqBtn>
+                </div>
+              </div>
             </div>
           </div>
+
+          <!-- Inputs -->
+          <div>
+            <h3 class="mb-6 text-2xl font-bold text-fg">TorqInput - Campos de Entrada</h3>
+            <div class="space-y-6 rounded-lg border border-border p-6">
+              <TorqInput label="Nome" placeholder="Digite seu nome" />
+              <TorqInput label="Email" type="email" placeholder="seu@email.com" :required="true" />
+              <TorqInput label="Campo Desabilitado" placeholder="Não editável" :disabled="true" />
+            </div>
+          </div>
+
+          <!-- TextField -->
+          <div>
+            <h3 class="mb-6 text-2xl font-bold text-fg">
+              TorqTextField - Campos de Texto Formatados
+            </h3>
+            <div class="space-y-6 rounded-lg border border-border p-6">
+              <TorqTextField
+                label="CPF"
+                hint="Com formatação automática"
+                cpf
+                :habilitado="true"
+                :clearable="true"
+              />
+              <TorqTextField
+                label="Telefone"
+                hint="Com máscara de telefone"
+                :habilitado="true"
+                :clearable="true"
+              />
+              <TorqTextField label="Campo Obrigatório" :obrigatorio="true" :habilitado="true" />
+            </div>
+          </div>
+
+          <!-- ComboField -->
+          <div>
+            <h3 class="mb-6 text-2xl font-bold text-fg">TorqComboField - Seleção</h3>
+            <div class="space-y-6 rounded-lg border border-border p-6">
+              <TorqComboField
+                label="Cidade"
+                hint="Selecione uma cidade"
+                :itens="cities"
+                item-text="nome"
+                item-value="id"
+                :habilitado="true"
+                :clearable="true"
+              />
+            </div>
+          </div>
+
+          <!-- Cards -->
+          <div>
+            <h3 class="mb-6 text-2xl font-bold text-fg">TorqCard - Cards</h3>
+            <div class="grid gap-6 md:grid-cols-2">
+              <TorqCard title="Card Básico">
+                <p class="text-fg-secondary">
+                  Este é um card básico com título e padding padrão (sm)
+                </p>
+              </TorqCard>
+              <TorqCard title="Card com Subtítulo" subtitle="Subtítulo do card" padding="lg">
+                <template #media>
+                  <div
+                    class="h-32 bg-gradient-to-br from-primary-400 to-primary-600 flex items-center justify-center"
+                  >
+                    <TorqIcon icon="mdi:image" :size="48" class="text-white opacity-75" />
+                  </div>
+                </template>
+                <p class="text-fg-secondary">
+                  Card com título, subtítulo, padding grande e slot media
+                </p>
+              </TorqCard>
+            </div>
+          </div>
+
+          <!-- Alerts -->
+          <div>
+            <h3 class="mb-6 text-2xl font-bold text-fg">TorqAlert - Alertas</h3>
+            <div class="space-y-4 rounded-lg border border-border p-6">
+              <TorqAlert variant="success">Mensagem de sucesso</TorqAlert>
+              <TorqAlert variant="error">Mensagem de erro</TorqAlert>
+              <TorqAlert variant="warning">Mensagem de aviso</TorqAlert>
+              <TorqAlert variant="info">Mensagem informativa</TorqAlert>
+            </div>
+          </div>
+
+          <!-- Chips (ex-badges) -->
+          <div>
+            <h3 class="mb-6 text-2xl font-bold text-fg">TorqChip - Chips</h3>
+            <div class="space-y-4 rounded-lg border border-border p-6">
+              <div class="flex flex-wrap gap-3">
+                <TorqChip label="Primary" variant="primary" />
+                <TorqChip label="Success" variant="success" />
+                <TorqChip label="Warning" variant="warning" />
+                <TorqChip label="Danger" variant="danger" />
+                <TorqChip label="Info" variant="info" />
+                <TorqChip label="Default" variant="default" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Resumo -->
+          <div class="rounded-lg border-2 border-success-200 bg-success-50 p-6">
+            <h5 class="mb-4 font-bold text-fg">✅ Checklist Componentes</h5>
+            <ul class="grid gap-2 text-sm text-fg-secondary md:grid-cols-2">
+              <li class="flex items-center gap-2">
+                <span>✓</span>
+                <span>TorqBtn renderiza todas as variantes corretamente</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span>✓</span>
+                <span>TorqInput funciona e valida</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span>✓</span>
+                <span>TorqTextField formata corretamente</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span>✓</span>
+                <span>TorqComboField permite seleção</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span>✓</span>
+                <span>TorqCard exibe conteúdo corretamente</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span>✓</span>
+                <span>TorqAlert mostra mensagens adequadas</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span>✓</span>
+                <span>TorqChip exibe variantes</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span>✓</span>
+                <span>Todos os componentes usam tokens CSS corretamente</span>
+              </li>
+            </ul>
+          </div>
+        </div>
       </div>
 
       <!-- Toolbar Page -->
       <div v-else-if="currentComponent === 'toolbar-page'" class="mb-16">
         <!-- Navigation Bar -->
-        <TorqCard
-
-          class="mb-6 border-2 border-primary-100 bg-primary-50"
-        >
+        <TorqCard class="mb-6 border-2 border-primary-100 bg-primary-50">
           <div class="flex items-center justify-between gap-4">
             <TorqBtn
               variant="secondary"
@@ -4926,7 +5210,11 @@ Limpar
         >
           <template #left>
             <div class="flex items-center gap-3">
-              <TorqIcon icon="mdi:folder-multiple" :size="24" class="text-primary-600 dark:text-primary-400" />
+              <TorqIcon
+                icon="mdi:folder-multiple"
+                :size="24"
+                class="text-primary-600 dark:text-primary-400"
+              />
               <div class="flex flex-col">
                 <span class="text-sm font-semibold text-gray-900 dark:text-gray-100">Gestão de Projetos</span>
                 <span class="text-xs text-gray-500 dark:text-gray-400">{{ toolbarPageItemsCount }} projetos disponíveis</span>
@@ -4934,10 +5222,35 @@ Limpar
             </div>
             <div class="flex items-center gap-2 ml-4">
               <TorqChip
-                :label="toolbarPageSelectedStatus === 'all' ? 'Todos' : toolbarPageSelectedStatus === 'active' ? 'Ativos' : toolbarPageSelectedStatus === 'archived' ? 'Arquivados' : 'Rascunhos'"
-                :variant="toolbarPageSelectedStatus === 'all' ? 'primary' : toolbarPageSelectedStatus === 'active' ? 'success' : toolbarPageSelectedStatus === 'archived' ? 'secondary' : 'warning'"
+                :label="
+                  toolbarPageSelectedStatus === 'all'
+                    ? 'Todos'
+                    : toolbarPageSelectedStatus === 'active'
+                      ? 'Ativos'
+                      : toolbarPageSelectedStatus === 'archived'
+                        ? 'Arquivados'
+                        : 'Rascunhos'
+                "
+                :variant="
+                  toolbarPageSelectedStatus === 'all'
+                    ? 'primary'
+                    : toolbarPageSelectedStatus === 'active'
+                      ? 'success'
+                      : toolbarPageSelectedStatus === 'archived'
+                        ? 'secondary'
+                        : 'warning'
+                "
                 class="cursor-pointer transition-all hover:scale-105"
-                @click="toolbarPageSelectedStatus = toolbarPageSelectedStatus === 'all' ? 'active' : toolbarPageSelectedStatus === 'active' ? 'archived' : toolbarPageSelectedStatus === 'archived' ? 'draft' : 'all'"
+                @click="
+                  toolbarPageSelectedStatus =
+                    toolbarPageSelectedStatus === 'all'
+                      ? 'active'
+                      : toolbarPageSelectedStatus === 'active'
+                        ? 'archived'
+                        : toolbarPageSelectedStatus === 'archived'
+                          ? 'draft'
+                          : 'all'
+                "
               />
             </div>
           </template>
@@ -4954,7 +5267,10 @@ Limpar
                   <TorqIcon icon="mdi:magnify" :size="18" class="text-gray-400" />
                 </template>
               </TorqTextField>
-              <div v-if="toolbarPageToolbar.hasSearch.value" class="absolute right-3 top-1/2 -translate-y-1/2">
+              <div
+                v-if="toolbarPageToolbar.hasSearch.value"
+                class="absolute right-3 top-1/2 -translate-y-1/2"
+              >
                 <TorqBtn
                   variant="ghost"
                   size="xs"
@@ -4973,7 +5289,11 @@ Limpar
               <TorqBtn
                 variant="ghost"
                 size="sm"
-                :class="toolbarPageViewMode === 'grid' ? 'bg-white dark:bg-gray-700 text-primary-600 dark:text-primary-400 shadow-sm' : ''"
+                :class="
+                  toolbarPageViewMode === 'grid'
+                    ? 'bg-white dark:bg-gray-700 text-primary-600 dark:text-primary-400 shadow-sm'
+                    : ''
+                "
                 aria-label="Visualização em grade"
                 @click="toolbarPageViewMode = 'grid'"
               >
@@ -4982,7 +5302,11 @@ Limpar
               <TorqBtn
                 variant="ghost"
                 size="sm"
-                :class="toolbarPageViewMode === 'list' ? 'bg-white dark:bg-gray-700 text-primary-600 dark:text-primary-400 shadow-sm' : ''"
+                :class="
+                  toolbarPageViewMode === 'list'
+                    ? 'bg-white dark:bg-gray-700 text-primary-600 dark:text-primary-400 shadow-sm'
+                    : ''
+                "
                 aria-label="Visualização em lista"
                 @click="toolbarPageViewMode = 'list'"
               >
@@ -4991,7 +5315,11 @@ Limpar
               <TorqBtn
                 variant="ghost"
                 size="sm"
-                :class="toolbarPageViewMode === 'kanban' ? 'bg-white dark:bg-gray-700 text-primary-600 dark:text-primary-400 shadow-sm' : ''"
+                :class="
+                  toolbarPageViewMode === 'kanban'
+                    ? 'bg-white dark:bg-gray-700 text-primary-600 dark:text-primary-400 shadow-sm'
+                    : ''
+                "
                 aria-label="Visualização Kanban"
                 @click="toolbarPageViewMode = 'kanban'"
               >
@@ -5048,10 +5376,10 @@ Limpar
               >
                 <TorqIcon icon="mdi:bell" :size="18" />
                 <span
-v-if="toolbarPageNotifications > 0"
+                  v-if="toolbarPageNotifications > 0"
                   class="absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-danger-600 text-xs font-bold text-white"
->
-                  {{ toolbarPageNotifications > 9 ? '9+' : toolbarPageNotifications }}
+                >
+                  {{ toolbarPageNotifications > 9 ? "9+" : toolbarPageNotifications }}
                 </span>
               </TorqBtn>
             </div>
@@ -5074,7 +5402,10 @@ v-if="toolbarPageNotifications > 0"
               aria-label="Alternar densidade"
               @click="toolbarPageToolbar.toggleDensity()"
             >
-              <TorqIcon :icon="toolbarPageToolbar.dense.value ? 'mdi:chevron-up' : 'mdi:chevron-down'" :size="18" />
+              <TorqIcon
+                :icon="toolbarPageToolbar.dense.value ? 'mdi:chevron-up' : 'mdi:chevron-down'"
+                :size="18"
+              />
             </TorqBtn>
           </template>
         </TorqToolbar>
@@ -5086,11 +5417,19 @@ v-if="toolbarPageNotifications > 0"
             <TorqCard class="border-l-4 border-l-primary-600">
               <div class="flex items-center justify-between">
                 <div>
-                  <p class="text-sm font-medium text-gray-500 dark:text-gray-400">Total de Projetos</p>
-                  <p class="text-2xl font-bold text-gray-900 dark:text-gray-100">{{ toolbarPageItemsCount }}</p>
+                  <p class="text-sm font-medium text-gray-500 dark:text-gray-400">
+                    Total de Projetos
+                  </p>
+                  <p class="text-2xl font-bold text-gray-900 dark:text-gray-100">
+                    {{ toolbarPageItemsCount }}
+                  </p>
                 </div>
                 <div class="rounded-lg bg-primary-100 dark:bg-primary-900 p-3">
-                  <TorqIcon icon="mdi:folder-multiple" :size="24" class="text-primary-600 dark:text-primary-400" />
+                  <TorqIcon
+                    icon="mdi:folder-multiple"
+                    :size="24"
+                    class="text-primary-600 dark:text-primary-400"
+                  />
                 </div>
               </div>
             </TorqCard>
@@ -5098,11 +5437,17 @@ v-if="toolbarPageNotifications > 0"
             <TorqCard class="border-l-4 border-l-success-600">
               <div class="flex items-center justify-between">
                 <div>
-                  <p class="text-sm font-medium text-gray-500 dark:text-gray-400">Projetos Ativos</p>
+                  <p class="text-sm font-medium text-gray-500 dark:text-gray-400">
+                    Projetos Ativos
+                  </p>
                   <p class="text-2xl font-bold text-gray-900 dark:text-gray-100">892</p>
                 </div>
                 <div class="rounded-lg bg-success-100 dark:bg-success-900 p-3">
-                  <TorqIcon icon="mdi:check-circle" :size="24" class="text-success-600 dark:text-success-400" />
+                  <TorqIcon
+                    icon="mdi:check-circle"
+                    :size="24"
+                    class="text-success-600 dark:text-success-400"
+                  />
                 </div>
               </div>
             </TorqCard>
@@ -5114,7 +5459,11 @@ v-if="toolbarPageNotifications > 0"
                   <p class="text-2xl font-bold text-gray-900 dark:text-gray-100">234</p>
                 </div>
                 <div class="rounded-lg bg-warning-100 dark:bg-warning-900 p-3">
-                  <TorqIcon icon="mdi:clock-outline" :size="24" class="text-warning-600 dark:text-warning-400" />
+                  <TorqIcon
+                    icon="mdi:clock-outline"
+                    :size="24"
+                    class="text-warning-600 dark:text-warning-400"
+                  />
                 </div>
               </div>
             </TorqCard>
@@ -5126,7 +5475,11 @@ v-if="toolbarPageNotifications > 0"
                   <p class="text-2xl font-bold text-gray-900 dark:text-gray-100">121</p>
                 </div>
                 <div class="rounded-lg bg-info-100 dark:bg-info-900 p-3">
-                  <TorqIcon icon="mdi:alert-circle" :size="24" class="text-info-600 dark:text-info-400" />
+                  <TorqIcon
+                    icon="mdi:alert-circle"
+                    :size="24"
+                    class="text-info-600 dark:text-info-400"
+                  />
                 </div>
               </div>
             </TorqCard>
@@ -5139,29 +5492,47 @@ v-if="toolbarPageNotifications > 0"
                 <h2 class="text-xl font-bold text-gray-900 dark:text-gray-100">
                   Projetos
                   <span class="ml-2 text-sm font-normal text-gray-500 dark:text-gray-400">
-                    ({{ toolbarPageViewMode === 'grid' ? 'Grade' : toolbarPageViewMode === 'list' ? 'Lista' : 'Kanban' }})
+                    ({{
+                      toolbarPageViewMode === "grid"
+                        ? "Grade"
+                        : toolbarPageViewMode === "list"
+                          ? "Lista"
+                          : "Kanban"
+                    }})
                   </span>
                 </h2>
                 <TorqChip
-                  :label="toolbarPageToolbar.hasSearch.value ? `Busca: '${toolbarPageToolbar.searchQuery.value}'` : 'Sem filtros aplicados'"
+                  :label="
+                    toolbarPageToolbar.hasSearch.value
+                      ? `Busca: '${toolbarPageToolbar.searchQuery.value}'`
+                      : 'Sem filtros aplicados'
+                  "
                   :variant="toolbarPageToolbar.hasSearch.value ? 'info' : 'default'"
                   size="sm"
                 />
               </div>
 
               <!-- Content based on view mode -->
-              <div v-if="toolbarPageViewMode === 'grid'" class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-                <TorqCard
-                  v-for="i in 6"
-                  :key="i"
-                >
+              <div
+                v-if="toolbarPageViewMode === 'grid'"
+                class="grid gap-4 md:grid-cols-2 lg:grid-cols-3"
+              >
+                <TorqCard v-for="i in 6" :key="i">
                   <div class="space-y-3">
                     <div class="flex items-center gap-2">
-                      <div class="h-10 w-10 rounded-lg bg-primary-100 dark:bg-primary-900 flex items-center justify-center">
-                        <TorqIcon icon="mdi:folder" :size="20" class="text-primary-600 dark:text-primary-400" />
+                      <div
+                        class="h-10 w-10 rounded-lg bg-primary-100 dark:bg-primary-900 flex items-center justify-center"
+                      >
+                        <TorqIcon
+                          icon="mdi:folder"
+                          :size="20"
+                          class="text-primary-600 dark:text-primary-400"
+                        />
                       </div>
                       <div>
-                        <h3 class="font-semibold text-gray-900 dark:text-gray-100">Projeto {{ i }}</h3>
+                        <h3 class="font-semibold text-gray-900 dark:text-gray-100">
+                          Projeto {{ i }}
+                        </h3>
                         <p class="text-xs text-gray-500 dark:text-gray-400">Cliente {{ i }}</p>
                       </div>
                     </div>
@@ -5187,8 +5558,12 @@ v-if="toolbarPageNotifications > 0"
                 >
                   <div class="flex items-center justify-between">
                     <div class="flex items-center gap-4 flex-1">
-                      <h3 class="font-semibold text-gray-900 dark:text-gray-100">Projeto {{ i }}</h3>
-                      <p class="text-sm text-gray-500 dark:text-gray-400">Cliente {{ i }} • Última atualização: há {{ i }} dias</p>
+                      <h3 class="font-semibold text-gray-900 dark:text-gray-100">
+                        Projeto {{ i }}
+                      </h3>
+                      <p class="text-sm text-gray-500 dark:text-gray-400">
+                        Cliente {{ i }} • Última atualização: há {{ i }} dias
+                      </p>
                     </div>
                     <div class="flex items-center gap-3">
                       <TorqChip label="Ativo" variant="success" size="sm" />
@@ -5202,27 +5577,54 @@ v-if="toolbarPageNotifications > 0"
 
               <div v-else class="grid grid-cols-3 gap-4">
                 <div class="space-y-3">
-                  <h3 class="font-semibold text-gray-700 dark:text-gray-300 mb-3 flex items-center gap-2">
+                  <h3
+                    class="font-semibold text-gray-700 dark:text-gray-300 mb-3 flex items-center gap-2"
+                  >
                     <TorqChip label="A Fazer" variant="secondary" size="sm" />
                   </h3>
-                  <TorqCard v-for="i in 3" :key="`todo-${i}`" padding="sm" class="cursor-pointer hover:shadow-md">
-                    <p class="text-sm font-medium text-gray-900 dark:text-gray-100">Tarefa {{ i }}</p>
+                  <TorqCard
+                    v-for="i in 3"
+                    :key="`todo-${i}`"
+                    padding="sm"
+                    class="cursor-pointer hover:shadow-md"
+                  >
+                    <p class="text-sm font-medium text-gray-900 dark:text-gray-100">
+                      Tarefa {{ i }}
+                    </p>
                   </TorqCard>
                 </div>
                 <div class="space-y-3">
-                  <h3 class="font-semibold text-gray-700 dark:text-gray-300 mb-3 flex items-center gap-2">
+                  <h3
+                    class="font-semibold text-gray-700 dark:text-gray-300 mb-3 flex items-center gap-2"
+                  >
                     <TorqChip label="Em Progresso" variant="warning" size="sm" />
                   </h3>
-                  <TorqCard v-for="i in 2" :key="`progress-${i}`" padding="sm" class="cursor-pointer hover:shadow-md">
-                    <p class="text-sm font-medium text-gray-900 dark:text-gray-100">Tarefa {{ i }}</p>
+                  <TorqCard
+                    v-for="i in 2"
+                    :key="`progress-${i}`"
+                    padding="sm"
+                    class="cursor-pointer hover:shadow-md"
+                  >
+                    <p class="text-sm font-medium text-gray-900 dark:text-gray-100">
+                      Tarefa {{ i }}
+                    </p>
                   </TorqCard>
                 </div>
                 <div class="space-y-3">
-                  <h3 class="font-semibold text-gray-700 dark:text-gray-300 mb-3 flex items-center gap-2">
+                  <h3
+                    class="font-semibold text-gray-700 dark:text-gray-300 mb-3 flex items-center gap-2"
+                  >
                     <TorqChip label="Concluído" variant="success" size="sm" />
                   </h3>
-                  <TorqCard v-for="i in 4" :key="`done-${i}`" padding="sm" class="cursor-pointer hover:shadow-md opacity-75">
-                    <p class="text-sm font-medium text-gray-900 dark:text-gray-100 line-through">Tarefa {{ i }}</p>
+                  <TorqCard
+                    v-for="i in 4"
+                    :key="`done-${i}`"
+                    padding="sm"
+                    class="cursor-pointer hover:shadow-md opacity-75"
+                  >
+                    <p class="text-sm font-medium text-gray-900 dark:text-gray-100 line-through">
+                      Tarefa {{ i }}
+                    </p>
                   </TorqCard>
                 </div>
               </div>
@@ -5232,14 +5634,20 @@ v-if="toolbarPageNotifications > 0"
           <!-- Info Card -->
           <TorqCard class="border-2 border-primary-200 bg-primary-50 dark:bg-primary-900/20">
             <div class="flex items-start gap-4">
-              <TorqIcon icon="mdi:information" :size="24" class="text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5" />
+              <TorqIcon
+                icon="mdi:information"
+                :size="24"
+                class="text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"
+              />
               <div class="flex-1">
                 <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-2">
                   Página de Demonstração do Toolbar
                 </h3>
                 <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
-                  Esta página demonstra o uso completo do componente <code class="font-mono text-xs bg-white dark:bg-gray-800 px-1.5 py-0.5 rounded">TorqToolbar</code> em um contexto real de aplicação.
-                  O toolbar inclui: busca com debounce, ações personalizadas, controle de visualização, notificações, filtros e muito mais.
+                  Esta página demonstra o uso completo do componente
+                  <code class="font-mono text-xs bg-white dark:bg-gray-800 px-1.5 py-0.5 rounded">TorqToolbar</code>
+                  em um contexto real de aplicação. O toolbar inclui: busca com debounce, ações
+                  personalizadas, controle de visualização, notificações, filtros e muito mais.
                   Experimente interagir com os controles para ver todas as funcionalidades em ação.
                 </p>
               </div>
@@ -5251,9 +5659,7 @@ v-if="toolbarPageNotifications > 0"
       <!-- DataTable Page -->
       <div v-else-if="currentComponent === 'datatable-page'" class="mb-8 sm:mb-16">
         <!-- Navigation Bar -->
-        <TorqCard
-          class="mb-4 sm:mb-6 border-2 border-primary-100 bg-primary-50"
-        >
+        <TorqCard class="mb-4 sm:mb-6 border-2 border-primary-100 bg-primary-50">
           <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4">
             <TorqBtn
               variant="secondary"
@@ -5264,11 +5670,7 @@ v-if="toolbarPageNotifications > 0"
               ← Voltar para Home
             </TorqBtn>
             <div class="flex flex-wrap items-center gap-2 sm:gap-3 justify-end">
-              <TorqChip
-                :label="`${datatablePageData.length} registros`"
-                variant="info"
-                size="sm"
-              />
+              <TorqChip :label="`${datatablePageData.length} registros`" variant="info" size="sm" />
               <TorqChip
                 v-if="datatablePageSelectedRows.length > 0"
                 :label="`${datatablePageSelectedRows.length} selecionados`"
@@ -5282,22 +5684,36 @@ v-if="toolbarPageNotifications > 0"
         <!-- Page Header -->
         <div class="mb-4 sm:mb-6 space-y-3 sm:space-y-4">
           <div class="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
-            <div class="flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-xl bg-primary-100 dark:bg-primary-900 flex-shrink-0">
-              <TorqIcon icon="mdi:table" :size="20" class="sm:w-6 sm:h-6 text-primary-600 dark:text-primary-400" />
+            <div
+              class="flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-xl bg-primary-100 dark:bg-primary-900 flex-shrink-0"
+            >
+              <TorqIcon
+                icon="mdi:table"
+                :size="20"
+                class="sm:w-6 sm:h-6 text-primary-600 dark:text-primary-400"
+              />
             </div>
             <div class="min-w-0 flex-1">
-              <h1 class="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-gray-100 truncate">DataTable Completo</h1>
-              <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-400 mt-1">Demonstração de todos os recursos do componente TorqDataTable</p>
+              <h1 class="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-gray-100 truncate">
+                DataTable Completo
+              </h1>
+              <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-400 mt-1">
+                Demonstração de todos os recursos do componente TorqDataTable
+              </p>
             </div>
           </div>
         </div>
 
         <!-- Main DataTable -->
         <TorqCard padding="none" class="mb-4 sm:mb-6 shadow-lg overflow-hidden">
-          <div class="p-4 sm:p-6 border-b border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800">
+          <div
+            class="p-4 sm:p-6 border-b border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800"
+          >
             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
               <div class="min-w-0 flex-1">
-                <h2 class="text-lg sm:text-xl font-semibold text-gray-900 dark:text-gray-100">Funcionários</h2>
+                <h2 class="text-lg sm:text-xl font-semibold text-gray-900 dark:text-gray-100">
+                  Funcionários
+                </h2>
                 <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-400 mt-1">
                   Tabela completa com busca, ordenação, seleção, paginação e edição inline
                 </p>
@@ -5309,7 +5725,11 @@ v-if="toolbarPageNotifications > 0"
                   class="flex-1 sm:flex-initial"
                   @click="toggleDatatableLoading"
                 >
-                  <TorqIcon icon="mdi:refresh" :size="16" class="sm:w-[18px] sm:h-[18px] mr-1 sm:mr-1.5" />
+                  <TorqIcon
+                    icon="mdi:refresh"
+                    :size="16"
+                    class="sm:w-[18px] sm:h-[18px] mr-1 sm:mr-1.5"
+                  />
                   <span class="hidden sm:inline">{{ datatablePageLoading ? "Parar" : "Simular" }} Loading</span>
                   <span class="sm:hidden">{{ datatablePageLoading ? "Parar" : "Loading" }}</span>
                 </TorqBtn>
@@ -5320,7 +5740,11 @@ v-if="toolbarPageNotifications > 0"
                   class="flex-1 sm:flex-initial"
                   @click="alert(`Exportando ${datatablePageSelectedRows.length} registros...`)"
                 >
-                  <TorqIcon icon="mdi:download" :size="16" class="sm:w-[18px] sm:h-[18px] mr-1 sm:mr-1.5" />
+                  <TorqIcon
+                    icon="mdi:download"
+                    :size="16"
+                    class="sm:w-[18px] sm:h-[18px] mr-1 sm:mr-1.5"
+                  />
                   <span class="hidden sm:inline">Exportar Selecionados</span>
                   <span class="sm:hidden">Exportar</span>
                 </TorqBtn>
@@ -5330,7 +5754,11 @@ v-if="toolbarPageNotifications > 0"
                   class="flex-1 sm:flex-initial"
                   @click="alert('Adicionar novo funcionário')"
                 >
-                  <TorqIcon icon="mdi:plus" :size="16" class="sm:w-[18px] sm:h-[18px] mr-1 sm:mr-1.5" />
+                  <TorqIcon
+                    icon="mdi:plus"
+                    :size="16"
+                    class="sm:w-[18px] sm:h-[18px] mr-1 sm:mr-1.5"
+                  />
                   <span class="hidden sm:inline">Novo Funcionário</span>
                   <span class="sm:hidden">Novo</span>
                 </TorqBtn>
@@ -5352,19 +5780,10 @@ v-if="toolbarPageNotifications > 0"
             @paginate="handleDatatablePaginate"
           >
             <template #toolbar-left>
-              <TorqChip
-                label="Sistema de Gestão"
-                variant="success"
-                size="sm"
-                class="ml-2"
-              />
+              <TorqChip label="Sistema de Gestão" variant="success" size="sm" class="ml-2" />
             </template>
             <template #toolbar-right>
-              <TorqBtn
-                variant="ghost"
-                size="sm"
-                @click="alert('Exportar dados')"
-              >
+              <TorqBtn variant="ghost" size="sm" @click="alert('Exportar dados')">
                 <TorqIcon icon="mdi:file-export" :size="18" class="mr-1.5" />
                 Exportar
               </TorqBtn>
@@ -5384,10 +5803,18 @@ v-if="toolbarPageNotifications > 0"
           <TorqCard class="border-l-4 border-l-primary-600">
             <div class="flex items-start gap-2 sm:gap-3">
               <div class="rounded-lg bg-primary-100 dark:bg-primary-900 p-1.5 sm:p-2 flex-shrink-0">
-                <TorqIcon icon="mdi:magnify" :size="18" class="sm:w-5 sm:h-5 text-primary-600 dark:text-primary-400" />
+                <TorqIcon
+                  icon="mdi:magnify"
+                  :size="18"
+                  class="sm:w-5 sm:h-5 text-primary-600 dark:text-primary-400"
+                />
               </div>
               <div class="min-w-0 flex-1">
-                <h3 class="text-sm sm:text-base font-semibold text-gray-900 dark:text-gray-100 mb-0.5 sm:mb-1">Busca Inteligente</h3>
+                <h3
+                  class="text-sm sm:text-base font-semibold text-gray-900 dark:text-gray-100 mb-0.5 sm:mb-1"
+                >
+                  Busca Inteligente
+                </h3>
                 <p class="text-xs text-gray-600 dark:text-gray-400 leading-relaxed">
                   Busca em tempo real em todas as colunas da tabela
                 </p>
@@ -5398,10 +5825,18 @@ v-if="toolbarPageNotifications > 0"
           <TorqCard class="border-l-4 border-l-success-600">
             <div class="flex items-start gap-2 sm:gap-3">
               <div class="rounded-lg bg-success-100 dark:bg-success-900 p-1.5 sm:p-2 flex-shrink-0">
-                <TorqIcon icon="mdi:sort" :size="18" class="sm:w-5 sm:h-5 text-success-600 dark:text-success-400" />
+                <TorqIcon
+                  icon="mdi:sort"
+                  :size="18"
+                  class="sm:w-5 sm:h-5 text-success-600 dark:text-success-400"
+                />
               </div>
               <div class="min-w-0 flex-1">
-                <h3 class="text-sm sm:text-base font-semibold text-gray-900 dark:text-gray-100 mb-0.5 sm:mb-1">Ordenação</h3>
+                <h3
+                  class="text-sm sm:text-base font-semibold text-gray-900 dark:text-gray-100 mb-0.5 sm:mb-1"
+                >
+                  Ordenação
+                </h3>
                 <p class="text-xs text-gray-600 dark:text-gray-400 leading-relaxed">
                   Clique nos cabeçalhos para ordenar ascendente/descendente
                 </p>
@@ -5412,10 +5847,18 @@ v-if="toolbarPageNotifications > 0"
           <TorqCard class="border-l-4 border-l-info-600 sm:col-span-2 lg:col-span-1">
             <div class="flex items-start gap-2 sm:gap-3">
               <div class="rounded-lg bg-info-100 dark:bg-info-900 p-1.5 sm:p-2 flex-shrink-0">
-                <TorqIcon icon="mdi:table-edit" :size="18" class="sm:w-5 sm:h-5 text-info-600 dark:text-info-400" />
+                <TorqIcon
+                  icon="mdi:table-edit"
+                  :size="18"
+                  class="sm:w-5 sm:h-5 text-info-600 dark:text-info-400"
+                />
               </div>
               <div class="min-w-0 flex-1">
-                <h3 class="text-sm sm:text-base font-semibold text-gray-900 dark:text-gray-100 mb-0.5 sm:mb-1">Edição Inline</h3>
+                <h3
+                  class="text-sm sm:text-base font-semibold text-gray-900 dark:text-gray-100 mb-0.5 sm:mb-1"
+                >
+                  Edição Inline
+                </h3>
                 <p class="text-xs text-gray-600 dark:text-gray-400 leading-relaxed">
                   Duplo clique em células editáveis para modificar valores
                 </p>
@@ -5444,7 +5887,11 @@ v-if="toolbarPageNotifications > 0"
             <div class="mb-3 sm:mb-4">
               <TorqAlert variant="info" :closable="false" class="mb-0 sm:mb-4">
                 <div class="flex items-start sm:items-center gap-2">
-                  <TorqIcon icon="mdi:information" :size="16" class="sm:w-[18px] sm:h-[18px] flex-shrink-0 mt-0.5 sm:mt-0" />
+                  <TorqIcon
+                    icon="mdi:information"
+                    :size="16"
+                    class="sm:w-[18px] sm:h-[18px] flex-shrink-0 mt-0.5 sm:mt-0"
+                  />
                   <span class="text-xs sm:text-sm">Dê duplo clique em qualquer célula da tabela abaixo para editar o valor</span>
                 </div>
               </TorqAlert>
@@ -5496,44 +5943,84 @@ v-if="toolbarPageNotifications > 0"
         </div>
 
         <!-- Info Card -->
-        <TorqCard class="mt-4 sm:mt-6 border-2 border-primary-200 bg-primary-50 dark:bg-primary-900/20">
+        <TorqCard
+          class="mt-4 sm:mt-6 border-2 border-primary-200 bg-primary-50 dark:bg-primary-900/20"
+        >
           <div class="flex items-start gap-3 sm:gap-4">
-            <TorqIcon icon="mdi:information" :size="20" class="sm:w-6 sm:h-6 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5" />
+            <TorqIcon
+              icon="mdi:information"
+              :size="20"
+              class="sm:w-6 sm:h-6 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"
+            />
             <div class="flex-1 min-w-0">
               <h3 class="text-sm sm:text-base font-semibold text-gray-900 dark:text-gray-100 mb-2">
                 Recursos do TorqDataTable
               </h3>
-              <div class="grid sm:grid-cols-2 gap-2 sm:gap-3 text-xs sm:text-sm text-gray-600 dark:text-gray-400">
+              <div
+                class="grid sm:grid-cols-2 gap-2 sm:gap-3 text-xs sm:text-sm text-gray-600 dark:text-gray-400"
+              >
                 <div class="flex items-center gap-2">
-                  <TorqIcon icon="mdi:check-circle" :size="16" class="text-success-600 dark:text-success-400" />
+                  <TorqIcon
+                    icon="mdi:check-circle"
+                    :size="16"
+                    class="text-success-600 dark:text-success-400"
+                  />
                   <span>Busca em tempo real</span>
                 </div>
                 <div class="flex items-center gap-2">
-                  <TorqIcon icon="mdi:check-circle" :size="16" class="text-success-600 dark:text-success-400" />
+                  <TorqIcon
+                    icon="mdi:check-circle"
+                    :size="16"
+                    class="text-success-600 dark:text-success-400"
+                  />
                   <span>Ordenação por colunas</span>
                 </div>
                 <div class="flex items-center gap-2">
-                  <TorqIcon icon="mdi:check-circle" :size="16" class="text-success-600 dark:text-success-400" />
+                  <TorqIcon
+                    icon="mdi:check-circle"
+                    :size="16"
+                    class="text-success-600 dark:text-success-400"
+                  />
                   <span>Seleção múltipla de linhas</span>
                 </div>
                 <div class="flex items-center gap-2">
-                  <TorqIcon icon="mdi:check-circle" :size="16" class="text-success-600 dark:text-success-400" />
+                  <TorqIcon
+                    icon="mdi:check-circle"
+                    :size="16"
+                    class="text-success-600 dark:text-success-400"
+                  />
                   <span>Edição inline (duplo clique)</span>
                 </div>
                 <div class="flex items-center gap-2">
-                  <TorqIcon icon="mdi:check-circle" :size="16" class="text-success-600 dark:text-success-400" />
+                  <TorqIcon
+                    icon="mdi:check-circle"
+                    :size="16"
+                    class="text-success-600 dark:text-success-400"
+                  />
                   <span>Paginação configurável</span>
                 </div>
                 <div class="flex items-center gap-2">
-                  <TorqIcon icon="mdi:check-circle" :size="16" class="text-success-600 dark:text-success-400" />
+                  <TorqIcon
+                    icon="mdi:check-circle"
+                    :size="16"
+                    class="text-success-600 dark:text-success-400"
+                  />
                   <span>Seletor de colunas visíveis</span>
                 </div>
                 <div class="flex items-center gap-2">
-                  <TorqIcon icon="mdi:check-circle" :size="16" class="text-success-600 dark:text-success-400" />
+                  <TorqIcon
+                    icon="mdi:check-circle"
+                    :size="16"
+                    class="text-success-600 dark:text-success-400"
+                  />
                   <span>Estado de carregamento</span>
                 </div>
                 <div class="flex items-center gap-2">
-                  <TorqIcon icon="mdi:check-circle" :size="16" class="text-success-600 dark:text-success-400" />
+                  <TorqIcon
+                    icon="mdi:check-circle"
+                    :size="16"
+                    class="text-success-600 dark:text-success-400"
+                  />
                   <span>Slots personalizáveis</span>
                 </div>
               </div>
@@ -5545,9 +6032,7 @@ v-if="toolbarPageNotifications > 0"
       <!-- TreeView Page -->
       <div v-else-if="currentComponent === 'treeview-page'" class="mb-8 sm:mb-16">
         <!-- Navigation Bar -->
-        <TorqCard
-          class="mb-4 sm:mb-6 border-2 border-primary-100 bg-primary-50"
-        >
+        <TorqCard class="mb-4 sm:mb-6 border-2 border-primary-100 bg-primary-50">
           <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4">
             <TorqBtn
               variant="secondary"
@@ -5558,21 +6043,9 @@ v-if="toolbarPageNotifications > 0"
               ← Voltar para Home
             </TorqBtn>
             <div class="flex flex-wrap items-center gap-2 sm:gap-3 justify-end">
-              <TorqChip
-                :label="`${treeViewPageTreeData.length} raízes`"
-                variant="info"
-                size="sm"
-              />
-              <TorqSwitch
-                v-model="treeViewPageVirtual"
-                label="Virtualização"
-                size="sm"
-              />
-              <TorqSwitch
-                v-model="treeViewPageDraggable"
-                label="Drag & Drop"
-                size="sm"
-              />
+              <TorqChip :label="`${treeViewPageTreeData.length} raízes`" variant="info" size="sm" />
+              <TorqSwitch v-model="treeViewPageVirtual" label="Virtualização" size="sm" />
+              <TorqSwitch v-model="treeViewPageDraggable" label="Drag & Drop" size="sm" />
             </div>
           </div>
         </TorqCard>
@@ -5580,12 +6053,23 @@ v-if="toolbarPageNotifications > 0"
         <!-- Page Header -->
         <div class="mb-4 sm:mb-6 space-y-3 sm:space-y-4">
           <div class="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
-            <div class="flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-xl bg-primary-100 dark:bg-primary-900 flex-shrink-0">
-              <TorqIcon icon="mdi:file-tree" :size="20" class="sm:w-6 sm:h-6 text-primary-600 dark:text-primary-400" />
+            <div
+              class="flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-xl bg-primary-100 dark:bg-primary-900 flex-shrink-0"
+            >
+              <TorqIcon
+                icon="mdi:file-tree"
+                :size="20"
+                class="sm:w-6 sm:h-6 text-primary-600 dark:text-primary-400"
+              />
             </div>
             <div class="min-w-0 flex-1">
-              <h1 class="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-gray-100 truncate">TreeView Completo</h1>
-              <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-400 mt-1">Demonstração de todos os recursos do componente TorqTreeView com Context Menu para edição</p>
+              <h1 class="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-gray-100 truncate">
+                TreeView Completo
+              </h1>
+              <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-400 mt-1">
+                Demonstração de todos os recursos do componente TorqTreeView com Context Menu para
+                edição
+              </p>
             </div>
           </div>
         </div>
@@ -5593,9 +6077,12 @@ v-if="toolbarPageNotifications > 0"
         <!-- Main TreeView Example -->
         <TorqCard padding="md" class="mb-4 sm:mb-6 shadow-lg">
           <div class="mb-4 sm:mb-6">
-            <h2 class="text-lg sm:text-xl font-semibold text-gray-900 dark:text-gray-100 mb-2">Árvore de Arquivos (Clique direito para editar)</h2>
+            <h2 class="text-lg sm:text-xl font-semibold text-gray-900 dark:text-gray-100 mb-2">
+              Árvore de Arquivos (Clique direito para editar)
+            </h2>
             <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-400 mb-4">
-              Use o botão direito do mouse em qualquer nó para ver o menu de contexto com opções de edição
+              Use o botão direito do mouse em qualquer nó para ver o menu de contexto com opções de
+              edição
             </p>
             <div class="mb-4">
               <TorqTextField
@@ -5612,11 +6099,14 @@ v-if="toolbarPageNotifications > 0"
               <div class="flex items-start gap-2">
                 <TorqIcon icon="mdi:information" :size="16" class="flex-shrink-0 mt-0.5" />
                 <span class="text-xs sm:text-sm">
-                  <strong>Dica:</strong> Clique com o botão direito em qualquer item da árvore para acessar o menu de contexto e editar, duplicar, adicionar filhos ou excluir nós.
+                  <strong>Dica:</strong> Clique com o botão direito em qualquer item da árvore para
+                  acessar o menu de contexto e editar, duplicar, adicionar filhos ou excluir nós.
                 </span>
               </div>
             </TorqAlert>
-            <div class="border border-gray-200 dark:border-gray-700 rounded-lg p-4 bg-gray-50 dark:bg-gray-900/50">
+            <div
+              class="border border-gray-200 dark:border-gray-700 rounded-lg p-4 bg-gray-50 dark:bg-gray-900/50"
+            >
               <TorqTreeView
                 :items="treeViewPageTreeData"
                 :open="treeViewPageOpenItems"
@@ -5638,8 +6128,12 @@ v-if="toolbarPageNotifications > 0"
 
         <!-- Menu Navigation Example -->
         <TorqCard padding="md" class="mb-4 sm:mb-6 shadow-lg">
-          <h2 class="text-lg sm:text-xl font-semibold text-gray-900 dark:text-gray-100 mb-4">Menu de Navegação</h2>
-          <div class="border border-gray-200 dark:border-gray-700 rounded-lg p-4 bg-gray-50 dark:bg-gray-900/50">
+          <h2 class="text-lg sm:text-xl font-semibold text-gray-900 dark:text-gray-100 mb-4">
+            Menu de Navegação
+          </h2>
+          <div
+            class="border border-gray-200 dark:border-gray-700 rounded-lg p-4 bg-gray-50 dark:bg-gray-900/50"
+          >
             <TorqTreeView
               :items="treeViewPageMenuData"
               item-key="id"
@@ -5655,10 +6149,18 @@ v-if="toolbarPageNotifications > 0"
           <TorqCard class="border-l-4 border-l-primary-600">
             <div class="flex items-start gap-2 sm:gap-3">
               <div class="rounded-lg bg-primary-100 dark:bg-primary-900 p-1.5 sm:p-2 flex-shrink-0">
-                <TorqIcon icon="mdi:cursor-pointer" :size="18" class="sm:w-5 sm:h-5 text-primary-600 dark:text-primary-400" />
+                <TorqIcon
+                  icon="mdi:cursor-pointer"
+                  :size="18"
+                  class="sm:w-5 sm:h-5 text-primary-600 dark:text-primary-400"
+                />
               </div>
               <div class="min-w-0 flex-1">
-                <h3 class="text-sm sm:text-base font-semibold text-gray-900 dark:text-gray-100 mb-0.5 sm:mb-1">Context Menu</h3>
+                <h3
+                  class="text-sm sm:text-base font-semibold text-gray-900 dark:text-gray-100 mb-0.5 sm:mb-1"
+                >
+                  Context Menu
+                </h3>
                 <p class="text-xs text-gray-600 dark:text-gray-400 leading-relaxed">
                   Clique direito para editar, duplicar, adicionar ou excluir nós
                 </p>
@@ -5669,10 +6171,18 @@ v-if="toolbarPageNotifications > 0"
           <TorqCard class="border-l-4 border-l-success-600">
             <div class="flex items-start gap-2 sm:gap-3">
               <div class="rounded-lg bg-success-100 dark:bg-success-900 p-1.5 sm:p-2 flex-shrink-0">
-                <TorqIcon icon="mdi:magnify" :size="18" class="sm:w-5 sm:h-5 text-success-600 dark:text-success-400" />
+                <TorqIcon
+                  icon="mdi:magnify"
+                  :size="18"
+                  class="sm:w-5 sm:h-5 text-success-600 dark:text-success-400"
+                />
               </div>
               <div class="min-w-0 flex-1">
-                <h3 class="text-sm sm:text-base font-semibold text-gray-900 dark:text-gray-100 mb-0.5 sm:mb-1">Busca Inteligente</h3>
+                <h3
+                  class="text-sm sm:text-base font-semibold text-gray-900 dark:text-gray-100 mb-0.5 sm:mb-1"
+                >
+                  Busca Inteligente
+                </h3>
                 <p class="text-xs text-gray-600 dark:text-gray-400 leading-relaxed">
                   Busca em tempo real com filtro automático na árvore
                 </p>
@@ -5683,10 +6193,18 @@ v-if="toolbarPageNotifications > 0"
           <TorqCard class="border-l-4 border-l-info-600 sm:col-span-2 lg:col-span-1">
             <div class="flex items-start gap-2 sm:gap-3">
               <div class="rounded-lg bg-info-100 dark:bg-info-900 p-1.5 sm:p-2 flex-shrink-0">
-                <TorqIcon icon="mdi:drag" :size="18" class="sm:w-5 sm:h-5 text-info-600 dark:text-info-400" />
+                <TorqIcon
+                  icon="mdi:drag"
+                  :size="18"
+                  class="sm:w-5 sm:h-5 text-info-600 dark:text-info-400"
+                />
               </div>
               <div class="min-w-0 flex-1">
-                <h3 class="text-sm sm:text-base font-semibold text-gray-900 dark:text-gray-100 mb-0.5 sm:mb-1">Drag & Drop</h3>
+                <h3
+                  class="text-sm sm:text-base font-semibold text-gray-900 dark:text-gray-100 mb-0.5 sm:mb-1"
+                >
+                  Drag & Drop
+                </h3>
                 <p class="text-xs text-gray-600 dark:text-gray-400 leading-relaxed">
                   Arraste e solte nós para reorganizar a estrutura
                 </p>
@@ -5696,44 +6214,84 @@ v-if="toolbarPageNotifications > 0"
         </div>
 
         <!-- Info Card -->
-        <TorqCard class="mt-4 sm:mt-6 border-2 border-primary-200 bg-primary-50 dark:bg-primary-900/20">
+        <TorqCard
+          class="mt-4 sm:mt-6 border-2 border-primary-200 bg-primary-50 dark:bg-primary-900/20"
+        >
           <div class="flex items-start gap-3 sm:gap-4">
-            <TorqIcon icon="mdi:information" :size="20" class="sm:w-6 sm:h-6 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5" />
+            <TorqIcon
+              icon="mdi:information"
+              :size="20"
+              class="sm:w-6 sm:h-6 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"
+            />
             <div class="flex-1 min-w-0">
               <h3 class="text-sm sm:text-base font-semibold text-gray-900 dark:text-gray-100 mb-2">
                 Recursos do TorqTreeView
               </h3>
-              <div class="grid sm:grid-cols-2 gap-2 sm:gap-3 text-xs sm:text-sm text-gray-600 dark:text-gray-400">
+              <div
+                class="grid sm:grid-cols-2 gap-2 sm:gap-3 text-xs sm:text-sm text-gray-600 dark:text-gray-400"
+              >
                 <div class="flex items-center gap-2">
-                  <TorqIcon icon="mdi:check-circle" :size="16" class="text-success-600 dark:text-success-400" />
+                  <TorqIcon
+                    icon="mdi:check-circle"
+                    :size="16"
+                    class="text-success-600 dark:text-success-400"
+                  />
                   <span>Menu de contexto integrado</span>
                 </div>
                 <div class="flex items-center gap-2">
-                  <TorqIcon icon="mdi:check-circle" :size="16" class="text-success-600 dark:text-success-400" />
+                  <TorqIcon
+                    icon="mdi:check-circle"
+                    :size="16"
+                    class="text-success-600 dark:text-success-400"
+                  />
                   <span>Busca em tempo real</span>
                 </div>
                 <div class="flex items-center gap-2">
-                  <TorqIcon icon="mdi:check-circle" :size="16" class="text-success-600 dark:text-success-400" />
+                  <TorqIcon
+                    icon="mdi:check-circle"
+                    :size="16"
+                    class="text-success-600 dark:text-success-400"
+                  />
                   <span>Virtualização para listas grandes</span>
                 </div>
                 <div class="flex items-center gap-2">
-                  <TorqIcon icon="mdi:check-circle" :size="16" class="text-success-600 dark:text-success-400" />
+                  <TorqIcon
+                    icon="mdi:check-circle"
+                    :size="16"
+                    class="text-success-600 dark:text-success-400"
+                  />
                   <span>Drag & drop para reorganizar</span>
                 </div>
                 <div class="flex items-center gap-2">
-                  <TorqIcon icon="mdi:check-circle" :size="16" class="text-success-600 dark:text-success-400" />
+                  <TorqIcon
+                    icon="mdi:check-circle"
+                    :size="16"
+                    class="text-success-600 dark:text-success-400"
+                  />
                   <span>Seleção e ativação de nós</span>
                 </div>
                 <div class="flex items-center gap-2">
-                  <TorqIcon icon="mdi:check-circle" :size="16" class="text-success-600 dark:text-success-400" />
+                  <TorqIcon
+                    icon="mdi:check-circle"
+                    :size="16"
+                    class="text-success-600 dark:text-success-400"
+                  />
                   <span>Navegação por teclado</span>
                 </div>
                 <div class="flex items-center gap-2">
-                  <TorqIcon icon="mdi:check-circle" :size="16" class="text-success-600 dark:text-success-400" />
+                  <TorqIcon
+                    icon="mdi:check-circle"
+                    :size="16"
+                    class="text-success-600 dark:text-success-400"
+                  />
                   <span>Carregamento assíncrono</span>
                 </div>
                 <div class="flex items-center gap-2">
-                  <TorqIcon icon="mdi:check-circle" :size="16" class="text-success-600 dark:text-success-400" />
+                  <TorqIcon
+                    icon="mdi:check-circle"
+                    :size="16"
+                    class="text-success-600 dark:text-success-400"
+                  />
                   <span>Slots personalizáveis</span>
                 </div>
               </div>

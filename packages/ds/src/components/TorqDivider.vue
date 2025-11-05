@@ -29,66 +29,40 @@ const thicknessClasses = {
 <template>
   <div
     v-if="!vertical"
-    :class="[
-      'divider-horizontal',
-      'flex items-center',
-      text ? 'gap-2' : '',
-    ]"
+    :class="['divider-horizontal', 'flex items-center', text ? 'gap-2' : '']"
     data-component="divider"
     data-testid="torq-divider"
     role="separator"
     aria-orientation="horizontal"
   >
     <div
-      :class="[
-        'flex-1 border-t border-gray-200 dark:border-gray-700',
-        thicknessClasses[thickness],
-      ]"
+      :class="['flex-1 border-t border-gray-200 dark:border-gray-700', thicknessClasses[thickness]]"
     />
-    <div
-      v-if="text"
-      class="px-2 text-sm text-gray-500 dark:text-gray-400 whitespace-nowrap"
-    >
+    <div v-if="text" class="px-2 text-sm text-gray-500 dark:text-gray-400 whitespace-nowrap">
       {{ text }}
     </div>
     <div
       v-if="text"
-      :class="[
-        'flex-1 border-t border-gray-200 dark:border-gray-700',
-        thicknessClasses[thickness],
-      ]"
+      :class="['flex-1 border-t border-gray-200 dark:border-gray-700', thicknessClasses[thickness]]"
     />
   </div>
   <div
     v-else
-    :class="[
-      'divider-vertical',
-      'flex flex-col items-center',
-      text ? 'gap-2' : '',
-    ]"
+    :class="['divider-vertical', 'flex flex-col items-center', text ? 'gap-2' : '']"
     data-component="divider"
     data-testid="torq-divider"
     role="separator"
     aria-orientation="vertical"
   >
     <div
-      :class="[
-        'flex-1 border-l border-gray-200 dark:border-gray-700',
-        thicknessClasses[thickness],
-      ]"
+      :class="['flex-1 border-l border-gray-200 dark:border-gray-700', thicknessClasses[thickness]]"
     />
-    <div
-      v-if="text"
-      class="py-2 text-sm text-gray-500 dark:text-gray-400 whitespace-nowrap"
-    >
+    <div v-if="text" class="py-2 text-sm text-gray-500 dark:text-gray-400 whitespace-nowrap">
       {{ text }}
     </div>
     <div
       v-if="text"
-      :class="[
-        'flex-1 border-l border-gray-200 dark:border-gray-700',
-        thicknessClasses[thickness],
-      ]"
+      :class="['flex-1 border-l border-gray-200 dark:border-gray-700', thicknessClasses[thickness]]"
     />
   </div>
 </template>
@@ -104,4 +78,3 @@ const thicknessClasses = {
   min-width: 1px;
 }
 </style>
-

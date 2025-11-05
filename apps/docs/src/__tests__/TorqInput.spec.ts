@@ -559,7 +559,9 @@ describe("TorqInput - Testes Unitários", () => {
       await input.trigger("blur");
 
       // Verificar que evento de validação foi emitido
-      expect(wrapper.emitted("validation-error") || wrapper.emitted("validation-success")).toBeTruthy();
+      expect(
+        wrapper.emitted("validation-error") || wrapper.emitted("validation-success")
+      ).toBeTruthy();
       wrapper.unmount();
     });
 
@@ -575,7 +577,9 @@ describe("TorqInput - Testes Unitários", () => {
       await input.setValue("teste");
 
       // Verificar que evento de validação foi emitido
-      expect(wrapper.emitted("validation-error") || wrapper.emitted("validation-success")).toBeTruthy();
+      expect(
+        wrapper.emitted("validation-error") || wrapper.emitted("validation-success")
+      ).toBeTruthy();
       wrapper.unmount();
     });
   });
@@ -746,4 +750,3 @@ describe("TorqInput - Testes Unitários", () => {
     });
   });
 });
-

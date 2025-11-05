@@ -36,9 +36,9 @@ test.describe("TorqDataTable - Testes E2E", () => {
     await page.waitForSelector('[data-testid="torq-datatable"]', { timeout: 5000 });
 
     // Buscar header clicável (sortable)
-    const sortableHeader = page.locator('th[aria-sort]').first();
+    const sortableHeader = page.locator("th[aria-sort]").first();
 
-    if (await sortableHeader.count() > 0) {
+    if ((await sortableHeader.count()) > 0) {
       await sortableHeader.click();
 
       // Verificar que ordenação foi aplicada
@@ -69,4 +69,3 @@ test.describe("TorqDataTable - Testes E2E", () => {
     });
   });
 });
-
