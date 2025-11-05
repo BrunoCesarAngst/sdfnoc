@@ -16,6 +16,13 @@ variables:
   # Node.js
   NODE_ENV: "production"
 
+# Script global executado antes de cada job
+# Instala dependências necessárias e configura pnpm
+before_script:
+  - apt-get update -qq && apt-get install -y -qq git curl > /dev/null 2>&1 || true
+  - corepack enable
+  - corepack prepare pnpm@${PNPM_VERSION} --activate
+
 # Cache para acelerar builds futuros
 cache:
   key: "${CI_COMMIT_REF_SLUG}"
@@ -43,8 +50,6 @@ stages:
 lint:format:
   stage: lint
   script:
-    - corepack enable
-    - corepack prepare pnpm@${PNPM_VERSION} --activate
     - pnpm install --frozen-lockfile
     - pnpm format:check
   only:
@@ -56,8 +61,6 @@ lint:format:
 lint:eslint:
   stage: lint
   script:
-    - corepack enable
-    - corepack prepare pnpm@${PNPM_VERSION} --activate
     - pnpm install --frozen-lockfile
     - pnpm lint
   only:
@@ -73,8 +76,6 @@ lint:eslint:
 test:unit:
   stage: test
   script:
-    - corepack enable
-    - corepack prepare pnpm@${PNPM_VERSION} --activate
     - pnpm install --frozen-lockfile
     - pnpm build:packages
     - pnpm --filter @torq/docs test:coverage
@@ -96,8 +97,6 @@ test:unit:
 test:snapshot:
   stage: test
   script:
-    - corepack enable
-    - corepack prepare pnpm@${PNPM_VERSION} --activate
     - pnpm install --frozen-lockfile
     - pnpm build:packages
     - pnpm test:snapshot
@@ -110,8 +109,6 @@ test:snapshot:
 test:storybook:
   stage: test
   script:
-    - corepack enable
-    - corepack prepare pnpm@${PNPM_VERSION} --activate
     - pnpm install --frozen-lockfile
     - pnpm build:packages
     - pnpm build-storybook
@@ -133,8 +130,6 @@ test:storybook:
 build:packages:
   stage: build
   script:
-    - corepack enable
-    - corepack prepare pnpm@${PNPM_VERSION} --activate
     - pnpm install --frozen-lockfile
     - pnpm build:all
   artifacts:
@@ -152,8 +147,6 @@ build:packages:
 build:storybook:
   stage: build
   script:
-    - corepack enable
-    - corepack prepare pnpm@${PNPM_VERSION} --activate
     - pnpm install --frozen-lockfile
     - pnpm build:packages
     - pnpm build-storybook
@@ -175,8 +168,6 @@ build:storybook:
 visual-test:chromatic:
   stage: visual-test
   script:
-    - corepack enable
-    - corepack prepare pnpm@${PNPM_VERSION} --activate
     - pnpm install --frozen-lockfile
     - pnpm build:packages
     - |
