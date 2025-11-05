@@ -45,8 +45,30 @@ async function writeFileWithLF(path, content, encoding = "utf-8") {
 const MAX_STRING_LENGTH = 10 * 1024 * 1024; // 10MB
 const MAX_FILE_SIZE = 50 * 1024 * 1024; // 50MB para leitura
 
+// Gera classes dinâmicas para o story de Tokens (cores e tons)
+function generateTokenStoryClasses() {
+  const colors = ["gray", "brand", "success", "warning", "danger", "primary", "error", "info"];
+  const allTones = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950];
+  const infoTones = [50, 100, 200, 300, 500, 600, 700, 800, 900, 950]; // info não tem 400
+
+  const classes = [];
+
+  for (const color of colors) {
+    const tones = color === "info" ? infoTones : allTones;
+    for (const tone of tones) {
+      classes.push(`bg-${color}-${tone}`);
+      classes.push(`text-${color}-${tone}`);
+    }
+  }
+
+  return classes;
+}
+
 // classes conhecidas que devem estar na safelist (porque usam variáveis css)
 const SAFELIST_REQUIRED = [
+  // classes dinâmicas do story de Tokens (geradas em runtime)
+  ...generateTokenStoryClasses(),
+
   // cores - tailwind não detecta classes que usam variáveis css
   "bg-primary-600",
   "bg-primary-700",
