@@ -150,7 +150,8 @@ const itemClasses = computed(() => {
             <span
               class="flex-1 whitespace-nowrap overflow-hidden text-ellipsis font-medium"
               data-testid="torq-context-menu-label"
-              >{{ item.label }}</span>
+              >{{ item.label }}</span
+            >
 
             <!-- Shortcut -->
             <span

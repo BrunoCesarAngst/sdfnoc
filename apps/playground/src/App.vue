@@ -1108,37 +1108,44 @@ function handleClear() {
                 href="#"
                 class="px-4 py-2 text-sm font-semibold text-fg transition-colors hover:text-primary"
                 @click.prevent="currentComponent = 'overview'"
-                >Docs</a>
+                >Docs</a
+              >
               <a
                 href="#"
                 class="px-4 py-2 text-sm font-medium text-fg-secondary transition-colors hover:text-fg"
                 @click.prevent="currentComponent = 'components'"
-                >Componentes</a>
+                >Componentes</a
+              >
               <a
                 href="#"
                 class="px-4 py-2 text-sm font-medium text-fg-secondary transition-colors hover:text-fg"
                 @click.prevent="currentComponent = 'examples'"
-                >Exemplos</a>
+                >Exemplos</a
+              >
               <a
                 href="#"
                 class="px-4 py-2 text-sm font-medium text-fg-secondary transition-colors hover:text-fg"
                 @click.prevent="currentComponent = 'validation'"
-                >Validação</a>
+                >Validação</a
+              >
               <a
                 href="#"
                 class="px-4 py-2 text-sm font-medium text-fg-secondary transition-colors hover:text-fg"
                 @click.prevent="currentComponent = 'toolbar-page'"
-                >Toolbar Page</a>
+                >Toolbar Page</a
+              >
               <a
                 href="#"
                 class="px-4 py-2 text-sm font-medium text-fg-secondary transition-colors hover:text-fg"
                 @click.prevent="currentComponent = 'datatable-page'"
-                >DataTable</a>
+                >DataTable</a
+              >
               <a
                 href="#"
                 class="px-4 py-2 text-sm font-medium text-fg-secondary transition-colors hover:text-fg"
                 @click.prevent="currentComponent = 'treeview-page'"
-                >TreeView</a>
+                >TreeView</a
+              >
             </nav>
             <button
               class="rounded-xl p-2.5 transition-all hover:bg-muted hover:shadow-md"
@@ -1188,7 +1195,8 @@ function handleClear() {
               />
               <span
                 class="text-sm font-semibold text-primary-700 dark:text-primary-200 transition-colors"
-                >Design System v0.1.0</span>
+                >Design System v0.1.0</span
+              >
             </div>
             <h1
               class="mb-6 text-6xl font-extrabold leading-tight text-primary-900 dark:text-primary-50 drop-shadow-lg transition-colors duration-300"
@@ -1196,7 +1204,8 @@ function handleClear() {
               Design System
               <span
                 class="block pt-2 text-5xl font-black text-primary-600 dark:text-success-400 transition-colors duration-300"
-                >Torq</span>
+                >Torq</span
+              >
             </h1>
             <p
               class="mx-auto mb-12 max-w-2xl text-xl leading-relaxed text-primary-700 dark:text-primary-200 transition-colors duration-300"
@@ -2085,9 +2094,13 @@ function handleClear() {
                     </div>
                     <p class="text-sm text-fg-secondary">
                       Use
-                      <code class="px-1.5 py-0.5 bg-gray-200 dark:bg-gray-700 rounded">type="submit"</code>
+                      <code class="px-1.5 py-0.5 bg-gray-200 dark:bg-gray-700 rounded"
+                        >type="submit"</code
+                      >
                       em formulários e
-                      <code class="px-1.5 py-0.5 bg-gray-200 dark:bg-gray-700 rounded">type="reset"</code>
+                      <code class="px-1.5 py-0.5 bg-gray-200 dark:bg-gray-700 rounded"
+                        >type="reset"</code
+                      >
                       para limpar campos
                     </p>
                   </div>
@@ -2132,7 +2145,9 @@ function handleClear() {
                 <div
                   class="rounded-2xl border-2 border-primary-200 bg-primary-50 dark:bg-primary-900/20 p-6 shadow-inner"
                 >
-                  <code class="text-sm text-fg-secondary">&lt;TorqBtn&gt;Clique aqui&lt;/TorqBtn&gt;</code>
+                  <code class="text-sm text-fg-secondary"
+                    >&lt;TorqBtn&gt;Clique aqui&lt;/TorqBtn&gt;</code
+                  >
                 </div>
               </div>
 
@@ -2141,7 +2156,9 @@ function handleClear() {
                 <div
                   class="rounded-2xl border-2 border-primary-200 bg-primary-50 dark:bg-primary-900/20 p-6 shadow-inner"
                 >
-                  <code class="text-sm text-fg-secondary">&lt;TorqBtn variant="primary"&gt;Ação Principal&lt;/TorqBtn&gt;</code>
+                  <code class="text-sm text-fg-secondary"
+                    >&lt;TorqBtn variant="primary"&gt;Ação Principal&lt;/TorqBtn&gt;</code
+                  >
                 </div>
                 <p class="text-xs text-fg-secondary mt-2">
                   Variantes disponíveis: primary, secondary, ghost, success, warning, danger, info
@@ -2153,7 +2170,9 @@ function handleClear() {
                 <div
                   class="rounded-2xl border-2 border-primary-200 bg-primary-50 dark:bg-primary-900/20 p-6 shadow-inner"
                 >
-                  <code class="text-sm text-fg-secondary">&lt;TorqBtn size="lg"&gt;Botão Grande&lt;/TorqBtn&gt;</code>
+                  <code class="text-sm text-fg-secondary"
+                    >&lt;TorqBtn size="lg"&gt;Botão Grande&lt;/TorqBtn&gt;</code
+                  >
                 </div>
                 <p class="text-xs text-fg-secondary mt-2">Tamanhos disponíveis: sm, md, lg</p>
               </div>
@@ -2163,7 +2182,9 @@ function handleClear() {
                 <div
                   class="rounded-2xl border-2 border-primary-200 bg-primary-50 dark:bg-primary-900/20 p-6 shadow-inner"
                 >
-                  <code class="text-sm text-fg-secondary">&lt;TorqBtn :loading="true"&gt;Carregando...&lt;/TorqBtn&gt;</code>
+                  <code class="text-sm text-fg-secondary"
+                    >&lt;TorqBtn :loading="true"&gt;Carregando...&lt;/TorqBtn&gt;</code
+                  >
                 </div>
               </div>
 
@@ -2172,9 +2193,11 @@ function handleClear() {
                 <div
                   class="rounded-2xl border-2 border-primary-200 bg-primary-50 dark:bg-primary-900/20 p-6 shadow-inner"
                 >
-                  <code class="text-sm text-fg-secondary whitespace-pre">&lt;TorqBtn variant="primary"&gt; &lt;template #prepend&gt; &lt;TorqIcon
+                  <code class="text-sm text-fg-secondary whitespace-pre"
+                    >&lt;TorqBtn variant="primary"&gt; &lt;template #prepend&gt; &lt;TorqIcon
                     icon="mdi:plus" :size="18" /&gt; &lt;/template&gt; Adicionar
-                    &lt;/TorqBtn&gt;</code>
+                    &lt;/TorqBtn&gt;</code
+                  >
                 </div>
               </div>
 
@@ -2183,9 +2206,11 @@ function handleClear() {
                 <div
                   class="rounded-2xl border-2 border-primary-200 bg-primary-50 dark:bg-primary-900/20 p-6 shadow-inner"
                 >
-                  <code class="text-sm text-fg-secondary whitespace-pre">&lt;TorqBtn variant="primary"&gt; Salvar &lt;template #append&gt; &lt;TorqIcon
+                  <code class="text-sm text-fg-secondary whitespace-pre"
+                    >&lt;TorqBtn variant="primary"&gt; Salvar &lt;template #append&gt; &lt;TorqIcon
                     icon="mdi:content-save" :size="18" /&gt; &lt;/template&gt;
-                    &lt;/TorqBtn&gt;</code>
+                    &lt;/TorqBtn&gt;</code
+                  >
                 </div>
               </div>
 
@@ -2194,7 +2219,9 @@ function handleClear() {
                 <div
                   class="rounded-2xl border-2 border-primary-200 bg-primary-50 dark:bg-primary-900/20 p-6 shadow-inner"
                 >
-                  <code class="text-sm text-fg-secondary">&lt;TorqBtn block&gt;Botão de Largura Total&lt;/TorqBtn&gt;</code>
+                  <code class="text-sm text-fg-secondary"
+                    >&lt;TorqBtn block&gt;Botão de Largura Total&lt;/TorqBtn&gt;</code
+                  >
                 </div>
               </div>
 
@@ -2203,7 +2230,9 @@ function handleClear() {
                 <div
                   class="rounded-2xl border-2 border-primary-200 bg-primary-50 dark:bg-primary-900/20 p-6 shadow-inner"
                 >
-                  <code class="text-sm text-fg-secondary">&lt;TorqBtn type="submit" variant="primary"&gt;Enviar&lt;/TorqBtn&gt;</code>
+                  <code class="text-sm text-fg-secondary"
+                    >&lt;TorqBtn type="submit" variant="primary"&gt;Enviar&lt;/TorqBtn&gt;</code
+                  >
                 </div>
               </div>
             </div>
@@ -2324,7 +2353,9 @@ function handleClear() {
                 <div
                   class="rounded-2xl border-2 border-primary-200 bg-primary-50 dark:bg-primary-900/20 p-6 shadow-inner"
                 >
-                  <code class="text-sm text-fg-secondary">&lt;TorqInput v-model="valor" placeholder="Digite aqui" /&gt;</code>
+                  <code class="text-sm text-fg-secondary"
+                    >&lt;TorqInput v-model="valor" placeholder="Digite aqui" /&gt;</code
+                  >
                 </div>
               </div>
 
@@ -2333,8 +2364,10 @@ function handleClear() {
                 <div
                   class="rounded-2xl border-2 border-primary-200 bg-primary-50 dark:bg-primary-900/20 p-6 shadow-inner"
                 >
-                  <code class="text-sm text-fg-secondary">&lt;TorqInput type="email" v-model="email" placeholder="email@exemplo.com"
-                    /&gt;</code>
+                  <code class="text-sm text-fg-secondary"
+                    >&lt;TorqInput type="email" v-model="email" placeholder="email@exemplo.com"
+                    /&gt;</code
+                  >
                 </div>
                 <p class="text-xs text-fg-secondary mt-2">
                   Tipos disponíveis: text, email, password, number, tel, url, search, etc.
@@ -2346,7 +2379,9 @@ function handleClear() {
                 <div
                   class="rounded-2xl border-2 border-primary-200 bg-primary-50 dark:bg-primary-900/20 p-6 shadow-inner"
                 >
-                  <code class="text-sm text-fg-secondary">&lt;TorqInput size="lg" v-model="valor" placeholder="Grande" /&gt;</code>
+                  <code class="text-sm text-fg-secondary"
+                    >&lt;TorqInput size="lg" v-model="valor" placeholder="Grande" /&gt;</code
+                  >
                 </div>
                 <p class="text-xs text-fg-secondary mt-2">Tamanhos disponíveis: sm, md, lg</p>
               </div>
@@ -2356,8 +2391,10 @@ function handleClear() {
                 <div
                   class="rounded-2xl border-2 border-primary-200 bg-primary-50 dark:bg-primary-900/20 p-6 shadow-inner"
                 >
-                  <code class="text-sm text-fg-secondary">&lt;TorqInput variant="success" v-model="valor" placeholder="Sucesso"
-                    /&gt;</code>
+                  <code class="text-sm text-fg-secondary"
+                    >&lt;TorqInput variant="success" v-model="valor" placeholder="Sucesso"
+                    /&gt;</code
+                  >
                 </div>
                 <p class="text-xs text-fg-secondary mt-2">
                   Variantes disponíveis: default, success, warning, error
@@ -2369,9 +2406,11 @@ function handleClear() {
                 <div
                   class="rounded-2xl border-2 border-primary-200 bg-primary-50 dark:bg-primary-900/20 p-6 shadow-inner"
                 >
-                  <code class="text-sm text-fg-secondary whitespace-pre">&lt;TorqInput :disabled="true" placeholder="Desabilitado" /&gt; &lt;TorqInput
+                  <code class="text-sm text-fg-secondary whitespace-pre"
+                    >&lt;TorqInput :disabled="true" placeholder="Desabilitado" /&gt; &lt;TorqInput
                     :readonly="true" value="Somente leitura" /&gt; &lt;TorqInput :required="true"
-                    placeholder="Obrigatório" /&gt;</code>
+                    placeholder="Obrigatório" /&gt;</code
+                  >
                 </div>
               </div>
 
@@ -2380,8 +2419,10 @@ function handleClear() {
                 <div
                   class="rounded-2xl border-2 border-primary-200 bg-primary-50 dark:bg-primary-900/20 p-6 shadow-inner"
                 >
-                  <code class="text-sm text-fg-secondary whitespace-pre">&lt;TorqInput type="email" v-model="email" :validate-on-blur="true"
-                    placeholder="email@exemplo.com" /&gt;</code>
+                  <code class="text-sm text-fg-secondary whitespace-pre"
+                    >&lt;TorqInput type="email" v-model="email" :validate-on-blur="true"
+                    placeholder="email@exemplo.com" /&gt;</code
+                  >
                 </div>
               </div>
             </div>
@@ -2463,23 +2504,29 @@ function handleClear() {
               <div>
                 <h4 class="mb-4 font-mono text-base font-bold text-fg">Básico</h4>
                 <div class="rounded-2xl border-2 border-primary-200 bg-primary-50 p-6 shadow-inner">
-                  <code class="text-sm text-fg-secondary">&lt;TorqTextField label="Nome" :habilitado="true" /&gt;</code>
+                  <code class="text-sm text-fg-secondary"
+                    >&lt;TorqTextField label="Nome" :habilitado="true" /&gt;</code
+                  >
                 </div>
               </div>
 
               <div>
                 <h4 class="mb-4 font-mono text-base font-bold text-fg">Com CPF</h4>
                 <div class="rounded-2xl border-2 border-primary-200 bg-primary-50 p-6 shadow-inner">
-                  <code class="text-sm text-fg-secondary">&lt;TorqTextField label="CPF" cpf :habilitado="true" :clearable="true"
-                    /&gt;</code>
+                  <code class="text-sm text-fg-secondary"
+                    >&lt;TorqTextField label="CPF" cpf :habilitado="true" :clearable="true"
+                    /&gt;</code
+                  >
                 </div>
               </div>
 
               <div>
                 <h4 class="mb-4 font-mono text-base font-bold text-fg">Com Validação</h4>
                 <div class="rounded-2xl border-2 border-primary-200 bg-primary-50 p-6 shadow-inner">
-                  <code class="text-sm text-fg-secondary">&lt;TorqTextField label="Email" type="email" :obrigatorio="true"
-                    :habilitado="true" /&gt;</code>
+                  <code class="text-sm text-fg-secondary"
+                    >&lt;TorqTextField label="Email" type="email" :obrigatorio="true"
+                    :habilitado="true" /&gt;</code
+                  >
                 </div>
               </div>
             </div>
@@ -2569,24 +2616,30 @@ function handleClear() {
               <div>
                 <h4 class="mb-4 font-mono text-base font-bold text-fg">Básico</h4>
                 <div class="rounded-2xl border-2 border-primary-200 bg-primary-50 p-6 shadow-inner">
-                  <code class="text-sm text-fg-secondary">&lt;TorqComboField label="Cidade" :itens="cities" itemText="nome"
-                    :habilitado="true" /&gt;</code>
+                  <code class="text-sm text-fg-secondary"
+                    >&lt;TorqComboField label="Cidade" :itens="cities" itemText="nome"
+                    :habilitado="true" /&gt;</code
+                  >
                 </div>
               </div>
 
               <div>
                 <h4 class="mb-4 font-mono text-base font-bold text-fg">Com Clear</h4>
                 <div class="rounded-2xl border-2 border-primary-200 bg-primary-50 p-6 shadow-inner">
-                  <code class="text-sm text-fg-secondary">&lt;TorqComboField label="Cidade" :itens="cities" itemText="nome"
-                    :habilitado="true" :clearable="true" /&gt;</code>
+                  <code class="text-sm text-fg-secondary"
+                    >&lt;TorqComboField label="Cidade" :itens="cities" itemText="nome"
+                    :habilitado="true" :clearable="true" /&gt;</code
+                  >
                 </div>
               </div>
 
               <div>
                 <h4 class="mb-4 font-mono text-base font-bold text-fg">Com Dados Remotos</h4>
                 <div class="rounded-2xl border-2 border-primary-200 bg-primary-50 p-6 shadow-inner">
-                  <code class="text-sm text-fg-secondary">&lt;TorqComboField remoteUrl="https://api.example.com/cities" itemText="nome"
-                    :habilitado="true" /&gt;</code>
+                  <code class="text-sm text-fg-secondary"
+                    >&lt;TorqComboField remoteUrl="https://api.example.com/cities" itemText="nome"
+                    :habilitado="true" /&gt;</code
+                  >
                 </div>
               </div>
             </div>
@@ -3008,14 +3061,18 @@ function handleClear() {
               <div>
                 <h4 class="mb-4 font-mono text-base font-bold text-fg">Com Variante</h4>
                 <div class="rounded-2xl border-2 border-primary-200 bg-primary-50 p-6 shadow-inner">
-                  <code class="text-sm text-fg-secondary">&lt;TorqChip label="Primary" variant="primary" /&gt;</code>
+                  <code class="text-sm text-fg-secondary"
+                    >&lt;TorqChip label="Primary" variant="primary" /&gt;</code
+                  >
                 </div>
               </div>
 
               <div>
                 <h4 class="mb-4 font-mono text-base font-bold text-fg">Com Funcionalidades</h4>
                 <div class="rounded-2xl border-2 border-primary-200 bg-primary-50 p-6 shadow-inner">
-                  <code class="text-sm text-fg-secondary">&lt;TorqChip label="Closable" :closable="true" variant="primary" /&gt;</code>
+                  <code class="text-sm text-fg-secondary"
+                    >&lt;TorqChip label="Closable" :closable="true" variant="primary" /&gt;</code
+                  >
                 </div>
               </div>
             </div>
@@ -3093,12 +3150,16 @@ function handleClear() {
                       <ul class="space-y-2 text-sm text-fg-secondary">
                         <li class="flex items-start gap-2">
                           <span class="mt-1 text-primary-600">✓</span>
-                          <span>Navegação completa por teclado (Arrow Keys, Enter, Escape, Home,
-                            End)</span>
+                          <span
+                            >Navegação completa por teclado (Arrow Keys, Enter, Escape, Home,
+                            End)</span
+                          >
                         </li>
                         <li class="flex items-start gap-2">
                           <span class="mt-1 text-primary-600">✓</span>
-                          <span>Suporte a ícones, atalhos e estados (disabled, danger, divider)</span>
+                          <span
+                            >Suporte a ícones, atalhos e estados (disabled, danger, divider)</span
+                          >
                         </li>
                         <li class="flex items-start gap-2">
                           <span class="mt-1 text-primary-600">✓</span>
@@ -3132,7 +3193,8 @@ function handleClear() {
   :items="menuItems"
   @update:model-value="menuVisible = $event"
   @select="handleMenuSelect"
-/&gt;</pre>
+/&gt;</pre
+                  >
                 </div>
               </div>
             </div>
@@ -3201,7 +3263,8 @@ function handleClear() {
   label="Switch Básico"
   description="Descrição do switch"
   :required="true"
-/&gt;</pre>
+/&gt;</pre
+                  >
                 </div>
               </div>
             </div>
@@ -3297,7 +3360,8 @@ function handleClear() {
   :max="100"
   :step="1"
   :show-value="true"
-/&gt;</pre>
+/&gt;</pre
+                  >
                 </div>
               </div>
             </div>
@@ -3368,7 +3432,8 @@ function handleClear() {
   :addable="true"
   @tab-click="handleTabClick"
   @tab-close="handleTabClose"
-/&gt;</pre>
+/&gt;</pre
+                  >
                 </div>
               </div>
             </div>
@@ -3567,7 +3632,9 @@ function handleClear() {
                                 class="text-xl font-semibold text-gray-900 dark:text-gray-100 bg-transparent border-none outline-none focus:ring-2 focus:ring-primary-500 rounded px-2 -mx-2"
                               />
                               <div class="flex items-center gap-2 mt-0.5">
-                                <span class="text-xs text-gray-500 dark:text-gray-400">Última edição: há 5 minutos</span>
+                                <span class="text-xs text-gray-500 dark:text-gray-400"
+                                  >Última edição: há 5 minutos</span
+                                >
                                 <span
                                   v-if="isCollaborating"
                                   class="flex items-center gap-1 text-xs text-success-600 dark:text-success-400"
@@ -3719,7 +3786,8 @@ function handleClear() {
     &lt;TorqBtn variant="primary"&gt;Novo&lt;/TorqBtn&gt;
     &lt;TorqBtn variant="secondary"&gt;Exportar&lt;/TorqBtn&gt;
   &lt;/template&gt;
-&lt;/TorqToolbar&gt;</pre>
+&lt;/TorqToolbar&gt;</pre
+                  >
                 </div>
               </div>
             </div>
@@ -3870,7 +3938,9 @@ function handleClear() {
                 <div
                   class="rounded-2xl border-2 border-primary-200 bg-primary-50 dark:bg-primary-900/20 p-6 shadow-inner"
                 >
-                  <code class="text-sm text-fg-secondary">&lt;TorqCard&gt;Conteúdo do card&lt;/TorqCard&gt;</code>
+                  <code class="text-sm text-fg-secondary"
+                    >&lt;TorqCard&gt;Conteúdo do card&lt;/TorqCard&gt;</code
+                  >
                 </div>
               </div>
 
@@ -3879,8 +3949,10 @@ function handleClear() {
                 <div
                   class="rounded-2xl border-2 border-primary-200 bg-primary-50 dark:bg-primary-900/20 p-6 shadow-inner"
                 >
-                  <code class="text-sm text-fg-secondary">&lt;TorqCard title="Título" subtitle="Subtítulo" padding="lg"&gt; Conteúdo do
-                    card &lt;/TorqCard&gt;</code>
+                  <code class="text-sm text-fg-secondary"
+                    >&lt;TorqCard title="Título" subtitle="Subtítulo" padding="lg"&gt; Conteúdo do
+                    card &lt;/TorqCard&gt;</code
+                  >
                 </div>
               </div>
 
@@ -3889,7 +3961,9 @@ function handleClear() {
                 <div
                   class="rounded-2xl border-2 border-primary-200 bg-primary-50 dark:bg-primary-900/20 p-6 shadow-inner"
                 >
-                  <code class="text-sm text-fg-secondary">&lt;TorqCard variant="elevated"&gt; Conteúdo do card &lt;/TorqCard&gt;</code>
+                  <code class="text-sm text-fg-secondary"
+                    >&lt;TorqCard variant="elevated"&gt; Conteúdo do card &lt;/TorqCard&gt;</code
+                  >
                 </div>
                 <p class="text-xs text-fg-secondary mt-2">
                   Variantes disponíveis: default, elevated, outlined
@@ -3901,7 +3975,9 @@ function handleClear() {
                 <div
                   class="rounded-2xl border-2 border-primary-200 bg-primary-50 dark:bg-primary-900/20 p-6 shadow-inner"
                 >
-                  <code class="text-sm text-fg-secondary">&lt;TorqCard padding="lg"&gt;Conteúdo&lt;/TorqCard&gt;</code>
+                  <code class="text-sm text-fg-secondary"
+                    >&lt;TorqCard padding="lg"&gt;Conteúdo&lt;/TorqCard&gt;</code
+                  >
                 </div>
                 <p class="text-xs text-fg-secondary mt-2">Tamanhos disponíveis: none, sm, md, lg</p>
               </div>
@@ -3911,8 +3987,10 @@ function handleClear() {
                 <div
                   class="rounded-2xl border-2 border-primary-200 bg-primary-50 dark:bg-primary-900/20 p-6 shadow-inner"
                 >
-                  <code class="text-sm text-fg-secondary whitespace-pre">&lt;TorqCard :clickable="true" @click="handleClick" &gt; Conteúdo do card
-                    &lt;/TorqCard&gt;</code>
+                  <code class="text-sm text-fg-secondary whitespace-pre"
+                    >&lt;TorqCard :clickable="true" @click="handleClick" &gt; Conteúdo do card
+                    &lt;/TorqCard&gt;</code
+                  >
                 </div>
               </div>
 
@@ -3921,10 +3999,12 @@ function handleClear() {
                 <div
                   class="rounded-2xl border-2 border-primary-200 bg-primary-50 dark:bg-primary-900/20 p-6 shadow-inner"
                 >
-                  <code class="text-sm text-fg-secondary whitespace-pre">&lt;TorqCard padding="lg"&gt; &lt;template #header&gt; &lt;h3&gt;Header
+                  <code class="text-sm text-fg-secondary whitespace-pre"
+                    >&lt;TorqCard padding="lg"&gt; &lt;template #header&gt; &lt;h3&gt;Header
                     Customizado&lt;/h3&gt; &lt;/template&gt; Conteúdo principal &lt;template
                     #footer&gt; &lt;TorqBtn&gt;Ação&lt;/TorqBtn&gt; &lt;/template&gt;
-                    &lt;/TorqCard&gt;</code>
+                    &lt;/TorqCard&gt;</code
+                  >
                 </div>
               </div>
             </div>
@@ -4042,7 +4122,9 @@ function handleClear() {
                 <div
                   class="rounded-2xl border-2 border-primary-200 bg-primary-50 dark:bg-primary-900/20 p-6 shadow-inner"
                 >
-                  <code class="text-sm text-fg-secondary">&lt;TorqAlert variant="info"&gt; Mensagem de alerta &lt;/TorqAlert&gt;</code>
+                  <code class="text-sm text-fg-secondary"
+                    >&lt;TorqAlert variant="info"&gt; Mensagem de alerta &lt;/TorqAlert&gt;</code
+                  >
                 </div>
               </div>
 
@@ -4051,8 +4133,10 @@ function handleClear() {
                 <div
                   class="rounded-2xl border-2 border-primary-200 bg-primary-50 dark:bg-primary-900/20 p-6 shadow-inner"
                 >
-                  <code class="text-sm text-fg-secondary">&lt;TorqAlert variant="success"&gt; Operação realizada com sucesso!
-                    &lt;/TorqAlert&gt;</code>
+                  <code class="text-sm text-fg-secondary"
+                    >&lt;TorqAlert variant="success"&gt; Operação realizada com sucesso!
+                    &lt;/TorqAlert&gt;</code
+                  >
                 </div>
                 <p class="text-xs text-fg-secondary mt-2">
                   Variantes disponíveis: info, success, warning, error
@@ -4064,8 +4148,10 @@ function handleClear() {
                 <div
                   class="rounded-2xl border-2 border-primary-200 bg-primary-50 dark:bg-primary-900/20 p-6 shadow-inner"
                 >
-                  <code class="text-sm text-fg-secondary whitespace-pre">&lt;TorqAlert variant="info" :closable="true" @close="handleClose" &gt;
-                    Mensagem que pode ser fechada &lt;/TorqAlert&gt;</code>
+                  <code class="text-sm text-fg-secondary whitespace-pre"
+                    >&lt;TorqAlert variant="info" :closable="true" @close="handleClose" &gt;
+                    Mensagem que pode ser fechada &lt;/TorqAlert&gt;</code
+                  >
                 </div>
               </div>
 
@@ -4074,9 +4160,11 @@ function handleClear() {
                 <div
                   class="rounded-2xl border-2 border-primary-200 bg-primary-50 dark:bg-primary-900/20 p-6 shadow-inner"
                 >
-                  <code class="text-sm text-fg-secondary whitespace-pre">&lt;TorqAlert variant="success"&gt; &lt;div class="flex items-center gap-2"&gt;
+                  <code class="text-sm text-fg-secondary whitespace-pre"
+                    >&lt;TorqAlert variant="success"&gt; &lt;div class="flex items-center gap-2"&gt;
                     &lt;TorqIcon icon="mdi:check-circle" :size="20" /&gt;
-                    &lt;span&gt;Sucesso!&lt;/span&gt; &lt;/div&gt; &lt;/TorqAlert&gt;</code>
+                    &lt;span&gt;Sucesso!&lt;/span&gt; &lt;/div&gt; &lt;/TorqAlert&gt;</code
+                  >
                 </div>
               </div>
             </div>
@@ -4311,7 +4399,9 @@ function handleClear() {
                 <div
                   class="rounded-2xl border-2 border-primary-200 bg-primary-50 dark:bg-primary-900/20 p-6 shadow-inner"
                 >
-                  <code class="text-sm text-fg-secondary">&lt;TorqIcon icon="mdi:star" :size="32" /&gt;</code>
+                  <code class="text-sm text-fg-secondary"
+                    >&lt;TorqIcon icon="mdi:star" :size="32" /&gt;</code
+                  >
                 </div>
               </div>
 
@@ -4320,7 +4410,9 @@ function handleClear() {
                 <div
                   class="rounded-2xl border-2 border-primary-200 bg-primary-50 dark:bg-primary-900/20 p-6 shadow-inner"
                 >
-                  <code class="text-sm text-fg-secondary">&lt;TorqIcon icon="mdi:heart" :size="24" class="text-primary-600" /&gt;</code>
+                  <code class="text-sm text-fg-secondary"
+                    >&lt;TorqIcon icon="mdi:heart" :size="24" class="text-primary-600" /&gt;</code
+                  >
                 </div>
               </div>
 
@@ -4329,7 +4421,9 @@ function handleClear() {
                 <div
                   class="rounded-2xl border-2 border-primary-200 bg-primary-50 dark:bg-primary-900/20 p-6 shadow-inner"
                 >
-                  <code class="text-sm text-fg-secondary">&lt;TorqIcon icon="mdi:arrow-right" :size="24" :rotate="90" /&gt;</code>
+                  <code class="text-sm text-fg-secondary"
+                    >&lt;TorqIcon icon="mdi:arrow-right" :size="24" :rotate="90" /&gt;</code
+                  >
                 </div>
                 <p class="text-xs text-fg-secondary mt-2">
                   Rotação disponível: 0, 45, 90, 135, 180, 225, 270, 315
@@ -4341,8 +4435,10 @@ function handleClear() {
                 <div
                   class="rounded-2xl border-2 border-primary-200 bg-primary-50 dark:bg-primary-900/20 p-6 shadow-inner"
                 >
-                  <code class="text-sm text-fg-secondary whitespace-pre">&lt;TorqIcon icon="mdi:arrow-right" :size="24" :flip-h="true" /&gt;
-                    &lt;TorqIcon icon="mdi:arrow-right" :size="24" :flip-v="true" /&gt;</code>
+                  <code class="text-sm text-fg-secondary whitespace-pre"
+                    >&lt;TorqIcon icon="mdi:arrow-right" :size="24" :flip-h="true" /&gt;
+                    &lt;TorqIcon icon="mdi:arrow-right" :size="24" :flip-v="true" /&gt;</code
+                  >
                 </div>
               </div>
 
@@ -4351,7 +4447,9 @@ function handleClear() {
                 <div
                   class="rounded-2xl border-2 border-primary-200 bg-primary-50 dark:bg-primary-900/20 p-6 shadow-inner"
                 >
-                  <code class="text-sm text-fg-secondary whitespace-pre">&lt;TorqIcon icon="mdi:home" :size="24" aria-label="Ícone de casa" /&gt;</code>
+                  <code class="text-sm text-fg-secondary whitespace-pre"
+                    >&lt;TorqIcon icon="mdi:home" :size="24" aria-label="Ícone de casa" /&gt;</code
+                  >
                 </div>
               </div>
 
@@ -4360,7 +4458,9 @@ function handleClear() {
                 <div
                   class="rounded-2xl border-2 border-primary-200 bg-primary-50 dark:bg-primary-900/20 p-6 shadow-inner"
                 >
-                  <code class="text-sm text-fg-secondary whitespace-pre">&lt;TorqIcon path="M12 2L2 7l10 5 10-5-10-5z" :size="24" /&gt;</code>
+                  <code class="text-sm text-fg-secondary whitespace-pre"
+                    >&lt;TorqIcon path="M12 2L2 7l10 5 10-5-10-5z" :size="24" /&gt;</code
+                  >
                 </div>
               </div>
             </div>
@@ -4547,7 +4647,9 @@ function handleClear() {
               >
                 <div class="flex items-center gap-3">
                   <span class="text-3xl">⚠</span>
-                  <span class="text-lg font-bold">Por favor, preencha todos os campos obrigatórios.</span>
+                  <span class="text-lg font-bold"
+                    >Por favor, preencha todos os campos obrigatórios.</span
+                  >
                 </div>
               </TorqAlert>
             </div>
@@ -5216,8 +5318,12 @@ function handleClear() {
                 class="text-primary-600 dark:text-primary-400"
               />
               <div class="flex flex-col">
-                <span class="text-sm font-semibold text-gray-900 dark:text-gray-100">Gestão de Projetos</span>
-                <span class="text-xs text-gray-500 dark:text-gray-400">{{ toolbarPageItemsCount }} projetos disponíveis</span>
+                <span class="text-sm font-semibold text-gray-900 dark:text-gray-100"
+                  >Gestão de Projetos</span
+                >
+                <span class="text-xs text-gray-500 dark:text-gray-400"
+                  >{{ toolbarPageItemsCount }} projetos disponíveis</span
+                >
               </div>
             </div>
             <div class="flex items-center gap-2 ml-4">
@@ -5544,7 +5650,9 @@ function handleClear() {
                       <TorqAvatar size="sm" label="A" />
                       <TorqAvatar size="sm" label="B" />
                       <TorqAvatar size="sm" label="C" />
-                      <span class="ml-auto text-xs text-gray-500 dark:text-gray-400">3 membros</span>
+                      <span class="ml-auto text-xs text-gray-500 dark:text-gray-400"
+                        >3 membros</span
+                      >
                     </div>
                   </div>
                 </TorqCard>
@@ -5645,7 +5753,9 @@ function handleClear() {
                 </h3>
                 <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
                   Esta página demonstra o uso completo do componente
-                  <code class="font-mono text-xs bg-white dark:bg-gray-800 px-1.5 py-0.5 rounded">TorqToolbar</code>
+                  <code class="font-mono text-xs bg-white dark:bg-gray-800 px-1.5 py-0.5 rounded"
+                    >TorqToolbar</code
+                  >
                   em um contexto real de aplicação. O toolbar inclui: busca com debounce, ações
                   personalizadas, controle de visualização, notificações, filtros e muito mais.
                   Experimente interagir com os controles para ver todas as funcionalidades em ação.
@@ -5730,7 +5840,9 @@ function handleClear() {
                     :size="16"
                     class="sm:w-[18px] sm:h-[18px] mr-1 sm:mr-1.5"
                   />
-                  <span class="hidden sm:inline">{{ datatablePageLoading ? "Parar" : "Simular" }} Loading</span>
+                  <span class="hidden sm:inline"
+                    >{{ datatablePageLoading ? "Parar" : "Simular" }} Loading</span
+                  >
                   <span class="sm:hidden">{{ datatablePageLoading ? "Parar" : "Loading" }}</span>
                 </TorqBtn>
                 <TorqBtn
@@ -5892,7 +6004,9 @@ function handleClear() {
                     :size="16"
                     class="sm:w-[18px] sm:h-[18px] flex-shrink-0 mt-0.5 sm:mt-0"
                   />
-                  <span class="text-xs sm:text-sm">Dê duplo clique em qualquer célula da tabela abaixo para editar o valor</span>
+                  <span class="text-xs sm:text-sm"
+                    >Dê duplo clique em qualquer célula da tabela abaixo para editar o valor</span
+                  >
                 </div>
               </TorqAlert>
             </div>

@@ -382,9 +382,13 @@ const state = useTorqDataTable(props, (event: string, ...args: unknown[]) => {
     >
       <div class="text-xs sm:text-sm text-fg-secondary order-2 sm:order-1">
         <span v-if="selectable && state.selectedRows.value.size > 0">
-          <span class="hidden sm:inline">{{ state.selectedRows.value.size }} de
-            {{ state.filteredData.value.length }} selecionados</span>
-          <span class="sm:hidden">{{ state.selectedRows.value.size }}/{{ state.filteredData.value.length }}</span>
+          <span class="hidden sm:inline"
+            >{{ state.selectedRows.value.size }} de
+            {{ state.filteredData.value.length }} selecionados</span
+          >
+          <span class="sm:hidden"
+            >{{ state.selectedRows.value.size }}/{{ state.filteredData.value.length }}</span
+          >
         </span>
         <span v-else>
           {{ state.filteredData.value.length }} <span class="hidden sm:inline">itens</span>
@@ -397,7 +401,9 @@ const state = useTorqDataTable(props, (event: string, ...args: unknown[]) => {
         data-testid="torq-datatable-pagination"
       >
         <div class="flex items-center gap-2 text-xs sm:text-sm">
-          <label for="items-per-page" class="text-fg-secondary hidden sm:inline">Itens por página:</label>
+          <label for="items-per-page" class="text-fg-secondary hidden sm:inline"
+            >Itens por página:</label
+          >
           <label for="items-per-page" class="text-fg-secondary sm:hidden">Por página:</label>
           <select
             id="items-per-page"

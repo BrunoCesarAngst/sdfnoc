@@ -249,7 +249,9 @@ defineExpose({
       >
         <slot>{{ displayLabel }}</slot>
         <span v-if="required" class="text-danger-600 ml-1 text-lg">*</span>
-        <span v-if="state.isDirty.value" class="text-xs text-gray-400 ml-2 font-normal">(modificado)</span>
+        <span v-if="state.isDirty.value" class="text-xs text-gray-400 ml-2 font-normal"
+          >(modificado)</span
+        >
       </label>
     </div>
 

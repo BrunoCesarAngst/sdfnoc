@@ -557,5 +557,5 @@ export const safelist: string[] = [
   "z-40",
   "z-50",
   "z-9999",
-  "zoom-in-95"
+  "zoom-in-95",
 ];
