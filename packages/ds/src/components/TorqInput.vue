@@ -64,6 +64,16 @@ const filteredAttrs = computed(() => {
   return result;
 });
 
+// aria-describedby: garante que seja sempre string | undefined
+const ariaDescribedBy = computed((): string | undefined => {
+  const fromAttrs = attrs["aria-describedby"];
+  // Garante que o valor seja string ou undefined, nunca objeto vazio
+  if (typeof fromAttrs === "string" && fromAttrs.length > 0) {
+    return fromAttrs;
+  }
+  return state.hasError.value ? `${id.value}-error` : undefined;
+});
+
 // classes do input (100% tailwind)
 const inputClasses = computed(() => {
   const baseClasses = [
@@ -135,9 +145,7 @@ defineExpose({
     :aria-required="state.isRequired.value"
     :aria-readonly="state.isReadonly.value ? 'true' : undefined"
     :aria-disabled="state.isDisabled.value ? 'true' : undefined"
-    :aria-describedby="
-      attrs['aria-describedby'] || (state.hasError.value ? `${state.id}-error` : undefined)
-    "
+    :aria-describedby="ariaDescribedBy"
     :role="inputRole"
     :class="inputClasses"
     :data-testid="testId"
