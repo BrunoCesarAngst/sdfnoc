@@ -120,7 +120,7 @@ const BreadcrumbItemComponent = defineComponent({
               "inline-flex items-center gap-1.5 px-2 py-1.5 text-sm bg-transparent border-0 rounded-md cursor-default no-underline transition-all whitespace-nowrap",
               {
                 "font-medium text-gray-900": props.isLast,
-                "cursor-pointer text-blue-500 hover:bg-blue-50 hover:text-blue-600 active:bg-blue-100":
+                "cursor-pointer text-brand-500 hover:bg-brand-50 hover:text-brand-600 active:bg-brand-100":
                   isClickable,
               },
             ],
