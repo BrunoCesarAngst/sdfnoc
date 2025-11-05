@@ -509,10 +509,16 @@ export const safelist: string[] = ${JSON.stringify(safelist, null, 2)};
     console.log(`✅ Generated ${outputPath}`);
 
     // Formata o arquivo com Prettier se disponível (silenciosamente)
+    // Usa caminho relativo do workspace root para encontrar prettier
     try {
-      await execAsync(`npx prettier --write "${outputPath}"`, { cwd: join(__dirname, "../..") });
+      const workspaceRoot = join(__dirname, "../../../");
+      const relativePath = relative(workspaceRoot, outputPath).replace(/\\/g, "/");
+      await execAsync(`pnpm prettier --write "${relativePath}"`, {
+        cwd: workspaceRoot,
+        stdio: "ignore",
+      });
     } catch (prettierError) {
-      // Ignora erro se prettier não estiver disponível
+      // Ignora erro se prettier não estiver disponível (normal em CI)
     }
 
     return true;
