@@ -3,6 +3,23 @@ import { mount } from "@vue/test-utils";
 import * as stories from "../stories/components/TorqBtn.stories";
 import { TorqBtn } from "@torq/ds";
 
+/**
+ * Normaliza o HTML para snapshot tests, removendo valores que variam entre builds:
+ * - data-v-* (scoped styles do Vue) - hash que muda entre builds
+ * - Comentários Vue que variam (<!--v-if--> vs <!---->)
+ */
+function normalizeSnapshotHtml(html: string): string {
+  return (
+    html
+      // Normaliza data-v-* para um valor consistente (hash do Vue scoped styles)
+      .replace(/data-v-[a-f0-9]+/g, "data-v-hash")
+      // Normaliza todos os comentários Vue vazios para um formato consistente
+      .replace(/<!---->/g, "<!--v-if-->")
+      // Remove espaços em branco extras entre tags
+      .replace(/>\s+</g, "><")
+  );
+}
+
 describe("TorqBtn - Snapshot Tests com Portable Stories", () => {
   beforeEach(() => {
     // Limpar o body antes de cada teste
@@ -24,7 +41,7 @@ describe("TorqBtn - Snapshot Tests com Portable Stories", () => {
     if (renderResult) {
       // Criar componente Vue a partir do resultado do render
       const wrapper = mount(renderResult);
-      expect(wrapper.html()).toMatchSnapshot("primary-story");
+      expect(normalizeSnapshotHtml(wrapper.html())).toMatchSnapshot("primary-story");
       wrapper.unmount();
     } else {
       // Fallback: montar diretamente com os args
@@ -32,7 +49,7 @@ describe("TorqBtn - Snapshot Tests com Portable Stories", () => {
         props: Primary.args || {},
         slots: { default: "Botão Primary" },
       });
-      expect(wrapper.html()).toMatchSnapshot("primary-story");
+      expect(normalizeSnapshotHtml(wrapper.html())).toMatchSnapshot("primary-story");
       wrapper.unmount();
     }
   });
@@ -47,14 +64,14 @@ describe("TorqBtn - Snapshot Tests com Portable Stories", () => {
 
     if (renderResult) {
       const wrapper = mount(renderResult);
-      expect(wrapper.html()).toMatchSnapshot("secondary-story");
+      expect(normalizeSnapshotHtml(wrapper.html())).toMatchSnapshot("secondary-story");
       wrapper.unmount();
     } else {
       const wrapper = mount(TorqBtn, {
         props: Secondary.args || {},
         slots: { default: "Botão Secondary" },
       });
-      expect(wrapper.html()).toMatchSnapshot("secondary-story");
+      expect(normalizeSnapshotHtml(wrapper.html())).toMatchSnapshot("secondary-story");
       wrapper.unmount();
     }
   });
@@ -67,14 +84,14 @@ describe("TorqBtn - Snapshot Tests com Portable Stories", () => {
 
     if (renderResult) {
       const wrapper = mount(renderResult);
-      expect(wrapper.html()).toMatchSnapshot("ghost-story");
+      expect(normalizeSnapshotHtml(wrapper.html())).toMatchSnapshot("ghost-story");
       wrapper.unmount();
     } else {
       const wrapper = mount(TorqBtn, {
         props: Ghost.args || {},
         slots: { default: "Botão Ghost" },
       });
-      expect(wrapper.html()).toMatchSnapshot("ghost-story");
+      expect(normalizeSnapshotHtml(wrapper.html())).toMatchSnapshot("ghost-story");
       wrapper.unmount();
     }
   });
@@ -87,14 +104,14 @@ describe("TorqBtn - Snapshot Tests com Portable Stories", () => {
 
     if (renderResult) {
       const wrapper = mount(renderResult);
-      expect(wrapper.html()).toMatchSnapshot("default-story");
+      expect(normalizeSnapshotHtml(wrapper.html())).toMatchSnapshot("default-story");
       wrapper.unmount();
     } else {
       const wrapper = mount(TorqBtn, {
         props: Default.args || {},
         slots: { default: "Botão Padrão" },
       });
-      expect(wrapper.html()).toMatchSnapshot("default-story");
+      expect(normalizeSnapshotHtml(wrapper.html())).toMatchSnapshot("default-story");
       wrapper.unmount();
     }
   });
@@ -107,14 +124,14 @@ describe("TorqBtn - Snapshot Tests com Portable Stories", () => {
 
     if (renderResult) {
       const wrapper = mount(renderResult);
-      expect(wrapper.html()).toMatchSnapshot("disabled-story");
+      expect(normalizeSnapshotHtml(wrapper.html())).toMatchSnapshot("disabled-story");
       wrapper.unmount();
     } else {
       const wrapper = mount(TorqBtn, {
         props: Disabled.args || {},
         slots: { default: "Botão Desabilitado" },
       });
-      expect(wrapper.html()).toMatchSnapshot("disabled-story");
+      expect(normalizeSnapshotHtml(wrapper.html())).toMatchSnapshot("disabled-story");
       wrapper.unmount();
     }
   });
@@ -127,14 +144,14 @@ describe("TorqBtn - Snapshot Tests com Portable Stories", () => {
 
     if (renderResult) {
       const wrapper = mount(renderResult);
-      expect(wrapper.html()).toMatchSnapshot("loading-story");
+      expect(normalizeSnapshotHtml(wrapper.html())).toMatchSnapshot("loading-story");
       wrapper.unmount();
     } else {
       const wrapper = mount(TorqBtn, {
         props: Loading.args || {},
         slots: { default: "Carregando..." },
       });
-      expect(wrapper.html()).toMatchSnapshot("loading-story");
+      expect(normalizeSnapshotHtml(wrapper.html())).toMatchSnapshot("loading-story");
       wrapper.unmount();
     }
   });
@@ -147,14 +164,14 @@ describe("TorqBtn - Snapshot Tests com Portable Stories", () => {
 
     if (renderResult) {
       const wrapper = mount(renderResult);
-      expect(wrapper.html()).toMatchSnapshot("danger-story");
+      expect(normalizeSnapshotHtml(wrapper.html())).toMatchSnapshot("danger-story");
       wrapper.unmount();
     } else {
       const wrapper = mount(TorqBtn, {
         props: Danger.args || {},
         slots: { default: "Botão Danger" },
       });
-      expect(wrapper.html()).toMatchSnapshot("danger-story");
+      expect(normalizeSnapshotHtml(wrapper.html())).toMatchSnapshot("danger-story");
       wrapper.unmount();
     }
   });
@@ -167,14 +184,14 @@ describe("TorqBtn - Snapshot Tests com Portable Stories", () => {
 
     if (renderResult) {
       const wrapper = mount(renderResult);
-      expect(wrapper.html()).toMatchSnapshot("success-story");
+      expect(normalizeSnapshotHtml(wrapper.html())).toMatchSnapshot("success-story");
       wrapper.unmount();
     } else {
       const wrapper = mount(TorqBtn, {
         props: Success.args || {},
         slots: { default: "Botão Success" },
       });
-      expect(wrapper.html()).toMatchSnapshot("success-story");
+      expect(normalizeSnapshotHtml(wrapper.html())).toMatchSnapshot("success-story");
       wrapper.unmount();
     }
   });
@@ -187,14 +204,14 @@ describe("TorqBtn - Snapshot Tests com Portable Stories", () => {
 
     if (renderResult) {
       const wrapper = mount(renderResult);
-      expect(wrapper.html()).toMatchSnapshot("warning-story");
+      expect(normalizeSnapshotHtml(wrapper.html())).toMatchSnapshot("warning-story");
       wrapper.unmount();
     } else {
       const wrapper = mount(TorqBtn, {
         props: Warning.args || {},
         slots: { default: "Botão Warning" },
       });
-      expect(wrapper.html()).toMatchSnapshot("warning-story");
+      expect(normalizeSnapshotHtml(wrapper.html())).toMatchSnapshot("warning-story");
       wrapper.unmount();
     }
   });
@@ -207,14 +224,14 @@ describe("TorqBtn - Snapshot Tests com Portable Stories", () => {
 
     if (renderResult) {
       const wrapper = mount(renderResult);
-      expect(wrapper.html()).toMatchSnapshot("info-story");
+      expect(normalizeSnapshotHtml(wrapper.html())).toMatchSnapshot("info-story");
       wrapper.unmount();
     } else {
       const wrapper = mount(TorqBtn, {
         props: Info.args || {},
         slots: { default: "Botão Info" },
       });
-      expect(wrapper.html()).toMatchSnapshot("info-story");
+      expect(normalizeSnapshotHtml(wrapper.html())).toMatchSnapshot("info-story");
       wrapper.unmount();
     }
   });
