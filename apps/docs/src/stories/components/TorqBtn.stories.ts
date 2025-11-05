@@ -791,31 +791,31 @@ it('deve encontrar botão por data-testid', () => {
     components: { TorqBtn },
     template: `
       <div class="space-y-6 p-8 max-w-4xl">
-        <div class="bg-blue-50 border border-blue-200 rounded-lg p-6">
-          <h3 class="text-lg font-semibold text-blue-900 mb-4">
+        <div class="bg-brand-50 border border-brand-200 rounded-lg p-6">
+          <h3 class="text-lg font-semibold text-brand-900 mb-4">
             🧪 Componente Preparado para Testes
           </h3>
-          <p class="text-blue-800 mb-4">
-            Este componente possui <code class="bg-blue-200 text-blue-900 px-2 py-1 rounded">data-testid</code>
+          <p class="text-brand-800 mb-4">
+            Este componente possui <code class="bg-brand-200 text-brand-900 px-2 py-1 rounded">data-testid</code>
             configurados para facilitar testes automatizados.
           </p>
           <div class="space-y-4">
-            <div class="bg-white rounded-lg p-4 border border-blue-200">
-              <h4 class="font-semibold text-blue-900 mb-2">Botão Padrão</h4>
+            <div class="bg-white rounded-lg p-4 border border-brand-200">
+              <h4 class="font-semibold text-brand-900 mb-2">Botão Padrão</h4>
               <TorqBtn>Botão de Teste</TorqBtn>
               <p class="text-sm text-gray-700 mt-2">
                 <code class="bg-gray-100 text-gray-900 px-2 py-1 rounded">data-testid="torq-btn"</code>
               </p>
             </div>
-            <div class="bg-white rounded-lg p-4 border border-blue-200">
-              <h4 class="font-semibold text-blue-900 mb-2">Botão Loading</h4>
+            <div class="bg-white rounded-lg p-4 border border-brand-200">
+              <h4 class="font-semibold text-brand-900 mb-2">Botão Loading</h4>
               <TorqBtn :loading="true">Carregando</TorqBtn>
               <p class="text-sm text-gray-700 mt-2">
                 <code class="bg-gray-100 text-gray-900 px-2 py-1 rounded">data-loading="true"</code>
               </p>
             </div>
-            <div class="bg-white rounded-lg p-4 border border-blue-200">
-              <h4 class="font-semibold text-blue-900 mb-2">Variantes</h4>
+            <div class="bg-white rounded-lg p-4 border border-brand-200">
+              <h4 class="font-semibold text-brand-900 mb-2">Variantes</h4>
               <div class="flex gap-2">
                 <TorqBtn variant="primary">Primary</TorqBtn>
                 <TorqBtn variant="secondary">Secondary</TorqBtn>

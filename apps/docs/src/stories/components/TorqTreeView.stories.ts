@@ -469,7 +469,7 @@ export const FileSystemExample: Story = {
             @update:active="handleActiveChange"
           />
         </div>
-        <div v-if="activeItems.length > 0" class="bg-blue-50 p-4 rounded">
+        <div v-if="activeItems.length > 0" class="bg-brand-50 p-4 rounded">
           <p class="font-semibold">Item selecionado: {{ activeItems[0] }}</p>
         </div>
       </div>
@@ -542,8 +542,8 @@ it('deve encontrar treeview por data-testid', () => {
     components: { TorqTreeView },
     template: `
       <div class="space-y-6 p-8 max-w-4xl">
-        <div class="bg-blue-50 border border-blue-200 rounded-lg p-6">
-          <h3 class="text-lg font-semibold text-blue-900 mb-4">
+        <div class="bg-brand-50 border border-brand-200 rounded-lg p-6">
+          <h3 class="text-lg font-semibold text-brand-900 mb-4">
             🧪 Componente Preparado para Testes
           </h3>
           <TorqTreeView :items="fileSystemTree" />

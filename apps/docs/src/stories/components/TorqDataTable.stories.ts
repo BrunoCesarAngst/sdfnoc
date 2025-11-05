@@ -185,7 +185,7 @@ export const Selectable: Story = {
     template: `
       <div>
         <TorqDataTable v-bind="args" @select="handleSelect" />
-        <div v-if="selectedRows.length > 0" class="mt-4 p-4 bg-blue-50 rounded">
+        <div v-if="selectedRows.length > 0" class="mt-4 p-4 bg-brand-50 rounded">
           <p>Linhas selecionadas: {{ selectedRows.length }}</p>
         </div>
       </div>
@@ -345,7 +345,7 @@ export const UsersListExample: Story = {
             @select="handleSelect"
           />
         </div>
-        <div v-if="selectedUsers.length > 0" class="bg-blue-50 p-4 rounded">
+        <div v-if="selectedUsers.length > 0" class="bg-brand-50 p-4 rounded">
           <p class="font-semibold">Usuários Selecionados: {{ selectedUsers.length }}</p>
         </div>
       </div>

@@ -738,8 +738,8 @@ Esta story documenta os \`data-testid\` disponíveis no componente.
     },
     template: `
       <div class="space-y-6 p-8 max-w-4xl">
-        <div class="bg-blue-50 border border-blue-200 rounded-lg p-6">
-          <h3 class="text-lg font-semibold text-blue-900 mb-4">
+        <div class="bg-brand-50 border border-brand-200 rounded-lg p-6">
+          <h3 class="text-lg font-semibold text-brand-900 mb-4">
             🧪 Componente Preparado para Testes
           </h3>
           <TorqTextField

@@ -136,7 +136,7 @@ export const Default: Story = {
     },
     template: `
       <div>
-        <button @click="isOpen = true" class="px-4 py-2 bg-blue-600 text-white rounded">
+        <button @click="isOpen = true" class="px-4 py-2 bg-brand-600 text-white rounded">
           Abrir Dialog
         </button>
         <TorqDialog v-model="isOpen" v-bind="args">
