@@ -16,6 +16,9 @@ variables:
   CI_CACHE_DIR: "${CI_PROJECT_DIR}/.cache"
   # Node.js
   NODE_ENV: "production"
+  # Fix para GitLab Runner docker+machine executor
+  FF_USE_LEGACY_KUBERNETES_EXECUTION_STRATEGY: "false"
+  FF_NETWORK_PER_BUILD: "false"
 
 # Script global executado antes de cada job
 # Configura pnpm (git e curl já estão na imagem bookworm)
