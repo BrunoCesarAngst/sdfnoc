@@ -1,0 +1,241 @@
+# GitLab CI/CD Configuration para Torq Design System
+# Este arquivo define como o GitLab deve executar testes, builds e deploy automaticamente
+
+# Imagem base do Docker que será usada nos jobs
+image: node:22.21.1
+
+# Variáveis globais que serão usadas em todos os jobs
+variables:
+  # Versão do pnpm a ser usada
+  PNPM_VERSION: "10.20.0"
+  # Configuração do pnpm para melhor performance
+  PNPM_HOME: "${CI_PROJECT_DIR}/.pnpm"
+  PATH: "${PNPM_HOME}:${PATH}"
+  # Cache do pnpm
+  CI_CACHE_DIR: "${CI_PROJECT_DIR}/.cache"
+  # Node.js
+  NODE_ENV: "production"
+
+# Cache para acelerar builds futuros
+cache:
+  key: "${CI_COMMIT_REF_SLUG}"
+  paths:
+    - .pnpm-store
+    - node_modules
+    - packages/*/node_modules
+    - apps/*/node_modules
+    - .cache
+
+# Stages (etapas) do pipeline
+# O pipeline executa os stages na ordem: antes -> during -> depois
+stages:
+  - lint # Verificar qualidade do código
+  - test # Executar testes
+  - build # Buildar os pacotes
+  - visual-test # Testes visuais com Chromatic
+  - deploy # Deploy (opcional)
+
+# ============================================
+# STAGE: LINT
+# ============================================
+
+# Job para verificar a formatação do código
+lint:format:
+  stage: lint
+  script:
+    - corepack enable
+    - corepack prepare pnpm@${PNPM_VERSION} --activate
+    - pnpm install --frozen-lockfile
+    - pnpm format:check
+  only:
+    - merge_requests
+    - develop
+    - main
+
+# Job para verificar linting (ESLint)
+lint:eslint:
+  stage: lint
+  script:
+    - corepack enable
+    - corepack prepare pnpm@${PNPM_VERSION} --activate
+    - pnpm install --frozen-lockfile
+    - pnpm lint
+  only:
+    - merge_requests
+    - develop
+    - main
+
+# ============================================
+# STAGE: TEST
+# ============================================
+
+# Job para executar testes unitários com cobertura
+test:unit:
+  stage: test
+  script:
+    - corepack enable
+    - corepack prepare pnpm@${PNPM_VERSION} --activate
+    - pnpm install --frozen-lockfile
+    - pnpm build:packages
+    - pnpm --filter @torq/docs test:coverage
+  coverage: '/Lines\s*:\s*(\d+\.\d+)%/'
+  artifacts:
+    reports:
+      coverage_report:
+        coverage_format: cobertura
+        path: apps/docs/coverage/lcov.info
+    paths:
+      - apps/docs/coverage/
+    expire_in: 30 days
+  only:
+    - merge_requests
+    - develop
+    - main
+
+# Job para executar testes de snapshot
+test:snapshot:
+  stage: test
+  script:
+    - corepack enable
+    - corepack prepare pnpm@${PNPM_VERSION} --activate
+    - pnpm install --frozen-lockfile
+    - pnpm build:packages
+    - pnpm test:snapshot
+  only:
+    - merge_requests
+    - develop
+    - main
+
+# Job para executar testes do Storybook
+test:storybook:
+  stage: test
+  script:
+    - corepack enable
+    - corepack prepare pnpm@${PNPM_VERSION} --activate
+    - pnpm install --frozen-lockfile
+    - pnpm build:packages
+    - pnpm build-storybook
+    - pnpm test-storybook:ci
+  artifacts:
+    paths:
+      - apps/docs/storybook-static/
+    expire_in: 7 days
+  only:
+    - merge_requests
+    - develop
+    - main
+
+# ============================================
+# STAGE: BUILD
+# ============================================
+
+# Job para buildar todos os pacotes
+build:packages:
+  stage: build
+  script:
+    - corepack enable
+    - corepack prepare pnpm@${PNPM_VERSION} --activate
+    - pnpm install --frozen-lockfile
+    - pnpm build:all
+  artifacts:
+    paths:
+      - packages/tokens/dist/
+      - packages/ds/dist/
+      - packages/preset-vite/dist/
+    expire_in: 7 days
+  only:
+    - merge_requests
+    - develop
+    - main
+
+# Job para buildar Storybook estático
+build:storybook:
+  stage: build
+  script:
+    - corepack enable
+    - corepack prepare pnpm@${PNPM_VERSION} --activate
+    - pnpm install --frozen-lockfile
+    - pnpm build:packages
+    - pnpm build-storybook
+  artifacts:
+    paths:
+      - apps/docs/storybook-static/
+    expire_in: 30 days
+  only:
+    - develop
+    - main
+    - tags
+
+# ============================================
+# STAGE: VISUAL TEST (Chromatic)
+# ============================================
+
+# Job para testes visuais com Chromatic
+# Este job só executa quando há mudanças em componentes ou stories
+visual-test:chromatic:
+  stage: visual-test
+  script:
+    - corepack enable
+    - corepack prepare pnpm@${PNPM_VERSION} --activate
+    - pnpm install --frozen-lockfile
+    - pnpm build:packages
+    - |
+      if [ -n "$CHROMATIC_PROJECT_TOKEN" ]; then
+        # No CI/CD, o Chromatic usa variável de ambiente bash/sh
+        export CHROMATIC_PROJECT_TOKEN="$CHROMATIC_PROJECT_TOKEN"
+        pnpm chromatic:ci
+      else
+        echo "⚠️ CHROMATIC_PROJECT_TOKEN não configurado. Pulando testes visuais."
+      fi
+  only:
+    refs:
+      - merge_requests
+      - develop
+      - main
+    changes:
+      - packages/ds/src/**/*
+      - apps/docs/src/stories/**/*
+      - apps/docs/.storybook/**/*
+  allow_failure: true # Permite falhar sem quebrar o pipeline
+
+# ============================================
+# STAGE: DEPLOY (Opcional)
+# ============================================
+
+# Job para deploy do Storybook (exemplo com GitLab Pages)
+deploy:storybook:
+  stage: deploy
+  dependencies:
+    - build:storybook
+  script:
+    - echo "Deploying Storybook to GitLab Pages..."
+    - mkdir -p public
+    - cp -r apps/docs/storybook-static/* public/
+  artifacts:
+    paths:
+      - public
+    expire_in: 1 year
+  only:
+    - main
+    - tags
+  environment:
+    name: production
+    url: https://$CI_PROJECT_NAMESPACE.gitlab.io/$CI_PROJECT_NAME
+
+# Job para publicação de pacotes NPM (opcional)
+# Descomente se quiser publicar automaticamente no npm registry
+# IMPORTANTE: Configure a variável NPM_TOKEN no GitLab (Settings > CI/CD > Variables)
+# NÃO coloque o token no arquivo .env ou no código!
+publish:npm:
+  stage: deploy
+  dependencies:
+    - build:packages
+  script:
+    - echo "//registry.npmjs.org/:_authToken=${NPM_TOKEN}" > .npmrc
+    - pnpm publish --filter @torq/tokens --filter @torq/ds --filter @torq/preset-vite --no-git-checks
+  only:
+    - tags
+  when: manual
+  environment:
+    name: npm
+    url: https://www.npmjs.com/package/@torq/ds
