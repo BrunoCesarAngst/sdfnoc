@@ -3,7 +3,7 @@
 # ============================================================================
 # Monorepo com pnpm workspaces
 # Packages: @torq/tokens, @torq/ds, @torq/preset-vite
-# Apps: @torq/docs (Storybook), @torq/playground
+# Apps: @torq/docs, @torq/playground
 # ============================================================================
 
 image: node:22.20.0
@@ -11,10 +11,8 @@ image: node:22.20.0
 variables:
   PNPM_VERSION: "10.20.0"
   NPM_CONFIG_CACHE: "${CI_PROJECT_DIR}/.pnpm-store"
-  # Configuração de cache determinística (máximo 2 arquivos)
-  CACHE_KEY: "${CI_COMMIT_REF_SLUG}-${CI_JOB_NAME}"
 
-# Cache compartilhado baseado em arquivos críticos
+# Cache compartilhado baseado em arquivos críticos (máximo 2 arquivos)
 cache:
   key:
     files:
@@ -28,7 +26,6 @@ stages:
   - lint
   - test
   - build
-  - visual-test
   - deploy
 
 # ============================================================================
@@ -142,7 +139,6 @@ lint:eslint:
 test:unit:
   stage: test
   <<: *install-deps
-  needs: []
   script:
     - pnpm build:packages
     - pnpm --filter @torq/docs test:coverage
@@ -163,61 +159,9 @@ test:unit:
 test:snapshot:
   stage: test
   <<: *install-deps
-  needs: []
   script:
     - pnpm build:packages
     - pnpm test:snapshot
-  only:
-    - merge_requests
-    - develop
-    - main
-
-test:storybook:
-  stage: test
-  <<: *install-deps
-  needs: []
-  script:
-    - pnpm build:packages
-    - rm -rf apps/docs/storybook-static apps/docs/.storybook-static 2>/dev/null || true
-    - rm -rf apps/docs/.vite apps/docs/node_modules/.vite 2>/dev/null || true
-    - rm -rf packages/ds/src/safelist.temp.js 2>/dev/null || true
-    # Regenerar safelist para garantir classes dinâmicas
-    - echo "🔄 Regenerando safelist do Tailwind..."
-    - pnpm --filter @torq/ds safelist
-    # Build do Storybook
-    - pnpm build-storybook
-    # Instalar binários do Playwright
-    - echo "📦 Instalando binários do Playwright..."
-    - pnpm --filter @torq/docs exec playwright install --with-deps chromium || true
-    # Servir Storybook estático e executar testes
-    - |
-      echo "🚀 Iniciando servidor HTTP para Storybook..."
-      npx --yes serve -s apps/docs/storybook-static -l 6006 > /dev/null 2>&1 &
-      SERVE_PID=$!
-      echo "⏳ Aguardando servidor iniciar..."
-      for i in {1..30}; do
-        if curl -f http://localhost:6006 > /dev/null 2>&1; then
-          echo "✅ Servidor Storybook está rodando!"
-          break
-        fi
-        if [ $i -eq 30 ]; then
-          echo "❌ Servidor não iniciou após 30 tentativas"
-          ps aux | grep serve || true
-          exit 1
-        fi
-        sleep 1
-      done
-      # Executar testes
-      echo "🧪 Executando testes do Storybook..."
-      pnpm test-storybook:ci || TEST_EXIT=$?
-      # Parar servidor
-      kill $SERVE_PID 2>/dev/null || true
-      wait $SERVE_PID 2>/dev/null || true
-      exit ${TEST_EXIT:-0}
-  artifacts:
-    paths:
-      - apps/docs/storybook-static/
-    expire_in: 7 days
   only:
     - merge_requests
     - develop
@@ -244,85 +188,9 @@ build:packages:
     - develop
     - main
 
-build:storybook:
-  stage: build
-  <<: *install-deps
-  needs:
-    - build:packages
-  script:
-    - rm -rf apps/docs/storybook-static apps/docs/.storybook-static 2>/dev/null || true
-    - rm -rf apps/docs/.vite apps/docs/node_modules/.vite 2>/dev/null || true
-    - rm -rf packages/ds/src/safelist.temp.js 2>/dev/null || true
-    # Regenerar safelist para garantir classes dinâmicas
-    - echo "🔄 Regenerando safelist do Tailwind..."
-    - pnpm --filter @torq/ds safelist
-    # Build do Storybook
-    - pnpm build-storybook
-  artifacts:
-    name: "torq-storybook-$CI_COMMIT_SHORT_SHA"
-    paths:
-      - apps/docs/storybook-static/
-    expire_in: 30 days
-  only:
-    - develop
-    - main
-    - tags
-
-# ============================================================================
-# STAGE: VISUAL TEST (Chromatic)
-# ============================================================================
-
-visual-test:chromatic:
-  stage: visual-test
-  <<: *install-deps
-  needs:
-    - build:packages
-  script:
-    - rm -rf apps/docs/storybook-static apps/docs/.storybook-static 2>/dev/null || true
-    - rm -rf apps/docs/.vite apps/docs/node_modules/.vite 2>/dev/null || true
-    - rm -rf packages/ds/src/safelist.temp.js 2>/dev/null || true
-    # Regenerar safelist para garantir classes dinâmicas
-    - echo "🔄 Regenerando safelist do Tailwind..."
-    - pnpm --filter @torq/ds safelist
-    # Executar Chromatic se token estiver configurado
-    - |
-      if [ -n "$CHROMATIC_PROJECT_TOKEN" ]; then
-        export CHROMATIC_PROJECT_TOKEN="$CHROMATIC_PROJECT_TOKEN"
-        pnpm chromatic:ci
-      else
-        echo "⚠️ CHROMATIC_PROJECT_TOKEN não configurado. Pulando testes visuais."
-      fi
-  only:
-    refs:
-      - merge_requests
-      - develop
-      - main
-    changes:
-      - packages/ds/src/**/*
-      - apps/docs/src/stories/**/*
-      - apps/docs/.storybook/**/*
-  allow_failure: true
-
 # ============================================================================
 # STAGE: DEPLOY
 # ============================================================================
-
-pages:
-  stage: deploy
-  image: alpine:latest
-  needs:
-    - build:storybook
-  before_script:
-    - apk add --no-cache rsync
-  script:
-    - mkdir -p public
-    - rsync -av apps/docs/storybook-static/ public/
-  artifacts:
-    paths:
-      - public
-  only:
-    - main
-    - tags
 
 publish:npm:
   stage: deploy
