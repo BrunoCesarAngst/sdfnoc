@@ -485,6 +485,48 @@ describe("TorqInput - Testes Unitários", () => {
   // ==================== testes de acessibilidade ====================
 
   describe("Acessibilidade", () => {
+    describe("aria-describedby", () => {
+      test("propaga aria-describedby com id correto quando há erro", async () => {
+        const wrapper = mount(TorqInput, {
+          props: {
+            modelValue: "",
+            id: "test-input",
+            required: true,
+          },
+        });
+
+        // Usar o método setError exposto pelo componente via defineExpose
+        const component = wrapper.vm as any;
+        expect(component).toBeDefined();
+        expect(typeof component.setError).toBe("function");
+
+        component.setError("Campo obrigatório");
+        await wrapper.vm.$nextTick();
+
+        const input = wrapper.find('input[data-testid="torq-input"]');
+        const inputId = input.attributes("id");
+        expect(inputId).toBe("test-input");
+
+        // Verificar que aria-describedby está presente quando há erro
+        const ariaDescribedBy = input.attributes("aria-describedby");
+        expect(ariaDescribedBy).toBe("test-input-error");
+
+        wrapper.unmount();
+      });
+
+      test("aceita aria-describedby via $attrs", () => {
+        const wrapper = mount(TorqInput, {
+          attrs: {
+            "aria-describedby": "custom-description",
+          },
+        });
+
+        const input = wrapper.find('input[data-testid="torq-input"]');
+        expect(input.attributes("aria-describedby")).toBe("custom-description");
+
+        wrapper.unmount();
+      });
+    });
     test("deve ter aria-invalid quando há erro", async () => {
       const wrapper = mount(TorqInput, {
         props: {

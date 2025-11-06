@@ -8,7 +8,11 @@ variables:
   NPM_CONFIG_CACHE: "${CI_PROJECT_DIR}/.pnpm-store"
 
 cache:
-  key: ${CI_COMMIT_REF_SLUG}
+  key:
+    files:
+      - packages/tokens/tailwind.preset.js
+      - apps/docs/.storybook/**/*
+      - pnpm-lock.yaml
   paths:
     - .pnpm-store
     # Não cachear node_modules para evitar problemas com caches antigos
@@ -59,6 +63,58 @@ lint:eslint:
 # ============================================
 # STAGE: TEST
 # ============================================
+
+guard:cycles:
+  stage: test
+  <<: *install-deps
+  script:
+    - |
+      if pnpm dlx madge packages --circular 2>&1 | grep -q "circular dependency"; then
+        echo "❌ ERRO: Ciclos de dependências encontrados!"
+        pnpm dlx madge packages --circular
+        exit 1
+      else
+        echo "✅ OK - Sem ciclos de dependências"
+      fi
+  only:
+    - merge_requests
+    - develop
+    - main
+
+guard:tokens:
+  stage: test
+  <<: *install-deps
+  script:
+    - |
+      echo "🔍 Verificando classes proibidas..."
+      if rg -n "(bg|text|border)-blue-\\d{2,3}" apps packages --hidden --glob '!**/node_modules/**' --glob '!**/dist/**' --glob '!**/.storybook-static/**'; then
+        echo "❌ ERRO: Classes blue-* encontradas! Use tokens do DS (brand/primary)."
+        exit 1
+      else
+        echo "✅ OK - Sem classes blue-* proibidas"
+      fi
+    - |
+      echo "🔍 Verificando imports de tailwindcss/colors..."
+      if rg -n "from\\s+['\"]tailwindcss/colors['\"]" packages --hidden --glob '!**/node_modules/**' --glob '!**/dist/**'; then
+        echo "❌ ERRO: Imports de tailwindcss/colors encontrados! Use tokens do Design System."
+        exit 1
+      else
+        echo "✅ OK - Sem imports de paleta padrão"
+      fi
+  only:
+    - merge_requests
+    - develop
+    - main
+
+guard:preset-tones:
+  stage: test
+  <<: *install-deps
+  script:
+    - node scripts/validate-preset-tones.cjs
+  only:
+    - merge_requests
+    - develop
+    - main
 
 test:unit:
   stage: test
