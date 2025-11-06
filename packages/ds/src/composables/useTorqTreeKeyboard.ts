@@ -1,4 +1,4 @@
-import { ref, computed, watch, onMounted, onUnmounted, type Ref } from 'vue';
+import { ref, computed, watch, onMounted, onUnmounted, type Ref } from "vue";
 
 export interface FlatTreeNode<T = any> {
   item: T;
@@ -46,7 +46,9 @@ export interface TreeKeyboardState {
   getItemAttrs: (item: any, index: number) => Record<string, any>;
 }
 
-export function useTorqTreeKeyboard<T = any>(options: UseTreeKeyboardOptions<T>): TreeKeyboardState {
+export function useTorqTreeKeyboard<T = any>(
+  options: UseTreeKeyboardOptions<T>
+): TreeKeyboardState {
   const { flatNodes, onToggle, onActivate, getItemKey, enabled = true, containerRef } = options;
 
   // estado
@@ -108,8 +110,8 @@ export function useTorqTreeKeyboard<T = any>(options: UseTreeKeyboardOptions<T>)
 
     if (element) {
       element.scrollIntoView({
-        behavior: 'smooth',
-        block: 'nearest',
+        behavior: "smooth",
+        block: "nearest",
       });
     }
   }
@@ -125,28 +127,28 @@ export function useTorqTreeKeyboard<T = any>(options: UseTreeKeyboardOptions<T>)
 
     switch (event.key) {
       // Navegação vertical
-      case 'ArrowDown':
+      case "ArrowDown":
         focusNext();
         handled = true;
         break;
 
-      case 'ArrowUp':
+      case "ArrowUp":
         focusPrevious();
         handled = true;
         break;
 
-      case 'Home':
+      case "Home":
         focusFirst();
         handled = true;
         break;
 
-      case 'End':
+      case "End":
         focusLast();
         handled = true;
         break;
 
       // Navegação horizontal (expandir/colapsar)
-      case 'ArrowRight':
+      case "ArrowRight":
         if (currentNode.hasChildren) {
           if (!currentNode.isOpen) {
             // Expandir
@@ -159,7 +161,7 @@ export function useTorqTreeKeyboard<T = any>(options: UseTreeKeyboardOptions<T>)
         handled = true;
         break;
 
-      case 'ArrowLeft':
+      case "ArrowLeft":
         if (currentNode.hasChildren && currentNode.isOpen) {
           // Colapsar
           onToggle(currentNode.item);
@@ -177,14 +179,14 @@ export function useTorqTreeKeyboard<T = any>(options: UseTreeKeyboardOptions<T>)
         break;
 
       // Ativar item
-      case 'Enter':
-      case ' ':
+      case "Enter":
+      case " ":
         onActivate(currentNode.item);
         handled = true;
         break;
 
       // Expandir/colapsar com * (expandir todos os irmãos)
-      case '*':
+      case "*":
         if (currentNode.hasChildren) {
           // Expandir todos no mesmo nível
           const currentLevel = currentNode.level;
@@ -214,7 +216,7 @@ export function useTorqTreeKeyboard<T = any>(options: UseTreeKeyboardOptions<T>)
 
   // busca por tipo (type-ahead)
   let typeAheadTimeout: number | null = null;
-  let typeAheadQuery = '';
+  let typeAheadQuery = "";
 
   function handleTypeAhead(char: string): void {
     // limpar timeout anterior
@@ -234,7 +236,7 @@ export function useTorqTreeKeyboard<T = any>(options: UseTreeKeyboardOptions<T>)
 
     const matchIndex = searchArray.findIndex((node) => {
       // assumir que o item tem uma propriedade 'name' ou 'label'
-      const text = String((node.item as any).name || (node.item as any).label || '').toLowerCase();
+      const text = String((node.item as any).name || (node.item as any).label || "").toLowerCase();
       return text.startsWith(typeAheadQuery);
     });
 
@@ -245,7 +247,7 @@ export function useTorqTreeKeyboard<T = any>(options: UseTreeKeyboardOptions<T>)
 
     // reset query após 500ms
     typeAheadTimeout = window.setTimeout(() => {
-      typeAheadQuery = '';
+      typeAheadQuery = "";
       typeAheadTimeout = null;
     }, 500);
   }
@@ -262,10 +264,10 @@ export function useTorqTreeKeyboard<T = any>(options: UseTreeKeyboardOptions<T>)
   // atributos aria
   function getContainerAttrs(): Record<string, string> {
     return {
-      role: 'tree',
-      tabindex: '0',
-      'aria-multiselectable': 'false',
-      'aria-label': 'Árvore de navegação',
+      role: "tree",
+      tabindex: "0",
+      "aria-multiselectable": "false",
+      "aria-label": "Árvore de navegação",
     };
   }
 
@@ -274,21 +276,21 @@ export function useTorqTreeKeyboard<T = any>(options: UseTreeKeyboardOptions<T>)
     const isFocused = index === focusedIndex.value;
 
     return {
-      role: 'treeitem',
+      role: "treeitem",
       tabindex: isFocused ? 0 : -1,
-      'aria-level': node ? node.level + 1 : 1,
-      'aria-expanded': node?.hasChildren ? node.isOpen : undefined,
-      'aria-selected': isFocused,
-      'data-tree-item-key': getItemKey(item),
+      "aria-level": node ? node.level + 1 : 1,
+      "aria-expanded": node?.hasChildren ? node.isOpen : undefined,
+      "aria-selected": isFocused,
+      "data-tree-item-key": getItemKey(item),
     };
   }
 
   // setup
   onMounted(() => {
     if (enabled && containerRef?.value) {
-      containerRef.value.addEventListener('focus', handleFocus);
-      containerRef.value.addEventListener('blur', handleBlur);
-      containerRef.value.addEventListener('keydown', handleKeydown);
+      containerRef.value.addEventListener("focus", handleFocus);
+      containerRef.value.addEventListener("blur", handleBlur);
+      containerRef.value.addEventListener("keydown", handleKeydown);
     }
   });
 
@@ -299,9 +301,9 @@ export function useTorqTreeKeyboard<T = any>(options: UseTreeKeyboardOptions<T>)
     }
 
     if (containerRef?.value) {
-      containerRef.value.removeEventListener('focus', handleFocus);
-      containerRef.value.removeEventListener('blur', handleBlur);
-      containerRef.value.removeEventListener('keydown', handleKeydown);
+      containerRef.value.removeEventListener("focus", handleFocus);
+      containerRef.value.removeEventListener("blur", handleBlur);
+      containerRef.value.removeEventListener("keydown", handleKeydown);
     }
   });
 
@@ -328,5 +330,3 @@ export function useTorqTreeKeyboard<T = any>(options: UseTreeKeyboardOptions<T>)
     getItemAttrs,
   };
 }
-
-

@@ -155,8 +155,8 @@ export function useTorqTextField(
   // ==================== permissões ====================
 
   const { visible: permVisible, editable: permEditable } = useTorqFieldPermissions(
-    (props.visualizar as string | undefined),
-    (props.editar as string | undefined)
+    props.visualizar as string | undefined,
+    props.editar as string | undefined
   );
 
   // ==================== validação ====================

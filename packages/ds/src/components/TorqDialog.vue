@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue';
-import { useTorqDialog, type UseTorqDialogProps } from '../composables/useTorqDialog';
-import { useI18n } from '../i18n';
+import { computed, ref } from "vue";
+import { useTorqDialog, type UseTorqDialogProps } from "../composables/useTorqDialog";
+import { useI18n } from "../i18n";
 
 defineOptions({
-  name: 'TorqDialog',
+  name: "TorqDialog",
 });
 
 interface Props extends UseTorqDialogProps {
@@ -22,37 +22,37 @@ interface Props extends UseTorqDialogProps {
 }
 
 const props = withDefaults(defineProps<Props>(), {
-  titulo: '',
+  titulo: "",
   persistent: false,
   height: undefined,
   botaoExtra: null,
-  textoOk: 'OK',
+  textoOk: "OK",
   simNao: false,
   somenteOk: false,
   somenteCancelar: false,
   disableButtons: false,
-  width: '500px',
-  html: '',
+  width: "500px",
+  html: "",
   overlayOpacity: 0.46,
-  teleportTo: 'body',
+  teleportTo: "body",
   showActions: true,
 });
 
 const emit = defineEmits<{
-  (e: 'update:modelValue', v: boolean): void;
-  (e: 'click:cancelar'): void;
-  (e: 'click:sim', v: true): void;
-  (e: 'click:nao', v: false): void;
-  (e: 'click:ok'): void;
-  (e: 'click:extra'): void;
-  (e: 'close'): void;
+  (e: "update:modelValue", v: boolean): void;
+  (e: "click:cancelar"): void;
+  (e: "click:sim", v: true): void;
+  (e: "click:nao", v: false): void;
+  (e: "click:ok"): void;
+  (e: "click:extra"): void;
+  (e: "close"): void;
 }>();
 
 const { t } = useI18n();
 
 const state = useTorqDialog(props, (event: string, ...args: unknown[]) => {
-  if (event === 'update:modelValue') emit('update:modelValue', args[0] as boolean);
-  if (event === 'close') emit('close');
+  if (event === "update:modelValue") emit("update:modelValue", args[0] as boolean);
+  if (event === "close") emit("close");
 });
 
 const dialogEl = ref<globalThis.HTMLDivElement | null>(null);
@@ -61,30 +61,30 @@ const titleId = `torq-dialog-title-${Math.random().toString(36).slice(2)}`;
 const dialogStyle = computed(() => {
   const h =
     props.height != null
-      ? typeof props.height === 'number'
+      ? typeof props.height === "number"
         ? `${props.height}px`
         : props.height
       : undefined;
   return {
     width: props.width,
-    maxWidth: '95vw',
-    overflowX: 'hidden',
-    ...(h ? { height: h, maxHeight: '90vh', overflowY: 'auto' } : {}),
+    maxWidth: "95vw",
+    overflowX: "hidden",
+    ...(h ? { height: h, maxHeight: "90vh", overflowY: "auto" } : {}),
   } as Record<string, string>;
 });
 
 function handleSim(): void {
-  emit('click:sim', true);
+  emit("click:sim", true);
   state.close();
 }
 
 function handleNao(): void {
-  emit('click:nao', false);
+  emit("click:nao", false);
   state.close();
 }
 
 function handleOk(): void {
-  emit('click:ok');
+  emit("click:ok");
   state.close();
 }
 </script>
@@ -117,21 +117,47 @@ function handleOk(): void {
         <div
           class="flex items-center gap-4 px-6 py-4 bg-gray-50 dark:bg-gray-800 rounded-t-2xl w-full border-b border-gray-200 dark:border-gray-700"
         >
-          <svg class="h-6 w-6 text-primary-600 dark:text-primary-400 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M11 11V17M11 7H11.01M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10Z" />
+          <svg
+            class="h-6 w-6 text-primary-600 dark:text-primary-400 flex-shrink-0"
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M11 11V17M11 7H11.01M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10Z"
+            />
           </svg>
-          <h2 :id="titleId" data-testid="torq-dialog-title" class="text-lg sm:text-xl font-semibold text-gray-900 dark:text-gray-100 flex-1">
+          <h2
+            :id="titleId"
+            data-testid="torq-dialog-title"
+            class="text-lg sm:text-xl font-semibold text-gray-900 dark:text-gray-100 flex-1"
+          >
             {{ props.titulo }}
           </h2>
         </div>
 
-        <div v-if="props.html" class="px-6 py-5 bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-300" v-html="props.html"></div>
+        <div
+          v-if="props.html"
+          class="px-6 py-5 bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-300"
+          v-html="props.html"
+        ></div>
 
-        <div data-testid="torq-dialog-content" class="px-6 py-5 bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-300 max-h-[60vh] overflow-y-auto">
+        <div
+          data-testid="torq-dialog-content"
+          class="px-6 py-5 bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-300 max-h-[60vh] overflow-y-auto"
+        >
           <slot />
         </div>
 
-        <div v-if="props.showActions && !$slots.footer" class="flex flex-col-reverse sm:flex-row items-stretch sm:items-center gap-3 px-6 py-4 bg-gray-50 dark:bg-gray-800 rounded-b-2xl w-full border-t border-gray-200 dark:border-gray-700">
+        <div
+          v-if="props.showActions && !$slots.footer"
+          class="flex flex-col-reverse sm:flex-row items-stretch sm:items-center gap-3 px-6 py-4 bg-gray-50 dark:bg-gray-800 rounded-b-2xl w-full border-t border-gray-200 dark:border-gray-700"
+        >
           <div class="flex-grow"></div>
 
           <button
@@ -151,7 +177,7 @@ function handleOk(): void {
               :disabled="props.disableButtons"
               @click="handleNao"
             >
-              {{ t('common.no') }}
+              {{ t("common.no") }}
             </button>
             <button
               data-testid="torq-dialog-btn-sim"
@@ -159,7 +185,7 @@ function handleOk(): void {
               :disabled="props.disableButtons"
               @click="handleSim"
             >
-              {{ t('common.yes') }}
+              {{ t("common.yes") }}
             </button>
           </template>
 
@@ -171,7 +197,7 @@ function handleOk(): void {
               :disabled="props.disableButtons"
               @click="state.close"
             >
-              {{ t('common.cancel') }}
+              {{ t("common.cancel") }}
             </button>
 
             <button
@@ -181,17 +207,18 @@ function handleOk(): void {
               :disabled="props.disableButtons"
               @click="handleOk"
             >
-              {{ props.textoOk || t('common.ok') }}
+              {{ props.textoOk || t("common.ok") }}
             </button>
           </template>
         </div>
 
-        <div v-if="$slots.footer" class="px-6 py-4 bg-gray-50 dark:bg-gray-800 rounded-b-2xl w-full border-t border-gray-200 dark:border-gray-700">
+        <div
+          v-if="$slots.footer"
+          class="px-6 py-4 bg-gray-50 dark:bg-gray-800 rounded-b-2xl w-full border-t border-gray-200 dark:border-gray-700"
+        >
           <slot name="footer" />
         </div>
       </div>
     </div>
   </Teleport>
 </template>
-
-

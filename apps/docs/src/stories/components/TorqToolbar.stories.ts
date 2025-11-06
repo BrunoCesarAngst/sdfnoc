@@ -36,14 +36,14 @@ type Story = StoryObj<typeof meta>;
 // Story básica com testes completos
 export const Default: Story = {
   args: {},
-  render: (args: Story['args']) => ({
+  render: (args: Story["args"]) => ({
     components: { TorqToolbar },
     setup() {
       return { args };
     },
     template: '<TorqToolbar v-bind="args">Conteúdo</TorqToolbar>',
   }),
-  play: async ({ canvasElement, args }: { canvasElement: HTMLElement; args: Story['args'] }) => {
+  play: async ({ canvasElement, args }: { canvasElement: HTMLElement; args: Story["args"] }) => {
     const canvas = within(canvasElement);
 
     // 1. Verificar que o componente existe e está visível

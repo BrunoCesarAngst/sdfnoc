@@ -1,4 +1,4 @@
-import { ref, computed, type Ref } from 'vue';
+import { ref, computed, type Ref } from "vue";
 
 export interface FlatTreeNode<T = any> {
   item: T;
@@ -110,5 +110,3 @@ export function flattenTree<T = any>(
 
   return result;
 }
-
-

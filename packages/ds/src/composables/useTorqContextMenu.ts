@@ -1,4 +1,4 @@
-import { ref, watch, onMounted, onUnmounted, nextTick, type Component } from 'vue';
+import { ref, watch, onMounted, onUnmounted, nextTick, type Component } from "vue";
 
 export interface TorqMenuItem {
   label?: string;
@@ -23,10 +23,10 @@ export interface UseTorqContextMenuProps {
 }
 
 export interface UseTorqContextMenuEmits {
-  (e: 'update:modelValue', value: boolean): void;
-  (e: 'select', item: TorqMenuItem): void;
-  (e: 'open'): void;
-  (e: 'close'): void;
+  (e: "update:modelValue", value: boolean): void;
+  (e: "select", item: TorqMenuItem): void;
+  (e: "open"): void;
+  (e: "close"): void;
 }
 
 export interface UseTorqContextMenuReturn {
@@ -57,8 +57,8 @@ export function useTorqContextMenu(
 
   // Fecha o menu
   function close(): void {
-    emit('update:modelValue', false);
-    emit('close');
+    emit("update:modelValue", false);
+    emit("close");
   }
 
   // Executa ação do item
@@ -67,7 +67,7 @@ export function useTorqContextMenu(
     if (!it || it.disabled || it.divider) return;
 
     it.action?.();
-    emit('select', it);
+    emit("select", it);
     close();
   }
 
@@ -104,22 +104,22 @@ export function useTorqContextMenu(
 
   // manipulador de teclado
   function handleKeyDown(e: KeyboardEvent): void {
-    if (e.key === 'ArrowDown') {
+    if (e.key === "ArrowDown") {
       e.preventDefault();
       move(1);
-    } else if (e.key === 'ArrowUp') {
+    } else if (e.key === "ArrowUp") {
       e.preventDefault();
       move(-1);
-    } else if (e.key === 'Enter') {
+    } else if (e.key === "Enter") {
       e.preventDefault();
       trigger(activeIndex.value);
-    } else if (e.key === 'Escape') {
+    } else if (e.key === "Escape") {
       e.preventDefault();
       close();
-    } else if (e.key === 'Home') {
+    } else if (e.key === "Home") {
       e.preventDefault();
       activeIndex.value = 0;
-    } else if (e.key === 'End') {
+    } else if (e.key === "End") {
       e.preventDefault();
       activeIndex.value = props.items.length - 1;
     }
@@ -130,7 +130,7 @@ export function useTorqContextMenu(
     () => props.modelValue,
     async (v) => {
       if (v) {
-        emit('open');
+        emit("open");
         // Aguarda 2 nextTicks para garantir que o DOM está totalmente pronto
         await nextTick();
         await nextTick();
@@ -158,13 +158,13 @@ export function useTorqContextMenu(
 
   // ciclo de vida
   onMounted(() => {
-    document.addEventListener('click', onDocClick, true);
-    window.addEventListener('scroll', onScroll, true);
+    document.addEventListener("click", onDocClick, true);
+    window.addEventListener("scroll", onScroll, true);
   });
 
   onUnmounted(() => {
-    document.removeEventListener('click', onDocClick, true);
-    window.removeEventListener('scroll', onScroll, true);
+    document.removeEventListener("click", onDocClick, true);
+    window.removeEventListener("scroll", onScroll, true);
   });
 
   return {
@@ -179,4 +179,3 @@ export function useTorqContextMenu(
     handleKeyDown,
   };
 }
-

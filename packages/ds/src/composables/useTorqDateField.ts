@@ -1,6 +1,6 @@
-import { ref, watch, onMounted, computed } from 'vue';
-import { useTorqFieldPermissions } from './useTorqFieldPermissions';
-import { z, type ZodSchema } from 'zod';
+import { ref, watch, onMounted, computed } from "vue";
+import { useTorqFieldPermissions } from "./useTorqFieldPermissions";
+import { z, type ZodSchema } from "zod";
 
 export interface UseTorqDateFieldProps {
   modelValue?: string;
@@ -22,12 +22,12 @@ export interface UseTorqDateFieldProps {
 }
 
 export interface UseTorqDateFieldEmits {
-  (e: 'update:modelValue', v: string): void;
-  (e: 'input', v: string): void;
-  (e: 'change', v: string): void;
-  (e: 'alterouCampoRegras', v: string, atributo: unknown): void;
-  (e: 'click', event?: MouseEvent): void;
-  (e: 'clear', event?: MouseEvent): void;
+  (e: "update:modelValue", v: string): void;
+  (e: "input", v: string): void;
+  (e: "change", v: string): void;
+  (e: "alterouCampoRegras", v: string, atributo: unknown): void;
+  (e: "click", event?: MouseEvent): void;
+  (e: "clear", event?: MouseEvent): void;
 }
 
 export function useTorqDateField(
@@ -37,36 +37,36 @@ export function useTorqDateField(
   // estado
   const id = `torq-date-${Math.random().toString(36).slice(2)}`;
   const menu = ref(false);
-  const date = ref(props.modelValue || props.value || '');
-  const valorData = ref('');
-  const locale = ref(props.locale || 'pt-BR');
+  const date = ref(props.modelValue || props.value || "");
+  const valorData = ref("");
+  const locale = ref(props.locale || "pt-BR");
   const editavel = ref(false);
   const visivel = ref(true);
   const habilita = ref(props.habilitado);
-  const erro = ref('');
+  const erro = ref("");
   const adicionaDiasMenu = ref(false);
   const diasParaAdicionar = ref(0);
   const shortcutsMenu = ref(false);
 
   // computado
   const placeholder = computed(() => {
-    return locale.value === 'en-US' ? 'mm/dd/yyyy' : 'dd/mm/aaaa';
+    return locale.value === "en-US" ? "mm/dd/yyyy" : "dd/mm/aaaa";
   });
 
   // Formata data conforme locale
   function formatDate(): void {
     if (!date.value) {
-      valorData.value = '';
+      valorData.value = "";
       return;
     }
-    const [y, m, d] = date.value.split('-');
-    valorData.value = locale.value === 'en-US' ? `${m}/${d}/${y}` : `${d}/${m}/${y}`;
+    const [y, m, d] = date.value.split("-");
+    valorData.value = locale.value === "en-US" ? `${m}/${d}/${y}` : `${d}/${m}/${y}`;
   }
 
   // Controla visibilidade do campo
   const { visible: permVisible, editable: permEditable } = useTorqFieldPermissions(
-    (props.visualizar as string | undefined),
-    (props.editar as string | undefined)
+    props.visualizar as string | undefined,
+    props.editar as string | undefined
   );
 
   function visualizarCampo(): void {
@@ -81,7 +81,7 @@ export function useTorqDateField(
   // Abre/fecha o menu de seleção de data
   function abrirMenu(): void {
     if (!editavel.value) return;
-    emit('click');
+    emit("click");
     menu.value = !menu.value;
   }
 
@@ -96,11 +96,11 @@ export function useTorqDateField(
     const newVal = (e.target as HTMLInputElement).value;
     date.value = newVal;
     formatDate();
-    emit('input', newVal);
-    emit('update:modelValue', newVal);
-    emit('change', newVal);
+    emit("input", newVal);
+    emit("update:modelValue", newVal);
+    emit("change", newVal);
     if (props.atributoRegras) {
-      emit('alterouCampoRegras', newVal, props.atributoRegras);
+      emit("alterouCampoRegras", newVal, props.atributoRegras);
     }
     menu.value = false;
   }
@@ -111,44 +111,44 @@ export function useTorqDateField(
     if (isNaN(dias)) return;
     const base = date.value ? new Date(date.value) : new Date();
     base.setDate(base.getDate() + dias);
-    const iso = base.toISOString().split('T')[0]!;
+    const iso = base.toISOString().split("T")[0]!;
     date.value = iso;
     formatDate();
-    emit('change', iso);
-    emit('update:modelValue', iso);
+    emit("change", iso);
+    emit("update:modelValue", iso);
     adicionaDiasMenu.value = false;
   }
 
   // Atalhos de data
   function applyShortcut(
-    type: 'today' | 'tomorrow' | 'yesterday' | 'next-week' | 'next-month'
+    type: "today" | "tomorrow" | "yesterday" | "next-week" | "next-month"
   ): void {
     const now = new Date();
     let targetDate = new Date();
 
     switch (type) {
-      case 'today':
+      case "today":
         targetDate = now;
         break;
-      case 'tomorrow':
+      case "tomorrow":
         targetDate.setDate(now.getDate() + 1);
         break;
-      case 'yesterday':
+      case "yesterday":
         targetDate.setDate(now.getDate() - 1);
         break;
-      case 'next-week':
+      case "next-week":
         targetDate.setDate(now.getDate() + 7);
         break;
-      case 'next-month':
+      case "next-month":
         targetDate.setMonth(now.getMonth() + 1);
         break;
     }
 
-    const iso = targetDate.toISOString().split('T')[0]!;
+    const iso = targetDate.toISOString().split("T")[0]!;
     date.value = iso;
     formatDate();
-    emit('change', iso);
-    emit('update:modelValue', iso);
+    emit("change", iso);
+    emit("update:modelValue", iso);
     shortcutsMenu.value = false;
     menu.value = false;
   }
@@ -161,11 +161,11 @@ export function useTorqDateField(
 
   // Validação de regras
   function configuraRegras(): void {
-    erro.value = '';
+    erro.value = "";
 
     // Validação obrigatório
     if (props.obrigatorio && !date.value) {
-      erro.value = `O campo ${props.label || 'data'} é obrigatório`;
+      erro.value = `O campo ${props.label || "data"} é obrigatório`;
       return;
     }
 
@@ -177,7 +177,7 @@ export function useTorqDateField(
         props.zodSchema.parse(date.value);
       } catch (zodError) {
         if (zodError instanceof z.ZodError) {
-          erro.value = zodError.issues[0]?.message || 'Erro de validação';
+          erro.value = zodError.issues[0]?.message || "Erro de validação";
           return;
         }
       }
@@ -185,16 +185,16 @@ export function useTorqDateField(
 
     // Validação minDate
     if (props.minDate && date.value < props.minDate) {
-      const [y, m, d] = props.minDate.split('-');
-      const minFormatted = locale.value === 'en-US' ? `${m}/${d}/${y}` : `${d}/${m}/${y}`;
+      const [y, m, d] = props.minDate.split("-");
+      const minFormatted = locale.value === "en-US" ? `${m}/${d}/${y}` : `${d}/${m}/${y}`;
       erro.value = `Data mínima: ${minFormatted}`;
       return;
     }
 
     // Validação maxDate
     if (props.maxDate && date.value > props.maxDate) {
-      const [y, m, d] = props.maxDate.split('-');
-      const maxFormatted = locale.value === 'en-US' ? `${m}/${d}/${y}` : `${d}/${m}/${y}`;
+      const [y, m, d] = props.maxDate.split("-");
+      const maxFormatted = locale.value === "en-US" ? `${m}/${d}/${y}` : `${d}/${m}/${y}`;
       erro.value = `Data máxima: ${maxFormatted}`;
       return;
     }
@@ -202,11 +202,11 @@ export function useTorqDateField(
 
   // Limpa o campo
   function clear(event?: MouseEvent): void {
-    date.value = '';
-    valorData.value = '';
-    emit('update:modelValue', '');
-    emit('change', '');
-    emit('clear', event);
+    date.value = "";
+    valorData.value = "";
+    emit("update:modelValue", "");
+    emit("change", "");
+    emit("clear", event);
     configuraRegras();
   }
 
@@ -283,5 +283,3 @@ export function useTorqDateField(
     clear,
   };
 }
-
-

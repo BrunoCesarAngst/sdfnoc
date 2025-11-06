@@ -92,7 +92,9 @@ export function useTorqDataTable<T = Record<string, unknown>>(
     props.serverSide ? props.totalItems || 0 : filteredAndSortedData.value.length
   );
 
-  const totalPages = computed(() => Math.ceil(totalItemsComputed.value / currentItemsPerPage.value));
+  const totalPages = computed(() =>
+    Math.ceil(totalItemsComputed.value / currentItemsPerPage.value)
+  );
 
   const paginatedData = computed(() => {
     if (props.serverSide || props.hidePagination) return filteredAndSortedData.value;
@@ -154,7 +156,8 @@ export function useTorqDataTable<T = Record<string, unknown>>(
 
   function getRowKey(row: unknown, index: number): string | number {
     const value = getCellValue(row, props.itemKey || "id");
-    if (value !== undefined && (typeof value === "string" || typeof value === "number")) return value;
+    if (value !== undefined && (typeof value === "string" || typeof value === "number"))
+      return value;
     return index;
   }
 
@@ -177,7 +180,9 @@ export function useTorqDataTable<T = Record<string, unknown>>(
   }
 
   function emitSelection(): void {
-    const selected = filteredData.value.filter((row, index) => selectedRows.value.has(getRowKey(row, index)));
+    const selected = filteredData.value.filter((row, index) =>
+      selectedRows.value.has(getRowKey(row, index))
+    );
     emit("select", selected);
   }
 
@@ -209,14 +214,18 @@ export function useTorqDataTable<T = Record<string, unknown>>(
     editingCell.value = { rowKey, colKey };
     editValue.value = String(getCellValue(row, colKey) ?? "");
     nextTick(() => {
-      const input = document.querySelector('[data-testid="torq-datatable-edit-input"]') as HTMLInputElement;
+      const input = document.querySelector(
+        '[data-testid="torq-datatable-edit-input"]'
+      ) as HTMLInputElement;
       input?.focus();
     });
   }
 
   function saveEdit(): void {
     if (editingCell.value) {
-      const row = filteredData.value.find((r, idx) => getRowKey(r, idx) === editingCell.value?.rowKey);
+      const row = filteredData.value.find(
+        (r, idx) => getRowKey(r, idx) === editingCell.value?.rowKey
+      );
       const colKey = editingCell.value.colKey;
       if (row) emit("edit", row, colKey, editValue.value);
     }
@@ -244,10 +253,18 @@ export function useTorqDataTable<T = Record<string, unknown>>(
     emit("paginate", 1, itemsPerPage);
   }
 
-  function goToFirstPage(): void { changePage(1); }
-  function goToLastPage(): void { changePage(totalPages.value); }
-  function goToPreviousPage(): void { changePage(currentPage.value - 1); }
-  function goToNextPage(): void { changePage(currentPage.value + 1); }
+  function goToFirstPage(): void {
+    changePage(1);
+  }
+  function goToLastPage(): void {
+    changePage(totalPages.value);
+  }
+  function goToPreviousPage(): void {
+    changePage(currentPage.value - 1);
+  }
+  function goToNextPage(): void {
+    changePage(currentPage.value + 1);
+  }
 
   function handleClickOutside(event: MouseEvent): void {
     const target = event.target as HTMLElement;
@@ -260,8 +277,12 @@ export function useTorqDataTable<T = Record<string, unknown>>(
     }
   }
 
-  onMounted(() => { document.addEventListener("click", handleClickOutside); });
-  onUnmounted(() => { document.removeEventListener("click", handleClickOutside); });
+  onMounted(() => {
+    document.addEventListener("click", handleClickOutside);
+  });
+  onUnmounted(() => {
+    document.removeEventListener("click", handleClickOutside);
+  });
 
   return {
     containerRef,
@@ -308,5 +329,3 @@ export function useTorqDataTable<T = Record<string, unknown>>(
     goToNextPage,
   } as const;
 }
-
-

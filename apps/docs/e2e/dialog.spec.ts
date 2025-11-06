@@ -27,7 +27,7 @@ test.describe("TorqDialog - Testes E2E", () => {
 
     const cancelButton = page.locator('[data-testid="torq-dialog-btn-cancelar"]').first();
 
-    if (await cancelButton.count() > 0) {
+    if ((await cancelButton.count()) > 0) {
       await cancelButton.click();
 
       // Aguardar dialog desaparecer
@@ -62,4 +62,3 @@ test.describe("TorqDialog - Testes E2E", () => {
     });
   });
 });
-

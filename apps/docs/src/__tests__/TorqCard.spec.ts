@@ -533,7 +533,12 @@ describe("TorqCard - Testes Unitários", () => {
         expect(card.exists()).toBe(true);
 
         // Verificar padding
-        const paddingMap: Record<"none" | "sm" | "md" | "lg", string> = { none: "p-0", sm: "p-4", md: "p-6", lg: "p-8" };
+        const paddingMap: Record<"none" | "sm" | "md" | "lg", string> = {
+          none: "p-0",
+          sm: "p-4",
+          md: "p-6",
+          lg: "p-8",
+        };
         expect(card.classes()).toContain(paddingMap[combo.padding as keyof typeof paddingMap]);
 
         // Verificar clickable

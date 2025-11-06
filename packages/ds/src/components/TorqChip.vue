@@ -62,22 +62,64 @@ const chipClasses = computed(() => {
   const variantClasses: Record<NonNullable<UseTorqChipProps["variant"]>, string[]> = {
     default: props.active
       ? ["bg-gray-200", "text-gray-900", "shadow-sm", "dark:bg-gray-700", "dark:text-gray-100"]
-      : ["bg-gray-100", "text-gray-800", "hover:bg-gray-200", "dark:bg-gray-800", "dark:text-gray-200", "dark:hover:bg-gray-700"],
+      : [
+          "bg-gray-100",
+          "text-gray-800",
+          "hover:bg-gray-200",
+          "dark:bg-gray-800",
+          "dark:text-gray-200",
+          "dark:hover:bg-gray-700",
+        ],
     primary: props.active
       ? ["bg-primary-600", "text-white", "shadow-md", "hover:shadow-lg", "dark:bg-primary-500"]
-      : ["bg-primary-100", "text-primary-800", "hover:bg-primary-200", "dark:bg-primary-950", "dark:text-primary-300", "dark:hover:bg-primary-900"],
+      : [
+          "bg-primary-100",
+          "text-primary-800",
+          "hover:bg-primary-200",
+          "dark:bg-primary-950",
+          "dark:text-primary-300",
+          "dark:hover:bg-primary-900",
+        ],
     success: props.active
       ? ["bg-success-600", "text-white", "shadow-md", "hover:shadow-lg", "dark:bg-success-500"]
-      : ["bg-success-100", "text-success-800", "hover:bg-success-200", "dark:bg-success-950", "dark:text-success-300", "dark:hover:bg-success-900"],
+      : [
+          "bg-success-100",
+          "text-success-800",
+          "hover:bg-success-200",
+          "dark:bg-success-950",
+          "dark:text-success-300",
+          "dark:hover:bg-success-900",
+        ],
     warning: props.active
       ? ["bg-warning-600", "text-white", "shadow-md", "hover:shadow-lg", "dark:bg-warning-500"]
-      : ["bg-warning-100", "text-warning-800", "hover:bg-warning-200", "dark:bg-warning-950", "dark:text-warning-300", "dark:hover:bg-warning-900"],
+      : [
+          "bg-warning-100",
+          "text-warning-800",
+          "hover:bg-warning-200",
+          "dark:bg-warning-950",
+          "dark:text-warning-300",
+          "dark:hover:bg-warning-900",
+        ],
     danger: props.active
       ? ["bg-danger-600", "text-white", "shadow-md", "hover:shadow-lg", "dark:bg-danger-500"]
-      : ["bg-danger-100", "text-danger-800", "hover:bg-danger-200", "dark:bg-danger-950", "dark:text-danger-300", "dark:hover:bg-danger-900"],
+      : [
+          "bg-danger-100",
+          "text-danger-800",
+          "hover:bg-danger-200",
+          "dark:bg-danger-950",
+          "dark:text-danger-300",
+          "dark:hover:bg-danger-900",
+        ],
     info: props.active
       ? ["bg-info-600", "text-white", "shadow-md", "hover:shadow-lg", "dark:bg-info-500"]
-      : ["bg-info-100", "text-info-800", "hover:bg-info-200", "dark:bg-info-950", "dark:text-info-300", "dark:hover:bg-info-900"],
+      : [
+          "bg-info-100",
+          "text-info-800",
+          "hover:bg-info-200",
+          "dark:bg-info-950",
+          "dark:text-info-300",
+          "dark:hover:bg-info-900",
+        ],
   };
 
   const focusRings: Record<NonNullable<UseTorqChipProps["variant"]>, string[]> = {
@@ -95,13 +137,10 @@ const chipClasses = computed(() => {
     lg: ["text-base", "px-5", "py-2.5", "min-h-[40px]"],
   };
 
-  const interactiveClasses = state.isClickable.value && !props.disabled
-    ? ["cursor-pointer"]
-    : ["cursor-default"];
+  const interactiveClasses =
+    state.isClickable.value && !props.disabled ? ["cursor-pointer"] : ["cursor-default"];
 
-  const disabledClasses = props.disabled
-    ? ["cursor-not-allowed", "opacity-60", "grayscale"]
-    : [];
+  const disabledClasses = props.disabled ? ["cursor-not-allowed", "opacity-60", "grayscale"] : [];
 
   return [
     ...baseClasses,
@@ -157,8 +196,19 @@ const iconSizeClasses = computed(() => {
         type="button"
         @click.stop="handleClose"
       >
-        <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        <svg
+          class="w-3 h-3"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          aria-hidden="true"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M6 18L18 6M6 6l12 12"
+          />
         </svg>
       </button>
     </slot>

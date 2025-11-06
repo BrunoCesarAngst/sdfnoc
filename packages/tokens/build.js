@@ -6,20 +6,15 @@
  * Garante que o diretório dist existe antes de copiar
  */
 
-const fs = require('fs');
-const path = require('path');
+const fs = require("fs");
+const path = require("path");
 
 // Lista de arquivos CSS que devem ser copiados
-const FILES_TO_COPY = [
-  'primitives.css',
-  'semantic-tokens.css',
-  'tailwind-theme.css',
-  'tokens.css'
-];
+const FILES_TO_COPY = ["primitives.css", "semantic-tokens.css", "tailwind-theme.css", "tokens.css"];
 
 // Diretórios
-const SRC_DIR = path.join(__dirname, 'src');
-const DIST_DIR = path.join(__dirname, 'dist');
+const SRC_DIR = path.join(__dirname, "src");
+const DIST_DIR = path.join(__dirname, "dist");
 
 try {
   // Criar diretório dist se não existir
@@ -43,9 +38,8 @@ try {
     console.log(`✓ Copiado: ${file}`);
   });
 
-  console.log('✅ Build concluído com sucesso!');
+  console.log("✅ Build concluído com sucesso!");
 } catch (error) {
-  console.error('❌ Erro durante o build:', error.message);
+  console.error("❌ Erro durante o build:", error.message);
   process.exit(1);
 }
-

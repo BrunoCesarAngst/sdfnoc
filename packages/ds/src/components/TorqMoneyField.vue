@@ -72,7 +72,9 @@ defineOptions({ name: "TorqMoneyField" });
     <div
       class="flex items-center rounded-md border bg-white transition-colors"
       :class="[
-        state.error.value ? 'border-danger-600 ring-2 ring-danger-300' : 'border-gray-300 focus-within:border-primary-500 focus-within:ring-2 focus-within:ring-primary-300',
+        state.error.value
+          ? 'border-danger-600 ring-2 ring-danger-300'
+          : 'border-gray-300 focus-within:border-primary-500 focus-within:ring-2 focus-within:ring-primary-300',
         state.editable.value ? '' : 'opacity-60',
         dense ? 'h-10' : 'h-12',
         rounded ? 'rounded-lg' : 'rounded-md',
@@ -88,7 +90,7 @@ defineOptions({ name: "TorqMoneyField" });
         :readonly="readonly"
         :maxlength="maxlength"
         class="flex-1 border-none focus:ring-0"
-        @input="(v:any)=>state.handleInput({ target: { value: v } } as any)"
+        @input="(v: any) => state.handleInput({ target: { value: v } } as any)"
         @change="state.handleChange"
         @blur="state.handleBlur"
         @focus="state.handleFocus"
@@ -119,5 +121,3 @@ defineOptions({ name: "TorqMoneyField" });
     </div>
   </div>
 </template>
-
-

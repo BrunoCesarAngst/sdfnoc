@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { useTorqCheckbox, type UseTorqCheckboxProps } from '../composables/useTorqCheckbox';
+import { useTorqCheckbox, type UseTorqCheckboxProps } from "../composables/useTorqCheckbox";
 
 defineOptions({
-  name: 'TorqCheckbox',
+  name: "TorqCheckbox",
 });
 
 export interface TorqCheckboxProps extends UseTorqCheckboxProps {}
@@ -13,19 +13,19 @@ const props = withDefaults(defineProps<TorqCheckboxProps>(), {
   readonly: false,
   required: false,
   indeterminate: false,
-  size: 'md',
+  size: "md",
 });
 
 const emit = defineEmits<{
-  (e: 'update:modelValue', value: boolean | null): void;
-  (e: 'change', value: boolean | null): void;
-  (e: 'update:indeterminate', value: boolean): void;
+  (e: "update:modelValue", value: boolean | null): void;
+  (e: "change", value: boolean | null): void;
+  (e: "update:indeterminate", value: boolean): void;
 }>();
 
 const state = useTorqCheckbox(props, (event: string, ...args: unknown[]) => {
-  if (event === 'update:modelValue') emit('update:modelValue', args[0] as boolean | null);
-  if (event === 'change') emit('change', args[0] as boolean | null);
-  if (event === 'update:indeterminate') emit('update:indeterminate', args[0] as boolean);
+  if (event === "update:modelValue") emit("update:modelValue", args[0] as boolean | null);
+  if (event === "change") emit("change", args[0] as boolean | null);
+  if (event === "update:indeterminate") emit("update:indeterminate", args[0] as boolean);
 });
 </script>
 

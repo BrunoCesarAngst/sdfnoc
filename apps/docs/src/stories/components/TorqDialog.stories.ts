@@ -128,7 +128,7 @@ export const Default: Story = {
     modelValue: true,
     titulo: "Dialog Padrão",
   },
-  render: (args: Story['args']) => ({
+  render: (args: Story["args"]) => ({
     components: { TorqDialog },
     setup() {
       const isOpen = ref(args.modelValue || false);
@@ -136,7 +136,7 @@ export const Default: Story = {
     },
     template: `
       <div>
-        <button @click="isOpen = true" class="px-4 py-2 bg-blue-600 text-white rounded">
+        <button @click="isOpen = true" class="px-4 py-2 bg-brand-600 text-white rounded">
           Abrir Dialog
         </button>
         <TorqDialog v-model="isOpen" v-bind="args">
@@ -146,7 +146,7 @@ export const Default: Story = {
       </div>
     `,
   }),
-  play: async ({ args }: { canvasElement: HTMLElement; args: Story['args'] }) => {
+  play: async ({ args }: { canvasElement: HTMLElement; args: Story["args"] }) => {
     const bodyCanvas = within(document.body);
 
     // Aguardar dialog aparecer
@@ -179,7 +179,7 @@ export const Simple: Story = {
     modelValue: true,
     titulo: "Dialog Simples",
   },
-  render: (args: Story['args']) => ({
+  render: (args: Story["args"]) => ({
     components: { TorqDialog },
     setup() {
       return { args };
@@ -190,7 +190,7 @@ export const Simple: Story = {
       </TorqDialog>
     `,
   }),
-  play: async ({ args }: { canvasElement: HTMLElement; args: Story['args'] }) => {
+  play: async ({ args }: { canvasElement: HTMLElement; args: Story["args"] }) => {
     const bodyCanvas = within(document.body);
 
     // Aguardar dialog aparecer
@@ -232,7 +232,7 @@ export const ConfirmDialog: Story = {
     titulo: "Confirmar Ação",
     simNao: true,
   },
-  render: (args: Story['args']) => ({
+  render: (args: Story["args"]) => ({
     components: { TorqDialog },
     setup() {
       const isOpen = ref(true);
@@ -277,7 +277,7 @@ export const OnlyOk: Story = {
     titulo: "Informação",
     somenteOk: true,
   },
-  render: (args: Story['args']) => ({
+  render: (args: Story["args"]) => ({
     components: { TorqDialog },
     setup() {
       return { args };
@@ -308,7 +308,7 @@ export const Persistent: Story = {
     titulo: "Dialog Persistente",
     persistent: true,
   },
-  render: (args: Story['args']) => ({
+  render: (args: Story["args"]) => ({
     components: { TorqDialog },
     setup() {
       return { args };
@@ -320,7 +320,7 @@ export const Persistent: Story = {
       </TorqDialog>
     `,
   }),
-  play: async ({ args }: { canvasElement: HTMLElement; args: Story['args'] }) => {
+  play: async ({ args }: { canvasElement: HTMLElement; args: Story["args"] }) => {
     const bodyCanvas = within(document.body);
 
     // Aguardar dialog aparecer
@@ -362,7 +362,7 @@ export const WithExtraButton: Story = {
     titulo: "Dialog com Ação Extra",
     botaoExtra: "Salvar como Rascunho",
   },
-  render: (args: Story['args']) => ({
+  render: (args: Story["args"]) => ({
     components: { TorqDialog },
     setup() {
       const isOpen = ref(true);
@@ -398,7 +398,7 @@ export const WithHTML: Story = {
     titulo: "Dialog com HTML",
     html: "<p><strong>Conteúdo HTML</strong> renderizado diretamente.</p><p>Use com cuidado para evitar XSS.</p>",
   },
-  render: (args: Story['args']) => ({
+  render: (args: Story["args"]) => ({
     components: { TorqDialog },
     setup() {
       return { args };
@@ -407,7 +407,7 @@ export const WithHTML: Story = {
       <TorqDialog v-model="args.modelValue" v-bind="args" />
     `,
   }),
-  play: async ({ args }: { canvasElement: HTMLElement; args: Story['args'] }) => {
+  play: async ({ args }: { canvasElement: HTMLElement; args: Story["args"] }) => {
     const bodyCanvas = within(document.body);
 
     // Aguardar dialog aparecer
@@ -450,7 +450,7 @@ export const Large: Story = {
     width: "800px",
     height: "600px",
   },
-  render: (args: Story['args']) => ({
+  render: (args: Story["args"]) => ({
     components: { TorqDialog },
     setup() {
       return { args };
@@ -468,7 +468,7 @@ export const Large: Story = {
       </TorqDialog>
     `,
   }),
-  play: async ({ args }: { canvasElement: HTMLElement; args: Story['args'] }) => {
+  play: async ({ args }: { canvasElement: HTMLElement; args: Story["args"] }) => {
     const bodyCanvas = within(document.body);
 
     // Aguardar dialog aparecer
@@ -513,7 +513,7 @@ export const DisabledButtons: Story = {
     titulo: "Dialog com Botões Desabilitados",
     disableButtons: true,
   },
-  render: (args: Story['args']) => ({
+  render: (args: Story["args"]) => ({
     components: { TorqDialog },
     setup() {
       return { args };
@@ -611,6 +611,12 @@ export const DeleteConfirmationExample: Story = {
 
 // Story de Referência para Testes
 export const TestingReference: Story = {
+  play: async () => {
+    await new Promise((resolve) => setTimeout(resolve, 100));
+    const body = within(document.body);
+    const dialog = body.getByTestId("torq-dialog");
+    await expect(dialog).toBeInTheDocument();
+  },
   parameters: {
     docs: {
       description: {
@@ -650,4 +656,3 @@ Esta story documenta os \`data-testid\` disponíveis no componente.
     `,
   }),
 };
-

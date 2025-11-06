@@ -13,16 +13,62 @@ import { readdir, readFile, writeFile, access, copyFile, mkdir, stat } from "fs/
 import { join, dirname, relative } from "path";
 import { fileURLToPath } from "url";
 import { existsSync } from "fs";
+import { exec } from "child_process";
+import { promisify } from "util";
+
+const execAsync = promisify(exec);
 
 const __dirname = fileURLToPath(new URL(".", import.meta.url));
 const COMPONENTS_DIR = join(__dirname, "../src/components");
+
+/**
+ * Normaliza line endings para LF (Unix) para garantir consistência
+ * @param {string} content - Conteúdo a ser normalizado
+ * @returns {string} - Conteúdo com line endings LF
+ */
+function normalizeLineEndings(content) {
+  return content.replace(/\r\n/g, "\n").replace(/\r/g, "\n");
+}
+
+/**
+ * Escreve arquivo com line endings normalizados (LF)
+ * @param {string} path - Caminho do arquivo
+ * @param {string} content - Conteúdo a ser escrito
+ * @param {string} encoding - Encoding (padrão: utf-8)
+ */
+async function writeFileWithLF(path, content, encoding = "utf-8") {
+  const normalized = normalizeLineEndings(content);
+  await writeFile(path, normalized, { encoding, flag: "w" });
+}
 
 // Limites de segurança
 const MAX_STRING_LENGTH = 10 * 1024 * 1024; // 10MB
 const MAX_FILE_SIZE = 50 * 1024 * 1024; // 50MB para leitura
 
+// Gera classes dinâmicas para o story de Tokens (cores e tons)
+function generateTokenStoryClasses() {
+  const colors = ["gray", "brand", "success", "warning", "danger", "primary", "error", "info"];
+  const allTones = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950];
+  const infoTones = [50, 100, 200, 300, 500, 600, 700, 800, 900, 950]; // info não tem 400
+
+  const classes = [];
+
+  for (const color of colors) {
+    const tones = color === "info" ? infoTones : allTones;
+    for (const tone of tones) {
+      classes.push(`bg-${color}-${tone}`);
+      classes.push(`text-${color}-${tone}`);
+    }
+  }
+
+  return classes;
+}
+
 // classes conhecidas que devem estar na safelist (porque usam variáveis css)
 const SAFELIST_REQUIRED = [
+  // classes dinâmicas do story de Tokens (geradas em runtime)
+  ...generateTokenStoryClasses(),
+
   // cores - tailwind não detecta classes que usam variáveis css
   "bg-primary-600",
   "bg-primary-700",
@@ -239,7 +285,7 @@ function validateJavaScriptSyntax(code) {
   try {
     // Para código com export (módulos ES6), aceita sem validação profunda
     // pois new Function() não suporta módulos ES6
-    if (code.includes('export')) {
+    if (code.includes("export")) {
       // Validação básica: verifica se tem estrutura mínima válida
       // Se tem export, assume que é válido (será validado pelo runtime)
       return true;
@@ -287,7 +333,22 @@ function cleanClass(className) {
 
   // ignora classes que contêm apenas letras soltas muito curtas (menos de 3 caracteres)
   // exceto se for uma classe Tailwind comum muito curta válida
-  const validShortClasses = ["bg", "fg", "px", "py", "mx", "my", "pt", "pb", "pl", "pr", "mt", "mb", "ml", "mr"];
+  const validShortClasses = [
+    "bg",
+    "fg",
+    "px",
+    "py",
+    "mx",
+    "my",
+    "pt",
+    "pb",
+    "pl",
+    "pr",
+    "mt",
+    "mb",
+    "ml",
+    "mr",
+  ];
   if (/^[a-zA-Z]+$/.test(cleaned) && cleaned.length < 3 && !validShortClasses.includes(cleaned)) {
     return null;
   }
@@ -299,9 +360,15 @@ function cleanClass(className) {
 
   // ignora classes que são nomes de variáveis JavaScript (camelCase sem hífens)
   // mas mantém classes Tailwind válidas que podem ter camelCase em alguns casos
-  if (/^[a-z][a-zA-Z]*$/.test(cleaned) && cleaned.length > 3 && !cleaned.includes("-") && !cleaned.includes(":")) {
+  if (
+    /^[a-z][a-zA-Z]*$/.test(cleaned) &&
+    cleaned.length > 3 &&
+    !cleaned.includes("-") &&
+    !cleaned.includes(":")
+  ) {
     // Verifica se não é uma classe Tailwind comum
-    const commonTailwindPatterns = /^(bg|text|border|ring|shadow|rounded|flex|grid|items|justify|gap|p|m|w|h|min|max|top|bottom|left|right|z|opacity|transition|transform|animate)/;
+    const commonTailwindPatterns =
+      /^(bg|text|border|ring|shadow|rounded|flex|grid|items|justify|gap|p|m|w|h|min|max|top|bottom|left|right|z|opacity|transition|transform|animate)/;
     if (!commonTailwindPatterns.test(cleaned)) {
       return null;
     }
@@ -367,7 +434,9 @@ async function generateSafelist() {
       try {
         const stats = await stat(filePath);
         if (stats.size > MAX_FILE_SIZE) {
-          console.warn(`⚠️  Arquivo ${file} muito grande (${(stats.size / 1024 / 1024).toFixed(2)}MB), pulando...`);
+          console.warn(
+            `⚠️  Arquivo ${file} muito grande (${(stats.size / 1024 / 1024).toFixed(2)}MB), pulando...`
+          );
           continue;
         }
       } catch (error) {
@@ -422,7 +491,7 @@ export const safelist = ${JSON.stringify(safelist, null, 2)};
     // Cria backup se arquivo existe
     await createBackup(outputPath);
 
-    await writeFile(outputPath, content, "utf-8");
+    await writeFileWithLF(outputPath, content);
     console.log(`✅ Generated ${outputPath}`);
     return true;
   } catch (error) {
@@ -458,8 +527,22 @@ export const safelist: string[] = ${JSON.stringify(safelist, null, 2)};
     // Cria backup se arquivo existe
     await createBackup(outputPath);
 
-    await writeFile(outputPath, content, "utf-8");
+    await writeFileWithLF(outputPath, content);
     console.log(`✅ Generated ${outputPath}`);
+
+    // Formata o arquivo com Prettier se disponível (silenciosamente)
+    // Usa caminho relativo do workspace root para encontrar prettier
+    try {
+      const workspaceRoot = join(__dirname, "../../../");
+      const relativePath = relative(workspaceRoot, outputPath).replace(/\\/g, "/");
+      await execAsync(`pnpm prettier --write "${relativePath}"`, {
+        cwd: workspaceRoot,
+        stdio: "ignore",
+      });
+    } catch (prettierError) {
+      // Ignora erro se prettier não estiver disponível (normal em CI)
+    }
+
     return true;
   } catch (error) {
     console.error(`❌ Error generating ${outputPath}:`, error.message);
@@ -482,7 +565,9 @@ async function updateTailwindConfig(configPath, safelistPath) {
     try {
       const stats = await stat(configPath);
       if (stats.size > MAX_FILE_SIZE) {
-        console.warn(`⚠️  Arquivo ${configPath} muito grande (${(stats.size / 1024 / 1024).toFixed(2)}MB), recriando...`);
+        console.warn(
+          `⚠️  Arquivo ${configPath} muito grande (${(stats.size / 1024 / 1024).toFixed(2)}MB), recriando...`
+        );
         return await recreateTailwindConfig(configPath, safelistPath);
       }
     } catch (error) {
@@ -503,7 +588,7 @@ async function updateTailwindConfig(configPath, safelistPath) {
 
         validateStringSize(updated, "tailwind.config.js");
         await createBackup(configPath);
-        await writeFile(configPath, updated, "utf-8");
+        await writeFileWithLF(configPath, updated);
         console.log(`✅ Updated ${configPath}`);
         return true;
       }
@@ -568,7 +653,7 @@ export default {
 
   try {
     await createBackup(configPath);
-    await writeFile(configPath, content, "utf-8");
+    await writeFileWithLF(configPath, content);
     console.log(`✅ Created/Updated ${configPath}`);
     return true;
   } catch (error) {

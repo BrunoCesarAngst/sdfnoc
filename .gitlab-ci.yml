@@ -1,0 +1,208 @@
+# ============================================================================
+# Pipeline CI/CD - Torq Design System
+# ============================================================================
+# Monorepo com pnpm workspaces
+# Packages: @torq/tokens, @torq/ds, @torq/preset-vite
+# Apps: @torq/docs, @torq/playground
+# ============================================================================
+
+image: node:22.20.0
+
+variables:
+  PNPM_VERSION: "10.20.0"
+  NPM_CONFIG_CACHE: "${CI_PROJECT_DIR}/.pnpm-store"
+
+# Cache compartilhado baseado em arquivos críticos (máximo 2 arquivos)
+cache:
+  key:
+    files:
+      - pnpm-lock.yaml
+      - packages/tokens/tailwind.preset.js
+  paths:
+    - .pnpm-store
+
+stages:
+  - validate
+  - lint
+  - test
+  - build
+  - deploy
+
+# ============================================================================
+# TEMPLATES REUTILIZÁVEIS
+# ============================================================================
+
+# Template reutilizável para instalação de dependências
+.install-deps: &install-deps
+  before_script:
+    - corepack enable
+    - corepack prepare pnpm@${PNPM_VERSION} --activate
+    - pnpm config set store-dir ${NPM_CONFIG_CACHE}
+    - pnpm install --frozen-lockfile
+
+# ============================================================================
+# STAGE: VALIDATE
+# ============================================================================
+# Validações rápidas que não requerem build completo
+
+guard:cycles:
+  stage: validate
+  <<: *install-deps
+  script:
+    - |
+      OUTPUT=$(pnpm dlx madge packages --circular 2>&1)
+      if echo "$OUTPUT" | grep -q "✔ No circular dependency found"; then
+        echo "✅ OK - Sem ciclos de dependências"
+      else
+        echo "❌ ERRO: Ciclos de dependências encontrados!"
+        echo "$OUTPUT"
+        exit 1
+      fi
+  only:
+    - merge_requests
+    - develop
+    - main
+
+guard:tokens:
+  stage: validate
+  <<: *install-deps
+  script:
+    - |
+      echo "🔍 Verificando classes proibidas..."
+      if rg -n "(bg|text|border)-blue-\\d{2,3}" apps packages \
+        --hidden \
+        --glob '!**/node_modules/**' \
+        --glob '!**/dist/**' \
+        --glob '!**/.storybook-static/**' \
+        --glob '!**/storybook-static/**'; then
+        echo "❌ ERRO: Classes blue-* encontradas! Use tokens do DS (brand/primary)."
+        exit 1
+      else
+        echo "✅ OK - Sem classes blue-* proibidas"
+      fi
+    - |
+      echo "🔍 Verificando imports de tailwindcss/colors..."
+      if rg -n "from\\s+['\"]tailwindcss/colors['\"]" packages \
+        --hidden \
+        --glob '!**/node_modules/**' \
+        --glob '!**/dist/**'; then
+        echo "❌ ERRO: Imports de tailwindcss/colors encontrados! Use tokens do Design System."
+        exit 1
+      else
+        echo "✅ OK - Sem imports de paleta padrão"
+      fi
+  only:
+    - merge_requests
+    - develop
+    - main
+
+guard:preset-tones:
+  stage: validate
+  <<: *install-deps
+  script:
+    - node scripts/validate-preset-tones.cjs
+  only:
+    - merge_requests
+    - develop
+    - main
+
+# ============================================================================
+# STAGE: LINT
+# ============================================================================
+
+lint:format:
+  stage: lint
+  <<: *install-deps
+  script:
+    # Formata safelist.ts gerado durante postinstall (se existir)
+    - pnpm prettier --write packages/ds/src/safelist.ts 2>/dev/null || true
+    - pnpm format:check
+  only:
+    - merge_requests
+    - develop
+    - main
+
+lint:eslint:
+  stage: lint
+  <<: *install-deps
+  script:
+    - pnpm lint
+  only:
+    - merge_requests
+    - develop
+    - main
+
+# ============================================================================
+# STAGE: TEST
+# ============================================================================
+
+test:unit:
+  stage: test
+  <<: *install-deps
+  script:
+    - pnpm build:packages
+    - pnpm --filter @torq/docs test:coverage
+  coverage: '/Lines\s*:\s*(\d+\.\d+)%/'
+  artifacts:
+    reports:
+      coverage_report:
+        coverage_format: cobertura
+        path: apps/docs/coverage/lcov.info
+    paths:
+      - apps/docs/coverage/
+    expire_in: 30 days
+  only:
+    - merge_requests
+    - develop
+    - main
+
+test:snapshot:
+  stage: test
+  <<: *install-deps
+  script:
+    - pnpm build:packages
+    - pnpm test:snapshot
+  only:
+    - merge_requests
+    - develop
+    - main
+
+# ============================================================================
+# STAGE: BUILD
+# ============================================================================
+
+build:packages:
+  stage: build
+  <<: *install-deps
+  script:
+    - pnpm build:packages
+  artifacts:
+    name: "torq-packages-$CI_COMMIT_SHORT_SHA"
+    paths:
+      - packages/tokens/dist/
+      - packages/ds/dist/
+      - packages/preset-vite/dist/
+    expire_in: 7 days
+  only:
+    - merge_requests
+    - develop
+    - main
+
+# ============================================================================
+# STAGE: DEPLOY
+# ============================================================================
+
+publish:npm:
+  stage: deploy
+  <<: *install-deps
+  needs:
+    - build:packages
+  script:
+    - echo "//registry.npmjs.org/:_authToken=${NPM_TOKEN}" > .npmrc
+    - pnpm publish --filter @torq/tokens --filter @torq/ds --filter @torq/preset-vite --no-git-checks
+  only:
+    - tags
+  when: manual
+  environment:
+    name: npm
+    url: https://www.npmjs.com/package/@torq/ds

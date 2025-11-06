@@ -1,5 +1,5 @@
-import { ref, computed, type Ref } from 'vue';
-import type { BreadcrumbItem } from '../components/breadcrumb-types';
+import { ref, computed, type Ref } from "vue";
+import type { BreadcrumbItem } from "../components/breadcrumb-types";
 
 export interface TreeNode {
   id?: string | number;
@@ -27,7 +27,10 @@ export interface UseBreadcrumbReturn {
   pop: () => BreadcrumbItem | undefined;
   goTo: (index: number) => void;
   clear: () => void;
-  fromPath: (path: string[], getIcon?: (segment: string, index: number) => string | undefined) => void;
+  fromPath: (
+    path: string[],
+    getIcon?: (segment: string, index: number) => string | undefined
+  ) => void;
   fromTreeNode: (node: TreeNode | null) => void;
   asString: Ref<string>;
   current: Ref<BreadcrumbItem | null>;
@@ -35,17 +38,19 @@ export interface UseBreadcrumbReturn {
 
 export function useTorqBreadcrumb(options: UseBreadcrumbOptions = {}): UseBreadcrumbReturn {
   const {
-    homeLabel = 'Home',
-    homeIcon = 'home',
-    labelKey = 'label',
-    iconKey = 'icon',
+    homeLabel = "Home",
+    homeIcon = "home",
+    labelKey = "label",
+    iconKey = "icon",
     includeHome = true,
   } = options;
 
-  const items = ref<BreadcrumbItem[]>(includeHome ? [{ label: homeLabel, icon: homeIcon, isHome: true }] : []);
+  const items = ref<BreadcrumbItem[]>(
+    includeHome ? [{ label: homeLabel, icon: homeIcon, isHome: true }] : []
+  );
 
   const asString = computed(() => {
-    return items.value.map((item) => (item as any)[labelKey] || item.label || '').join(' > ');
+    return items.value.map((item) => (item as any)[labelKey] || item.label || "").join(" > ");
   });
 
   const current = computed(() => {
@@ -81,7 +86,10 @@ export function useTorqBreadcrumb(options: UseBreadcrumbOptions = {}): UseBreadc
     items.value = includeHome ? [{ label: homeLabel, icon: homeIcon, isHome: true }] : [];
   };
 
-  const fromPath = (path: string[], getIcon?: (segment: string, index: number) => string | undefined) => {
+  const fromPath = (
+    path: string[],
+    getIcon?: (segment: string, index: number) => string | undefined
+  ) => {
     const pathItems: BreadcrumbItem[] = path.map((segment, index) => ({
       label: segment,
       icon: getIcon ? getIcon(segment, index) : undefined,
@@ -101,7 +109,7 @@ export function useTorqBreadcrumb(options: UseBreadcrumbOptions = {}): UseBreadc
       cur = cur.parent;
     }
     const breadcrumbItems: BreadcrumbItem[] = path.map((n) => ({
-      label: String((n as any)[labelKey] || n.label || n.name || n.title || 'Sem título'),
+      label: String((n as any)[labelKey] || n.label || n.name || n.title || "Sem título"),
       icon: (n as any)[iconKey] || n.icon,
       node: n,
     }));
@@ -123,29 +131,38 @@ export function useTorqBreadcrumb(options: UseBreadcrumbOptions = {}): UseBreadc
 }
 
 export function breadcrumbFromUrl(url: string, options?: UseBreadcrumbOptions): BreadcrumbItem[] {
-  const segments = url.split('/').filter(Boolean);
+  const segments = url.split("/").filter(Boolean);
   const items: BreadcrumbItem[] = segments.map((segment) => {
     const decoded = decodeURIComponent(segment);
     return { label: decoded.charAt(0).toUpperCase() + decoded.slice(1) };
   });
   if (options?.includeHome !== false) {
-    items.unshift({ label: options?.homeLabel || 'Home', icon: options?.homeIcon || 'home', isHome: true });
+    items.unshift({
+      label: options?.homeLabel || "Home",
+      icon: options?.homeIcon || "home",
+      isHome: true,
+    });
   }
   return items;
 }
 
-export function breadcrumbFromNodes(nodes: TreeNode[], options?: UseBreadcrumbOptions): BreadcrumbItem[] {
-  const labelKey = options?.labelKey || 'label';
-  const iconKey = options?.iconKey || 'icon';
+export function breadcrumbFromNodes(
+  nodes: TreeNode[],
+  options?: UseBreadcrumbOptions
+): BreadcrumbItem[] {
+  const labelKey = options?.labelKey || "label";
+  const iconKey = options?.iconKey || "icon";
   const items: BreadcrumbItem[] = nodes.map((node) => ({
-    label: String((node as any)[labelKey] || node.label || node.name || node.title || 'Sem título'),
+    label: String((node as any)[labelKey] || node.label || node.name || node.title || "Sem título"),
     icon: (node as any)[iconKey] || node.icon,
     node,
   }));
   if (options?.includeHome !== false) {
-    items.unshift({ label: options?.homeLabel || 'Home', icon: options?.homeIcon || 'home', isHome: true });
+    items.unshift({
+      label: options?.homeLabel || "Home",
+      icon: options?.homeIcon || "home",
+      isHome: true,
+    });
   }
   return items;
 }
-
-

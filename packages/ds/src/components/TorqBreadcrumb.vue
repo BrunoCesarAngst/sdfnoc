@@ -5,27 +5,27 @@
   Suporta clique para navegação e ícones customizados.
 -->
 <script setup lang="ts">
-import { ref, computed, onMounted, onUnmounted, defineComponent, h } from 'vue';
-import TorqIcon from './TorqIcon.vue';
-import type { TorqBreadcrumbProps, BreadcrumbItem } from './breadcrumb-types';
+import { ref, computed, onMounted, onUnmounted, defineComponent, h } from "vue";
+import TorqIcon from "./TorqIcon.vue";
+import type { TorqBreadcrumbProps, BreadcrumbItem } from "./breadcrumb-types";
 
-defineOptions({ name: 'TorqBreadcrumb' });
+defineOptions({ name: "TorqBreadcrumb" });
 
 export type { BreadcrumbItem };
 
 const props = withDefaults(defineProps<TorqBreadcrumbProps>(), {
   items: () => [],
-  separator: '/',
-  itemLabel: 'label',
-  itemIcon: 'icon',
+  separator: "/",
+  itemLabel: "label",
+  itemIcon: "icon",
   maxItems: Infinity,
   showIcon: true,
   iconSize: 16,
   dense: false,
-  ariaLabel: 'Breadcrumb',
+  ariaLabel: "Breadcrumb",
 });
 
-const emit = defineEmits<{ 'item-click': [item: BreadcrumbItem, index: number] }>();
+const emit = defineEmits<{ "item-click": [item: BreadcrumbItem, index: number] }>();
 
 const ellipsisMenuOpen = ref(false);
 const ellipsisRef = ref<globalThis.HTMLElement | null>(null);
@@ -35,7 +35,12 @@ const dropdownStyle = ref<Record<string, string>>({});
 const showCollapsed = computed(() => props.maxItems < props.items.length && props.items.length > 0);
 
 const visibleItems = computed(() => {
-  if (!showCollapsed.value) return { first: null as BreadcrumbItem | null, collapsed: [] as BreadcrumbItem[], last: [] as BreadcrumbItem[] };
+  if (!showCollapsed.value)
+    return {
+      first: null as BreadcrumbItem | null,
+      collapsed: [] as BreadcrumbItem[],
+      last: [] as BreadcrumbItem[],
+    };
   const items = props.items as BreadcrumbItem[];
   const max = props.maxItems as number;
   const first = items[0];
@@ -45,14 +50,16 @@ const visibleItems = computed(() => {
   return { first, collapsed, last };
 });
 
-const getItemLabel = (item: BreadcrumbItem): string => String((item as any)[props.itemLabel!] || item.label || '');
-const getItemKey = (item: BreadcrumbItem, index: number): string | number => item.id || item.key || index;
+const getItemLabel = (item: BreadcrumbItem): string =>
+  String((item as any)[props.itemLabel!] || item.label || "");
+const getItemKey = (item: BreadcrumbItem, index: number): string | number =>
+  item.id || item.key || index;
 
-const handleItemClick = (item: BreadcrumbItem, index: number) => emit('item-click', item, index);
+const handleItemClick = (item: BreadcrumbItem, index: number) => emit("item-click", item, index);
 
 const handleCollapsedItemClick = (item: BreadcrumbItem, collapsedIndex: number) => {
   const actualIndex = 1 + collapsedIndex;
-  emit('item-click', item, actualIndex);
+  emit("item-click", item, actualIndex);
   ellipsisMenuOpen.value = false;
 };
 
@@ -64,72 +71,94 @@ const toggleEllipsisMenu = () => {
 const updateDropdownPosition = () => {
   if (!ellipsisRef.value) return;
   const rect = ellipsisRef.value.getBoundingClientRect();
-  dropdownStyle.value = { position: 'fixed', top: `${rect.bottom + 4}px`, left: `${rect.left}px`, zIndex: '1000' };
+  dropdownStyle.value = {
+    position: "fixed",
+    top: `${rect.bottom + 4}px`,
+    left: `${rect.left}px`,
+    zIndex: "1000",
+  };
 };
 
 const handleClickOutside = (event: MouseEvent) => {
   if (!ellipsisMenuOpen.value) return;
   const target = event.target as globalThis.Node;
-  if (menuRef.value && !menuRef.value.contains(target) && ellipsisRef.value && !ellipsisRef.value.contains(target)) {
+  if (
+    menuRef.value &&
+    !menuRef.value.contains(target) &&
+    ellipsisRef.value &&
+    !ellipsisRef.value.contains(target)
+  ) {
     ellipsisMenuOpen.value = false;
   }
 };
 
 const BreadcrumbItemComponent = defineComponent({
-  name: 'BreadcrumbItem',
+  name: "BreadcrumbItem",
   props: {
     item: { type: Object as () => BreadcrumbItem, required: true },
     isLast: { type: Boolean, default: false },
-    separator: { type: String, default: '/' },
+    separator: { type: String, default: "/" },
     showIcon: { type: Boolean, default: true },
     iconSize: { type: Number, default: 16 },
   },
-  emits: ['click'],
+  emits: ["click"],
   setup(props, { emit }) {
     const handleClick = () => {
-      if (!props.isLast) emit('click');
+      if (!props.isLast) emit("click");
     };
 
     return () => {
       const isClickable = !props.isLast;
       const icon = (props.item as any).icon as string | undefined;
-      const label = (props.item as any).label || '';
+      const label = (props.item as any).label || "";
 
-      return h('div', { class: 'flex items-center gap-2' }, [
+      return h("div", { class: "flex items-center gap-2" }, [
         h(
-          isClickable ? 'button' : 'span',
+          isClickable ? "button" : "span",
           {
             class: [
-              'inline-flex items-center gap-1.5 px-2 py-1.5 text-sm bg-transparent border-0 rounded-md cursor-default no-underline transition-all whitespace-nowrap',
+              "inline-flex items-center gap-1.5 px-2 py-1.5 text-sm bg-transparent border-0 rounded-md cursor-default no-underline transition-all whitespace-nowrap",
               {
-                'font-medium text-gray-900': props.isLast,
-                'cursor-pointer text-blue-500 hover:bg-blue-50 hover:text-blue-600 active:bg-blue-100': isClickable,
+                "font-medium text-gray-900": props.isLast,
+                "cursor-pointer text-brand-500 hover:bg-brand-50 hover:text-brand-600 active:bg-brand-100":
+                  isClickable,
               },
             ],
             onClick: isClickable ? handleClick : undefined,
-            'aria-current': props.isLast ? 'page' : undefined,
-            type: isClickable ? 'button' : undefined,
+            "aria-current": props.isLast ? "page" : undefined,
+            type: isClickable ? "button" : undefined,
           },
           [
-            props.showIcon && icon && h(TorqIcon, { icon, size: props.iconSize, class: 'flex-shrink-0' }),
-            h('span', { class: 'overflow-hidden text-ellipsis' }, label),
+            props.showIcon &&
+              icon &&
+              h(TorqIcon, { icon, size: props.iconSize, class: "flex-shrink-0" }),
+            h("span", { class: "overflow-hidden text-ellipsis" }, label),
           ]
         ),
-        !props.isLast && h('span', { class: 'text-gray-300 text-sm select-none', 'aria-hidden': 'true' }, props.separator),
+        !props.isLast &&
+          h(
+            "span",
+            { class: "text-gray-300 text-sm select-none", "aria-hidden": "true" },
+            props.separator
+          ),
       ]);
     };
   },
 });
 
-onMounted(() => document.addEventListener('click', handleClickOutside));
-onUnmounted(() => document.removeEventListener('click', handleClickOutside));
+onMounted(() => document.addEventListener("click", handleClickOutside));
+onUnmounted(() => document.removeEventListener("click", handleClickOutside));
 </script>
 
 <template>
   <nav class="flex items-center" :aria-label="ariaLabel" data-testid="torq-breadcrumb">
     <ol class="flex items-center flex-wrap list-none m-0 p-0 gap-1">
       <template v-if="showCollapsed">
-        <li v-if="visibleItems.first" class="flex items-center gap-1" data-testid="torq-breadcrumb-item">
+        <li
+          v-if="visibleItems.first"
+          class="flex items-center gap-1"
+          data-testid="torq-breadcrumb-item"
+        >
           <BreadcrumbItemComponent
             :item="visibleItems.first"
             :is-last="false"
@@ -168,7 +197,12 @@ onUnmounted(() => document.removeEventListener('click', handleClickOutside));
                 class="flex items-center gap-2 px-4 py-2.5 text-sm text-gray-700 cursor-pointer transition-[background] duration-150 hover:bg-gray-50 active:bg-gray-100"
                 @click="handleCollapsedItemClick(collapsedItem, index)"
               >
-                <TorqIcon v-if="showIcon && collapsedItem.icon" :icon="collapsedItem.icon" :size="iconSize" class="flex-shrink-0" />
+                <TorqIcon
+                  v-if="showIcon && collapsedItem.icon"
+                  :icon="collapsedItem.icon"
+                  :size="iconSize"
+                  class="flex-shrink-0"
+                />
                 <span>{{ getItemLabel(collapsedItem) }}</span>
               </div>
             </div>

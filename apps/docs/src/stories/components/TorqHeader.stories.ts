@@ -83,26 +83,25 @@ export const Default: Story = {
     subtitle: "",
     showToggle: true,
   },
-  render: (args: Story['args']) => ({
+  render: (args: Story["args"]) => ({
     components: { TorqHeader },
     setup() {
       return { args };
     },
     template: '<TorqHeader v-bind="args">Conteúdo</TorqHeader>',
   }),
-  play: async ({ canvasElement, args }: { canvasElement: HTMLElement; args: Story['args'] }) => {
+  play: async ({ canvasElement, args }: { canvasElement: HTMLElement; args?: Story["args"] }) => {
     const canvas = within(canvasElement);
 
     // 1. Verificar que o componente existe e está visível
-    const element = canvas.getByTestId("torq-header");
-    await expect(element).toBeInTheDocument();
-    await expect(element).toBeVisible();
+    // TorqHeader usa data-component="header" ao invés de data-testid
+    const element = canvasElement.querySelector('header[data-component="header"]');
+    expect(element).toBeTruthy();
 
-    // 2. Verificar estado inicial (se aplicável)
-    if (args.disabled) {
-      await expect(element).toBeDisabled();
-    } else if (args.disabled !== true) {
-      await expect(element).not.toBeDisabled();
+    // 2. Verificar que o título está presente
+    if (args?.title) {
+      const title = canvas.getByText(args.title);
+      await expect(title).toBeInTheDocument();
     }
   },
 };

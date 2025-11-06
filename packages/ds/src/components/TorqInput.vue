@@ -48,20 +48,30 @@ const attrs = useAttrs();
 
 // data testid: usa o passado via $attrs ou fallback para "torq-input"
 const testId = computed(() => {
-  return (attrs['data-testid'] as string) || 'torq-input';
+  return (attrs["data-testid"] as string) || "torq-input";
 });
 
 // role para acessibilidade: textbox para tipos de texto, undefined para outros
 const inputRole = computed(() => {
-  const textboxTypes = ['text', 'email', 'tel', 'url', 'search', 'password'];
-  return textboxTypes.includes(props.type) ? 'textbox' : undefined;
+  const textboxTypes = ["text", "email", "tel", "url", "search", "password"];
+  return textboxTypes.includes(props.type) ? "textbox" : undefined;
 });
 
 // atributos filtrados (remove data-testid pois será usado explicitamente)
 const filteredAttrs = computed(() => {
   const result = { ...attrs } as Record<string, unknown>;
-  delete result['data-testid'];
+  delete result["data-testid"];
   return result;
+});
+
+// aria-describedby: garante que seja sempre string | undefined
+const ariaDescribedBy = computed((): string | undefined => {
+  const fromAttrs = attrs["aria-describedby"];
+  // Garante que o valor seja string ou undefined, nunca objeto vazio
+  if (typeof fromAttrs === "string" && fromAttrs.length > 0) {
+    return fromAttrs;
+  }
+  return state.hasError.value ? `${id.value}-error` : undefined;
 });
 
 // classes do input (100% tailwind)
@@ -129,11 +139,13 @@ defineExpose({
     :name="name"
     :autocomplete="autocomplete"
     :autofocus="autofocus"
-    :aria-invalid="state.hasError.value || state.computedVariant.value === 'error' ? 'true' : 'false'"
+    :aria-invalid="
+      state.hasError.value || state.computedVariant.value === 'error' ? 'true' : 'false'
+    "
     :aria-required="state.isRequired.value"
     :aria-readonly="state.isReadonly.value ? 'true' : undefined"
     :aria-disabled="state.isDisabled.value ? 'true' : undefined"
-    :aria-describedby="state.hasError.value ? `${state.id}-error` : undefined"
+    :aria-describedby="ariaDescribedBy"
     :role="inputRole"
     :class="inputClasses"
     :data-testid="testId"

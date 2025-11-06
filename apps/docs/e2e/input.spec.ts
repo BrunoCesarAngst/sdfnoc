@@ -58,7 +58,7 @@ test.describe("TorqTextField - Testes E2E", () => {
   });
 
   test("deve permitir digitação no TextField", async ({ page }) => {
-    await page.waitForSelector('input', { timeout: 5000 });
+    await page.waitForSelector("input", { timeout: 5000 });
 
     // Buscar input dentro do TextField (pode usar getByRole ou seletor mais específico)
     const input = page.getByRole("textbox").first();
@@ -71,12 +71,12 @@ test.describe("TorqTextField - Testes E2E", () => {
   test("deve limpar valor quando clear button é clicado", async ({ page }) => {
     // Navegar para story com clearable
     await page.goto("/?path=/story/components-torqtextfield--clearable");
-    await page.waitForSelector('input', { timeout: 5000 });
+    await page.waitForSelector("input", { timeout: 5000 });
 
     const input = page.getByRole("textbox").first();
     const clearButton = page.locator('[data-testid="torq-textfield-clear"]').first();
 
-    if (await clearButton.count() > 0) {
+    if ((await clearButton.count()) > 0) {
       await input.fill("Texto para limpar");
       await clearButton.click();
       await expect(input).toHaveValue("");
@@ -95,4 +95,3 @@ test.describe("TorqTextField - Testes E2E", () => {
     });
   });
 });
-

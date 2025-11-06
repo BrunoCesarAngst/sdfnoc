@@ -20,9 +20,7 @@ const fileSystemTree: TorqTreeItem[] = [
             id: "subfolder",
             name: "Subpasta",
             type: "folder",
-            children: [
-              { id: "doc3", name: "Arquivo 3.txt", type: "file" },
-            ],
+            children: [{ id: "doc3", name: "Arquivo 3.txt", type: "file" }],
           },
         ],
       },
@@ -165,7 +163,7 @@ export const Default: Story = {
   args: {
     items: fileSystemTree,
   },
-  render: (args: Story['args']) => ({
+  render: (args: Story["args"]) => ({
     components: { TorqTreeView },
     setup() {
       return { args };
@@ -194,7 +192,7 @@ export const Expanded: Story = {
     items: fileSystemTree,
     open: ["root", "docs"],
   },
-  render: (args: Story['args']) => ({
+  render: (args: Story["args"]) => ({
     components: { TorqTreeView },
     setup() {
       const openItems = ref(args.open || []);
@@ -202,7 +200,7 @@ export const Expanded: Story = {
     },
     template: '<TorqTreeView v-bind="args" v-model:open="openItems" />',
   }),
-  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+  play: async ({ canvasElement, args }: { canvasElement: HTMLElement; args: Story["args"] }) => {
     const canvas = within(canvasElement);
 
     // Aguardar árvore renderizar
@@ -221,7 +219,7 @@ export const Expanded: Story = {
 
     // 4. Verificar que itens especificados em open estão expandidos
     // Dependendo da implementação, podemos verificar se os nós filhos estão visíveis
-    if (args.open && args.open.length > 0) {
+    if (args?.open && args.open.length > 0) {
       // A estrutura pode variar, mas normalmente itens expandidos mostram seus filhos
       // Por enquanto, verificamos que a árvore foi renderizada com o estado de abertura
     }
@@ -234,7 +232,7 @@ export const OpenAll: Story = {
     items: fileSystemTree,
     openAll: true,
   },
-  render: (args: Story['args']) => ({
+  render: (args: Story["args"]) => ({
     components: { TorqTreeView },
     setup() {
       return { args };
@@ -271,7 +269,7 @@ export const WithActive: Story = {
     active: ["doc1"],
     open: ["root", "docs"],
   },
-  render: (args: Story['args']) => ({
+  render: (args: Story["args"]) => ({
     components: { TorqTreeView },
     setup() {
       const activeItems = ref(args.active || []);
@@ -279,7 +277,7 @@ export const WithActive: Story = {
     },
     template: '<TorqTreeView v-bind="args" v-model:active="activeItems" />',
   }),
-  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+  play: async ({ canvasElement, args }: { canvasElement: HTMLElement; args: Story["args"] }) => {
     const canvas = within(canvasElement);
 
     // Aguardar árvore renderizar
@@ -298,7 +296,7 @@ export const WithActive: Story = {
 
     // 4. Verificar que itens ativos foram aplicados
     // Com active especificado, o item deve estar destacado/selecionado
-    if (args.active && args.active.length > 0) {
+    if (args?.active && args.active.length > 0) {
       // A estrutura pode variar, mas verificamos que a árvore foi renderizada com itens ativos
     }
   },
@@ -311,7 +309,7 @@ export const WithSearch: Story = {
     search: "Arquivo",
     openAll: true,
   },
-  render: (args: Story['args']) => ({
+  render: (args: Story["args"]) => ({
     components: { TorqTreeView },
     setup() {
       const searchQuery = ref(args.search || "");
@@ -336,7 +334,7 @@ export const Virtualized: Story = {
     containerHeight: 400,
     itemHeight: 32,
   },
-  render: (args: Story['args']) => ({
+  render: (args: Story["args"]) => ({
     components: { TorqTreeView },
     setup() {
       return { args };
@@ -357,7 +355,7 @@ export const NotActivatable: Story = {
     items: fileSystemTree,
     activatable: false,
   },
-  render: (args: Story['args']) => ({
+  render: (args: Story["args"]) => ({
     components: { TorqTreeView },
     setup() {
       return { args };
@@ -393,7 +391,7 @@ export const Dense: Story = {
     items: fileSystemTree,
     dense: true,
   },
-  render: (args: Story['args']) => ({
+  render: (args: Story["args"]) => ({
     components: { TorqTreeView },
     setup() {
       return { args };
@@ -431,7 +429,7 @@ export const FileSystemExample: Story = {
     setup() {
       const openItems = ref<string[]>([]);
       const activeItems = ref<string[]>([]);
-      const searchQuery = ref('');
+      const searchQuery = ref("");
 
       const handleOpenChange = (items: readonly (string | number)[]) => {
         openItems.value = [...items] as string[];
@@ -471,7 +469,7 @@ export const FileSystemExample: Story = {
             @update:active="handleActiveChange"
           />
         </div>
-        <div v-if="activeItems.length > 0" class="bg-blue-50 p-4 rounded">
+        <div v-if="activeItems.length > 0" class="bg-brand-50 p-4 rounded">
           <p class="font-semibold">Item selecionado: {{ activeItems[0] }}</p>
         </div>
       </div>
@@ -491,6 +489,12 @@ export const FileSystemExample: Story = {
 
 // Story de Referência para Testes
 export const TestingReference: Story = {
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const canvas = within(canvasElement);
+    await new Promise((resolve) => setTimeout(resolve, 200));
+    const treeview = canvas.getByTestId("torq-treeview");
+    await expect(treeview).toBeInTheDocument();
+  },
   parameters: {
     docs: {
       description: {
@@ -538,8 +542,8 @@ it('deve encontrar treeview por data-testid', () => {
     components: { TorqTreeView },
     template: `
       <div class="space-y-6 p-8 max-w-4xl">
-        <div class="bg-blue-50 border border-blue-200 rounded-lg p-6">
-          <h3 class="text-lg font-semibold text-blue-900 mb-4">
+        <div class="bg-brand-50 border border-brand-200 rounded-lg p-6">
+          <h3 class="text-lg font-semibold text-brand-900 mb-4">
             🧪 Componente Preparado para Testes
           </h3>
           <TorqTreeView :items="fileSystemTree" />
@@ -551,4 +555,3 @@ it('deve encontrar treeview por data-testid', () => {
     },
   }),
 };
-

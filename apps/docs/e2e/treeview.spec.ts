@@ -22,7 +22,7 @@ test.describe("TorqTreeView - Testes E2E", () => {
     // Buscar botão de expansão (se houver) ou nó clicável
     const expandButton = page.locator('[aria-expanded="false"]').first();
 
-    if (await expandButton.count() > 0) {
+    if ((await expandButton.count()) > 0) {
       await expandButton.click();
 
       await page.waitForTimeout(500);
@@ -57,7 +57,7 @@ test.describe("TorqTreeView - Testes E2E", () => {
 
     // Se houver campo de busca, testar aqui
     const searchInput = page.locator('input[type="search"]').first();
-    if (await searchInput.count() > 0) {
+    if ((await searchInput.count()) > 0) {
       await searchInput.fill("teste");
       await page.waitForTimeout(500);
     }
@@ -75,4 +75,3 @@ test.describe("TorqTreeView - Testes E2E", () => {
     });
   });
 });
-

@@ -1,5 +1,5 @@
-import { ref, watch, onMounted, computed } from 'vue';
-import { z, type ZodSchema } from 'zod';
+import { ref, watch, onMounted, computed } from "vue";
+import { z, type ZodSchema } from "zod";
 
 export interface UseTorqCheckboxProps {
   modelValue?: boolean | null;
@@ -10,13 +10,13 @@ export interface UseTorqCheckboxProps {
   required?: boolean;
   indeterminate?: boolean;
   zodSchema?: ZodSchema;
-  size?: 'sm' | 'md' | 'lg';
+  size?: "sm" | "md" | "lg";
 }
 
 export interface UseTorqCheckboxEmits {
-  (e: 'update:modelValue', value: boolean | null): void;
-  (e: 'change', value: boolean | null): void;
-  (e: 'update:indeterminate', value: boolean): void;
+  (e: "update:modelValue", value: boolean | null): void;
+  (e: "change", value: boolean | null): void;
+  (e: "update:indeterminate", value: boolean): void;
 }
 
 export function useTorqCheckbox(
@@ -28,7 +28,7 @@ export function useTorqCheckbox(
   const checked = ref<boolean | null>(props.modelValue ?? false);
   const initialValue = ref<boolean | null>(props.modelValue ?? false);
   const isIndeterminate = ref(props.indeterminate ?? false);
-  const error = ref('');
+  const error = ref("");
   const isFocused = ref(false);
 
   // computado
@@ -50,20 +50,20 @@ export function useTorqCheckbox(
   // tamanhos
   const sizeClasses = computed(() => {
     const sizes = {
-      sm: 'w-4 h-4',
-      md: 'w-5 h-5',
-      lg: 'w-6 h-6',
+      sm: "w-4 h-4",
+      md: "w-5 h-5",
+      lg: "w-6 h-6",
     };
-    return sizes[props.size || 'md'];
+    return sizes[props.size || "md"];
   });
 
   // Validação
   function validate(): boolean {
-    error.value = '';
+    error.value = "";
 
     // Validação obrigatório
     if (props.required && !checked.value) {
-      error.value = `${props.label || 'Este campo'} é obrigatório`;
+      error.value = `${props.label || "Este campo"} é obrigatório`;
       return false;
     }
 
@@ -73,7 +73,7 @@ export function useTorqCheckbox(
         props.zodSchema.parse(checked.value);
       } catch (zodError) {
         if (zodError instanceof z.ZodError) {
-          error.value = zodError.issues[0]?.message || 'Erro de validação';
+          error.value = zodError.issues[0]?.message || "Erro de validação";
           return false;
         }
       }
@@ -91,22 +91,22 @@ export function useTorqCheckbox(
       // se está indeterminado, vai para checked
       checked.value = true;
       isIndeterminate.value = false;
-      emit('update:indeterminate', false);
+      emit("update:indeterminate", false);
     } else {
       // toggle normal
       checked.value = !checked.value;
     }
 
     validate();
-    emit('update:modelValue', checked.value);
-    emit('change', checked.value);
+    emit("update:modelValue", checked.value);
+    emit("change", checked.value);
   }
 
   // reset
   function reset(): void {
     checked.value = initialValue.value;
     isIndeterminate.value = props.indeterminate ?? false;
-    error.value = '';
+    error.value = "";
   }
 
   // definir valor
@@ -117,9 +117,9 @@ export function useTorqCheckbox(
     isIndeterminate.value = value === null;
 
     validate();
-    emit('update:modelValue', checked.value);
-    emit('change', checked.value);
-    emit('update:indeterminate', isIndeterminate.value);
+    emit("update:modelValue", checked.value);
+    emit("change", checked.value);
+    emit("update:indeterminate", isIndeterminate.value);
   }
 
   // definir indeterminado
@@ -128,15 +128,15 @@ export function useTorqCheckbox(
     if (value) {
       checked.value = null;
     }
-    emit('update:indeterminate', value);
-    emit('update:modelValue', checked.value);
+    emit("update:indeterminate", value);
+    emit("update:modelValue", checked.value);
   }
 
   // manipulador de teclado
   function onKeydown(e: KeyboardEvent): void {
     if (!isInteractive.value) return;
 
-    if (e.key === ' ') {
+    if (e.key === " ") {
       e.preventDefault();
       toggle();
     }

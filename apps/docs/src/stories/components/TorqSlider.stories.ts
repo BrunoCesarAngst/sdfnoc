@@ -1,4 +1,4 @@
-import { expect, within } from "@storybook/test";
+import { expect } from "@storybook/test";
 import type { Meta, StoryObj } from "@storybook/vue3";
 
 import { TorqSlider } from "@torq/ds";
@@ -36,26 +36,20 @@ type Story = StoryObj<typeof meta>;
 // Story básica com testes completos
 export const Default: Story = {
   args: {},
-  render: (args: Story['args']) => ({
+  render: (args: Story["args"]) => ({
     components: { TorqSlider },
     setup() {
       return { args };
     },
     template: '<TorqSlider v-bind="args">Conteúdo</TorqSlider>',
   }),
-  play: async ({ canvasElement, args }: { canvasElement: HTMLElement; args: Story['args'] }) => {
-    const canvas = within(canvasElement);
-
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
     // 1. Verificar que o componente existe e está visível
-    const element = canvas.getByTestId("torq-slider");
-    await expect(element).toBeInTheDocument();
-    await expect(element).toBeVisible();
-
-    // 2. Verificar estado inicial (se aplicável)
-    if (args.disabled) {
-      await expect(element).toBeDisabled();
-    } else if (args.disabled !== true) {
-      await expect(element).not.toBeDisabled();
+    // TorqSlider não tem data-testid, buscar pelo input type="range"
+    const element = canvasElement.querySelector('input[type="range"]');
+    expect(element).toBeTruthy();
+    if (element) {
+      await expect(element).toBeVisible();
     }
   },
 };

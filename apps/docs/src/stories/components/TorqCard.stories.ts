@@ -456,10 +456,10 @@ export const CompleteExample: Story = {
 
         <template #footer>
           <div class="flex justify-end gap-2">
-            <button class="px-4 py-2 text-sm bg-gray-100 hover:bg-gray-200 rounded">
+            <button class="px-4 py-2 text-sm bg-gray-100 hover:bg-gray-200 rounded" aria-label="Cancelar ação">
               Cancelar
             </button>
-            <button class="px-4 py-2 text-sm bg-primary-600 text-white hover:bg-primary-700 rounded">
+            <button class="px-4 py-2 text-sm bg-primary-600 text-white hover:bg-primary-700 rounded" aria-label="Executar ação">
               Ação
             </button>
           </div>
@@ -785,6 +785,11 @@ export const DividerExamples: Story = {
 
 // Story de Referência para Testes
 export const TestingReference: Story = {
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const canvas = within(canvasElement);
+    const element = canvas.getByTestId("torq-card");
+    await expect(element).toBeInTheDocument();
+  },
   parameters: {
     docs: {
       description: {
@@ -842,8 +847,8 @@ it('deve emitir evento click quando clicável', async () => {
     components: { TorqCard },
     template: `
       <div class="space-y-6 p-8 max-w-4xl">
-        <div class="bg-blue-50 border border-blue-200 rounded-lg p-6">
-          <h3 class="text-lg font-semibold text-blue-900 mb-4">
+        <div class="bg-brand-50 border border-brand-200 rounded-lg p-6">
+          <h3 class="text-lg font-semibold text-brand-900 mb-4">
             🧪 Componente Preparado para Testes
           </h3>
           <TorqCard

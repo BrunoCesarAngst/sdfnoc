@@ -1,4 +1,4 @@
-import { ref, computed, watch } from 'vue';
+import { ref, computed, watch } from "vue";
 
 export interface TorqTreeItem {
   [key: string]: unknown;
@@ -37,9 +37,9 @@ export interface UseTorqTreeViewProps {
 }
 
 export interface UseTorqTreeViewEmits {
-  (e: 'update:open', value: readonly (string | number)[]): void;
-  (e: 'update:active', value: readonly (string | number)[]): void;
-  (e: 'contextmenu', event: MouseEvent, item: TorqTreeItem): void;
+  (e: "update:open", value: readonly (string | number)[]): void;
+  (e: "update:active", value: readonly (string | number)[]): void;
+  (e: "contextmenu", event: MouseEvent, item: TorqTreeItem): void;
 }
 
 export function useTorqTreeView(
@@ -51,17 +51,17 @@ export function useTorqTreeView(
   const activeItemsSet = ref<Set<string | number>>(new Set(props.active));
   const loadingItemsSet = ref<Set<string | number>>(new Set());
   const loadedChildrenMap = ref<Map<string | number, TorqTreeItem[]>>(new Map());
-  const debouncedSearch = ref(props.search || '');
+  const debouncedSearch = ref(props.search || "");
 
   // debounce timer
   let searchDebounceTimer: number | null = null;
 
   // auxiliares
   function getItemKey(item: TorqTreeItem, index?: number): string | number {
-    const key = props.itemKey || 'id';
+    const key = props.itemKey || "id";
     const value = item[key];
 
-    if (value !== undefined && (typeof value === 'string' || typeof value === 'number')) {
+    if (value !== undefined && (typeof value === "string" || typeof value === "number")) {
       return value;
     }
 
@@ -69,9 +69,9 @@ export function useTorqTreeView(
   }
 
   function getItemText(item: TorqTreeItem): string {
-    const textKey = props.itemText || 'name';
+    const textKey = props.itemText || "name";
     const value = item[textKey];
-    return typeof value === 'string' ? value : '';
+    return typeof value === "string" ? value : "";
   }
 
   function getItemChildren(item: TorqTreeItem): readonly TorqTreeItem[] | undefined {
@@ -82,7 +82,7 @@ export function useTorqTreeView(
       return loadedChildrenMap.value.get(key);
     }
 
-    const childrenKey = props.itemChildren || 'children';
+    const childrenKey = props.itemChildren || "children";
     const value = item[childrenKey];
     return Array.isArray(value) ? value : undefined;
   }
@@ -120,10 +120,10 @@ export function useTorqTreeView(
       const debounceTime = props.searchDebounce ?? 300;
 
       if (debounceTime === 0) {
-        debouncedSearch.value = newSearch || '';
+        debouncedSearch.value = newSearch || "";
       } else {
         searchDebounceTimer = window.setTimeout(() => {
-          debouncedSearch.value = newSearch || '';
+          debouncedSearch.value = newSearch || "";
           searchDebounceTimer = null;
         }, debounceTime);
       }
@@ -152,7 +152,7 @@ export function useTorqTreeView(
         collectKeys(props.items);
 
         openItemsSet.value = allKeys;
-        emit('update:open', Array.from(allKeys));
+        emit("update:open", Array.from(allKeys));
       }
     },
     { immediate: true }
@@ -175,7 +175,7 @@ export function useTorqTreeView(
           const newItem = { ...item };
 
           if (filteredChildren.length > 0) {
-            const childrenKey = props.itemChildren || 'children';
+            const childrenKey = props.itemChildren || "children";
             newItem[childrenKey] = filteredChildren;
 
             // auto-expande itens com resultados
@@ -200,11 +200,11 @@ export function useTorqTreeView(
     if (openItemsSet.value.has(key)) {
       // Fechar
       openItemsSet.value.delete(key);
-      emit('update:open', Array.from(openItemsSet.value));
+      emit("update:open", Array.from(openItemsSet.value));
     } else {
       // Abrir - verificar se precisa carregar filhos
       const children = getItemChildren(item);
-      const hasLoadFunction = typeof props.loadChildren === 'function';
+      const hasLoadFunction = typeof props.loadChildren === "function";
       const needsLoading = hasLoadFunction && !children && !loadedChildrenMap.value.has(key);
 
       if (needsLoading) {
@@ -217,17 +217,17 @@ export function useTorqTreeView(
 
           // Abrir após carregar
           openItemsSet.value.add(key);
-          emit('update:open', Array.from(openItemsSet.value));
+          emit("update:open", Array.from(openItemsSet.value));
         } catch (error) {
-          console.error('Erro ao carregar filhos:', error);
-          emit('load-error', error, item);
+          console.error("Erro ao carregar filhos:", error);
+          emit("load-error", error, item);
         } finally {
           loadingItemsSet.value.delete(key);
         }
       } else {
         // Apenas abrir
         openItemsSet.value.add(key);
-        emit('update:open', Array.from(openItemsSet.value));
+        emit("update:open", Array.from(openItemsSet.value));
       }
     }
   }
@@ -245,11 +245,11 @@ export function useTorqTreeView(
       activeItemsSet.value.add(key);
     }
 
-    emit('update:active', Array.from(activeItemsSet.value));
+    emit("update:active", Array.from(activeItemsSet.value));
   }
 
   function handleContextMenu(event: MouseEvent, item: TorqTreeItem): void {
-    emit('contextmenu', event, item);
+    emit("contextmenu", event, item);
   }
 
   return {

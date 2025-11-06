@@ -54,7 +54,11 @@ export { useTorqContextMenu } from "./composables/useTorqContextMenu";
 export { useTorqSwitch } from "./composables/useTorqSwitch";
 export { useTorqSlider } from "./composables/useTorqSlider";
 export { useTorqTabs } from "./composables/useTorqTabs";
-export { useTorqToolbar, useTorqToolbarSearch, useTorqToolbarActions } from "./composables/useTorqToolbar";
+export {
+  useTorqToolbar,
+  useTorqToolbarSearch,
+  useTorqToolbarActions,
+} from "./composables/useTorqToolbar";
 export type { TabItem } from "./composables/useTorqTabs";
 export type { TorqToolbarAction } from "./composables/useTorqToolbar";
 

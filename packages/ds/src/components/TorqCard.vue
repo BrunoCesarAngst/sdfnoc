@@ -53,10 +53,7 @@ const variantClasses = computed(() => {
   ];
 
   // suporte ao modo escuro
-  const dark = [
-    "dark:bg-gray-800",
-    "dark:border-gray-700",
-  ];
+  const dark = ["dark:bg-gray-800", "dark:border-gray-700"];
 
   const variantSpecific = {
     default: ["shadow-sm"],
@@ -68,18 +65,13 @@ const variantClasses = computed(() => {
     ? ["cursor-pointer", "hover:shadow-md", "hover:-translate-y-0.5", "active:translate-y-0"]
     : [];
 
-  return [
-    ...base,
-    ...dark,
-    ...variantSpecific[props.variant],
-    ...clickableClasses,
-  ];
+  return [...base, ...dark, ...variantSpecific[props.variant], ...clickableClasses];
 });
 
 function handleKeydown(event: KeyboardEvent) {
-  if (props.clickable && (event.key === 'Enter' || event.key === ' ')) {
+  if (props.clickable && (event.key === "Enter" || event.key === " ")) {
     event.preventDefault();
-    const fakeMouseEvent = new MouseEvent('click', {
+    const fakeMouseEvent = new MouseEvent("click", {
       bubbles: true,
       cancelable: true,
       view: event.view,
@@ -112,7 +104,10 @@ function handleClick(event: MouseEvent) {
     </div>
 
     <!-- Header opcional -->
-    <header v-if="title || subtitle || $slots.header || $slots.actions" class="flex items-start justify-between gap-4">
+    <header
+      v-if="title || subtitle || $slots.header || $slots.actions"
+      class="flex items-start justify-between gap-4"
+    >
       <div class="flex-1">
         <div v-if="title || subtitle" class="mb-4">
           <h3 v-if="title" class="ds-text-h4 text-fg font-semibold">

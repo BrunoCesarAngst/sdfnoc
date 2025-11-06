@@ -221,6 +221,15 @@ defineExpose({
         :name="name"
         :validate-on-blur="validateOnBlur"
         :validate-on-input="validateOnInput"
+        :aria-describedby="
+          state.error.value
+            ? `${state.id}-error`
+            : state.warning.value
+              ? `${state.id}-warning`
+              : persistentHint && hint
+                ? `${state.id}-hint`
+                : undefined
+        "
         class="flex-1 border-none focus:ring-0"
         data-testid="torq-textfield-input"
         @update:model-value="handleUpdate"
@@ -245,6 +254,7 @@ defineExpose({
         type="button"
         class="flex items-center justify-center w-6 h-6 mr-2 p-0 border-none rounded bg-transparent text-gray-600 cursor-pointer transition-all hover:bg-gray-100 hover:text-gray-800 active:bg-gray-200"
         data-testid="torq-textfield-clear"
+        aria-label="Limpar campo"
         @click="handleClear"
       >
         <TorqIcon icon="mdi:close" size="16" :aria-hidden="true" />
@@ -258,7 +268,12 @@ defineExpose({
         class="text-xs text-danger-700 flex items-start gap-1"
         data-testid="torq-textfield-error"
       >
-        <TorqIcon icon="mdi:alert-circle" size="14" class="mt-0.5 flex-shrink-0" :aria-hidden="true" />
+        <TorqIcon
+          icon="mdi:alert-circle"
+          size="14"
+          class="mt-0.5 flex-shrink-0"
+          :aria-hidden="true"
+        />
         <span>{{ state.error.value }}</span>
       </p>
     </div>
@@ -277,7 +292,9 @@ defineExpose({
 
     <!-- Persistent Hint -->
     <div v-if="persistentHint && hint && !state.error.value && !state.warning.value" class="mt-1">
-      <p class="text-xs text-gray-500" data-testid="torq-textfield-hint">{{ hint }}</p>
+      <p :id="`${state.id}-hint`" class="text-xs text-gray-500" data-testid="torq-textfield-hint">
+        {{ hint }}
+      </p>
     </div>
 
     <!-- Character Count -->

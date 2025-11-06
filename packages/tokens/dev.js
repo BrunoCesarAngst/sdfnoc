@@ -5,20 +5,15 @@
  * Monitora mudanças nos arquivos CSS e executa o build automaticamente
  */
 
-const fs = require('fs');
-const path = require('path');
+const fs = require("fs");
+const path = require("path");
 
 // Lista de arquivos CSS que devem ser copiados
-const FILES_TO_COPY = [
-  'primitives.css',
-  'semantic-tokens.css',
-  'tailwind-theme.css',
-  'tokens.css'
-];
+const FILES_TO_COPY = ["primitives.css", "semantic-tokens.css", "tailwind-theme.css", "tokens.css"];
 
 // Diretórios
-const SRC_DIR = path.join(__dirname, 'src');
-const DIST_DIR = path.join(__dirname, 'dist');
+const SRC_DIR = path.join(__dirname, "src");
+const DIST_DIR = path.join(__dirname, "dist");
 
 /**
  * Executa o build
@@ -46,9 +41,9 @@ function runBuild() {
       console.log(`[${new Date().toLocaleTimeString()}] ✓ Copiado: ${file}`);
     });
 
-    console.log('✅ Build concluído!');
+    console.log("✅ Build concluído!");
   } catch (error) {
-    console.error('❌ Erro durante o build:', error.message);
+    console.error("❌ Erro durante o build:", error.message);
   }
 }
 
@@ -56,14 +51,14 @@ function runBuild() {
  * Inicia o modo watch
  */
 function startWatch() {
-  console.log('👀 Modo watch ativado para @torq/tokens');
-  console.log('📁 Monitorando:', SRC_DIR);
-  console.log('📦 Build inicial...\n');
+  console.log("👀 Modo watch ativado para @torq/tokens");
+  console.log("📁 Monitorando:", SRC_DIR);
+  console.log("📦 Build inicial...\n");
 
   // Build inicial
   runBuild();
 
-  console.log('\n🔄 Aguardando mudanças nos arquivos...\n');
+  console.log("\n🔄 Aguardando mudanças nos arquivos...\n");
 
   // Monitora cada arquivo individualmente
   FILES_TO_COPY.forEach((file) => {
@@ -76,10 +71,10 @@ function startWatch() {
 
     // Usa fs.watch para monitorar mudanças
     fs.watch(filePath, { persistent: true }, (eventType) => {
-      if (eventType === 'change') {
+      if (eventType === "change") {
         console.log(`\n📝 Arquivo alterado: ${file}`);
         runBuild();
-        console.log('🔄 Aguardando próximas mudanças...\n');
+        console.log("🔄 Aguardando próximas mudanças...\n");
       }
     });
   });
@@ -89,7 +84,7 @@ function startWatch() {
     if (filename && FILES_TO_COPY.includes(filename)) {
       console.log(`\n📝 Arquivo alterado: ${filename}`);
       runBuild();
-      console.log('🔄 Aguardando próximas mudanças...\n');
+      console.log("🔄 Aguardando próximas mudanças...\n");
     }
   });
 }
@@ -98,8 +93,7 @@ function startWatch() {
 startWatch();
 
 // Mantém o processo rodando
-process.on('SIGINT', () => {
-  console.log('\n👋 Parando modo watch...');
+process.on("SIGINT", () => {
+  console.log("\n👋 Parando modo watch...");
   process.exit(0);
 });
-

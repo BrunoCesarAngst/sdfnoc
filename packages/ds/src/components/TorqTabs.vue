@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import { ref, computed, watch, onMounted, onUnmounted, nextTick } from 'vue';
-import TorqIcon from './TorqIcon.vue';
-import { type TabItem } from '../composables/useTorqTabs';
+import { ref, computed, watch, onMounted, onUnmounted, nextTick } from "vue";
+import TorqIcon from "./TorqIcon.vue";
+import { type TabItem } from "../composables/useTorqTabs";
 
 defineOptions({
-  name: 'TorqTabs',
+  name: "TorqTabs",
 });
 
 export interface TorqTabsProps {
@@ -13,9 +13,9 @@ export interface TorqTabsProps {
   /** Tab ativa (v-model) */
   modelValue?: string | number;
   /** Variante de visualização */
-  variant?: 'tabs' | 'pills';
+  variant?: "tabs" | "pills";
   /** Orientação */
-  orientation?: 'horizontal' | 'vertical';
+  orientation?: "horizontal" | "vertical";
   /** Se pode fechar tabs */
   closable?: boolean;
   /** Se pode adicionar tabs */
@@ -35,9 +35,9 @@ export interface TorqTabsProps {
 const props = withDefaults(defineProps<TorqTabsProps>(), {
   tabs: () => [],
   modelValue: undefined,
-  variant: 'tabs',
-  orientation: 'horizontal',
-  labelKey: 'label',
+  variant: "tabs",
+  orientation: "horizontal",
+  labelKey: "label",
   closable: true,
   addable: false,
   iconSize: 16,
@@ -47,10 +47,10 @@ const props = withDefaults(defineProps<TorqTabsProps>(), {
 });
 
 const emit = defineEmits<{
-  'update:modelValue': [value: string | number];
-  'tab-click': [tab: TabItem, index: number];
-  'tab-close': [tab: TabItem, index: number];
-  'tab-add': [];
+  "update:modelValue": [value: string | number];
+  "tab-click": [tab: TabItem, index: number];
+  "tab-close": [tab: TabItem, index: number];
+  "tab-add": [];
 }>();
 
 // refs
@@ -65,7 +65,7 @@ const canScrollRight = ref(false);
 // computado
 const activeTabValue = computed({
   get: () => props.modelValue,
-  set: (value) => emit('update:modelValue', value!),
+  set: (value) => emit("update:modelValue", value!),
 });
 
 // métodos
@@ -74,7 +74,7 @@ const getTabKey = (tab: TabItem, index: number): string | number => {
 };
 
 const getTabLabel = (tab: TabItem): string => {
-  return String(tab[props.labelKey] || tab.label || '');
+  return String(tab[props.labelKey] || tab.label || "");
 };
 
 const isTabActive = (tab: TabItem, index: number): boolean => {
@@ -89,34 +89,34 @@ const handleTabClick = (tab: TabItem, index: number): void => {
   if (tab.disabled) return;
   const tabId = getTabKey(tab, index);
   activeTabValue.value = tabId;
-  emit('tab-click', tab, index);
+  emit("tab-click", tab, index);
 };
 
 const handleTabClose = (tab: TabItem, index: number): void => {
-  emit('tab-close', tab, index);
+  emit("tab-close", tab, index);
 };
 
 const handleAddTab = (): void => {
-  emit('tab-add');
+  emit("tab-add");
 };
 
 const handleTabKeydown = (event: KeyboardEvent, tab: TabItem, index: number): void => {
   if (tab.disabled) return;
 
   // navegação por setas
-  if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
+  if (event.key === "ArrowRight" || event.key === "ArrowDown") {
     event.preventDefault();
     focusNextTab(index);
-  } else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
+  } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
     event.preventDefault();
     focusPreviousTab(index);
-  } else if (event.key === 'Home') {
+  } else if (event.key === "Home") {
     event.preventDefault();
     focusFirstTab();
-  } else if (event.key === 'End') {
+  } else if (event.key === "End") {
     event.preventDefault();
     focusLastTab();
-  } else if (event.key === 'Delete' && props.closable && !tab.pinned) {
+  } else if (event.key === "Delete" && props.closable && !tab.pinned) {
     event.preventDefault();
     handleTabClose(tab, index);
   }
@@ -163,12 +163,12 @@ const updateScrollState = (): void => {
 
 const scrollLeft = (): void => {
   if (!tabsContainerRef.value) return;
-  tabsContainerRef.value.scrollBy({ left: -200, behavior: 'smooth' });
+  tabsContainerRef.value.scrollBy({ left: -200, behavior: "smooth" });
 };
 
 const scrollRight = (): void => {
   if (!tabsContainerRef.value) return;
-  tabsContainerRef.value.scrollBy({ left: 200, behavior: 'smooth' });
+  tabsContainerRef.value.scrollBy({ left: 200, behavior: "smooth" });
 };
 
 // menu de overflow
@@ -183,10 +183,10 @@ const updateDropdownPosition = (): void => {
   if (!overflowButtonRef.value) return;
   const rect = overflowButtonRef.value.getBoundingClientRect();
   dropdownStyle.value = {
-    position: 'fixed',
+    position: "fixed",
     top: `${rect.bottom + 4}px`,
     right: `${window.innerWidth - rect.right}px`,
-    zIndex: '1000',
+    zIndex: "1000",
   };
 };
 
@@ -210,14 +210,14 @@ const handleClickOutside = (event: MouseEvent): void => {
 
 // ciclo de vida
 onMounted(() => {
-  document.addEventListener('click', handleClickOutside);
+  document.addEventListener("click", handleClickOutside);
   if (tabsContainerRef.value) {
     updateScrollState();
   }
 });
 
 onUnmounted(() => {
-  document.removeEventListener('click', handleClickOutside);
+  document.removeEventListener("click", handleClickOutside);
 });
 
 // observar mudanças nas tabs para atualizar scroll
@@ -285,7 +285,11 @@ watch(
           @keydown="handleTabKeydown($event, tab, index)"
         >
           <!-- Pinned indicator -->
-          <span v-if="tab.pinned" class="inline-flex text-gray-500 dark:text-gray-400" aria-label="Pinned">
+          <span
+            v-if="tab.pinned"
+            class="inline-flex text-gray-500 dark:text-gray-400"
+            aria-label="Pinned"
+          >
             <TorqIcon icon="mdi:pin" :size="12" />
           </span>
 
@@ -293,7 +297,10 @@ watch(
           <TorqIcon v-if="tab.icon" :icon="tab.icon" :size="iconSize" class="flex-shrink-0" />
 
           <!-- Tab Label -->
-          <span class="max-w-[200px] overflow-hidden text-ellipsis" :class="dense ? 'max-w-[150px]' : ''">
+          <span
+            class="max-w-[200px] overflow-hidden text-ellipsis"
+            :class="dense ? 'max-w-[150px]' : ''"
+          >
             {{ getTabLabel(tab) }}
           </span>
 
@@ -382,7 +389,9 @@ watch(
           @click="handleDropdownItemClick(tab, index)"
         >
           <TorqIcon v-if="tab.icon" :icon="tab.icon" :size="16" class="flex-shrink-0" />
-          <span class="flex-1 overflow-hidden text-ellipsis whitespace-nowrap">{{ getTabLabel(tab) }}</span>
+          <span class="flex-1 overflow-hidden text-ellipsis whitespace-nowrap">{{
+            getTabLabel(tab)
+          }}</span>
           <span
             v-if="tab.badge"
             class="inline-flex items-center justify-center min-w-[18px] h-[18px] px-[5px] bg-danger-600 text-white text-[11px] font-semibold rounded-full"
@@ -394,4 +403,3 @@ watch(
     </Teleport>
   </div>
 </template>
-

@@ -132,7 +132,7 @@ export const Default: Story = {
     columns: userColumns,
     height: 400,
   },
-  render: (args: Story['args']) => ({
+  render: (args: Story["args"]) => ({
     components: { TorqDataTable },
     setup() {
       return { args };
@@ -173,7 +173,7 @@ export const Selectable: Story = {
     columns: userColumns,
     selectable: true,
   },
-  render: (args: Story['args']) => ({
+  render: (args: Story["args"]) => ({
     components: { TorqDataTable },
     setup() {
       const selectedRows = ref([]);
@@ -185,7 +185,7 @@ export const Selectable: Story = {
     template: `
       <div>
         <TorqDataTable v-bind="args" @select="handleSelect" />
-        <div v-if="selectedRows.length > 0" class="mt-4 p-4 bg-blue-50 rounded">
+        <div v-if="selectedRows.length > 0" class="mt-4 p-4 bg-brand-50 rounded">
           <p>Linhas selecionadas: {{ selectedRows.length }}</p>
         </div>
       </div>
@@ -207,7 +207,7 @@ export const WithSearch: Story = {
     columns: userColumns,
     hideSearch: false,
   },
-  render: (args: Story['args']) => ({
+  render: (args: Story["args"]) => ({
     components: { TorqDataTable },
     setup() {
       return { args };
@@ -233,7 +233,7 @@ export const WithPagination: Story = {
     itemsPerPage: 10,
     hidePagination: false,
   },
-  render: (args: Story['args']) => ({
+  render: (args: Story["args"]) => ({
     components: { TorqDataTable },
     setup() {
       return { args };
@@ -256,7 +256,7 @@ export const WithoutToolbar: Story = {
     columns: userColumns,
     hideToolbar: true,
   },
-  render: (args: Story['args']) => ({
+  render: (args: Story["args"]) => ({
     components: { TorqDataTable },
     setup() {
       return { args };
@@ -278,7 +278,7 @@ export const Loading: Story = {
     columns: userColumns,
     loading: true,
   },
-  render: (args: Story['args']) => ({
+  render: (args: Story["args"]) => ({
     components: { TorqDataTable },
     setup() {
       return { args };
@@ -345,7 +345,7 @@ export const UsersListExample: Story = {
             @select="handleSelect"
           />
         </div>
-        <div v-if="selectedUsers.length > 0" class="bg-blue-50 p-4 rounded">
+        <div v-if="selectedUsers.length > 0" class="bg-brand-50 p-4 rounded">
           <p class="font-semibold">Usuários Selecionados: {{ selectedUsers.length }}</p>
         </div>
       </div>
@@ -365,6 +365,12 @@ export const UsersListExample: Story = {
 
 // Story de Referência para Testes
 export const TestingReference: Story = {
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const canvas = within(canvasElement);
+    await new Promise((resolve) => setTimeout(resolve, 100));
+    const datatable = canvas.getByTestId("torq-datatable");
+    await expect(datatable).toBeInTheDocument();
+  },
   parameters: {
     docs: {
       description: {
@@ -409,4 +415,3 @@ Esta story documenta os \`data-testid\` disponíveis no componente.
     `,
   }),
 };
-
