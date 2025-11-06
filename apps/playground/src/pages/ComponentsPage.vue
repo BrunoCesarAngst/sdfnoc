@@ -1,0 +1,304 @@
+<script setup lang="ts">
+import { useRouter } from 'vue-router';
+import { TorqCard, TorqBtn, TorqIcon, TorqSection } from '@torq/ds';
+
+const router = useRouter();
+
+// Lista completa de componentes do DS
+const components = [
+  {
+    id: 'button',
+    name: 'Botão',
+    description: 'Botão com múltiplas variantes e estados',
+    icon: 'mdi:button-cursor',
+    category: 'Formulários',
+    color: 'primary',
+  },
+  {
+    id: 'input',
+    name: 'Input',
+    description: 'Campo de entrada de texto básico',
+    icon: 'mdi:text-box',
+    category: 'Formulários',
+    color: 'primary',
+  },
+  {
+    id: 'textfield',
+    name: 'TextField',
+    description: 'Campo de texto avançado com validação',
+    icon: 'mdi:form-textbox',
+    category: 'Formulários',
+    color: 'primary',
+  },
+  {
+    id: 'combofield',
+    name: 'ComboField',
+    description: 'Campo combinado (input + select)',
+    icon: 'mdi:menu-down',
+    category: 'Formulários',
+    color: 'primary',
+  },
+  {
+    id: 'datefield',
+    name: 'DateField',
+    description: 'Campo de seleção de data',
+    icon: 'mdi:calendar',
+    category: 'Formulários',
+    color: 'primary',
+  },
+  {
+    id: 'moneyfield',
+    name: 'MoneyField',
+    description: 'Campo monetário com formatação',
+    icon: 'mdi:currency-usd',
+    category: 'Formulários',
+    color: 'primary',
+  },
+  {
+    id: 'checkbox',
+    name: 'Checkbox',
+    description: 'Caixa de seleção',
+    icon: 'mdi:checkbox-marked',
+    category: 'Formulários',
+    color: 'primary',
+  },
+  {
+    id: 'switch',
+    name: 'Switch',
+    description: 'Interruptor toggle',
+    icon: 'mdi:toggle-switch',
+    category: 'Formulários',
+    color: 'primary',
+  },
+  {
+    id: 'slider',
+    name: 'Slider',
+    description: 'Controle deslizante',
+    icon: 'mdi:slider',
+    category: 'Formulários',
+    color: 'primary',
+  },
+  {
+    id: 'card',
+    name: 'Card',
+    description: 'Cartões e containers',
+    icon: 'mdi:card',
+    category: 'Layout',
+    color: 'info',
+  },
+  {
+    id: 'section',
+    name: 'Section',
+    description: 'Seções de conteúdo',
+    icon: 'mdi:view-dashboard',
+    category: 'Layout',
+    color: 'info',
+  },
+  {
+    id: 'divider',
+    name: 'Divider',
+    description: 'Separador visual',
+    icon: 'mdi:minus',
+    category: 'Layout',
+    color: 'info',
+  },
+  {
+    id: 'alert',
+    name: 'Alert',
+    description: 'Alertas e notificações',
+    icon: 'mdi:alert',
+    category: 'Feedback',
+    color: 'warning',
+  },
+  {
+    id: 'dialog',
+    name: 'Dialog',
+    description: 'Diálogos modais',
+    icon: 'mdi:dialog',
+    category: 'Feedback',
+    color: 'warning',
+  },
+  {
+    id: 'avatar',
+    name: 'Avatar',
+    description: 'Avatar de usuário',
+    icon: 'mdi:account-circle',
+    category: 'Dados',
+    color: 'success',
+  },
+  {
+    id: 'chip',
+    name: 'Chip',
+    description: 'Tags e badges',
+    icon: 'mdi:tag',
+    category: 'Dados',
+    color: 'success',
+  },
+  {
+    id: 'icon',
+    name: 'Icon',
+    description: 'Sistema de ícones',
+    icon: 'mdi:emoticon',
+    category: 'Dados',
+    color: 'success',
+  },
+  {
+    id: 'breadcrumb',
+    name: 'Breadcrumb',
+    description: 'Navegação breadcrumb',
+    icon: 'mdi:home-variant',
+    category: 'Navegação',
+    color: 'info',
+  },
+  {
+    id: 'tabs',
+    name: 'Tabs',
+    description: 'Abas de navegação',
+    icon: 'mdi:tab',
+    category: 'Navegação',
+    color: 'info',
+  },
+  {
+    id: 'datatable',
+    name: 'DataTable',
+    description: 'Tabela de dados',
+    icon: 'mdi:table',
+    category: 'Dados',
+    color: 'success',
+  },
+  {
+    id: 'treeview',
+    name: 'TreeView',
+    description: 'Visualização em árvore',
+    icon: 'mdi:file-tree',
+    category: 'Dados',
+    color: 'success',
+  },
+  {
+    id: 'contextmenu',
+    name: 'ContextMenu',
+    description: 'Menu de contexto',
+    icon: 'mdi:menu',
+    category: 'Navegação',
+    color: 'info',
+  },
+  {
+    id: 'toolbar',
+    name: 'Toolbar',
+    description: 'Barra de ferramentas',
+    icon: 'mdi:toolbar',
+    category: 'Layout',
+    color: 'info',
+  },
+];
+
+// Agrupar por categoria
+const componentsByCategory = components.reduce((acc, comp) => {
+  if (!acc[comp.category]) {
+    acc[comp.category] = [];
+  }
+  acc[comp.category].push(comp);
+  return acc;
+}, {} as Record<string, typeof components>);
+
+// Função para obter classes de cor baseadas nos tokens
+function getColorClasses(color: string) {
+  const colorMap: Record<string, string> = {
+    primary: 'bg-primary-50 border-primary-200 text-primary-900 hover:bg-primary-100 dark:bg-primary-950 dark:border-primary-800 dark:text-primary-100',
+    success: 'bg-success-50 border-success-200 text-success-900 hover:bg-success-100 dark:bg-success-950 dark:border-success-800 dark:text-success-100',
+    warning: 'bg-warning-50 border-warning-200 text-warning-900 hover:bg-warning-100 dark:bg-warning-950 dark:border-warning-800 dark:text-warning-100',
+    info: 'bg-info-50 border-info-200 text-info-900 hover:bg-info-100 dark:bg-info-950 dark:border-info-800 dark:text-info-100',
+  };
+  return colorMap[color] || colorMap.primary;
+}
+
+function getIconColorClasses(color: string) {
+  const colorMap: Record<string, string> = {
+    primary: 'text-primary-600 dark:text-primary-400',
+    success: 'text-success-600 dark:text-success-400',
+    warning: 'text-warning-600 dark:text-warning-400',
+    info: 'text-info-600 dark:text-info-400',
+  };
+  return colorMap[color] || colorMap.primary;
+}
+</script>
+
+<template>
+  <div class="space-y-8">
+    <TorqSection>
+      <h1 class="text-4xl font-bold mb-3 text-fg">Componentes do Design System</h1>
+      <p class="text-lg text-fg-secondary">
+        Explore todos os componentes disponíveis no Torq Design System. Cada componente possui
+        exemplos práticos e documentação de uso.
+      </p>
+    </TorqSection>
+
+    <!-- Componentes por categoria -->
+    <div v-for="(categoryComponents, category) in componentsByCategory" :key="category" class="space-y-4">
+      <div class="flex items-center gap-3 mb-4">
+        <div class="h-px flex-1 bg-border"></div>
+        <h2 class="text-2xl font-semibold text-fg px-4">{{ category }}</h2>
+        <div class="h-px flex-1 bg-border"></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <TorqCard
+          v-for="comp in categoryComponents"
+          :key="comp.id"
+          class="cursor-pointer transition-all duration-200 hover:shadow-lg border-2"
+          :class="getColorClasses(comp.color)"
+          @click="router.push(`/components/${comp.id}`)"
+        >
+          <div class="flex items-start gap-4">
+            <div class="flex-shrink-0">
+              <div
+                class="p-3 rounded-lg bg-white/50 dark:bg-gray-800/50 backdrop-blur-sm"
+                :class="getIconColorClasses(comp.color)"
+              >
+                <TorqIcon :icon="comp.icon" size="32" />
+              </div>
+            </div>
+            <div class="flex-1 min-w-0">
+              <h3 class="text-lg font-semibold mb-1">{{ comp.name }}</h3>
+              <p class="text-sm opacity-80 mb-3 line-clamp-2">{{ comp.description }}</p>
+              <TorqBtn
+                variant="primary"
+                size="sm"
+                @click.stop="router.push(`/components/${comp.id}`)"
+              >
+                Ver demonstração
+                <TorqIcon icon="mdi:arrow-right" size="16" class="ml-1" />
+              </TorqBtn>
+            </div>
+          </div>
+        </TorqCard>
+      </div>
+    </div>
+
+    <!-- Estatísticas -->
+    <TorqCard class="bg-gradient-to-r from-primary-50 to-info-50 dark:from-primary-950 dark:to-info-950 border-primary-200 dark:border-primary-800">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-6 text-center">
+        <div>
+          <div class="text-3xl font-bold text-primary-600 dark:text-primary-400 mb-1">
+            {{ components.length }}
+          </div>
+          <div class="text-sm text-fg-secondary">Componentes</div>
+        </div>
+        <div>
+          <div class="text-3xl font-bold text-success-600 dark:text-success-400 mb-1">
+            {{ Object.keys(componentsByCategory).length }}
+          </div>
+          <div class="text-sm text-fg-secondary">Categorias</div>
+        </div>
+        <div>
+          <div class="text-3xl font-bold text-info-600 dark:text-info-400 mb-1">100%</div>
+          <div class="text-sm text-fg-secondary">Acessível</div>
+        </div>
+        <div>
+          <div class="text-3xl font-bold text-warning-600 dark:text-warning-400 mb-1">WCAG</div>
+          <div class="text-sm text-fg-secondary">AA Compliant</div>
+        </div>
+      </div>
+    </TorqCard>
+  </div>
+</template>

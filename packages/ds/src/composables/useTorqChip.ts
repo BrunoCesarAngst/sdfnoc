@@ -66,7 +66,12 @@ export function useTorqChip(
   }
 
   const testId = computed(() => {
-    return `torq-chip-${props.label.toLowerCase().replace(/\s+/g, "-")}`;
+    const label = String(props.label || "").trim() || "chip";
+    // Garantir que label é uma string válida antes de chamar toLowerCase
+    if (!label || typeof label !== 'string') {
+      return "torq-chip-unknown";
+    }
+    return `torq-chip-${label.toLowerCase().replace(/\s+/g, "-")}`;
   });
 
   return {

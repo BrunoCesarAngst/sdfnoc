@@ -5,6 +5,7 @@ export interface BreadcrumbItem {
   icon?: string;
   isHome?: boolean;
   node?: unknown; // referência opcional a um nó de árvore
+  to?: string | { name?: string; path?: string; params?: Record<string, unknown>; query?: Record<string, unknown> }; // rota para navegação automática
 }
 
 export interface TorqBreadcrumbProps {

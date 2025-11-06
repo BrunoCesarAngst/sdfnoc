@@ -1,6 +1,6 @@
 import { ref, computed, watch, onMounted, onUnmounted, type Ref } from "vue";
 
-export interface FlatTreeNode<T = any> {
+export interface FlatTreeNode<T = unknown> {
   item: T;
   level: number;
   hasChildren: boolean;
@@ -8,7 +8,7 @@ export interface FlatTreeNode<T = any> {
   parent?: FlatTreeNode<T>;
 }
 
-export interface UseTreeKeyboardOptions<T = any> {
+export interface UseTreeKeyboardOptions<T = unknown> {
   /** Lista flat de nós (para navegação) */
   flatNodes: Ref<FlatTreeNode<T>[]>;
   /** Callback para toggle */
@@ -23,11 +23,11 @@ export interface UseTreeKeyboardOptions<T = any> {
   containerRef?: Ref<HTMLElement | null>;
 }
 
-export interface TreeKeyboardState {
+export interface TreeKeyboardState<T = unknown> {
   /** Índice do item focado */
   focusedIndex: Ref<number>;
   /** Item atualmente focado */
-  focusedItem: Ref<any | null>;
+  focusedItem: Ref<T | null>;
   /** Se o container tem foco */
   hasFocus: Ref<boolean>;
   /** Handler de teclado */
@@ -35,7 +35,7 @@ export interface TreeKeyboardState {
   /** Foca em um índice específico */
   focusIndex: (index: number) => void;
   /** Foca em um item específico */
-  focusItem: (item: any) => void;
+  focusItem: (item: T) => void;
   /** Move o foco para o próximo item */
   focusNext: () => void;
   /** Move o foco para o item anterior */
@@ -43,12 +43,12 @@ export interface TreeKeyboardState {
   /** Retorna atributos ARIA para o container */
   getContainerAttrs: () => Record<string, string>;
   /** Retorna atributos ARIA para um item */
-  getItemAttrs: (item: any, index: number) => Record<string, any>;
+  getItemAttrs: (item: T, index: number) => Record<string, string | number | boolean | undefined>;
 }
 
-export function useTorqTreeKeyboard<T = any>(
+export function useTorqTreeKeyboard<T = unknown>(
   options: UseTreeKeyboardOptions<T>
-): TreeKeyboardState {
+): TreeKeyboardState<T> {
   const { flatNodes, onToggle, onActivate, getItemKey, enabled = true, containerRef } = options;
 
   // estado
@@ -236,7 +236,14 @@ export function useTorqTreeKeyboard<T = any>(
 
     const matchIndex = searchArray.findIndex((node) => {
       // assumir que o item tem uma propriedade 'name' ou 'label'
-      const text = String((node.item as any).name || (node.item as any).label || "").toLowerCase();
+      const getItemText = (item: T): string => {
+        if (typeof item === 'object' && item !== null) {
+          const obj = item as Record<string, unknown>;
+          return String(obj.name || obj.label || '');
+        }
+        return String(item);
+      };
+      const text = getItemText(node.item).toLowerCase();
       return text.startsWith(typeAheadQuery);
     });
 
@@ -271,7 +278,7 @@ export function useTorqTreeKeyboard<T = any>(
     };
   }
 
-  function getItemAttrs(item: T, index: number): Record<string, any> {
+  function getItemAttrs(item: T, index: number): Record<string, string | number | boolean | undefined> {
     const node = flatNodes.value[index];
     const isFocused = index === focusedIndex.value;
 

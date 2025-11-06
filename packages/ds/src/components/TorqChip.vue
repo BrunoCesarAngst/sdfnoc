@@ -35,6 +35,9 @@ const { t } = useI18n();
 // handlers locais
 const closeButtonLabel = computed(() => `${t("common.remove")} ${props.label || ""}`);
 
+// Garantir que label sempre existe
+const safeLabel = computed(() => props.label || "");
+
 function handleClick(): void {
   state.handleClick();
 }
@@ -142,11 +145,22 @@ const chipClasses = computed(() => {
 
   const disabledClasses = props.disabled ? ["cursor-not-allowed", "opacity-60", "grayscale"] : [];
 
+  // Garantir que a variante seja válida (fallback para 'default')
+  const variant = (state.chipState.value.variant as keyof typeof variantClasses) || "default";
+  const validVariant = (variant in variantClasses ? variant : "default") as keyof typeof variantClasses;
+  const size = (state.chipState.value.size as keyof typeof sizeClasses) || "md";
+  const validSize = (size in sizeClasses ? size : "md") as keyof typeof sizeClasses;
+
+  // Garantir que sempre temos arrays válidos para o spread
+  const variantClassesArray = variantClasses[validVariant] || variantClasses.default || [];
+  const focusRingsArray = focusRings[validVariant] || focusRings.default || [];
+  const sizeClassesArray = sizeClasses[validSize] || sizeClasses.md || [];
+
   return [
     ...baseClasses,
-    ...variantClasses[state.chipState.value.variant as keyof typeof variantClasses],
-    ...focusRings[state.chipState.value.variant as keyof typeof focusRings],
-    ...sizeClasses[state.chipState.value.size as keyof typeof sizeClasses],
+    ...variantClassesArray,
+    ...focusRingsArray,
+    ...sizeClassesArray,
     ...interactiveClasses,
     ...disabledClasses,
   ].join(" ");
@@ -191,7 +205,7 @@ const iconSizeClasses = computed(() => {
     <slot v-if="closable" name="close">
       <button
         class="ml-1 -mr-1 hover:bg-black hover:bg-opacity-10 rounded-full p-0.5 transition-colors"
-        :data-testid="`torq-chip-close-${label?.toLowerCase().replace(/\s+/g, '-')}`"
+        :data-testid="`torq-chip-close-${safeLabel.toLowerCase().replace(/\s+/g, '-')}`"
         :aria-label="closeButtonLabel"
         type="button"
         @click.stop="handleClose"

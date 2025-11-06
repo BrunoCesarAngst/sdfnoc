@@ -5,13 +5,20 @@
   Suporta clique para navegação e ícones customizados.
 -->
 <script setup lang="ts">
-import { ref, computed, onMounted, onUnmounted, defineComponent, h } from "vue";
+import { ref, computed, onMounted, onUnmounted, defineComponent, h, getCurrentInstance } from "vue";
 import TorqIcon from "./TorqIcon.vue";
 import type { TorqBreadcrumbProps, BreadcrumbItem } from "./breadcrumb-types";
 
 defineOptions({ name: "TorqBreadcrumb" });
 
 export type { BreadcrumbItem };
+
+// Tentar obter o router do Vue Router (opcional)
+// Usa getCurrentInstance para acessar o router injetado via globalProperties
+const instance = getCurrentInstance();
+const router = (instance?.appContext?.config?.globalProperties?.$router as {
+  push: (to: string | { name?: string; path?: string; params?: Record<string, unknown>; query?: Record<string, unknown> }) => void;
+} | null) || null;
 
 const props = withDefaults(defineProps<TorqBreadcrumbProps>(), {
   items: () => [],
@@ -55,10 +62,40 @@ const getItemLabel = (item: BreadcrumbItem): string =>
 const getItemKey = (item: BreadcrumbItem, index: number): string | number =>
   item.id || item.key || index;
 
-const handleItemClick = (item: BreadcrumbItem, index: number) => emit("item-click", item, index);
+const handleItemClick = (item: BreadcrumbItem, index: number) => {
+  // Navegação automática se o item tiver a propriedade 'to'
+  if (item.to && router) {
+    try {
+      if (typeof item.to === "string") {
+        router.push(item.to);
+      } else if (typeof item.to === "object" && item.to.path) {
+        router.push(item.to);
+      }
+    } catch (error) {
+      // Se a navegação falhar, apenas emite o evento
+      console.warn("Erro ao navegar no breadcrumb:", error);
+    }
+  }
+  // Sempre emite o evento para permitir handlers customizados
+  emit("item-click", item, index);
+};
 
 const handleCollapsedItemClick = (item: BreadcrumbItem, collapsedIndex: number) => {
   const actualIndex = 1 + collapsedIndex;
+  // Navegação automática se o item tiver a propriedade 'to'
+  if (item.to && router) {
+    try {
+      if (typeof item.to === "string") {
+        router.push(item.to);
+      } else if (typeof item.to === "object" && item.to.path) {
+        router.push(item.to);
+      }
+    } catch (error) {
+      // Se a navegação falhar, apenas emite o evento
+      console.warn("Erro ao navegar no breadcrumb:", error);
+    }
+  }
+  // Sempre emite o evento para permitir handlers customizados
   emit("item-click", item, actualIndex);
   ellipsisMenuOpen.value = false;
 };

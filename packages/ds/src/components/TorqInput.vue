@@ -18,6 +18,7 @@ const props = withDefaults(defineProps<TorqInputProps>(), {
   required: false,
   validateOnBlur: true,
   validateOnInput: false,
+  label: undefined,
 });
 
 const emit = defineEmits<{
@@ -34,7 +35,26 @@ const emit = defineEmits<{
 
 // lógica headless
 const state = useTorqInput(props, (event: string, ...args: unknown[]) => {
-  emit(event as any, ...(args as [any]));
+  // Type-safe emit
+  if (event === 'update:modelValue' && (typeof args[0] === 'string' || typeof args[0] === 'number' || args[0] === null)) {
+    emit('update:modelValue', args[0]);
+  } else if (event === 'input' && (typeof args[0] === 'string' || typeof args[0] === 'number' || args[0] === null)) {
+    emit('input', args[0]);
+  } else if (event === 'change' && (typeof args[0] === 'string' || typeof args[0] === 'number' || args[0] === null)) {
+    emit('change', args[0]);
+  } else if (event === 'blur' && args[0] instanceof FocusEvent) {
+    emit('blur', args[0]);
+  } else if (event === 'focus' && args[0] instanceof FocusEvent) {
+    emit('focus', args[0]);
+  } else if (event === 'click' && args[0] instanceof MouseEvent) {
+    emit('click', args[0]);
+  } else if (event === 'clear') {
+    emit('clear');
+  } else if (event === 'validation-error' && typeof args[0] === 'string') {
+    emit('validation-error', args[0]);
+  } else if (event === 'validation-success') {
+    emit('validation-success');
+  }
 });
 
 // ref do input
@@ -72,6 +92,13 @@ const ariaDescribedBy = computed((): string | undefined => {
     return fromAttrs;
   }
   return state.hasError.value ? `${id.value}-error` : undefined;
+});
+
+// mostrar label apenas quando há foco ou valor
+const showLabel = computed(() => {
+  if (!props.label) return false;
+  // Mostra o label se o campo está focado ou se tem valor
+  return state.focused.value || !!state.displayValue.value;
 });
 
 // classes do input (100% tailwind)
@@ -125,35 +152,59 @@ defineExpose({
 </script>
 
 <template>
-  <input
-    :id="id"
-    ref="inputRef"
-    :type="type"
-    :value="state.displayValue.value"
-    :placeholder="placeholder"
-    :disabled="state.isDisabled.value"
-    :readonly="state.isReadonly.value"
-    :required="state.isRequired.value"
-    :maxlength="maxlength"
-    :minlength="minlength"
-    :name="name"
-    :autocomplete="autocomplete"
-    :autofocus="autofocus"
-    :aria-invalid="
-      state.hasError.value || state.computedVariant.value === 'error' ? 'true' : 'false'
-    "
-    :aria-required="state.isRequired.value"
-    :aria-readonly="state.isReadonly.value ? 'true' : undefined"
-    :aria-disabled="state.isDisabled.value ? 'true' : undefined"
-    :aria-describedby="ariaDescribedBy"
-    :role="inputRole"
-    :class="inputClasses"
-    :data-testid="testId"
-    v-bind="filteredAttrs"
-    @input="state.handleInput"
-    @change="state.handleChange"
-    @blur="state.handleBlur"
-    @focus="state.handleFocus"
-    @click="state.handleClick"
-  />
+  <div class="w-full" data-testid="torq-input-wrapper">
+    <!-- Label - aparece quando há foco ou valor -->
+    <label
+      v-if="showLabel"
+      :for="id"
+      class="block text-sm font-medium text-gray-900 dark:text-gray-100 mb-1 transition-opacity duration-200"
+    >
+      {{ label }}
+      <span v-if="state.isRequired.value" class="text-danger-600">*</span>
+    </label>
+
+    <!-- Input -->
+    <input
+      :id="id"
+      ref="inputRef"
+      :type="type"
+      :value="state.displayValue.value"
+      :placeholder="placeholder"
+      :disabled="state.isDisabled.value"
+      :readonly="state.isReadonly.value"
+      :required="state.isRequired.value"
+      :maxlength="maxlength"
+      :minlength="minlength"
+      :name="name"
+      :autocomplete="autocomplete"
+      :autofocus="autofocus"
+      :aria-invalid="
+        state.hasError.value || state.computedVariant.value === 'error' ? 'true' : 'false'
+      "
+      :aria-required="state.isRequired.value"
+      :aria-readonly="state.isReadonly.value ? 'true' : undefined"
+      :aria-disabled="state.isDisabled.value ? 'true' : undefined"
+      :aria-describedby="ariaDescribedBy"
+      :aria-label="label || undefined"
+      :role="inputRole"
+      :class="inputClasses"
+      :data-testid="testId"
+      v-bind="filteredAttrs"
+      @input="state.handleInput"
+      @change="state.handleChange"
+      @blur="state.handleBlur"
+      @focus="state.handleFocus"
+      @click="state.handleClick"
+    />
+
+    <!-- Error message -->
+    <p
+      v-if="state.hasError.value"
+      :id="`${id}-error`"
+      class="mt-1 text-sm text-danger-600"
+      data-testid="torq-input-error"
+    >
+      {{ state.error.value }}
+    </p>
+  </div>
 </template>

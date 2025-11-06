@@ -1,4 +1,5 @@
 import { ref, computed, watch } from "vue";
+import { errorHandler } from "../utils/error-handler";
 
 export interface TorqTreeItem {
   [key: string]: unknown;
@@ -219,7 +220,16 @@ export function useTorqTreeView(
           openItemsSet.value.add(key);
           emit("update:open", Array.from(openItemsSet.value));
         } catch (error) {
-          console.error("Erro ao carregar filhos:", error);
+          errorHandler.handleComponentError(
+            error instanceof Error ? error : new Error(String(error)),
+            'TorqTreeView',
+            'loadChildren',
+            {
+              source: 'useTorqTreeView',
+              action: 'loadChildren',
+              metadata: { itemKey: key },
+            }
+          );
           emit("load-error", error, item);
         } finally {
           loadingItemsSet.value.delete(key);

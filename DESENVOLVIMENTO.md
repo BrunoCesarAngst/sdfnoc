@@ -421,12 +421,64 @@ pnpm dev:setup
    ```
 
 2. **Safelist é crítica**: Sempre gere após criar novos componentes que usam classes Tailwind dinâmicas.
+   - O lint-staged já gera automaticamente quando você modifica componentes
+   - O CI/CD valida que a safelist está atualizada
 
 3. **Hot reload funciona** para mudanças em componentes quando em modo watch ou Docker.
 
 4. **Storybook é seu amigo**: Crie stories para testar componentes isoladamente.
 
 5. **TypeScript strict**: O projeto usa TypeScript em modo strict - aproveite o autocomplete e verificação de tipos.
+
+## 📝 Padrões de Código
+
+### Logging
+
+**NUNCA use `console.log`, `console.error`, etc. diretamente em código de produção.**
+
+Use o sistema de logging centralizado do Design System:
+
+```typescript
+import { logger } from '@torq/ds';
+
+// ✅ CORRETO
+logger.debug('Mensagem de debug', { dados: 'adicionais' });
+logger.info('Informação importante');
+logger.warn('Aviso');
+logger.error('Erro capturado', error, { contexto: 'adicional' });
+```
+
+**Para logs de debug apenas em desenvolvimento:**
+
+```typescript
+// ✅ CORRETO - Logs condicionais apenas em DEV
+if (import.meta.env.DEV) {
+  // eslint-disable-next-line no-console
+  console.log('Debug info');
+}
+```
+
+**❌ EVITAR:**
+```typescript
+// ❌ ERRADO - Logs diretos sem guard DEV
+console.log('Algo aconteceu');
+console.error('Erro:', error);
+```
+
+### Remoção de Código de Debug
+
+**Antes de fazer commit, remova:**
+- Código de debug temporário
+- `console.log` de desenvolvimento
+- Elementos visuais de debug (ex: `<div>DEBUG: ...</div>`)
+- Comentários TODO/FIXME que não são relevantes
+
+**Checklist antes de commit:**
+- [ ] Nenhum `console.log/error/debug` em código de produção
+- [ ] Código de debug removido ou condicionado a `import.meta.env.DEV`
+- [ ] Safelist atualizada (gerada automaticamente pelo lint-staged)
+- [ ] Testes passando
+- [ ] Lint e formatação OK
 
 ## 📚 Recursos Adicionais
 

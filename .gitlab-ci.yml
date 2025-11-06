@@ -106,6 +106,27 @@ guard:preset-tones:
     - develop
     - main
 
+guard:safelist:
+  stage: validate
+  <<: *install-deps
+  script:
+    - |
+      echo "🔍 Verificando se safelist está atualizada..."
+      # Gerar safelist
+      pnpm --filter @torq/ds safelist
+      # Verificar se há mudanças não commitadas
+      if git diff --quiet packages/ds/src/safelist.ts; then
+        echo "✅ OK - Safelist está atualizada"
+      else
+        echo "❌ ERRO: Safelist desatualizada! Execute 'pnpm --filter @torq/ds safelist' e commite as mudanças."
+        git diff packages/ds/src/safelist.ts
+        exit 1
+      fi
+  only:
+    - merge_requests
+    - develop
+    - main
+
 # ============================================================================
 # STAGE: LINT
 # ============================================================================
@@ -175,6 +196,8 @@ build:packages:
   stage: build
   <<: *install-deps
   script:
+    # Garantir que safelist está atualizada antes do build
+    - pnpm --filter @torq/ds safelist
     - pnpm build:packages
   artifacts:
     name: "torq-packages-$CI_COMMIT_SHORT_SHA"

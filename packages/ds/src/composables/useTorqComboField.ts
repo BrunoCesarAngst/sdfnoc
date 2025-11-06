@@ -20,7 +20,7 @@ export interface UseTorqComboFieldProps<T = Record<string, unknown>> {
   atributoRegras?: unknown;
   // Novos recursos
   remoteUrl?: string;
-  remoteParams?: Record<string, any>;
+  remoteParams?: Record<string, string | number | boolean | null | undefined>;
   searchDebounce?: number;
   cacheTimeout?: number; // em ms
   fallbackItems?: readonly T[];
@@ -326,7 +326,7 @@ export function useTorqComboField<T = Record<string, unknown>>(
   // ==================== seleção ====================
 
   function selectItem(item: T | null): void {
-    let valueToEmit: any = item;
+    let valueToEmit: T | null | unknown = item;
 
     // se returnObject é false e tem itemValue, retorna apenas o valor
     if (item && !props.returnObject && props.itemValue) {

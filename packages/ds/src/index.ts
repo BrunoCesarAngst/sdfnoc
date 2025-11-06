@@ -20,6 +20,7 @@ export { default as TorqDialog } from "./components/TorqDialog.vue";
 export { default as TorqTreeView } from "./components/TorqTreeView.vue";
 export { default as TorqTreeNode } from "./components/TorqTreeNode.vue";
 export { default as TorqBreadcrumb } from "./components/TorqBreadcrumb.vue";
+export type { BreadcrumbItem } from "./components/breadcrumb-types";
 export { default as TorqCheckbox } from "./components/TorqCheckbox.vue";
 export { default as TorqChip } from "./components/TorqChip.vue";
 export { default as TorqContextMenu } from "./components/TorqContextMenu.vue";
@@ -27,6 +28,8 @@ export { default as TorqSwitch } from "./components/TorqSwitch.vue";
 export { default as TorqSlider } from "./components/TorqSlider.vue";
 export { default as TorqTabs } from "./components/TorqTabs.vue";
 export { default as TorqToolbar } from "./components/TorqToolbar.vue";
+export { default as TorqNotificationContainer } from "./components/TorqNotificationContainer.vue";
+export { default as TorqErrorDashboard } from "./components/TorqErrorDashboard.vue";
 
 // exportar composables
 export { useTorqDarkMode } from "./composables/useTorqDarkMode";
@@ -64,6 +67,15 @@ export type { TorqToolbarAction } from "./composables/useTorqToolbar";
 
 // exportar utilitários
 export { iconRegistry } from "./utils/icon-registry";
+export { logger } from "./utils/logger";
+export { errorHandler } from "./utils/error-handler";
+export { useTorqErrorHandler } from "./composables/useTorqErrorHandler";
+export { useTorqNotifications } from "./composables/useTorqNotifications";
+export { getGlobalNotifications, resetGlobalNotifications } from "./utils/notifications-global";
+export type { LogLevel, LoggerConfig } from "./utils/logger";
+export type { HandledError, ErrorContext, ErrorCategory } from "./utils/error-handler";
+export type { UseTorqErrorHandlerOptions, UseTorqErrorHandlerReturn } from "./composables/useTorqErrorHandler";
+export type { Notification, NotificationVariant, UseTorqNotificationsOptions, UseTorqNotificationsReturn } from "./composables/useTorqNotifications";
 
 // i18n - composables e tipos
 export { useI18n, initI18n } from "./i18n";

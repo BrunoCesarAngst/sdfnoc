@@ -5,6 +5,7 @@
 import { computed } from "vue";
 import { useI18n } from "./i18n";
 import type { NumberFormatOptions, DateFormatOptions, CurrencyFormatOptions } from "./types";
+import { errorHandler } from "./utils/error-handler";
 
 export function useTorqIntl() {
   const { locale } = useI18n();
@@ -16,7 +17,11 @@ export function useTorqIntl() {
     try {
       return new Intl.NumberFormat(localeToUse, options).format(value);
     } catch (error) {
-      console.warn("[useIntl] Erro ao formatar número:", error);
+      errorHandler.handleFormatError(error, 'number', value, {
+        source: 'useTorqIntl',
+        action: 'formatNumber',
+        metadata: { locale: localeToUse, options },
+      });
       return String(value);
     }
   };
@@ -27,7 +32,11 @@ export function useTorqIntl() {
     try {
       return new Intl.DateTimeFormat(localeToUse, options).format(date);
     } catch (error) {
-      console.warn("[useIntl] Erro ao formatar data:", error);
+      errorHandler.handleFormatError(error, 'date', value, {
+        source: 'useTorqIntl',
+        action: 'formatDate',
+        metadata: { locale: localeToUse, options },
+      });
       return String(value);
     }
   };
@@ -40,7 +49,11 @@ export function useTorqIntl() {
         ...options,
       }).format(value);
     } catch (error) {
-      console.warn("[useIntl] Erro ao formatar moeda:", error);
+      errorHandler.handleFormatError(error, 'currency', value, {
+        source: 'useTorqIntl',
+        action: 'formatCurrency',
+        metadata: { locale: localeToUse, options },
+      });
       return String(value);
     }
   };
@@ -53,7 +66,11 @@ export function useTorqIntl() {
         ...options,
       }).format(value);
     } catch (error) {
-      console.warn("[useIntl] Erro ao formatar porcentagem:", error);
+      errorHandler.handleFormatError(error, 'percent', value, {
+        source: 'useTorqIntl',
+        action: 'formatPercent',
+        metadata: { locale: localeToUse, options },
+      });
       return String(value);
     }
   };
@@ -82,7 +99,11 @@ export function useTorqIntl() {
       if (Math.abs(diffInMinutes) >= 1) return rtf.format(-diffInMinutes, "minute");
       return rtf.format(-diffInSeconds, "second");
     } catch (error) {
-      console.warn("[useIntl] Erro ao formatar data relativa:", error);
+      errorHandler.handleFormatError(error, 'relativeTime', value, {
+        source: 'useTorqIntl',
+        action: 'formatRelativeTime',
+        metadata: { locale: localeToUse, options },
+      });
       return formatDate(date);
     }
   };
@@ -98,7 +119,11 @@ export function useTorqIntl() {
     try {
       return new Intl.DateTimeFormat(localeToUse, options).formatRange(start, end);
     } catch (error) {
-      console.warn("[useIntl] Erro ao formatar intervalo de datas:", error);
+      errorHandler.handleFormatError(error, 'dateRange', { startDate, endDate }, {
+        source: 'useTorqIntl',
+        action: 'formatDateRange',
+        metadata: { locale: localeToUse, options },
+      });
       return `${formatDate(start, options)} - ${formatDate(end, options)}`;
     }
   };
@@ -111,17 +136,28 @@ export function useTorqIntl() {
         ...options,
       }).format(value);
     } catch (error) {
-      console.warn("[useIntl] Erro ao formatar número compacto:", error);
+      errorHandler.handleFormatError(error, 'compactNumber', value, {
+        source: 'useTorqIntl',
+        action: 'formatCompactNumber',
+        metadata: { locale: localeToUse, options },
+      });
       return formatNumber(value, options);
     }
   };
 
-  const formatList = (items: string[], options?: any & { locale?: string }): string => {
+  const formatList = (
+    items: string[],
+    options?: Intl.ListFormatOptions & { locale?: string }
+  ): string => {
     const localeToUse = (options?.locale as string) || intlLocale.value;
     try {
       return new Intl.ListFormat(localeToUse, options).format(items);
     } catch (error) {
-      console.warn("[useIntl] Erro ao formatar lista:", error);
+      errorHandler.handleFormatError(error, 'list', items, {
+        source: 'useTorqIntl',
+        action: 'formatList',
+        metadata: { locale: localeToUse, options },
+      });
       return items.join(", ");
     }
   };

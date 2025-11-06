@@ -1,64 +1,113 @@
-import { createApp } from "vue";
-import App from "./App.vue";
+// Imports do Vue
+import { createApp } from 'vue';
+import App from './App.vue';
+import router from './router';
 
-// Tailwind local para dev (hot reload rápido)
-import "./styles.css";
+// Estilos
+import './styles.css';
+import '@torq/ds/style.css';
 
-// CSS do Design System (classes utilitárias customizadas)
-import "@torq/ds/style.css";
+// Design System - i18n e utilitários
+import { initI18n, errorHandler, getGlobalNotifications, logger } from '@torq/ds';
 
-// Função para inicializar a aplicação com tratamento de erros
-function initApp() {
+// Inicializar i18n
+initI18n({ locale: 'pt-BR' });
+
+/**
+ * Configura o error handler global do Vue
+ * Captura erros de componentes e integra com o sistema de tratamento de erros
+ */
+function setupErrorHandler(app: ReturnType<typeof createApp>): void {
+  app.config.errorHandler = (
+    err: unknown,
+    instance: unknown,
+    info: string
+  ) => {
+    // Usar logger do sistema ao invés de console.error direto
+    logger.error('Erro capturado no componente Vue', err instanceof Error ? err : new Error(String(err)), {
+      info,
+      instance,
+    });
+
+    // Extrair nome do componente se disponível
+    const componentName =
+      (instance as { $?: { type?: { name?: string } } })?.$?.type?.name ||
+      'Unknown';
+
+    // Integrar com o sistema de tratamento de erros
+    const handledError = errorHandler.handleComponentError(
+      err instanceof Error ? err : new Error(String(err)),
+      componentName,
+      info || 'render',
+      {
+        source: 'VueErrorHandler',
+        action: info || 'render',
+        metadata: {
+          componentName,
+          componentProps: (instance as { $?: { props?: unknown } })?.$?.props,
+        },
+      }
+    );
+
+    // Mostrar notificação visual
+    const notifications = getGlobalNotifications();
+    if (notifications) {
+      notifications.error(
+        handledError.userMessage,
+        'Erro no Componente',
+        6000
+      );
+    }
+  };
+}
+
+/**
+ * Exibe erro de inicialização na página
+ */
+function displayInitError(error: unknown, appElement: HTMLElement): void {
+  appElement.innerHTML = `
+    <div style="padding: 2rem; font-family: monospace; color: red;">
+      <h1>Erro ao carregar a aplicação</h1>
+      <pre>${error instanceof Error ? error.message : String(error)}</pre>
+      <p>Verifique o console do navegador para mais detalhes.</p>
+    </div>
+  `;
+}
+
+/**
+ * Inicializa a aplicação Vue com tratamento de erros
+ */
+function initApp(): void {
   try {
     // Verifica se o elemento #app existe antes de montar
-    const appElement = document.getElementById("app");
+    const appElement = document.getElementById('app');
     if (!appElement) {
-      // eslint-disable-next-line no-console
-      console.error("❌ [Playground] Elemento #app não encontrado!");
-      throw new Error("Elemento #app não encontrado no DOM");
+      throw new Error('Elemento #app não encontrado no DOM');
     }
 
-    // eslint-disable-next-line no-console
-    console.log("✅ [Playground] Iniciando aplicação Vue...");
     const app = createApp(App);
-    app.mount("#app");
-    // eslint-disable-next-line no-console
-    console.log("✅ [Playground] Aplicação Vue montada com sucesso!");
 
-    // Smoke test: verifica se CSS foi carregado
-    if (import.meta.env.DEV) {
-      setTimeout(() => {
-        const bg = getComputedStyle(document.documentElement).getPropertyValue("--color-bg");
-        if (!bg) {
-          // eslint-disable-next-line no-console
-          console.error("❌ [DS] CSS não foi carregado!");
-        } else {
-          // eslint-disable-next-line no-console
-          console.log("✅ [DS] CSS carregado corretamente!");
-        }
-      }, 100);
-    }
+    // Configurar captura global de erros
+    setupErrorHandler(app);
+
+    // Configurar router e montar aplicação
+    app.use(router);
+    app.mount('#app');
   } catch (error) {
-    // eslint-disable-next-line no-console
-    console.error("❌ [Playground] Erro ao inicializar aplicação:", error);
     // Mostra erro visualmente na página se possível
-    const appElement = document.getElementById("app");
+    const appElement = document.getElementById('app');
     if (appElement) {
-      appElement.innerHTML = `
-        <div style="padding: 2rem; font-family: monospace; color: red;">
-          <h1>Erro ao carregar a aplicação</h1>
-          <pre>${error instanceof Error ? error.message : String(error)}</pre>
-          <p>Verifique o console do navegador para mais detalhes.</p>
-        </div>
-      `;
+      displayInitError(error, appElement);
     }
+    // Log do erro usando o sistema centralizado
+    logger.error('Erro fatal ao inicializar aplicação', error);
     throw error;
   }
 }
 
 // Aguarda o DOM estar pronto antes de inicializar
-if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", initApp);
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initApp);
 } else {
   initApp();
 }

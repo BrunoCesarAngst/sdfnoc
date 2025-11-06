@@ -1,0 +1,160 @@
+<script setup lang="ts">
+import { ref } from 'vue';
+import {
+  TorqBtn,
+  TorqCard,
+  TorqSection,
+  TorqIcon,
+  TorqBreadcrumb,
+} from '@torq/ds';
+
+const loading = ref(false);
+
+function handleLoading() {
+  loading.value = true;
+  setTimeout(() => {
+    loading.value = false;
+  }, 2000);
+}
+</script>
+
+<template>
+  <div class="space-y-6">
+    <TorqSection>
+      <TorqBreadcrumb
+        :items="[
+          { label: 'Home', to: '/' },
+          { label: 'Componentes', to: '/components' },
+          { label: 'Botão' },
+        ]"
+      />
+      <h1 class="text-4xl font-bold mt-4 mb-2 text-fg">TorqBtn</h1>
+      <p class="text-lg text-fg-secondary">
+        Botão versátil com múltiplas variantes, tamanhos e estados. Ideal para ações principais e
+        secundárias na interface.
+      </p>
+    </TorqSection>
+
+    <!-- Variantes -->
+    <TorqCard>
+      <h2 class="text-2xl font-semibold mb-4 text-fg">Variantes</h2>
+      <p class="text-sm text-fg-secondary mb-4">
+        O TorqBtn oferece 7 variantes diferentes para diferentes contextos de uso.
+      </p>
+      <div class="flex flex-wrap gap-3">
+        <TorqBtn variant="primary">Primary</TorqBtn>
+        <TorqBtn variant="secondary">Secondary</TorqBtn>
+        <TorqBtn variant="success">Success</TorqBtn>
+        <TorqBtn variant="warning">Warning</TorqBtn>
+        <TorqBtn variant="danger">Danger</TorqBtn>
+        <TorqBtn variant="info">Info</TorqBtn>
+        <TorqBtn variant="ghost">Ghost</TorqBtn>
+      </div>
+    </TorqCard>
+
+    <!-- Tamanhos -->
+    <TorqCard>
+      <h2 class="text-2xl font-semibold mb-4 text-fg">Tamanhos</h2>
+      <p class="text-sm text-fg-secondary mb-4">
+        Três tamanhos disponíveis para diferentes densidades de interface.
+      </p>
+      <div class="flex flex-wrap items-center gap-3">
+        <TorqBtn size="sm">Small</TorqBtn>
+        <TorqBtn size="md">Medium</TorqBtn>
+        <TorqBtn size="lg">Large</TorqBtn>
+      </div>
+    </TorqCard>
+
+    <!-- Estados -->
+    <TorqCard>
+      <h2 class="text-2xl font-semibold mb-4 text-fg">Estados</h2>
+      <p class="text-sm text-fg-secondary mb-4">
+        Estados especiais para feedback visual e controle de interação.
+      </p>
+      <div class="flex flex-wrap gap-3">
+        <TorqBtn variant="primary">Normal</TorqBtn>
+        <TorqBtn variant="primary" disabled>Disabled</TorqBtn>
+        <TorqBtn variant="primary" :loading="loading" @click="handleLoading">
+          {{ loading ? 'Carregando...' : 'Clique para carregar' }}
+        </TorqBtn>
+      </div>
+    </TorqCard>
+
+    <!-- Com Ícones -->
+    <TorqCard>
+      <h2 class="text-2xl font-semibold mb-4 text-fg">Com Ícones</h2>
+      <p class="text-sm text-fg-secondary mb-4">
+        Botões podem incluir ícones para melhor comunicação visual.
+      </p>
+      <div class="flex flex-wrap gap-3">
+        <TorqBtn variant="primary">
+          <TorqIcon icon="mdi:download" size="16" class="mr-2" />
+          Download
+        </TorqBtn>
+        <TorqBtn variant="success">
+          <TorqIcon icon="mdi:check" size="16" class="mr-2" />
+          Salvar
+        </TorqBtn>
+        <TorqBtn variant="danger">
+          <TorqIcon icon="mdi:delete" size="16" class="mr-2" />
+          Excluir
+        </TorqBtn>
+        <TorqBtn variant="info">
+          <TorqIcon icon="mdi:information" size="16" class="mr-2" />
+          Informações
+        </TorqBtn>
+      </div>
+    </TorqCard>
+
+    <!-- Exemplo de Uso -->
+    <TorqCard>
+      <h2 class="text-2xl font-semibold mb-4 text-fg">Exemplo Prático</h2>
+      <p class="text-sm text-fg-secondary mb-4">
+        Exemplo de uso em um formulário com ações primárias e secundárias.
+      </p>
+      <div class="p-6 bg-bg-secondary rounded-lg border border-border">
+        <div class="flex gap-3 justify-end">
+          <TorqBtn variant="ghost" @click="router.push('/components')">
+            Cancelar
+          </TorqBtn>
+          <TorqBtn variant="primary">
+            <TorqIcon icon="mdi:content-save" size="16" class="mr-2" />
+            Salvar Alterações
+          </TorqBtn>
+        </div>
+      </div>
+    </TorqCard>
+
+    <!-- Código de Exemplo -->
+    <TorqCard>
+      <h2 class="text-2xl font-semibold mb-4 text-fg">Como Usar</h2>
+      <div class="bg-gray-900 dark:bg-gray-950 rounded-lg p-4 overflow-x-auto">
+        <pre class="text-sm text-gray-100"><code>&lt;script setup lang="ts"&gt;
+import { TorqBtn, TorqIcon } from '@torq/ds';
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;!-- Variantes --&gt;
+  &lt;TorqBtn variant="primary"&gt;Primary&lt;/TorqBtn&gt;
+  &lt;TorqBtn variant="secondary"&gt;Secondary&lt;/TorqBtn&gt;
+
+  &lt;!-- Tamanhos --&gt;
+  &lt;TorqBtn size="sm"&gt;Small&lt;/TorqBtn&gt;
+  &lt;TorqBtn size="md"&gt;Medium&lt;/TorqBtn&gt;
+  &lt;TorqBtn size="lg"&gt;Large&lt;/TorqBtn&gt;
+
+  &lt;!-- Estados --&gt;
+  &lt;TorqBtn disabled&gt;Disabled&lt;/TorqBtn&gt;
+  &lt;TorqBtn :loading="isLoading"&gt;Loading&lt;/TorqBtn&gt;
+
+  &lt;!-- Com ícone --&gt;
+  &lt;TorqBtn variant="primary"&gt;
+    &lt;TorqIcon icon="mdi:download" size="16" class="mr-2" /&gt;
+    Download
+  &lt;/TorqBtn&gt;
+&lt;/template&gt;</code></pre>
+      </div>
+    </TorqCard>
+  </div>
+</template>
+

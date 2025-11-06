@@ -12,7 +12,8 @@
   "dependencies": {
     "@torq/ds": "workspace:*",
     "@torq/tokens": "workspace:*",
-    "vue": "^3.5.22"
+    "vue": "^3.5.22",
+    "vue-router": "^4.4.5"
   },
   "devDependencies": {
     "@torq/preset-vite": "workspace:*",
