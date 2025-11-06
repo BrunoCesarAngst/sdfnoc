@@ -68,12 +68,12 @@ guard:cycles:
   <<: *install-deps
   script:
     - |
-      if pnpm dlx madge packages --circular 2>&1 | grep -q "circular dependency"; then
+      if pnpm dlx madge packages --circular 2>&1 | grep -q "✔ No circular dependency found"; then
+        echo "✅ OK - Sem ciclos de dependências"
+      else
         echo "❌ ERRO: Ciclos de dependências encontrados!"
         pnpm dlx madge packages --circular
         exit 1
-      else
-        echo "✅ OK - Sem ciclos de dependências"
       fi
   only:
     - merge_requests
