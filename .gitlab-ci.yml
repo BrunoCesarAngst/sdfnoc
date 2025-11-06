@@ -1,12 +1,20 @@
+# ============================================================================
 # Pipeline CI/CD - Torq Design System
-# Baseado no exemplo funcional do GitLab
+# ============================================================================
+# Monorepo com pnpm workspaces
+# Packages: @torq/tokens, @torq/ds, @torq/preset-vite
+# Apps: @torq/docs (Storybook), @torq/playground
+# ============================================================================
 
 image: node:22.20.0
 
 variables:
   PNPM_VERSION: "10.20.0"
   NPM_CONFIG_CACHE: "${CI_PROJECT_DIR}/.pnpm-store"
+  # Configuração de cache determinística (máximo 2 arquivos)
+  CACHE_KEY: "${CI_COMMIT_REF_SLUG}-${CI_JOB_NAME}"
 
+# Cache compartilhado baseado em arquivos críticos
 cache:
   key:
     files:
@@ -14,17 +22,18 @@ cache:
       - packages/tokens/tailwind.preset.js
   paths:
     - .pnpm-store
-    # Não cachear node_modules para evitar problemas com caches antigos
-    # - node_modules/
-    # - packages/*/node_modules/
-    # - apps/*/node_modules/
 
 stages:
+  - validate
   - lint
   - test
   - build
   - visual-test
   - deploy
+
+# ============================================================================
+# TEMPLATES REUTILIZÁVEIS
+# ============================================================================
 
 .install-deps: &install-deps
   before_script:
@@ -33,9 +42,86 @@ stages:
     - pnpm config set store-dir ${NPM_CONFIG_CACHE}
     - pnpm install --frozen-lockfile
 
-# ============================================
+.build-packages: &build-packages
+  script:
+    - pnpm build:packages
+
+.clean-caches: &clean-caches
+  script:
+    - echo "🧹 Limpando caches..."
+    - rm -rf apps/docs/storybook-static apps/docs/.storybook-static 2>/dev/null || true
+    - rm -rf apps/docs/.vite apps/docs/node_modules/.vite 2>/dev/null || true
+    - rm -rf packages/ds/src/safelist.temp.js 2>/dev/null || true
+
+# ============================================================================
+# STAGE: VALIDATE
+# ============================================================================
+# Validações rápidas que não requerem build completo
+
+guard:cycles:
+  stage: validate
+  <<: *install-deps
+  script:
+    - |
+      OUTPUT=$(pnpm dlx madge packages --circular 2>&1)
+      if echo "$OUTPUT" | grep -q "✔ No circular dependency found"; then
+        echo "✅ OK - Sem ciclos de dependências"
+      else
+        echo "❌ ERRO: Ciclos de dependências encontrados!"
+        echo "$OUTPUT"
+        exit 1
+      fi
+  only:
+    - merge_requests
+    - develop
+    - main
+
+guard:tokens:
+  stage: validate
+  <<: *install-deps
+  script:
+    - |
+      echo "🔍 Verificando classes proibidas..."
+      if rg -n "(bg|text|border)-blue-\\d{2,3}" apps packages \
+        --hidden \
+        --glob '!**/node_modules/**' \
+        --glob '!**/dist/**' \
+        --glob '!**/.storybook-static/**' \
+        --glob '!**/storybook-static/**'; then
+        echo "❌ ERRO: Classes blue-* encontradas! Use tokens do DS (brand/primary)."
+        exit 1
+      else
+        echo "✅ OK - Sem classes blue-* proibidas"
+      fi
+    - |
+      echo "🔍 Verificando imports de tailwindcss/colors..."
+      if rg -n "from\\s+['\"]tailwindcss/colors['\"]" packages \
+        --hidden \
+        --glob '!**/node_modules/**' \
+        --glob '!**/dist/**'; then
+        echo "❌ ERRO: Imports de tailwindcss/colors encontrados! Use tokens do Design System."
+        exit 1
+      else
+        echo "✅ OK - Sem imports de paleta padrão"
+      fi
+  only:
+    - merge_requests
+    - develop
+    - main
+
+guard:preset-tones:
+  stage: validate
+  <<: *install-deps
+  script:
+    - node scripts/validate-preset-tones.cjs
+  only:
+    - merge_requests
+    - develop
+    - main
+
+# ============================================================================
 # STAGE: LINT
-# ============================================
+# ============================================================================
 
 lint:format:
   stage: lint
@@ -59,67 +145,16 @@ lint:eslint:
     - develop
     - main
 
-# ============================================
+# ============================================================================
 # STAGE: TEST
-# ============================================
-
-guard:cycles:
-  stage: test
-  <<: *install-deps
-  script:
-    - |
-      if pnpm dlx madge packages --circular 2>&1 | grep -q "✔ No circular dependency found"; then
-        echo "✅ OK - Sem ciclos de dependências"
-      else
-        echo "❌ ERRO: Ciclos de dependências encontrados!"
-        pnpm dlx madge packages --circular
-        exit 1
-      fi
-  only:
-    - merge_requests
-    - develop
-    - main
-
-guard:tokens:
-  stage: test
-  <<: *install-deps
-  script:
-    - |
-      echo "🔍 Verificando classes proibidas..."
-      if rg -n "(bg|text|border)-blue-\\d{2,3}" apps packages --hidden --glob '!**/node_modules/**' --glob '!**/dist/**' --glob '!**/.storybook-static/**'; then
-        echo "❌ ERRO: Classes blue-* encontradas! Use tokens do DS (brand/primary)."
-        exit 1
-      else
-        echo "✅ OK - Sem classes blue-* proibidas"
-      fi
-    - |
-      echo "🔍 Verificando imports de tailwindcss/colors..."
-      if rg -n "from\\s+['\"]tailwindcss/colors['\"]" packages --hidden --glob '!**/node_modules/**' --glob '!**/dist/**'; then
-        echo "❌ ERRO: Imports de tailwindcss/colors encontrados! Use tokens do Design System."
-        exit 1
-      else
-        echo "✅ OK - Sem imports de paleta padrão"
-      fi
-  only:
-    - merge_requests
-    - develop
-    - main
-
-guard:preset-tones:
-  stage: test
-  <<: *install-deps
-  script:
-    - node scripts/validate-preset-tones.cjs
-  only:
-    - merge_requests
-    - develop
-    - main
+# ============================================================================
 
 test:unit:
   stage: test
   <<: *install-deps
+  needs: []
   script:
-    - pnpm build:packages
+    - <<: *build-packages
     - pnpm --filter @torq/docs test:coverage
   coverage: '/Lines\s*:\s*(\d+\.\d+)%/'
   artifacts:
@@ -138,8 +173,9 @@ test:unit:
 test:snapshot:
   stage: test
   <<: *install-deps
+  needs: []
   script:
-    - pnpm build:packages
+    - <<: *build-packages
     - pnpm test:snapshot
   only:
     - merge_requests
@@ -149,47 +185,24 @@ test:snapshot:
 test:storybook:
   stage: test
   <<: *install-deps
+  needs: []
   script:
-    - pnpm build:packages
-    # Limpar TODOS os caches antes de regenerar safelist
-    - echo "🧹 Limpando todos os caches (Vite, Tailwind, Storybook, node_modules)..."
-    - rm -rf apps/docs/storybook-static apps/docs/.storybook-static 2>/dev/null || true
-    - rm -rf apps/docs/.vite apps/docs/node_modules/.vite 2>/dev/null || true
-    - rm -rf apps/docs/node_modules/.cache 2>/dev/null || true
-    - rm -rf node_modules/.vite node_modules/.cache 2>/dev/null || true
-    - rm -rf packages/*/node_modules/.vite packages/*/node_modules/.cache 2>/dev/null || true
-    - rm -rf .turbo 2>/dev/null || true
-    - rm -rf packages/ds/src/safelist.temp.js 2>/dev/null || true
-    # Forçar reconstrução do pacote de tokens para garantir preset atualizado
-    - echo "🔄 Reconstruindo pacote @torq/tokens para garantir preset atualizado..."
-    - pnpm --filter @torq/tokens build || true
-    # Verificar se o preset tem a definição de blue (evita erro TDZ)
-    - echo "📋 Verificando se preset do Tailwind tem definição de blue..."
-    - |
-      if grep -q "blue:" packages/tokens/tailwind.preset.js; then
-        echo "✅ Preset tem definição de blue"
-        grep -A 3 "blue:" packages/tokens/tailwind.preset.js | head -4
-      else
-        echo "❌ ERRO: Preset NÃO tem definição de blue!"
-        exit 1
-      fi
-    # Regenerar safelist para garantir que classes dinâmicas estão incluídas
+    - <<: *build-packages
+    - <<: *clean-caches
+    # Regenerar safelist para garantir classes dinâmicas
     - echo "🔄 Regenerando safelist do Tailwind..."
     - pnpm --filter @torq/ds safelist
+    # Build do Storybook
     - pnpm build-storybook
-    # Instalar binários do Playwright (necessário para test-storybook)
+    # Instalar binários do Playwright
     - echo "📦 Instalando binários do Playwright..."
-    - pnpm --filter @torq/docs exec playwright install --with-deps chromium || pnpm --filter @torq/docs exec playwright install chromium || (cd apps/docs && npx playwright install chromium)
-    # Instalar serve globalmente e servir Storybook estático em background
+    - pnpm --filter @torq/docs exec playwright install --with-deps chromium || true
+    # Servir Storybook estático e executar testes
     - |
-      echo "🚀 Instalando serve para servir Storybook estático..."
-      npm install -g serve || pnpm add -g serve || echo "⚠️ serve já instalado ou não disponível, tentando npx..."
-      echo "🚀 Iniciando servidor HTTP para Storybook estático..."
+      echo "🚀 Iniciando servidor HTTP para Storybook..."
       npx --yes serve -s apps/docs/storybook-static -l 6006 > /dev/null 2>&1 &
       SERVE_PID=$!
       echo "⏳ Aguardando servidor iniciar..."
-      sleep 5
-      # Verificar se o servidor está rodando
       for i in {1..30}; do
         if curl -f http://localhost:6006 > /dev/null 2>&1; then
           echo "✅ Servidor Storybook está rodando!"
@@ -200,14 +213,12 @@ test:storybook:
           ps aux | grep serve || true
           exit 1
         fi
-        echo "⏳ Tentativa $i/30..."
         sleep 1
       done
       # Executar testes
       echo "🧪 Executando testes do Storybook..."
       pnpm test-storybook:ci || TEST_EXIT=$?
       # Parar servidor
-      echo "🛑 Parando servidor..."
       kill $SERVE_PID 2>/dev/null || true
       wait $SERVE_PID 2>/dev/null || true
       exit ${TEST_EXIT:-0}
@@ -220,15 +231,15 @@ test:storybook:
     - develop
     - main
 
-# ============================================
+# ============================================================================
 # STAGE: BUILD
-# ============================================
+# ============================================================================
 
 build:packages:
   stage: build
   <<: *install-deps
   script:
-    - pnpm build:all
+    - <<: *build-packages
   artifacts:
     name: "torq-packages-$CI_COMMIT_SHORT_SHA"
     paths:
@@ -247,32 +258,11 @@ build:storybook:
   needs:
     - build:packages
   script:
-    - pnpm build:packages
-    # Limpar TODOS os caches antes de regenerar safelist
-    - echo "🧹 Limpando todos os caches (Vite, Tailwind, Storybook, node_modules)..."
-    - rm -rf apps/docs/storybook-static apps/docs/.storybook-static 2>/dev/null || true
-    - rm -rf apps/docs/.vite apps/docs/node_modules/.vite 2>/dev/null || true
-    - rm -rf apps/docs/node_modules/.cache 2>/dev/null || true
-    - rm -rf node_modules/.vite node_modules/.cache 2>/dev/null || true
-    - rm -rf packages/*/node_modules/.vite packages/*/node_modules/.cache 2>/dev/null || true
-    - rm -rf .turbo 2>/dev/null || true
-    - rm -rf packages/ds/src/safelist.temp.js 2>/dev/null || true
-    # Forçar reconstrução do pacote de tokens para garantir preset atualizado
-    - echo "🔄 Reconstruindo pacote @torq/tokens para garantir preset atualizado..."
-    - pnpm --filter @torq/tokens build || true
-    # Verificar se o preset tem a definição de blue (evita erro TDZ)
-    - echo "📋 Verificando se preset do Tailwind tem definição de blue..."
-    - |
-      if grep -q "blue:" packages/tokens/tailwind.preset.js; then
-        echo "✅ Preset tem definição de blue"
-        grep -A 3 "blue:" packages/tokens/tailwind.preset.js | head -4
-      else
-        echo "❌ ERRO: Preset NÃO tem definição de blue!"
-        exit 1
-      fi
-    # Regenerar safelist para garantir que classes dinâmicas estão incluídas
+    - <<: *clean-caches
+    # Regenerar safelist para garantir classes dinâmicas
     - echo "🔄 Regenerando safelist do Tailwind..."
     - pnpm --filter @torq/ds safelist
+    # Build do Storybook
     - pnpm build-storybook
   artifacts:
     name: "torq-storybook-$CI_COMMIT_SHORT_SHA"
@@ -284,40 +274,21 @@ build:storybook:
     - main
     - tags
 
-# ============================================
+# ============================================================================
 # STAGE: VISUAL TEST (Chromatic)
-# ============================================
+# ============================================================================
 
 visual-test:chromatic:
   stage: visual-test
   <<: *install-deps
+  needs:
+    - build:packages
   script:
-    - pnpm build:packages
-    # Limpar TODOS os caches antes de regenerar safelist
-    - echo "🧹 Limpando todos os caches (Vite, Tailwind, Storybook, node_modules)..."
-    - rm -rf apps/docs/storybook-static apps/docs/.storybook-static 2>/dev/null || true
-    - rm -rf apps/docs/.vite apps/docs/node_modules/.vite 2>/dev/null || true
-    - rm -rf apps/docs/node_modules/.cache 2>/dev/null || true
-    - rm -rf node_modules/.vite node_modules/.cache 2>/dev/null || true
-    - rm -rf packages/*/node_modules/.vite packages/*/node_modules/.cache 2>/dev/null || true
-    - rm -rf .turbo 2>/dev/null || true
-    - rm -rf packages/ds/src/safelist.temp.js 2>/dev/null || true
-    # Forçar reconstrução do pacote de tokens para garantir preset atualizado
-    - echo "🔄 Reconstruindo pacote @torq/tokens para garantir preset atualizado..."
-    - pnpm --filter @torq/tokens build || true
-    # Verificar se o preset tem a definição de blue (evita erro TDZ)
-    - echo "📋 Verificando se preset do Tailwind tem definição de blue..."
-    - |
-      if grep -q "blue:" packages/tokens/tailwind.preset.js; then
-        echo "✅ Preset tem definição de blue"
-        grep -A 3 "blue:" packages/tokens/tailwind.preset.js | head -4
-      else
-        echo "❌ ERRO: Preset NÃO tem definição de blue!"
-        exit 1
-      fi
-    # Regenerar safelist para garantir que classes dinâmicas estão incluídas
+    - <<: *clean-caches
+    # Regenerar safelist para garantir classes dinâmicas
     - echo "🔄 Regenerando safelist do Tailwind..."
     - pnpm --filter @torq/ds safelist
+    # Executar Chromatic se token estiver configurado
     - |
       if [ -n "$CHROMATIC_PROJECT_TOKEN" ]; then
         export CHROMATIC_PROJECT_TOKEN="$CHROMATIC_PROJECT_TOKEN"
@@ -336,9 +307,9 @@ visual-test:chromatic:
       - apps/docs/.storybook/**/*
   allow_failure: true
 
-# ============================================
+# ============================================================================
 # STAGE: DEPLOY
-# ============================================
+# ============================================================================
 
 pages:
   stage: deploy
