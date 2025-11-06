@@ -35,23 +35,13 @@ stages:
 # TEMPLATES REUTILIZÁVEIS
 # ============================================================================
 
+# Template reutilizável para instalação de dependências
 .install-deps: &install-deps
   before_script:
     - corepack enable
     - corepack prepare pnpm@${PNPM_VERSION} --activate
     - pnpm config set store-dir ${NPM_CONFIG_CACHE}
     - pnpm install --frozen-lockfile
-
-.build-packages: &build-packages
-  script:
-    - pnpm build:packages
-
-.clean-caches: &clean-caches
-  script:
-    - echo "🧹 Limpando caches..."
-    - rm -rf apps/docs/storybook-static apps/docs/.storybook-static 2>/dev/null || true
-    - rm -rf apps/docs/.vite apps/docs/node_modules/.vite 2>/dev/null || true
-    - rm -rf packages/ds/src/safelist.temp.js 2>/dev/null || true
 
 # ============================================================================
 # STAGE: VALIDATE
@@ -154,7 +144,7 @@ test:unit:
   <<: *install-deps
   needs: []
   script:
-    - <<: *build-packages
+    - pnpm build:packages
     - pnpm --filter @torq/docs test:coverage
   coverage: '/Lines\s*:\s*(\d+\.\d+)%/'
   artifacts:
@@ -175,7 +165,7 @@ test:snapshot:
   <<: *install-deps
   needs: []
   script:
-    - <<: *build-packages
+    - pnpm build:packages
     - pnpm test:snapshot
   only:
     - merge_requests
@@ -187,8 +177,10 @@ test:storybook:
   <<: *install-deps
   needs: []
   script:
-    - <<: *build-packages
-    - <<: *clean-caches
+    - pnpm build:packages
+    - rm -rf apps/docs/storybook-static apps/docs/.storybook-static 2>/dev/null || true
+    - rm -rf apps/docs/.vite apps/docs/node_modules/.vite 2>/dev/null || true
+    - rm -rf packages/ds/src/safelist.temp.js 2>/dev/null || true
     # Regenerar safelist para garantir classes dinâmicas
     - echo "🔄 Regenerando safelist do Tailwind..."
     - pnpm --filter @torq/ds safelist
@@ -239,7 +231,7 @@ build:packages:
   stage: build
   <<: *install-deps
   script:
-    - <<: *build-packages
+    - pnpm build:packages
   artifacts:
     name: "torq-packages-$CI_COMMIT_SHORT_SHA"
     paths:
@@ -258,7 +250,9 @@ build:storybook:
   needs:
     - build:packages
   script:
-    - <<: *clean-caches
+    - rm -rf apps/docs/storybook-static apps/docs/.storybook-static 2>/dev/null || true
+    - rm -rf apps/docs/.vite apps/docs/node_modules/.vite 2>/dev/null || true
+    - rm -rf packages/ds/src/safelist.temp.js 2>/dev/null || true
     # Regenerar safelist para garantir classes dinâmicas
     - echo "🔄 Regenerando safelist do Tailwind..."
     - pnpm --filter @torq/ds safelist
@@ -284,7 +278,9 @@ visual-test:chromatic:
   needs:
     - build:packages
   script:
-    - <<: *clean-caches
+    - rm -rf apps/docs/storybook-static apps/docs/.storybook-static 2>/dev/null || true
+    - rm -rf apps/docs/.vite apps/docs/node_modules/.vite 2>/dev/null || true
+    - rm -rf packages/ds/src/safelist.temp.js 2>/dev/null || true
     # Regenerar safelist para garantir classes dinâmicas
     - echo "🔄 Regenerando safelist do Tailwind..."
     - pnpm --filter @torq/ds safelist
