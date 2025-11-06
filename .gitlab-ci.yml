@@ -10,9 +10,8 @@ variables:
 cache:
   key:
     files:
-      - packages/tokens/tailwind.preset.js
-      - apps/docs/.storybook/**/*
       - pnpm-lock.yaml
+      - packages/tokens/tailwind.preset.js
   paths:
     - .pnpm-store
     # Não cachear node_modules para evitar problemas com caches antigos
