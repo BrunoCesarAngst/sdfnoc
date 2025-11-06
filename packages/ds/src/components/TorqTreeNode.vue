@@ -8,6 +8,7 @@ defineOptions({
 import { computed } from "vue";
 import TorqIcon from "./TorqIcon.vue";
 import { iconRegistry } from "../utils/icon-registry";
+import type { ColorToken } from "../types";
 
 export interface TorqTreeItem {
   readonly [key: string]: unknown;
@@ -15,7 +16,7 @@ export interface TorqTreeItem {
 
 export interface TorqTreeItemType {
   readonly icon?: string;
-  readonly color?: string;
+  readonly color?: ColorToken;
   readonly class?: string | ((item: TorqTreeItem) => string);
   readonly muted?: boolean;
   readonly badge?: (item: TorqTreeItem) => string | number | null;
@@ -41,7 +42,7 @@ export interface Props {
   types?: TorqTreeTypes;
   dense?: boolean;
   activatable?: boolean;
-  color?: string;
+  color?: ColorToken;
 }
 
 const props = withDefaults(defineProps<Props>(), {

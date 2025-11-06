@@ -1,4 +1,26 @@
 /**
+ * Tipos do Design System
+ */
+
+/**
+ * Tokens de cor do Design System
+ */
+export type ColorToken =
+  | "gray"
+  | "brand"
+  | "success"
+  | "warning"
+  | "danger"
+  | "primary"
+  | "error"
+  | "info";
+
+/**
+ * Tons disponíveis para cores (50-950)
+ */
+export type Tone = 50 | 100 | 200 | 300 | 400 | 500 | 600 | 700 | 800 | 900 | 950;
+
+/**
  * Tipos do sistema de internacionalização (i18n)
  */
 

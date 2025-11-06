@@ -1,6 +1,7 @@
 import js from "@eslint/js";
 import ts from "typescript-eslint";
 import vue from "eslint-plugin-vue";
+import regex from "eslint-plugin-regex";
 
 export default [
   {
@@ -23,6 +24,8 @@ export default [
       "**/tsconfig*.json",
       "**/pnpm-lock.yaml",
       "**/safelist.temp.js",
+      "**/storybook-static/**",
+      "**/.storybook-static/**",
     ],
   },
   js.configs.recommended,
@@ -48,6 +51,28 @@ export default [
       "vue/no-unused-vars": "error",
       "vue/no-multiple-template-root": "off",
       "vue/no-v-model-argument": "off",
+    },
+  },
+  // Bloquear classes blue-* e imports de tailwindcss/colors em packages (não em docs)
+  {
+    files: ["packages/**/*.{ts,vue,js}"],
+    plugins: {
+      regex,
+    },
+    rules: {
+      "regex/invalid": [
+        "error",
+        [
+          {
+            regex: "(bg|text|border)-blue-\\d{2,3}",
+            message: "Use tokens do DS (brand/primary) em vez de blue-*",
+          },
+          {
+            regex: "from\\s+['\"]tailwindcss/colors['\"]",
+            message: "Não importe a paleta padrão; use tokens do Design System",
+          },
+        ],
+      ],
     },
   },
   {

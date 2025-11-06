@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/vue3";
 import { expect, within } from "@storybook/test";
+import type { ColorToken, Tone } from "@torq/ds/types";
 
 const meta: Meta = {
   title: "Foundations/Tokens",
@@ -44,7 +45,7 @@ interface ColorToken {
   alias?: string;
 }
 
-const primaryColors: ColorToken[] = [
+const primaryColors: ColorTokenDefinition[] = [
   {
     name: "gray",
     description: "Cores neutras - base para textos e fundos",
@@ -72,7 +73,7 @@ const primaryColors: ColorToken[] = [
   },
 ];
 
-const colorAliases: ColorToken[] = [
+const colorAliases: ColorTokenDefinition[] = [
   {
     name: "primary",
     description: "Cor primária - alias de brand",
@@ -93,225 +94,227 @@ const colorAliases: ColorToken[] = [
   },
 ];
 
-const colorPalette: ColorToken[] = [...primaryColors, ...colorAliases];
+const colorPalette: ColorTokenDefinition[] = [...primaryColors, ...colorAliases];
 
 // Helper functions para gerar classes Tailwind de forma segura (evita interpolação de strings)
-function getBgClass(colorName: string, tone: number): string {
-  const classMap: Record<string, Record<number, string>> = {
-    gray: {
-      50: "bg-gray-50",
-      100: "bg-gray-100",
-      200: "bg-gray-200",
-      300: "bg-gray-300",
-      400: "bg-gray-400",
-      500: "bg-gray-500",
-      600: "bg-gray-600",
-      700: "bg-gray-700",
-      800: "bg-gray-800",
-      900: "bg-gray-900",
-      950: "bg-gray-950",
-    },
-    brand: {
-      50: "bg-brand-50",
-      100: "bg-brand-100",
-      200: "bg-brand-200",
-      300: "bg-brand-300",
-      400: "bg-brand-400",
-      500: "bg-brand-500",
-      600: "bg-brand-600",
-      700: "bg-brand-700",
-      800: "bg-brand-800",
-      900: "bg-brand-900",
-      950: "bg-brand-950",
-    },
-    success: {
-      50: "bg-success-50",
-      100: "bg-success-100",
-      200: "bg-success-200",
-      300: "bg-success-300",
-      400: "bg-success-400",
-      500: "bg-success-500",
-      600: "bg-success-600",
-      700: "bg-success-700",
-      800: "bg-success-800",
-      900: "bg-success-900",
-      950: "bg-success-950",
-    },
-    warning: {
-      50: "bg-warning-50",
-      100: "bg-warning-100",
-      200: "bg-warning-200",
-      300: "bg-warning-300",
-      400: "bg-warning-400",
-      500: "bg-warning-500",
-      600: "bg-warning-600",
-      700: "bg-warning-700",
-      800: "bg-warning-800",
-      900: "bg-warning-900",
-      950: "bg-warning-950",
-    },
-    danger: {
-      50: "bg-danger-50",
-      100: "bg-danger-100",
-      200: "bg-danger-200",
-      300: "bg-danger-300",
-      400: "bg-danger-400",
-      500: "bg-danger-500",
-      600: "bg-danger-600",
-      700: "bg-danger-700",
-      800: "bg-danger-800",
-      900: "bg-danger-900",
-      950: "bg-danger-950",
-    },
-    primary: {
-      50: "bg-primary-50",
-      100: "bg-primary-100",
-      200: "bg-primary-200",
-      300: "bg-primary-300",
-      400: "bg-primary-400",
-      500: "bg-primary-500",
-      600: "bg-primary-600",
-      700: "bg-primary-700",
-      800: "bg-primary-800",
-      900: "bg-primary-900",
-      950: "bg-primary-950",
-    },
-    error: {
-      50: "bg-error-50",
-      100: "bg-error-100",
-      200: "bg-error-200",
-      300: "bg-error-300",
-      400: "bg-error-400",
-      500: "bg-error-500",
-      600: "bg-error-600",
-      700: "bg-error-700",
-      800: "bg-error-800",
-      900: "bg-error-900",
-      950: "bg-error-950",
-    },
-    info: {
-      50: "bg-info-50",
-      100: "bg-info-100",
-      200: "bg-info-200",
-      300: "bg-info-300",
-      500: "bg-info-500",
-      600: "bg-info-600",
-      700: "bg-info-700",
-      800: "bg-info-800",
-      900: "bg-info-900",
-      950: "bg-info-950",
-    },
-  };
-  return classMap[colorName]?.[tone] || "";
+const BG_CLASS_MAP: Readonly<Record<ColorToken, Partial<Record<Tone, string>>>> = {
+  gray: {
+    50: "bg-gray-50",
+    100: "bg-gray-100",
+    200: "bg-gray-200",
+    300: "bg-gray-300",
+    400: "bg-gray-400",
+    500: "bg-gray-500",
+    600: "bg-gray-600",
+    700: "bg-gray-700",
+    800: "bg-gray-800",
+    900: "bg-gray-900",
+    950: "bg-gray-950",
+  },
+  brand: {
+    50: "bg-brand-50",
+    100: "bg-brand-100",
+    200: "bg-brand-200",
+    300: "bg-brand-300",
+    400: "bg-brand-400",
+    500: "bg-brand-500",
+    600: "bg-brand-600",
+    700: "bg-brand-700",
+    800: "bg-brand-800",
+    900: "bg-brand-900",
+    950: "bg-brand-950",
+  },
+  success: {
+    50: "bg-success-50",
+    100: "bg-success-100",
+    200: "bg-success-200",
+    300: "bg-success-300",
+    400: "bg-success-400",
+    500: "bg-success-500",
+    600: "bg-success-600",
+    700: "bg-success-700",
+    800: "bg-success-800",
+    900: "bg-success-900",
+    950: "bg-success-950",
+  },
+  warning: {
+    50: "bg-warning-50",
+    100: "bg-warning-100",
+    200: "bg-warning-200",
+    300: "bg-warning-300",
+    400: "bg-warning-400",
+    500: "bg-warning-500",
+    600: "bg-warning-600",
+    700: "bg-warning-700",
+    800: "bg-warning-800",
+    900: "bg-warning-900",
+    950: "bg-warning-950",
+  },
+  danger: {
+    50: "bg-danger-50",
+    100: "bg-danger-100",
+    200: "bg-danger-200",
+    300: "bg-danger-300",
+    400: "bg-danger-400",
+    500: "bg-danger-500",
+    600: "bg-danger-600",
+    700: "bg-danger-700",
+    800: "bg-danger-800",
+    900: "bg-danger-900",
+    950: "bg-danger-950",
+  },
+  primary: {
+    50: "bg-primary-50",
+    100: "bg-primary-100",
+    200: "bg-primary-200",
+    300: "bg-primary-300",
+    400: "bg-primary-400",
+    500: "bg-primary-500",
+    600: "bg-primary-600",
+    700: "bg-primary-700",
+    800: "bg-primary-800",
+    900: "bg-primary-900",
+    950: "bg-primary-950",
+  },
+  error: {
+    50: "bg-error-50",
+    100: "bg-error-100",
+    200: "bg-error-200",
+    300: "bg-error-300",
+    400: "bg-error-400",
+    500: "bg-error-500",
+    600: "bg-error-600",
+    700: "bg-error-700",
+    800: "bg-error-800",
+    900: "bg-error-900",
+    950: "bg-error-950",
+  },
+  info: {
+    50: "bg-info-50",
+    100: "bg-info-100",
+    200: "bg-info-200",
+    300: "bg-info-300",
+    500: "bg-info-500",
+    600: "bg-info-600",
+    700: "bg-info-700",
+    800: "bg-info-800",
+    900: "bg-info-900",
+    950: "bg-info-950",
+  },
+} as const;
+
+function getBgClass(colorName: ColorToken, tone: Tone): string {
+  return BG_CLASS_MAP[colorName]?.[tone] ?? "";
 }
 
-function getTextClass(colorName: string, tone: number): string {
-  const classMap: Record<string, Record<number, string>> = {
-    gray: {
-      50: "text-gray-50",
-      100: "text-gray-100",
-      200: "text-gray-200",
-      300: "text-gray-300",
-      400: "text-gray-400",
-      500: "text-gray-500",
-      600: "text-gray-600",
-      700: "text-gray-700",
-      800: "text-gray-800",
-      900: "text-gray-900",
-      950: "text-gray-950",
-    },
-    brand: {
-      50: "text-brand-50",
-      100: "text-brand-100",
-      200: "text-brand-200",
-      300: "text-brand-300",
-      400: "text-brand-400",
-      500: "text-brand-500",
-      600: "text-brand-600",
-      700: "text-brand-700",
-      800: "text-brand-800",
-      900: "text-brand-900",
-      950: "text-brand-950",
-    },
-    success: {
-      50: "text-success-50",
-      100: "text-success-100",
-      200: "text-success-200",
-      300: "text-success-300",
-      400: "text-success-400",
-      500: "text-success-500",
-      600: "text-success-600",
-      700: "text-success-700",
-      800: "text-success-800",
-      900: "text-success-900",
-      950: "text-success-950",
-    },
-    warning: {
-      50: "text-warning-50",
-      100: "text-warning-100",
-      200: "text-warning-200",
-      300: "text-warning-300",
-      400: "text-warning-400",
-      500: "text-warning-500",
-      600: "text-warning-600",
-      700: "text-warning-700",
-      800: "text-warning-800",
-      900: "text-warning-900",
-      950: "text-warning-950",
-    },
-    danger: {
-      50: "text-danger-50",
-      100: "text-danger-100",
-      200: "text-danger-200",
-      300: "text-danger-300",
-      400: "text-danger-400",
-      500: "text-danger-500",
-      600: "text-danger-600",
-      700: "text-danger-700",
-      800: "text-danger-800",
-      900: "text-danger-900",
-      950: "text-danger-950",
-    },
-    primary: {
-      50: "text-primary-50",
-      100: "text-primary-100",
-      200: "text-primary-200",
-      300: "text-primary-300",
-      400: "text-primary-400",
-      500: "text-primary-500",
-      600: "text-primary-600",
-      700: "text-primary-700",
-      800: "text-primary-800",
-      900: "text-primary-900",
-      950: "text-primary-950",
-    },
-    error: {
-      50: "text-error-50",
-      100: "text-error-100",
-      200: "text-error-200",
-      300: "text-error-300",
-      400: "text-error-400",
-      500: "text-error-500",
-      600: "text-error-600",
-      700: "text-error-700",
-      800: "text-error-800",
-      900: "text-error-900",
-      950: "text-error-950",
-    },
-    info: {
-      50: "text-info-50",
-      100: "text-info-100",
-      200: "text-info-200",
-      300: "text-info-300",
-      500: "text-info-500",
-      600: "text-info-600",
-      700: "text-info-700",
-      800: "text-info-800",
-      900: "text-info-900",
-      950: "text-info-950",
-    },
-  };
-  return classMap[colorName]?.[tone] || "";
+const TEXT_CLASS_MAP: Readonly<Record<ColorToken, Partial<Record<Tone, string>>>> = {
+  gray: {
+    50: "text-gray-50",
+    100: "text-gray-100",
+    200: "text-gray-200",
+    300: "text-gray-300",
+    400: "text-gray-400",
+    500: "text-gray-500",
+    600: "text-gray-600",
+    700: "text-gray-700",
+    800: "text-gray-800",
+    900: "text-gray-900",
+    950: "text-gray-950",
+  },
+  brand: {
+    50: "text-brand-50",
+    100: "text-brand-100",
+    200: "text-brand-200",
+    300: "text-brand-300",
+    400: "text-brand-400",
+    500: "text-brand-500",
+    600: "text-brand-600",
+    700: "text-brand-700",
+    800: "text-brand-800",
+    900: "text-brand-900",
+    950: "text-brand-950",
+  },
+  success: {
+    50: "text-success-50",
+    100: "text-success-100",
+    200: "text-success-200",
+    300: "text-success-300",
+    400: "text-success-400",
+    500: "text-success-500",
+    600: "text-success-600",
+    700: "text-success-700",
+    800: "text-success-800",
+    900: "text-success-900",
+    950: "text-success-950",
+  },
+  warning: {
+    50: "text-warning-50",
+    100: "text-warning-100",
+    200: "text-warning-200",
+    300: "text-warning-300",
+    400: "text-warning-400",
+    500: "text-warning-500",
+    600: "text-warning-600",
+    700: "text-warning-700",
+    800: "text-warning-800",
+    900: "text-warning-900",
+    950: "text-warning-950",
+  },
+  danger: {
+    50: "text-danger-50",
+    100: "text-danger-100",
+    200: "text-danger-200",
+    300: "text-danger-300",
+    400: "text-danger-400",
+    500: "text-danger-500",
+    600: "text-danger-600",
+    700: "text-danger-700",
+    800: "text-danger-800",
+    900: "text-danger-900",
+    950: "text-danger-950",
+  },
+  primary: {
+    50: "text-primary-50",
+    100: "text-primary-100",
+    200: "text-primary-200",
+    300: "text-primary-300",
+    400: "text-primary-400",
+    500: "text-primary-500",
+    600: "text-primary-600",
+    700: "text-primary-700",
+    800: "text-primary-800",
+    900: "text-primary-900",
+    950: "text-primary-950",
+  },
+  error: {
+    50: "text-error-50",
+    100: "text-error-100",
+    200: "text-error-200",
+    300: "text-error-300",
+    400: "text-error-400",
+    500: "text-error-500",
+    600: "text-error-600",
+    700: "text-error-700",
+    800: "text-error-800",
+    900: "text-error-900",
+    950: "text-error-950",
+  },
+  info: {
+    50: "text-info-50",
+    100: "text-info-100",
+    200: "text-info-200",
+    300: "text-info-300",
+    500: "text-info-500",
+    600: "text-info-600",
+    700: "text-info-700",
+    800: "text-info-800",
+    900: "text-info-900",
+    950: "text-info-950",
+  },
+} as const;
+
+function getTextClass(colorName: ColorToken, tone: Tone): string {
+  return TEXT_CLASS_MAP[colorName]?.[tone] ?? "";
 }
 
 interface SpacingToken {
@@ -519,7 +522,7 @@ export const Overview: Story = {
           <!-- Quick Reference Cards -->
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             <!-- Colors Card -->
-            <div class="bg-gradient-to-br from-primary-50 to-primary-100 dark:from-primary-900 dark:to-primary-800 rounded-xl p-6 border border-primary-200 dark:border-primary-700">
+            <div class="bg-linear-to-br from-primary-50 to-primary-100 dark:from-primary-900 dark:to-primary-800 rounded-xl p-6 border border-primary-200 dark:border-primary-700">
               <div class="text-3xl mb-3">🎨</div>
               <h3 class="text-lg font-semibold mb-2 text-gray-900 dark:text-white">Cores</h3>
               <p class="text-sm text-gray-900 dark:text-gray-300 mb-4">
@@ -540,7 +543,7 @@ export const Overview: Story = {
             </div>
 
             <!-- Typography Card -->
-            <div class="bg-gradient-to-br from-success-50 to-success-100 dark:from-success-900 dark:to-success-800 rounded-xl p-6 border border-success-200 dark:border-success-700">
+            <div class="bg-linear-to-br from-success-50 to-success-100 dark:from-success-900 dark:to-success-800 rounded-xl p-6 border border-success-200 dark:border-success-700">
               <div class="text-3xl mb-3">📝</div>
               <h3 class="text-lg font-semibold mb-2 text-gray-900 dark:text-white">Tipografia</h3>
               <p class="text-sm text-gray-900 dark:text-gray-300 mb-4">
@@ -560,7 +563,7 @@ export const Overview: Story = {
             </div>
 
             <!-- Spacing Card -->
-            <div class="bg-gradient-to-br from-warning-50 to-warning-100 dark:from-warning-900 dark:to-warning-800 rounded-xl p-6 border border-warning-200 dark:border-warning-700">
+            <div class="bg-linear-to-br from-warning-50 to-warning-100 dark:from-warning-900 dark:to-warning-800 rounded-xl p-6 border border-warning-200 dark:border-warning-700">
               <div class="text-3xl mb-3">📏</div>
               <h3 class="text-lg font-semibold mb-2 text-gray-900 dark:text-white">Espaçamento</h3>
               <p class="text-sm text-gray-900 dark:text-gray-300 mb-4">
@@ -581,7 +584,7 @@ export const Overview: Story = {
             </div>
 
             <!-- Shadows Card -->
-            <div class="bg-gradient-to-br from-info-50 to-info-100 dark:from-info-900 dark:to-info-800 rounded-xl p-6 border border-info-200 dark:border-info-700">
+            <div class="bg-linear-to-br from-info-50 to-info-100 dark:from-info-900 dark:to-info-800 rounded-xl p-6 border border-info-200 dark:border-info-700">
               <div class="text-3xl mb-3">🌑</div>
               <h3 class="text-lg font-semibold mb-2 text-gray-900 dark:text-white">Sombras</h3>
               <p class="text-sm text-gray-900 dark:text-gray-300 mb-4">
@@ -1273,7 +1276,7 @@ export const Shadows: Story = {
                 <p class="text-sm text-gray-600 dark:text-gray-400">
                   {{ shadow.description }}
                 </p>
-                <div class="h-32 bg-gradient-to-br from-primary-50 to-primary-100 dark:from-primary-900 dark:to-primary-800 rounded-lg flex items-center justify-center">
+                <div class="h-32 bg-linear-to-br from-primary-50 to-primary-100 dark:from-primary-900 dark:to-primary-800 rounded-lg flex items-center justify-center">
                   <span class="text-primary-600 dark:text-primary-400 font-semibold">Preview</span>
                 </div>
               </div>
@@ -1397,7 +1400,7 @@ export const SemanticTokens: Story = {
           </div>
 
           <!-- Usage Guide -->
-          <div class="bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-800 dark:to-gray-700 rounded-xl p-8 border border-gray-200 dark:border-gray-600">
+          <div class="bg-linear-to-br from-gray-50 to-gray-100 dark:from-gray-800 dark:to-gray-700 rounded-xl p-8 border border-gray-200 dark:border-gray-600">
             <h2 class="text-2xl font-semibold mb-6 text-gray-900 dark:text-white">📖 Como Usar Tokens Semânticos</h2>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
               <div class="space-y-4">

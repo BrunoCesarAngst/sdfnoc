@@ -1,4 +1,5 @@
 import { ref, computed, watch } from "vue";
+import type { ColorToken } from "../types";
 
 export interface TorqTreeItem {
   [key: string]: unknown;
@@ -6,7 +7,7 @@ export interface TorqTreeItem {
 
 export interface TorqTreeItemType {
   icon?: string;
-  color?: string;
+  color?: ColorToken;
   class?: string | ((item: TorqTreeItem) => string);
   muted?: boolean;
   badge?: (item: TorqTreeItem) => string | number | null;
@@ -27,7 +28,7 @@ export interface UseTorqTreeViewProps {
   activatable?: boolean;
   active?: readonly (string | number)[];
   returnObject?: boolean;
-  color?: string;
+  color?: import("../types").ColorToken;
   dense?: boolean;
   types?: TorqTreeTypes;
   /** Função para carregar filhos assincronamente */

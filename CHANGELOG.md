@@ -11,6 +11,21 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 Mudanças que estão sendo desenvolvidas e serão incluídas na próxima release.
 
+### Added
+
+#### Infraestrutura
+
+- Adiciona configuração completa do GitLab CI/CD (`.gitlab-ci.yml`)
+- Adiciona documentação detalhada de configuração do GitLab (`CONFIGURACAO_GITLAB.md`)
+- Pipeline automatizado com stages: Validate, Lint, Test, Build e Deploy
+- Jobs de validação: `guard:cycles` (detecção de ciclos de dependências), `guard:tokens` (prevenção de uso de classes blue-\* proibidas), `guard:preset-tones` (validação de tons do preset)
+- Jobs de lint: `lint:format` (validação Prettier), `lint:eslint` (validação ESLint)
+- Jobs de teste: `test:unit` (testes unitários com cobertura), `test:snapshot` (testes de snapshot)
+- Job de build: `build:packages` (build de todos os pacotes versionáveis)
+- Job de deploy: `publish:npm` (publicação no NPM, manual, apenas em tags)
+- Adiciona script `scripts/validate-preset-tones.cjs` para validação de tons do preset
+- Adiciona `.gitattributes` para normalização de line endings
+
 ---
 
 ## [0.2.0] - 2025-11-05

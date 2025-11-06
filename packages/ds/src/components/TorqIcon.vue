@@ -54,8 +54,8 @@ export interface Props {
   /** Tamanho do ícone em pixels ou string CSS */
   size?: string | number;
 
-  /** Cor do ícone (CSS color) */
-  color?: string;
+  /** Cor do ícone (CSS color ou ColorToken do Design System) */
+  color?: import("../types").ColorToken | string;
 
   /** Rotação em graus (0, 45, 90, 135, 180, 225, 270, 315) */
   rotate?: number;
