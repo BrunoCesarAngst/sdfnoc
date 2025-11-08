@@ -1,0 +1,131 @@
+import { http, HttpResponse } from "msw";
+
+import { OpcionalServiceMock } from "./opcionalService";
+import { ServicoServiceMock } from "./servicoService";
+import { EntidadeServiceMock } from "./entidadeService";
+import { RegraServiceMock } from "./regraService";
+import type { Opcional, Servico, Entidade, Regra } from "./types";
+
+const opcSvc = new OpcionalServiceMock();
+const svcSvc = new ServicoServiceMock();
+const entSvc = new EntidadeServiceMock();
+const regSvc = new RegraServiceMock();
+
+const notFound = () => new HttpResponse(null, { status: 404 });
+const badRequest = (message = "Parâmetro inválido") =>
+  HttpResponse.json({ message }, { status: 400 });
+
+const toNumber = (value: unknown): number | null => {
+  const parsed = typeof value === "string" ? Number(value) : NaN;
+  return Number.isFinite(parsed) ? parsed : null;
+};
+
+export const handlers = [
+  http.get("/api/opcionais", async () => {
+    const data = await opcSvc.listar();
+    return HttpResponse.json(data);
+  }),
+
+  http.get("/api/opcionais/:id", async ({ params }) => {
+    const id = toNumber(params.id);
+    if (id == null) return badRequest();
+    const opcional = await opcSvc.buscarPorId(id);
+    return opcional ? HttpResponse.json(opcional) : notFound();
+  }),
+
+  http.post("/api/opcionais", async ({ request }) => {
+    const body = (await request.json()) as Opcional;
+    const saved = await opcSvc.salvar(body);
+    return HttpResponse.json(saved, { status: 201 });
+  }),
+
+  http.delete("/api/opcionais/:id", async ({ params }) => {
+    const id = toNumber(params.id);
+    if (id == null) return badRequest();
+    const existing = await opcSvc.buscarPorId(id);
+    if (!existing) return notFound();
+    await opcSvc.remover(id);
+    return new HttpResponse(null, { status: 204 });
+  }),
+
+  http.get("/api/entidades", async () => {
+    const data = await entSvc.listarArvore();
+    return HttpResponse.json(data);
+  }),
+
+  http.get("/api/entidades/:id", async ({ params }) => {
+    const id = toNumber(params.id);
+    if (id == null) return badRequest();
+    const entidade = await entSvc.buscarPorId(id);
+    return entidade ? HttpResponse.json(entidade) : notFound();
+  }),
+
+  http.post("/api/entidades", async ({ request }) => {
+    const body = (await request.json()) as Entidade;
+    const saved = await entSvc.salvar(body);
+    return HttpResponse.json(saved, { status: 201 });
+  }),
+
+  http.delete("/api/entidades/:id", async ({ params }) => {
+    const id = toNumber(params.id);
+    if (id == null) return badRequest();
+    const existente = await entSvc.buscarPorId(id);
+    if (!existente) return notFound();
+    await entSvc.remover(id);
+    return new HttpResponse(null, { status: 204 });
+  }),
+
+  http.get("/api/servicos", async () => {
+    const data = await svcSvc.listar();
+    return HttpResponse.json(data);
+  }),
+
+  http.get("/api/servicos/:id", async ({ params }) => {
+    const id = toNumber(params.id);
+    if (id == null) return badRequest();
+    const servico = await svcSvc.buscarPorId(id);
+    return servico ? HttpResponse.json(servico) : notFound();
+  }),
+
+  http.post("/api/servicos", async ({ request }) => {
+    const body = (await request.json()) as Servico;
+    const saved = await svcSvc.salvar(body);
+    return HttpResponse.json(saved, { status: 201 });
+  }),
+
+  http.delete("/api/servicos/:id", async ({ params }) => {
+    const id = toNumber(params.id);
+    if (id == null) return badRequest();
+    const existente = await svcSvc.buscarPorId(id);
+    if (!existente) return notFound();
+    await svcSvc.remover(id);
+    return new HttpResponse(null, { status: 204 });
+  }),
+
+  http.get("/api/regras", async () => {
+    const data = await regSvc.listar();
+    return HttpResponse.json(data);
+  }),
+
+  http.get("/api/regras/:codigo", async ({ params }) => {
+    const codigo = toNumber(params.codigo);
+    if (codigo == null) return badRequest();
+    const regra = await regSvc.buscarPorCodigo(codigo);
+    return regra ? HttpResponse.json(regra) : notFound();
+  }),
+
+  http.post("/api/regras", async ({ request }) => {
+    const body = (await request.json()) as Regra;
+    const saved = await regSvc.salvar(body);
+    return HttpResponse.json(saved, { status: 201 });
+  }),
+
+  http.delete("/api/regras/:id", async ({ params }) => {
+    const id = toNumber(params.id);
+    if (id == null) return badRequest();
+    const existing = (await regSvc.listar()).find((regra) => regra.id === id);
+    if (!existing) return notFound();
+    await regSvc.remover(id);
+    return new HttpResponse(null, { status: 204 });
+  }),
+];

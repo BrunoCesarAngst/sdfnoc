@@ -439,13 +439,13 @@ pnpm dev:setup
 Use o sistema de logging centralizado do Design System:
 
 ```typescript
-import { logger } from '@torq/ds';
+import { logger } from "@torq/ds";
 
 // ✅ CORRETO
-logger.debug('Mensagem de debug', { dados: 'adicionais' });
-logger.info('Informação importante');
-logger.warn('Aviso');
-logger.error('Erro capturado', error, { contexto: 'adicional' });
+logger.debug("Mensagem de debug", { dados: "adicionais" });
+logger.info("Informação importante");
+logger.warn("Aviso");
+logger.error("Erro capturado", error, { contexto: "adicional" });
 ```
 
 **Para logs de debug apenas em desenvolvimento:**
@@ -454,26 +454,29 @@ logger.error('Erro capturado', error, { contexto: 'adicional' });
 // ✅ CORRETO - Logs condicionais apenas em DEV
 if (import.meta.env.DEV) {
   // eslint-disable-next-line no-console
-  console.log('Debug info');
+  console.log("Debug info");
 }
 ```
 
 **❌ EVITAR:**
+
 ```typescript
 // ❌ ERRADO - Logs diretos sem guard DEV
-console.log('Algo aconteceu');
-console.error('Erro:', error);
+console.log("Algo aconteceu");
+console.error("Erro:", error);
 ```
 
 ### Remoção de Código de Debug
 
 **Antes de fazer commit, remova:**
+
 - Código de debug temporário
 - `console.log` de desenvolvimento
 - Elementos visuais de debug (ex: `<div>DEBUG: ...</div>`)
 - Comentários TODO/FIXME que não são relevantes
 
 **Checklist antes de commit:**
+
 - [ ] Nenhum `console.log/error/debug` em código de produção
 - [ ] Código de debug removido ou condicionado a `import.meta.env.DEV`
 - [ ] Safelist atualizada (gerada automaticamente pelo lint-staged)

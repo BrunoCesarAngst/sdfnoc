@@ -5,7 +5,10 @@
  * em toda a aplicação, especialmente para integração com error handler.
  */
 
-import { useTorqNotifications, type UseTorqNotificationsOptions } from '../composables/useTorqNotifications';
+import {
+  useTorqNotifications,
+  type UseTorqNotificationsOptions,
+} from "../composables/useTorqNotifications";
 
 let globalNotificationsInstance: ReturnType<typeof useTorqNotifications> | null = null;
 
@@ -19,7 +22,7 @@ export function getGlobalNotifications(
     globalNotificationsInstance = useTorqNotifications(
       options || {
         defaultDuration: 5000,
-        position: 'top-right',
+        position: "top-right",
         maxNotifications: 5,
       }
     );
@@ -33,4 +36,3 @@ export function getGlobalNotifications(
 export function resetGlobalNotifications(): void {
   globalNotificationsInstance = null;
 }
-

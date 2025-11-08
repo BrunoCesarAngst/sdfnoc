@@ -36,24 +36,33 @@ const emit = defineEmits<{
 // lógica headless
 const state = useTorqInput(props, (event: string, ...args: unknown[]) => {
   // Type-safe emit
-  if (event === 'update:modelValue' && (typeof args[0] === 'string' || typeof args[0] === 'number' || args[0] === null)) {
-    emit('update:modelValue', args[0]);
-  } else if (event === 'input' && (typeof args[0] === 'string' || typeof args[0] === 'number' || args[0] === null)) {
-    emit('input', args[0]);
-  } else if (event === 'change' && (typeof args[0] === 'string' || typeof args[0] === 'number' || args[0] === null)) {
-    emit('change', args[0]);
-  } else if (event === 'blur' && args[0] instanceof FocusEvent) {
-    emit('blur', args[0]);
-  } else if (event === 'focus' && args[0] instanceof FocusEvent) {
-    emit('focus', args[0]);
-  } else if (event === 'click' && args[0] instanceof MouseEvent) {
-    emit('click', args[0]);
-  } else if (event === 'clear') {
-    emit('clear');
-  } else if (event === 'validation-error' && typeof args[0] === 'string') {
-    emit('validation-error', args[0]);
-  } else if (event === 'validation-success') {
-    emit('validation-success');
+  if (
+    event === "update:modelValue" &&
+    (typeof args[0] === "string" || typeof args[0] === "number" || args[0] === null)
+  ) {
+    emit("update:modelValue", args[0]);
+  } else if (
+    event === "input" &&
+    (typeof args[0] === "string" || typeof args[0] === "number" || args[0] === null)
+  ) {
+    emit("input", args[0]);
+  } else if (
+    event === "change" &&
+    (typeof args[0] === "string" || typeof args[0] === "number" || args[0] === null)
+  ) {
+    emit("change", args[0]);
+  } else if (event === "blur" && args[0] instanceof FocusEvent) {
+    emit("blur", args[0]);
+  } else if (event === "focus" && args[0] instanceof FocusEvent) {
+    emit("focus", args[0]);
+  } else if (event === "click" && args[0] instanceof MouseEvent) {
+    emit("click", args[0]);
+  } else if (event === "clear") {
+    emit("clear");
+  } else if (event === "validation-error" && typeof args[0] === "string") {
+    emit("validation-error", args[0]);
+  } else if (event === "validation-success") {
+    emit("validation-success");
   }
 });
 

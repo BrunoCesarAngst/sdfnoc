@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { TorqBreadcrumb, TorqCard, TorqSection } from '@torq/ds';
+import { TorqBreadcrumb, TorqCard, TorqSection } from "@torq/ds";
 </script>
 
 <template>
@@ -44,8 +44,10 @@ import { TorqBreadcrumb, TorqCard, TorqSection } from '@torq/ds';
 
     <TorqCard>
       <h2 class="text-2xl font-semibold mb-4 text-fg">Como Usar</h2>
-      <div class="bg-gray-900 dark:bg-gray-950 rounded-lg p-4 overflow-x-auto">
-        <pre class="text-sm text-gray-100"><code>&lt;TorqBreadcrumb
+      <div
+        class="bg-[var(--color-gray-900)] dark:bg-[var(--color-gray-950)] rounded-lg p-4 overflow-x-auto"
+      >
+        <pre class="text-sm text-[var(--color-gray-50)]"><code>&lt;TorqBreadcrumb
   :items="[
     { label: 'Home', to: '/' },
     { label: 'Componentes', to: '/components' },
@@ -56,4 +58,3 @@ import { TorqBreadcrumb, TorqCard, TorqSection } from '@torq/ds';
     </TorqCard>
   </div>
 </template>
-

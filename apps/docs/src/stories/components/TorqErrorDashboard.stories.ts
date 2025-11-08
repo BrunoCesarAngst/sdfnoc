@@ -1,9 +1,9 @@
-import type { Meta, StoryObj } from '@storybook/vue3';
-import { defineComponent, ref } from 'vue';
-import { TorqErrorDashboard, TorqBtn, errorHandler } from '@torq/ds';
+import type { Meta, StoryObj } from "@storybook/vue3";
+import { ref } from "vue";
+import { TorqErrorDashboard, TorqBtn, errorHandler } from "@torq/ds";
 
 const meta: Meta = {
-  title: 'Components/TorqErrorDashboard',
+  title: "Components/TorqErrorDashboard",
   parameters: {
     docs: {
       description: {
@@ -34,28 +34,22 @@ export const Default: Story = {
 
       // Simular alguns erros
       const generateErrors = () => {
-        errorHandler.handleFormatError(
-          new Error('Invalid number format'),
-          'number',
-          'abc'
-        );
+        errorHandler.handleFormatError(new Error("Invalid number format"), "number", "abc");
         errorHandler.handleValidationError(
-          new Error('Email validation failed'),
-          'email',
-          'invalid@'
+          new Error("Email validation failed"),
+          "email",
+          "invalid@"
         );
         errorHandler.handleComponentError(
-          new Error('Component initialization failed'),
-          'TestComponent',
-          'initialize'
+          new Error("Component initialization failed"),
+          "TestComponent",
+          "initialize"
         );
         errorHandler.handleNetworkError(
-          new Error('Network request failed'),
-          'https://api.example.com/data'
+          new Error("Network request failed"),
+          "https://api.example.com/data"
         );
-        errorHandler.handleUnknownError(
-          new Error('Unexpected error occurred')
-        );
+        errorHandler.handleUnknownError(new Error("Unexpected error occurred"));
       };
 
       return {
@@ -100,11 +94,7 @@ export const WithFiltering: Story = {
 
         // Erros de formatação
         for (let i = 0; i < 3; i++) {
-          errorHandler.handleFormatError(
-            new Error(`Format error ${i + 1}`),
-            'number',
-            `value${i}`
-          );
+          errorHandler.handleFormatError(new Error(`Format error ${i + 1}`), "number", `value${i}`);
         }
 
         // Erros de validação
@@ -112,16 +102,12 @@ export const WithFiltering: Story = {
           errorHandler.handleValidationError(
             new Error(`Validation error ${i + 1}`),
             `field${i}`,
-            'invalid'
+            "invalid"
           );
         }
 
         // Erros de componente
-        errorHandler.handleComponentError(
-          new Error('Component error'),
-          'TestComponent',
-          'render'
-        );
+        errorHandler.handleComponentError(new Error("Component error"), "TestComponent", "render");
 
         // Erros de rede
         for (let i = 0; i < 2; i++) {
@@ -169,24 +155,20 @@ export const WithSearch: Story = {
       const generateSearchableErrors = () => {
         errorHandler.clearErrors();
 
-        errorHandler.handleFormatError(
-          new Error('Invalid date format'),
-          'date',
-          '2024-13-45'
-        );
+        errorHandler.handleFormatError(new Error("Invalid date format"), "date", "2024-13-45");
         errorHandler.handleValidationError(
-          new Error('Email format is invalid'),
-          'email',
-          'test@invalid'
+          new Error("Email format is invalid"),
+          "email",
+          "test@invalid"
         );
         errorHandler.handleComponentError(
-          new Error('Failed to load user data'),
-          'UserProfile',
-          'loadData'
+          new Error("Failed to load user data"),
+          "UserProfile",
+          "loadData"
         );
         errorHandler.handleNetworkError(
-          new Error('API endpoint not found'),
-          'https://api.example.com/users'
+          new Error("API endpoint not found"),
+          "https://api.example.com/users"
         );
       };
 
@@ -217,4 +199,3 @@ export const WithSearch: Story = {
     `,
   }),
 };
-

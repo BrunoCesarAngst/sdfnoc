@@ -1,6 +1,12 @@
-import type { Meta, StoryObj } from '@storybook/vue3';
-import { defineComponent, ref } from 'vue';
-import { useTorqErrorHandler, TorqBtn, TorqAlert, TorqNotificationContainer, getGlobalNotifications } from '@torq/ds';
+import type { Meta, StoryObj } from "@storybook/vue3";
+import { ref } from "vue";
+import {
+  useTorqErrorHandler,
+  TorqBtn,
+  TorqAlert,
+  TorqNotificationContainer,
+  getGlobalNotifications,
+} from "@torq/ds";
 
 /**
  * Storybook para o composable useTorqErrorHandler
@@ -9,7 +15,7 @@ import { useTorqErrorHandler, TorqBtn, TorqAlert, TorqNotificationContainer, get
  * em componentes Vue, integrando com o sistema centralizado de erros.
  */
 const meta: Meta = {
-  title: 'Composables/useTorqErrorHandler',
+  title: "Composables/useTorqErrorHandler",
   parameters: {
     docs: {
       description: {
@@ -53,7 +59,7 @@ export const Basic: Story = {
     components: { TorqBtn, TorqAlert, TorqNotificationContainer },
     setup() {
       const errorHandler = useTorqErrorHandler({
-        componentName: 'ExampleComponent',
+        componentName: "ExampleComponent",
         showNotifications: true,
       });
 
@@ -63,39 +69,39 @@ export const Basic: Story = {
       const triggerFormatError = () => {
         try {
           // Simular erro de formatação
-          throw new Error('Invalid number format');
+          throw new Error("Invalid number format");
         } catch (error) {
-          errorHandler.handleFormatError(error, 'number', 'invalid');
+          errorHandler.handleFormatError(error, "number", "invalid");
         }
       };
 
       const triggerValidationError = () => {
         try {
-          throw new Error('Email validation failed');
+          throw new Error("Email validation failed");
         } catch (error) {
-          errorHandler.handleValidationError(error, 'email', 'invalid@');
+          errorHandler.handleValidationError(error, "email", "invalid@");
         }
       };
 
       const triggerComponentError = () => {
         try {
-          throw new Error('Component initialization failed');
+          throw new Error("Component initialization failed");
         } catch (error) {
-          errorHandler.handleComponentError(error, 'initialize');
+          errorHandler.handleComponentError(error, "initialize");
         }
       };
 
       const triggerNetworkError = () => {
         try {
-          throw new Error('Network request failed');
+          throw new Error("Network request failed");
         } catch (error) {
-          errorHandler.handleNetworkError(error, 'https://api.example.com');
+          errorHandler.handleNetworkError(error, "https://api.example.com");
         }
       };
 
       const triggerUnknownError = () => {
         try {
-          throw new Error('Unexpected error');
+          throw new Error("Unexpected error");
         } catch (error) {
           errorHandler.handleUnknownError(error);
         }
@@ -221,7 +227,7 @@ export const WithComponent: Story = {
     components: { TorqBtn, TorqAlert },
     setup() {
       const errorHandler = useTorqErrorHandler({
-        componentName: 'DataLoader',
+        componentName: "DataLoader",
       });
 
       const isLoading = ref(false);
@@ -237,18 +243,18 @@ export const WithComponent: Story = {
           await new Promise((resolve, reject) => {
             setTimeout(() => {
               if (Math.random() > 0.5) {
-                reject(new Error('Failed to fetch data from server'));
+                reject(new Error("Failed to fetch data from server"));
               } else {
-                resolve('Data loaded successfully!');
+                resolve("Data loaded successfully!");
               }
             }, 1000);
           });
 
-          data.value = 'Data loaded successfully!';
+          data.value = "Data loaded successfully!";
         } catch (error) {
           errorHandler.handleNetworkError(
             error instanceof Error ? error : new Error(String(error)),
-            'https://api.example.com/data'
+            "https://api.example.com/data"
           );
         } finally {
           isLoading.value = false;
@@ -303,58 +309,44 @@ export const ErrorCategories: Story = {
     components: { TorqBtn },
     setup() {
       const errorHandler = useTorqErrorHandler({
-        componentName: 'ErrorCategoriesDemo',
+        componentName: "ErrorCategoriesDemo",
       });
 
       const categories = [
         {
-          name: 'Format',
+          name: "Format",
           handler: () => {
-            errorHandler.handleFormatError(
-              new Error('Invalid format'),
-              'number',
-              'abc'
-            );
+            errorHandler.handleFormatError(new Error("Invalid format"), "number", "abc");
           },
-          color: 'bg-blue-100 text-blue-800',
+          color: "bg-blue-100 text-blue-800",
         },
         {
-          name: 'Validation',
+          name: "Validation",
           handler: () => {
-            errorHandler.handleValidationError(
-              new Error('Validation failed'),
-              'email',
-              'invalid'
-            );
+            errorHandler.handleValidationError(new Error("Validation failed"), "email", "invalid");
           },
-          color: 'bg-yellow-100 text-yellow-800',
+          color: "bg-yellow-100 text-yellow-800",
         },
         {
-          name: 'Component',
+          name: "Component",
           handler: () => {
-            errorHandler.handleComponentError(
-              new Error('Component error'),
-              'render'
-            );
+            errorHandler.handleComponentError(new Error("Component error"), "render");
           },
-          color: 'bg-red-100 text-red-800',
+          color: "bg-red-100 text-red-800",
         },
         {
-          name: 'Network',
+          name: "Network",
           handler: () => {
-            errorHandler.handleNetworkError(
-              new Error('Network error'),
-              'https://api.example.com'
-            );
+            errorHandler.handleNetworkError(new Error("Network error"), "https://api.example.com");
           },
-          color: 'bg-orange-100 text-orange-800',
+          color: "bg-orange-100 text-orange-800",
         },
         {
-          name: 'Unknown',
+          name: "Unknown",
           handler: () => {
-            errorHandler.handleUnknownError(new Error('Unknown error'));
+            errorHandler.handleUnknownError(new Error("Unknown error"));
           },
-          color: 'bg-gray-100 text-gray-800',
+          color: "bg-gray-100 text-gray-800",
         },
       ];
 
@@ -403,4 +395,3 @@ export const ErrorCategories: Story = {
     `,
   }),
 };
-

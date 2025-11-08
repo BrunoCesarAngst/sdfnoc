@@ -147,7 +147,9 @@ const chipClasses = computed(() => {
 
   // Garantir que a variante seja válida (fallback para 'default')
   const variant = (state.chipState.value.variant as keyof typeof variantClasses) || "default";
-  const validVariant = (variant in variantClasses ? variant : "default") as keyof typeof variantClasses;
+  const validVariant = (
+    variant in variantClasses ? variant : "default"
+  ) as keyof typeof variantClasses;
   const size = (state.chipState.value.size as keyof typeof sizeClasses) || "md";
   const validSize = (size in sizeClasses ? size : "md") as keyof typeof sizeClasses;
 

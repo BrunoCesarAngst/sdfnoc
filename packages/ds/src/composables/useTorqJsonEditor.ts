@@ -1,0 +1,237 @@
+import { computed, ref, watch, type ComputedRef, type Ref } from "vue";
+
+export type JsonEditorStatus = "empty" | "valid" | "invalid";
+
+export interface UseTorqJsonEditorProps {
+  modelValue?: string;
+  value?: string;
+  disabled?: boolean;
+  readonly?: boolean;
+  indent?: number;
+  autoValidate?: boolean;
+  validateDebounce?: number;
+}
+
+export interface UseTorqJsonEditorEmits {
+  (e: "update:modelValue", value: string): void;
+  (e: "input", value: string): void;
+  (e: "change", value: string): void;
+  (e: "validation-error", message: string): void;
+  (e: "validation-success"): void;
+  (e: "format", value: string): void;
+  (e: "copy", value: string): void;
+}
+
+export interface UseTorqJsonEditorState {
+  id: string;
+  internalValue: Ref<string>;
+  initialValue: Ref<string>;
+  error: Ref<string | null>;
+  status: ComputedRef<JsonEditorStatus>;
+  isDirty: ComputedRef<boolean>;
+  isReadonly: ComputedRef<boolean>;
+  isDisabled: ComputedRef<boolean>;
+  lineCount: ComputedRef<number>;
+  characterCount: ComputedRef<number>;
+  parsedValue: ComputedRef<unknown | null>;
+  handleInput(value: string): void;
+  setValue(value: string, { emitUpdate }?: { emitUpdate?: boolean }): void;
+  reset(): void;
+  validate(): boolean;
+  format(): boolean;
+  copy(): Promise<boolean>;
+  setError(message: string): void;
+  clearError(emitSuccess?: boolean): void;
+}
+
+export function useTorqJsonEditor(
+  props: UseTorqJsonEditorProps,
+  emit: UseTorqJsonEditorEmits
+): UseTorqJsonEditorState {
+  const initialValue = ref(props.modelValue ?? props.value ?? "");
+  const internalValue = ref(initialValue.value);
+  const error = ref<string | null>(null);
+  const debounceTimer = ref<ReturnType<typeof setTimeout> | null>(null);
+
+  const id = `torq-json-editor-${Math.random().toString(36).slice(2)}`;
+
+  const isReadonly = computed(() => !!props.readonly);
+  const isDisabled = computed(() => !!props.disabled);
+
+  const characterCount = computed(() => internalValue.value.length);
+
+  const lineCount = computed(() => {
+    if (!internalValue.value) return 1;
+    return internalValue.value.split(/\r?\n/).length;
+  });
+
+  const parsedValue = computed(() => {
+    if (!internalValue.value.trim()) return null;
+    try {
+      return JSON.parse(internalValue.value);
+    } catch {
+      return null;
+    }
+  });
+
+  const status = computed<JsonEditorStatus>(() => {
+    if (!internalValue.value.trim()) return "empty";
+    return error.value ? "invalid" : "valid";
+  });
+
+  const isDirty = computed(() => internalValue.value !== initialValue.value);
+
+  function scheduleValidation(): void {
+    if (!props.autoValidate) return;
+    if (debounceTimer.value !== null) {
+      clearTimeout(debounceTimer.value);
+    }
+    const delay = props.validateDebounce ?? 250;
+    if (delay <= 0) {
+      validate();
+      return;
+    }
+    debounceTimer.value = setTimeout(() => {
+      validate();
+    }, delay);
+  }
+
+  function setValue(value: string, options: { emitUpdate?: boolean } = {}): void {
+    internalValue.value = value;
+    if (options.emitUpdate) {
+      emit("update:modelValue", value);
+      emit("input", value);
+      emit("change", value);
+    }
+    scheduleValidation();
+  }
+
+  function handleInput(value: string): void {
+    setValue(value, { emitUpdate: true });
+  }
+
+  function reset(): void {
+    setValue(initialValue.value, { emitUpdate: true });
+    clearError(true);
+  }
+
+  function setError(message: string): void {
+    error.value = message;
+    emit("validation-error", message);
+  }
+
+  function clearError(emitSuccess = false): void {
+    const hadError = !!error.value;
+    error.value = null;
+    if (emitSuccess || hadError) {
+      emit("validation-success");
+    }
+  }
+
+  function validate(): boolean {
+    if (!internalValue.value.trim()) {
+      clearError(true);
+      return true;
+    }
+
+    try {
+      JSON.parse(internalValue.value);
+      clearError(true);
+      return true;
+    } catch (err) {
+      setError((err as Error).message || "JSON inválido");
+      return false;
+    }
+  }
+
+  function format(): boolean {
+    try {
+      if (!internalValue.value.trim()) {
+        clearError(true);
+        emit("format", "");
+        return true;
+      }
+
+      const parsed = JSON.parse(internalValue.value);
+      const indent = Math.min(Math.max(Number(props.indent ?? 2), 0), 10);
+      const formatted = JSON.stringify(parsed, null, indent || undefined);
+      if (formatted !== internalValue.value) {
+        setValue(formatted, { emitUpdate: true });
+      }
+      clearError(true);
+      emit("format", formatted);
+      return true;
+    } catch (err) {
+      setError((err as Error).message || "JSON inválido");
+      return false;
+    }
+  }
+
+  async function copy(): Promise<boolean> {
+    const hasClipboard = typeof navigator !== "undefined" && !!navigator.clipboard;
+    if (hasClipboard) {
+      try {
+        await navigator.clipboard?.writeText(internalValue.value ?? "");
+        emit("copy", internalValue.value ?? "");
+        return true;
+      } catch (err) {
+        // eslint-disable-next-line no-console
+        console.error("Falha ao copiar JSON", err);
+      }
+    }
+
+    if (typeof document === "undefined") {
+      return false;
+    }
+
+    try {
+      const textarea = document.createElement("textarea");
+      textarea.value = internalValue.value ?? "";
+      textarea.setAttribute("readonly", "");
+      textarea.style.position = "absolute";
+      textarea.style.left = "-9999px";
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand("copy");
+      document.body.removeChild(textarea);
+      emit("copy", internalValue.value ?? "");
+      return true;
+    } catch (fallbackError) {
+      // eslint-disable-next-line no-console
+      console.error("Falha ao copiar JSON", fallbackError);
+      return false;
+    }
+  }
+
+  watch(
+    () => props.modelValue,
+    (value) => {
+      if (value !== undefined && value !== internalValue.value) {
+        internalValue.value = value;
+        scheduleValidation();
+      }
+    }
+  );
+
+  return {
+    id,
+    internalValue,
+    initialValue,
+    error,
+    status,
+    isDirty,
+    isReadonly,
+    isDisabled,
+    lineCount,
+    characterCount,
+    parsedValue,
+    handleInput,
+    setValue,
+    reset,
+    validate,
+    format,
+    copy,
+    setError,
+    clearError,
+  };
+}

@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue';
+/* eslint-disable no-console */
+import { ref, computed } from "vue";
 import {
   TorqCard,
   TorqBtn,
@@ -8,7 +9,7 @@ import {
   TorqIcon,
   logger,
   type LogLevel,
-} from '@torq/ds';
+} from "@torq/ds";
 
 interface ArgDetail {
   type: string;
@@ -28,24 +29,24 @@ interface LogEntry {
 
 const logMessages = ref<LogEntry[]>([]);
 const isEnabled = ref(true);
-const minLevel = ref<LogLevel>('debug');
+const minLevel = ref<LogLevel>("debug");
 const productionHandlerActive = ref(false);
-const filterLevel = ref<LogLevel | 'all'>('all');
-const searchQuery = ref('');
+const filterLevel = ref<LogLevel | "all">("all");
+const searchQuery = ref("");
 const expandedLogs = ref<Set<string>>(new Set());
 
 // Função para serializar argumentos de forma inteligente
 const serializeArgs = (args: unknown[]): string => {
   return args
     .map((arg) => {
-      if (arg === null) return 'null';
-      if (arg === undefined) return 'undefined';
-      if (typeof arg === 'string') return arg;
-      if (typeof arg === 'number' || typeof arg === 'boolean') return String(arg);
+      if (arg === null) return "null";
+      if (arg === undefined) return "undefined";
+      if (typeof arg === "string") return arg;
+      if (typeof arg === "number" || typeof arg === "boolean") return String(arg);
       if (arg instanceof Error) {
         return `${arg.name}: ${arg.message}`;
       }
-      if (typeof arg === 'object') {
+      if (typeof arg === "object") {
         try {
           return JSON.stringify(arg, null, 2);
         } catch {
@@ -54,16 +55,16 @@ const serializeArgs = (args: unknown[]): string => {
       }
       return String(arg);
     })
-    .join(' ');
+    .join(" ");
 };
 
 // Função para extrair informações detalhadas de um argumento
 const extractDetails = (arg: unknown): ArgDetail => {
-  if (arg === null) return { type: 'null', value: null };
-  if (arg === undefined) return { type: 'undefined', value: undefined };
+  if (arg === null) return { type: "null", value: null };
+  if (arg === undefined) return { type: "undefined", value: undefined };
   if (arg instanceof Error) {
     return {
-      type: 'Error',
+      type: "Error",
       value: {
         name: arg.name,
         message: arg.message,
@@ -80,15 +81,15 @@ const extractDetails = (arg: unknown): ArgDetail => {
       ),
     };
   }
-  if (typeof arg === 'object') {
+  if (typeof arg === "object") {
     try {
       return {
-        type: arg?.constructor?.name || 'Object',
+        type: arg?.constructor?.name || "Object",
         value: arg,
         stringified: JSON.stringify(arg, null, 2),
       };
     } catch {
-      return { type: 'Object', value: arg, stringified: String(arg) };
+      return { type: "Object", value: arg, stringified: String(arg) };
     }
   }
   return { type: typeof arg, value: arg };
@@ -105,7 +106,7 @@ const originalConsole = {
 const captureLogs = () => {
   console.debug = (...args: unknown[]) => {
     const entry: LogEntry = {
-      level: 'debug',
+      level: "debug",
       message: serializeArgs(args),
       args: args.map(extractDetails),
       timestamp: new Date(),
@@ -117,7 +118,7 @@ const captureLogs = () => {
 
   console.info = (...args: unknown[]) => {
     const entry: LogEntry = {
-      level: 'info',
+      level: "info",
       message: serializeArgs(args),
       args: args.map(extractDetails),
       timestamp: new Date(),
@@ -130,7 +131,7 @@ const captureLogs = () => {
   console.warn = (...args: unknown[]) => {
     const error = args.find((arg) => arg instanceof Error);
     const entry: LogEntry = {
-      level: 'warn',
+      level: "warn",
       message: serializeArgs(args),
       args: args.map(extractDetails),
       timestamp: new Date(),
@@ -145,7 +146,7 @@ const captureLogs = () => {
   console.error = (...args: unknown[]) => {
     const error = args.find((arg) => arg instanceof Error);
     const entry: LogEntry = {
-      level: 'error',
+      level: "error",
       message: serializeArgs(args),
       args: args.map(extractDetails),
       timestamp: new Date(),
@@ -161,8 +162,8 @@ const captureLogs = () => {
 captureLogs();
 
 const testDebug = () => {
-  logger.debug('Mensagem de debug', {
-    data: 'test',
+  logger.debug("Mensagem de debug", {
+    data: "test",
     nested: {
       value: 123,
       array: [1, 2, 3],
@@ -171,29 +172,29 @@ const testDebug = () => {
 };
 
 const testInfo = () => {
-  logger.info('Mensagem de informação', {
-    user: { id: 1, name: 'João' },
-    action: 'login',
+  logger.info("Mensagem de informação", {
+    user: { id: 1, name: "João" },
+    action: "login",
   });
 };
 
 const testWarn = () => {
-  logger.warn('Mensagem de aviso', {
-    warning: 'Validação falhou',
-    fields: ['email', 'password'],
+  logger.warn("Mensagem de aviso", {
+    warning: "Validação falhou",
+    fields: ["email", "password"],
   });
 };
 
 const testError = () => {
-  const error = new Error('Test error');
+  const error = new Error("Test error");
   error.stack = `Error: Test error
     at testError (LoggerPage.vue:77)
     at HTMLButtonElement.onClick (LoggerPage.vue:176)
     at callWithErrorHandling (runtime-core.esm-bundler.js:154)`;
-  logger.error('Mensagem de erro', error, {
+  logger.error("Mensagem de erro", error, {
     context: {
       userId: 123,
-      action: 'checkout',
+      action: "checkout",
     },
   });
 };
@@ -203,11 +204,13 @@ const updateConfig = () => {
     enabled: isEnabled.value,
     minLevel: minLevel.value,
     productionHandler: productionHandlerActive.value
-      ? (level, message, ...args) => {
+      ? (level, message) => {
           logMessages.value.push({
             level,
             message: `[Production Handler] ${message}`,
+            args: [],
             timestamp: new Date(),
+            id: `${Date.now()}-${Math.random()}`,
           });
         }
       : undefined,
@@ -228,13 +231,13 @@ const toggleExpand = (id: string) => {
 };
 
 const formatTimestamp = (date: Date): string => {
-  return new Intl.DateTimeFormat('pt-BR', {
-    day: '2-digit',
-    month: '2-digit',
-    year: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
-    second: '2-digit',
+  return new Intl.DateTimeFormat("pt-BR", {
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
     fractionalSecondDigits: 3,
   }).format(date);
 };
@@ -257,7 +260,7 @@ const filteredLogs = computed(() => {
   let result = [...logMessages.value];
 
   // Filtrar por nível
-  if (filterLevel.value !== 'all') {
+  if (filterLevel.value !== "all") {
     result = result.filter((log) => log.level === filterLevel.value);
   }
 
@@ -294,24 +297,24 @@ const stats = computed(() => {
 });
 
 const levelColors: Record<LogLevel, string> = {
-  debug: 'bg-gray-100 text-gray-800 border-gray-300',
-  info: 'bg-blue-50 text-blue-900 border-blue-300',
-  warn: 'bg-yellow-50 text-yellow-900 border-yellow-300',
-  error: 'bg-red-50 text-red-900 border-red-300',
+  debug: "bg-bg-secondary text-fg border-border",
+  info: "bg-info-50 text-info-700 border-info-200",
+  warn: "bg-warning-50 text-warning-700 border-warning-200",
+  error: "bg-error-50 text-error-700 border-error-200",
 };
 
 const levelIcons: Record<LogLevel, string> = {
-  debug: 'mdi:bug',
-  info: 'mdi:information',
-  warn: 'mdi:alert',
-  error: 'mdi:alert-circle',
+  debug: "mdi:bug",
+  info: "mdi:information",
+  warn: "mdi:alert",
+  error: "mdi:alert-circle",
 };
 
 const exportLogs = () => {
   const data = JSON.stringify(logMessages.value, null, 2);
-  const blob = new Blob([data], { type: 'application/json' });
+  const blob = new window.Blob([data], { type: "application/json" });
   const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
+  const a = document.createElement("a");
   a.href = url;
   a.download = `logs-${new Date().toISOString()}.json`;
   a.click();
@@ -323,8 +326,9 @@ const exportLogs = () => {
   <div class="space-y-6">
     <TorqSection>
       <h1 class="text-3xl font-bold mb-2">Sistema de Logging</h1>
-      <p class="text-gray-600">
-        Sistema de logging condicional que mostra logs apenas em desenvolvimento e pode ser integrado com serviços de monitoramento em produção.
+      <p class="text-fg-secondary">
+        Sistema de logging condicional que mostra logs apenas em desenvolvimento e pode ser
+        integrado com serviços de monitoramento em produção.
       </p>
     </TorqSection>
 
@@ -333,12 +337,7 @@ const exportLogs = () => {
       <div class="space-y-4">
         <div class="flex items-center gap-4">
           <label class="flex items-center gap-2">
-            <input
-              v-model="isEnabled"
-              type="checkbox"
-              class="rounded"
-              @change="updateConfig"
-            />
+            <input v-model="isEnabled" type="checkbox" class="rounded" @change="updateConfig" />
             <span>Habilitado</span>
           </label>
         </div>
@@ -347,7 +346,7 @@ const exportLogs = () => {
           <label class="block text-sm font-medium mb-2">Nível Mínimo</label>
           <select
             v-model="minLevel"
-            class="px-3 py-2 border rounded-md"
+            class="px-3 py-2 border border-border rounded-md bg-bg text-fg focus:outline-none focus:ring-2 focus:ring-primary-500"
             @change="updateConfig"
           >
             <option value="debug">Debug</option>
@@ -369,30 +368,18 @@ const exportLogs = () => {
           </label>
         </div>
 
-        <TorqBtn @click="updateConfig" variant="primary" size="sm">
-          Aplicar Configuração
-        </TorqBtn>
+        <TorqBtn variant="primary" size="sm" @click="updateConfig"> Aplicar Configuração </TorqBtn>
       </div>
     </TorqCard>
 
     <TorqCard>
       <h2 class="text-xl font-semibold mb-4">Testar Logs</h2>
       <div class="flex flex-wrap gap-2">
-        <TorqBtn @click="testDebug" variant="primary" size="sm">
-          Debug
-        </TorqBtn>
-        <TorqBtn @click="testInfo" variant="primary" size="sm">
-          Info
-        </TorqBtn>
-        <TorqBtn @click="testWarn" variant="primary" size="sm">
-          Warn
-        </TorqBtn>
-        <TorqBtn @click="testError" variant="primary" size="sm">
-          Error
-        </TorqBtn>
-        <TorqBtn @click="clearLogs" variant="secondary" size="sm">
-          Limpar Logs
-        </TorqBtn>
+        <TorqBtn variant="primary" size="sm" @click="testDebug"> Debug </TorqBtn>
+        <TorqBtn variant="primary" size="sm" @click="testInfo"> Info </TorqBtn>
+        <TorqBtn variant="primary" size="sm" @click="testWarn"> Warn </TorqBtn>
+        <TorqBtn variant="primary" size="sm" @click="testError"> Error </TorqBtn>
+        <TorqBtn variant="secondary" size="sm" @click="clearLogs"> Limpar Logs </TorqBtn>
       </div>
     </TorqCard>
 
@@ -400,10 +387,8 @@ const exportLogs = () => {
       <div class="flex items-center justify-between mb-4">
         <h2 class="text-xl font-semibold">Logs Capturados</h2>
         <div class="flex items-center gap-4">
-          <span class="text-sm text-gray-600">
-            {{ stats.total }} mensagem(ns)
-          </span>
-          <TorqBtn @click="exportLogs" variant="secondary" size="sm">
+          <span class="text-sm text-fg-secondary"> {{ stats.total }} mensagem(ns) </span>
+          <TorqBtn variant="secondary" size="sm" @click="exportLogs">
             <TorqIcon icon="mdi:download" size="16" />
             Exportar
           </TorqBtn>
@@ -435,7 +420,7 @@ const exportLogs = () => {
           v-model="searchQuery"
           type="text"
           placeholder="Buscar nos logs..."
-          class="w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500"
+          class="w-full px-3 py-2 border border-border rounded-md bg-bg text-fg focus:outline-none focus:ring-2 focus:ring-primary-500"
         />
       </div>
 
@@ -458,15 +443,23 @@ const exportLogs = () => {
                 :icon="levelIcons[log.level]"
                 size="20"
                 :class="[
-                  log.level === 'error' ? 'text-red-600' : '',
-                  log.level === 'warn' ? 'text-yellow-600' : '',
-                  log.level === 'info' ? 'text-blue-600' : '',
-                  log.level === 'debug' ? 'text-gray-600' : '',
+                  log.level === 'error' ? 'text-error-600' : '',
+                  log.level === 'warn' ? 'text-warning-600' : '',
+                  log.level === 'info' ? 'text-info-600' : '',
+                  log.level === 'debug' ? 'text-fg-secondary' : '',
                 ]"
               />
               <TorqChip
                 :label="log.level"
-                :variant="log.level === 'error' ? 'danger' : log.level === 'warn' ? 'warning' : log.level === 'info' ? 'info' : 'default'"
+                :variant="
+                  log.level === 'error'
+                    ? 'danger'
+                    : log.level === 'warn'
+                      ? 'warning'
+                      : log.level === 'info'
+                        ? 'info'
+                        : 'default'
+                "
                 size="sm"
               >
                 {{ log.level.toUpperCase() }}
@@ -498,7 +491,7 @@ const exportLogs = () => {
             <!-- Mensagem Completa -->
             <div>
               <div class="text-xs font-semibold mb-1 opacity-75">Mensagem</div>
-              <div class="font-mono text-xs bg-black/5 p-2 rounded break-words">
+              <div class="font-mono text-xs bg-bg-secondary p-2 rounded break-words">
                 {{ log.message }}
               </div>
             </div>
@@ -512,22 +505,17 @@ const exportLogs = () => {
                 <div
                   v-for="(arg, index) in log.args"
                   :key="index"
-                  class="bg-black/5 p-3 rounded"
+                  class="bg-bg-secondary p-3 rounded"
                 >
                   <div class="flex items-center gap-2 mb-1">
-                    <TorqChip
-                      :label="String(arg.type)"
-                      variant="default"
-                      size="sm"
-                    >
+                    <TorqChip :label="String(arg.type)" variant="default" size="sm">
                       {{ arg.type }}
                     </TorqChip>
                     <span class="text-xs opacity-75">Argumento {{ index + 1 }}</span>
                   </div>
-                  <pre
-                    v-if="arg.stringified"
-                    class="text-xs font-mono overflow-x-auto mt-2"
-                  >{{ arg.stringified }}</pre>
+                  <pre v-if="arg.stringified" class="text-xs font-mono overflow-x-auto mt-2">{{
+                    arg.stringified
+                  }}</pre>
                   <div v-else class="text-xs font-mono mt-2">
                     {{ String(arg.value) }}
                   </div>
@@ -538,41 +526,35 @@ const exportLogs = () => {
             <!-- Stack Trace -->
             <div v-if="log.stack">
               <div class="text-xs font-semibold mb-1 opacity-75">Stack Trace</div>
-              <pre class="text-xs font-mono bg-red-50 text-red-900 p-3 rounded overflow-x-auto whitespace-pre-wrap">{{ log.stack }}</pre>
+              <pre
+                class="text-xs font-mono bg-error-50 text-error-700 p-3 rounded overflow-x-auto whitespace-pre-wrap"
+                >{{ log.stack }}</pre>
             </div>
 
             <!-- Erro Detalhado -->
             <div v-if="log.error && log.error instanceof Error">
               <div class="text-xs font-semibold mb-1 opacity-75">Detalhes do Erro</div>
-              <div class="bg-red-50 text-red-900 p-3 rounded space-y-1">
+              <div class="bg-error-50 text-error-700 p-3 rounded space-y-1">
                 <div><strong>Nome:</strong> {{ log.error.name }}</div>
                 <div><strong>Mensagem:</strong> {{ log.error.message }}</div>
                 <div v-if="log.error.stack">
                   <strong>Stack:</strong>
-                  <pre class="text-xs font-mono mt-1 overflow-x-auto whitespace-pre-wrap">{{ log.error.stack }}</pre>
+                  <pre class="text-xs font-mono mt-1 overflow-x-auto whitespace-pre-wrap">{{
+                    log.error.stack
+                  }}</pre>
                 </div>
               </div>
             </div>
           </div>
         </div>
 
-        <div
-          v-if="filteredLogs.length === 0"
-          class="text-center text-gray-500 py-8"
-        >
+        <div v-if="filteredLogs.length === 0" class="text-center text-fg-tertiary py-8">
           <TorqIcon icon="mdi:information-outline" size="48" class="mx-auto mb-2 opacity-50" />
-          <p v-if="searchQuery.trim()">
-            Nenhum log encontrado para "{{ searchQuery }}"
-          </p>
-          <p v-else-if="filterLevel !== 'all'">
-            Nenhum log do tipo "{{ filterLevel }}" encontrado
-          </p>
-          <p v-else>
-            Nenhum log capturado ainda. Clique nos botões acima para gerar logs.
-          </p>
+          <p v-if="searchQuery.trim()">Nenhum log encontrado para "{{ searchQuery }}"</p>
+          <p v-else-if="filterLevel !== 'all'">Nenhum log do tipo "{{ filterLevel }}" encontrado</p>
+          <p v-else>Nenhum log capturado ainda. Clique nos botões acima para gerar logs.</p>
         </div>
       </div>
     </TorqCard>
   </div>
 </template>
-

@@ -237,9 +237,9 @@ export function useTorqTreeKeyboard<T = unknown>(
     const matchIndex = searchArray.findIndex((node) => {
       // assumir que o item tem uma propriedade 'name' ou 'label'
       const getItemText = (item: T): string => {
-        if (typeof item === 'object' && item !== null) {
+        if (typeof item === "object" && item !== null) {
           const obj = item as Record<string, unknown>;
-          return String(obj.name || obj.label || '');
+          return String(obj.name || obj.label || "");
         }
         return String(item);
       };
@@ -278,7 +278,10 @@ export function useTorqTreeKeyboard<T = unknown>(
     };
   }
 
-  function getItemAttrs(item: T, index: number): Record<string, string | number | boolean | undefined> {
+  function getItemAttrs(
+    item: T,
+    index: number
+  ): Record<string, string | number | boolean | undefined> {
     const node = flatNodes.value[index];
     const isFocused = index === focusedIndex.value;
 

@@ -1,23 +1,23 @@
 <script setup lang="ts">
-import { TorqIcon, TorqCard, TorqSection, TorqBreadcrumb } from '@torq/ds';
+import { TorqIcon, TorqCard, TorqSection, TorqBreadcrumb } from "@torq/ds";
 
 const icons = [
-  'mdi:home',
-  'mdi:account',
-  'mdi:settings',
-  'mdi:bell',
-  'mdi:heart',
-  'mdi:star',
-  'mdi:check',
-  'mdi:close',
-  'mdi:arrow-right',
-  'mdi:download',
-  'mdi:upload',
-  'mdi:delete',
-  'mdi:edit',
-  'mdi:search',
-  'mdi:menu',
-  'mdi:filter',
+  "mdi:home",
+  "mdi:account",
+  "mdi:settings",
+  "mdi:bell",
+  "mdi:heart",
+  "mdi:star",
+  "mdi:check",
+  "mdi:close",
+  "mdi:arrow-right",
+  "mdi:download",
+  "mdi:upload",
+  "mdi:delete",
+  "mdi:edit",
+  "mdi:search",
+  "mdi:menu",
+  "mdi:filter",
 ];
 </script>
 
@@ -76,22 +76,25 @@ const icons = [
     <TorqCard>
       <h2 class="text-2xl font-semibold mb-4 text-fg">Com Cores</h2>
       <div class="flex gap-4">
-        <TorqIcon icon="mdi:heart" size="32" class="text-red-500" />
-        <TorqIcon icon="mdi:star" size="32" class="text-yellow-500" />
-        <TorqIcon icon="mdi:check-circle" size="32" class="text-green-500" />
-        <TorqIcon icon="mdi:alert" size="32" class="text-orange-500" />
-        <TorqIcon icon="mdi:information" size="32" class="text-blue-500" />
+        <TorqIcon icon="mdi:heart" size="32" class="text-error-500" />
+        <TorqIcon icon="mdi:star" size="32" class="text-warning-500" />
+        <TorqIcon icon="mdi:check-circle" size="32" class="text-success-500" />
+        <TorqIcon icon="mdi:alert" size="32" class="text-warning-600" />
+        <TorqIcon icon="mdi:information" size="32" class="text-info-500" />
       </div>
     </TorqCard>
 
     <TorqCard>
       <h2 class="text-2xl font-semibold mb-4 text-fg">Como Usar</h2>
-      <div class="bg-gray-900 dark:bg-gray-950 rounded-lg p-4 overflow-x-auto">
-        <pre class="text-sm text-gray-100"><code>&lt;TorqIcon icon="mdi:home" size="24" /&gt;
-&lt;TorqIcon icon="mdi:star" size="32" class="text-yellow-500" /&gt;
+      <div
+        class="bg-[var(--color-gray-900)] dark:bg-[var(--color-gray-950)] rounded-lg p-4 overflow-x-auto"
+      >
+        <pre
+          class="text-sm text-[var(--color-gray-50)]"
+        ><code>&lt;TorqIcon icon="mdi:home" size="24" /&gt;
+&lt;TorqIcon icon="mdi:star" size="32" class="text-warning-500" /&gt;
 &lt;TorqIcon icon="mdi:check" size="16" /&gt;</code></pre>
       </div>
     </TorqCard>
   </div>
 </template>
-

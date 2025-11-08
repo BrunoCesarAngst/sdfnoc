@@ -222,11 +222,11 @@ export function useTorqTreeView(
         } catch (error) {
           errorHandler.handleComponentError(
             error instanceof Error ? error : new Error(String(error)),
-            'TorqTreeView',
-            'loadChildren',
+            "TorqTreeView",
+            "loadChildren",
             {
-              source: 'useTorqTreeView',
-              action: 'loadChildren',
+              source: "useTorqTreeView",
+              action: "loadChildren",
               metadata: { itemKey: key },
             }
           );

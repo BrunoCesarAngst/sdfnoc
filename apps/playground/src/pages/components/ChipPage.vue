@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { ref } from 'vue';
-import { TorqChip, TorqCard, TorqSection, TorqBreadcrumb } from '@torq/ds';
+import { ref } from "vue";
+import { TorqChip, TorqCard, TorqSection, TorqBreadcrumb } from "@torq/ds";
 
 const selectedChip = ref<string | null>(null);
 </script>
@@ -61,8 +61,12 @@ const selectedChip = ref<string | null>(null);
 
     <TorqCard>
       <h2 class="text-2xl font-semibold mb-4 text-fg">Como Usar</h2>
-      <div class="bg-gray-900 dark:bg-gray-950 rounded-lg p-4 overflow-x-auto">
-        <pre class="text-sm text-gray-100"><code>&lt;TorqChip variant="primary"&gt;Primary&lt;/TorqChip&gt;
+      <div
+        class="bg-[var(--color-gray-900)] dark:bg-[var(--color-gray-950)] rounded-lg p-4 overflow-x-auto"
+      >
+        <pre
+          class="text-sm text-[var(--color-gray-50)]"
+        ><code>&lt;TorqChip variant="primary"&gt;Primary&lt;/TorqChip&gt;
 &lt;TorqChip variant="success" size="sm"&gt;Small&lt;/TorqChip&gt;
 &lt;TorqChip variant="primary" :active="selected" @click="toggle"&gt;
   Selecionável
@@ -71,4 +75,3 @@ const selectedChip = ref<string | null>(null);
     </TorqCard>
   </div>
 </template>
-

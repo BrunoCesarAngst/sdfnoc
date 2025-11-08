@@ -4,9 +4,9 @@
  * Facilita o uso do sistema centralizado de erros em componentes
  */
 
-import { errorHandler, type HandledError, type ErrorContext } from '../utils/error-handler';
-import { ref, type Ref } from 'vue';
-import { getGlobalNotifications } from '../utils/notifications-global';
+import { errorHandler, type HandledError, type ErrorContext } from "../utils/error-handler";
+import { ref, type Ref } from "vue";
+import { getGlobalNotifications } from "../utils/notifications-global";
 
 export interface UseTorqErrorHandlerOptions {
   /** Nome do componente (para contexto) */
@@ -21,27 +21,13 @@ export interface UseTorqErrorHandlerReturn {
   /** Histórico de erros */
   errors: Ref<readonly HandledError[]>;
   /** Trata erro de formatação */
-  handleFormatError: (
-    error: Error | unknown,
-    formatType: string,
-    value: unknown
-  ) => HandledError;
+  handleFormatError: (error: Error | unknown, formatType: string, value: unknown) => HandledError;
   /** Trata erro de validação */
-  handleValidationError: (
-    error: Error | unknown,
-    field: string,
-    value: unknown
-  ) => HandledError;
+  handleValidationError: (error: Error | unknown, field: string, value: unknown) => HandledError;
   /** Trata erro de componente */
-  handleComponentError: (
-    error: Error | unknown,
-    action: string
-  ) => HandledError;
+  handleComponentError: (error: Error | unknown, action: string) => HandledError;
   /** Trata erro de rede */
-  handleNetworkError: (
-    error: Error | unknown,
-    url?: string
-  ) => HandledError;
+  handleNetworkError: (error: Error | unknown, url?: string) => HandledError;
   /** Trata erro genérico */
   handleUnknownError: (error: Error | unknown) => HandledError;
   /** Limpa o erro atual */
@@ -59,11 +45,13 @@ export function useTorqErrorHandler(
   const errors = ref<readonly HandledError[]>([]);
 
   // Sistema de notificações global (opcional)
-  const notifications = showNotifications ? getGlobalNotifications({
-    defaultDuration: 5000,
-    position: 'top-right',
-    maxNotifications: 3,
-  }) : null;
+  const notifications = showNotifications
+    ? getGlobalNotifications({
+        defaultDuration: 5000,
+        position: "top-right",
+        maxNotifications: 3,
+      })
+    : null;
 
   const createContext = (action?: string, metadata?: Record<string, unknown>): ErrorContext => ({
     source: componentName,
@@ -87,11 +75,7 @@ export function useTorqErrorHandler(
 
     // Mostrar notificação se habilitado
     if (notifications) {
-      notifications.warning(
-        handled.userMessage,
-        'Erro de Formatação',
-        5000
-      );
+      notifications.warning(handled.userMessage, "Erro de Formatação", 5000);
     }
 
     return handled;
@@ -106,30 +90,23 @@ export function useTorqErrorHandler(
       error,
       field,
       value,
-      createContext('validation', { field })
+      createContext("validation", { field })
     );
     currentError.value = handled;
     errors.value = errorHandler.getErrors();
 
     // Mostrar notificação se habilitado
     if (notifications) {
-      notifications.warning(
-        handled.userMessage,
-        'Erro de Validação',
-        5000
-      );
+      notifications.warning(handled.userMessage, "Erro de Validação", 5000);
     }
 
     return handled;
   };
 
-  const handleComponentError = (
-    error: Error | unknown,
-    action: string
-  ): HandledError => {
+  const handleComponentError = (error: Error | unknown, action: string): HandledError => {
     const handled = errorHandler.handleComponentError(
       error,
-      componentName || 'Unknown',
+      componentName || "Unknown",
       action,
       createContext(action)
     );
@@ -138,55 +115,37 @@ export function useTorqErrorHandler(
 
     // Mostrar notificação se habilitado
     if (notifications) {
-      notifications.error(
-        handled.userMessage,
-        'Erro no Componente',
-        6000
-      );
+      notifications.error(handled.userMessage, "Erro no Componente", 6000);
     }
 
     return handled;
   };
 
-  const handleNetworkError = (
-    error: Error | unknown,
-    url?: string
-  ): HandledError => {
+  const handleNetworkError = (error: Error | unknown, url?: string): HandledError => {
     const handled = errorHandler.handleNetworkError(
       error,
       url,
-      createContext('network_request', { url })
+      createContext("network_request", { url })
     );
     currentError.value = handled;
     errors.value = errorHandler.getErrors();
 
     // Mostrar notificação se habilitado
     if (notifications) {
-      notifications.error(
-        handled.userMessage,
-        'Erro de Conexão',
-        6000
-      );
+      notifications.error(handled.userMessage, "Erro de Conexão", 6000);
     }
 
     return handled;
   };
 
   const handleUnknownError = (error: Error | unknown): HandledError => {
-    const handled = errorHandler.handleUnknownError(
-      error,
-      createContext()
-    );
+    const handled = errorHandler.handleUnknownError(error, createContext());
     currentError.value = handled;
     errors.value = errorHandler.getErrors();
 
     // Mostrar notificação se habilitado
     if (notifications) {
-      notifications.error(
-        handled.userMessage,
-        'Erro Inesperado',
-        6000
-      );
+      notifications.error(handled.userMessage, "Erro Inesperado", 6000);
     }
 
     return handled;
@@ -214,4 +173,3 @@ export function useTorqErrorHandler(
     clearAllErrors,
   };
 }
-

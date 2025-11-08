@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { TorqDivider, TorqCard, TorqSection, TorqBreadcrumb } from '@torq/ds';
+import { TorqDivider, TorqCard, TorqSection, TorqBreadcrumb } from "@torq/ds";
 </script>
 
 <template>
@@ -13,9 +13,7 @@ import { TorqDivider, TorqCard, TorqSection, TorqBreadcrumb } from '@torq/ds';
         ]"
       />
       <h1 class="text-4xl font-bold mt-4 mb-2 text-fg">TorqDivider</h1>
-      <p class="text-lg text-fg-secondary">
-        Separador visual para dividir seções de conteúdo.
-      </p>
+      <p class="text-lg text-fg-secondary">Separador visual para dividir seções de conteúdo.</p>
     </TorqSection>
 
     <TorqCard>
@@ -38,11 +36,12 @@ import { TorqDivider, TorqCard, TorqSection, TorqBreadcrumb } from '@torq/ds';
 
     <TorqCard>
       <h2 class="text-2xl font-semibold mb-4 text-fg">Como Usar</h2>
-      <div class="bg-gray-900 dark:bg-gray-950 rounded-lg p-4 overflow-x-auto">
-        <pre class="text-sm text-gray-100"><code>&lt;TorqDivider /&gt;
+      <div
+        class="bg-[var(--color-gray-900)] dark:bg-[var(--color-gray-950)] rounded-lg p-4 overflow-x-auto"
+      >
+        <pre class="text-sm text-[var(--color-gray-50)]"><code>&lt;TorqDivider /&gt;
 &lt;TorqDivider&gt;Texto&lt;/TorqDivider&gt;</code></pre>
       </div>
     </TorqCard>
   </div>
 </template>
-

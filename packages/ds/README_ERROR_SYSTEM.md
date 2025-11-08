@@ -41,20 +41,16 @@ No seu `main.ts` ou componente raiz:
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue';
-import {
-  TorqNotificationContainer,
-  TorqErrorDashboard,
-  getGlobalNotifications,
-} from '@torq/ds';
+import { ref } from "vue";
+import { TorqNotificationContainer, TorqErrorDashboard, getGlobalNotifications } from "@torq/ds";
 
 // Obter instância global de notificações
 const notifications = getGlobalNotifications();
 const showDashboard = ref(false);
 
 // Atalho para abrir dashboard (ex: Ctrl+Shift+E)
-document.addEventListener('keydown', (e) => {
-  if (e.ctrlKey && e.shiftKey && e.key === 'E') {
+document.addEventListener("keydown", (e) => {
+  if (e.ctrlKey && e.shiftKey && e.key === "E") {
     showDashboard.value = !showDashboard.value;
   }
 });
@@ -71,10 +67,10 @@ document.addEventListener('keydown', (e) => {
 </template>
 
 <script setup lang="ts">
-import { useTorqErrorHandler } from '@torq/ds';
+import { useTorqErrorHandler } from "@torq/ds";
 
 const errorHandler = useTorqErrorHandler({
-  componentName: 'MeuComponente',
+  componentName: "MeuComponente",
   showNotifications: true, // Notificações automáticas habilitadas
 });
 
@@ -84,7 +80,7 @@ const handleAction = async () => {
     await fetchData();
   } catch (error) {
     // Tratamento automático com notificação
-    errorHandler.handleNetworkError(error, 'https://api.example.com');
+    errorHandler.handleNetworkError(error, "https://api.example.com");
   }
 };
 </script>
@@ -94,20 +90,20 @@ const handleAction = async () => {
 
 ```vue
 <script setup lang="ts">
-import { useTorqNotifications } from '@torq/ds';
+import { useTorqNotifications } from "@torq/ds";
 
 const notifications = useTorqNotifications({
   defaultDuration: 5000,
-  position: 'top-right',
+  position: "top-right",
   maxNotifications: 5,
 });
 
 const showSuccess = () => {
-  notifications.success('Operação realizada com sucesso!', 'Sucesso');
+  notifications.success("Operação realizada com sucesso!", "Sucesso");
 };
 
 const showError = () => {
-  notifications.error('Ocorreu um erro', 'Erro', 6000);
+  notifications.error("Ocorreu um erro", "Erro", 6000);
 };
 </script>
 ```
@@ -117,6 +113,7 @@ const showError = () => {
 ### Notificações Automáticas
 
 Quando `showNotifications: true` no `useTorqErrorHandler`:
+
 - ✅ Erros de formatação → Notificação warning (5s)
 - ✅ Erros de validação → Notificação warning (5s)
 - ✅ Erros de componente → Notificação error (6s)
@@ -126,6 +123,7 @@ Quando `showNotifications: true` no `useTorqErrorHandler`:
 ### Dashboard de Erros
 
 O dashboard fornece:
+
 - 📊 **Estatísticas**: Contagem por categoria
 - 🔍 **Filtros**: Por categoria e busca textual
 - 📝 **Detalhes**: Contexto completo de cada erro
@@ -146,14 +144,14 @@ O dashboard fornece:
 ### Configurar Logger para Produção
 
 ```typescript
-import { logger } from '@torq/ds';
+import { logger } from "@torq/ds";
 
 // Em produção, configurar handler customizado (ex: Sentry)
 logger.configure({
   enabled: false, // Desabilitar logs no console
   productionHandler: (level, message, ...args) => {
     // Enviar para serviço de monitoramento
-    if (level === 'error') {
+    if (level === "error") {
       Sentry.captureException(new Error(message));
     }
   },
@@ -163,7 +161,7 @@ logger.configure({
 ### Configurar Error Handler para Produção
 
 ```typescript
-import { errorHandler } from '@torq/ds';
+import { errorHandler } from "@torq/ds";
 
 // Configurar handler de produção (ex: Sentry)
 errorHandler.configure((handledError) => {
@@ -180,6 +178,7 @@ errorHandler.configure((handledError) => {
 ## 📚 Exemplos Completos
 
 Veja as stories no Storybook:
+
 - `Composables/useTorqErrorHandler` - Uso do error handler
 - `Components/TorqNotificationContainer` - Sistema de notificações
 - `Components/TorqErrorDashboard` - Dashboard de erros
@@ -202,8 +201,8 @@ Veja as stories no Storybook:
 showDashboard.value = true;
 
 // Via teclado (exemplo)
-document.addEventListener('keydown', (e) => {
-  if (e.ctrlKey && e.shiftKey && e.key === 'E') {
+document.addEventListener("keydown", (e) => {
+  if (e.ctrlKey && e.shiftKey && e.key === "E") {
     showDashboard.value = !showDashboard.value;
   }
 });
@@ -212,7 +211,7 @@ document.addEventListener('keydown', (e) => {
 ### Ver Erros no Console
 
 ```typescript
-import { errorHandler } from '@torq/ds';
+import { errorHandler } from "@torq/ds";
 
 // Ver todos os erros
 console.log(errorHandler.getErrors());
@@ -220,4 +219,3 @@ console.log(errorHandler.getErrors());
 // Limpar erros
 errorHandler.clearErrors();
 ```
-

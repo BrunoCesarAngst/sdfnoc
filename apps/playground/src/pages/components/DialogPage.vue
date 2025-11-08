@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { ref } from 'vue';
-import { TorqDialog, TorqBtn, TorqCard, TorqSection, TorqBreadcrumb } from '@torq/ds';
+import { ref } from "vue";
+import { TorqDialog, TorqBtn, TorqCard, TorqSection, TorqBreadcrumb } from "@torq/ds";
 
 const showDialog = ref(false);
 const showConfirmDialog = ref(false);
@@ -52,8 +52,10 @@ const showConfirmDialog = ref(false);
 
     <TorqCard>
       <h2 class="text-2xl font-semibold mb-4 text-fg">Como Usar</h2>
-      <div class="bg-gray-900 dark:bg-gray-950 rounded-lg p-4 overflow-x-auto">
-        <pre class="text-sm text-gray-100"><code>&lt;script setup lang="ts"&gt;
+      <div
+        class="bg-[var(--color-gray-900)] dark:bg-[var(--color-gray-950)] rounded-lg p-4 overflow-x-auto"
+      >
+        <pre class="text-sm text-[var(--color-gray-50)]"><code>&lt;script setup lang="ts"&gt;
 import { ref } from 'vue';
 import { TorqDialog, TorqBtn } from '@torq/ds';
 
@@ -74,4 +76,3 @@ const showDialog = ref(false);
     </TorqCard>
   </div>
 </template>
-

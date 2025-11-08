@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { ref } from 'vue';
-import { TorqAlert, TorqCard, TorqSection, TorqBreadcrumb } from '@torq/ds';
+import { ref } from "vue";
+import { TorqAlert, TorqCard, TorqSection, TorqBreadcrumb } from "@torq/ds";
 
 const showInfo = ref(true);
 const showSuccess = ref(true);
@@ -45,8 +45,12 @@ const showError = ref(true);
 
     <TorqCard>
       <h2 class="text-2xl font-semibold mb-4 text-fg">Como Usar</h2>
-      <div class="bg-gray-900 dark:bg-gray-950 rounded-lg p-4 overflow-x-auto">
-        <pre class="text-sm text-gray-100"><code>&lt;TorqAlert variant="info" closable&gt;
+      <div
+        class="bg-[var(--color-gray-900)] dark:bg-[var(--color-gray-950)] rounded-lg p-4 overflow-x-auto"
+      >
+        <pre
+          class="text-sm text-[var(--color-gray-50)]"
+        ><code>&lt;TorqAlert variant="info" closable&gt;
   Mensagem informativa
 &lt;/TorqAlert&gt;
 
@@ -65,4 +69,3 @@ const showError = ref(true);
     </TorqCard>
   </div>
 </template>
-

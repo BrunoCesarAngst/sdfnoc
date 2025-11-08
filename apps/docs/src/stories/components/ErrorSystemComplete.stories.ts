@@ -1,13 +1,12 @@
-import type { Meta, StoryObj } from '@storybook/vue3';
-import { ref } from 'vue';
+import type { Meta, StoryObj } from "@storybook/vue3";
+import { ref } from "vue";
 import {
   TorqErrorDashboard,
   TorqNotificationContainer,
   TorqBtn,
   getGlobalNotifications,
   useTorqErrorHandler,
-  errorHandler,
-} from '@torq/ds';
+} from "@torq/ds";
 
 /**
  * Story completa mostrando o sistema de erros integrado:
@@ -16,7 +15,7 @@ import {
  * - Error handler com notificações
  */
 const meta: Meta = {
-  title: 'Examples/Error System Complete',
+  title: "Examples/Error System Complete",
   parameters: {
     docs: {
       description: {
@@ -74,7 +73,7 @@ export const CompleteExample: Story = {
 
       // Error handler com notificações habilitadas
       const errorHandler = useTorqErrorHandler({
-        componentName: 'ExampleApp',
+        componentName: "ExampleApp",
         showNotifications: true,
       });
 
@@ -84,39 +83,26 @@ export const CompleteExample: Story = {
 
         // Gerar diferentes tipos de erros
         setTimeout(() => {
-          errorHandler.handleFormatError(
-            new Error('Invalid date format'),
-            'date',
-            '2024-13-45'
-          );
+          errorHandler.handleFormatError(new Error("Invalid date format"), "date", "2024-13-45");
         }, 100);
 
         setTimeout(() => {
-          errorHandler.handleValidationError(
-            new Error('Email is required'),
-            'email',
-            ''
-          );
+          errorHandler.handleValidationError(new Error("Email is required"), "email", "");
         }, 500);
 
         setTimeout(() => {
-          errorHandler.handleComponentError(
-            new Error('Failed to load data'),
-            'loadData'
-          );
+          errorHandler.handleComponentError(new Error("Failed to load data"), "loadData");
         }, 1000);
 
         setTimeout(() => {
           errorHandler.handleNetworkError(
-            new Error('Connection timeout'),
-            'https://api.example.com/data'
+            new Error("Connection timeout"),
+            "https://api.example.com/data"
           );
         }, 1500);
 
         setTimeout(() => {
-          errorHandler.handleUnknownError(
-            new Error('Unexpected error occurred')
-          );
+          errorHandler.handleUnknownError(new Error("Unexpected error occurred"));
         }, 2000);
       };
 
@@ -183,4 +169,3 @@ export const CompleteExample: Story = {
     `,
   }),
 };
-

@@ -17,9 +17,9 @@ export function useTorqIntl() {
     try {
       return new Intl.NumberFormat(localeToUse, options).format(value);
     } catch (error) {
-      errorHandler.handleFormatError(error, 'number', value, {
-        source: 'useTorqIntl',
-        action: 'formatNumber',
+      errorHandler.handleFormatError(error, "number", value, {
+        source: "useTorqIntl",
+        action: "formatNumber",
         metadata: { locale: localeToUse, options },
       });
       return String(value);
@@ -32,9 +32,9 @@ export function useTorqIntl() {
     try {
       return new Intl.DateTimeFormat(localeToUse, options).format(date);
     } catch (error) {
-      errorHandler.handleFormatError(error, 'date', value, {
-        source: 'useTorqIntl',
-        action: 'formatDate',
+      errorHandler.handleFormatError(error, "date", value, {
+        source: "useTorqIntl",
+        action: "formatDate",
         metadata: { locale: localeToUse, options },
       });
       return String(value);
@@ -49,9 +49,9 @@ export function useTorqIntl() {
         ...options,
       }).format(value);
     } catch (error) {
-      errorHandler.handleFormatError(error, 'currency', value, {
-        source: 'useTorqIntl',
-        action: 'formatCurrency',
+      errorHandler.handleFormatError(error, "currency", value, {
+        source: "useTorqIntl",
+        action: "formatCurrency",
         metadata: { locale: localeToUse, options },
       });
       return String(value);
@@ -66,9 +66,9 @@ export function useTorqIntl() {
         ...options,
       }).format(value);
     } catch (error) {
-      errorHandler.handleFormatError(error, 'percent', value, {
-        source: 'useTorqIntl',
-        action: 'formatPercent',
+      errorHandler.handleFormatError(error, "percent", value, {
+        source: "useTorqIntl",
+        action: "formatPercent",
         metadata: { locale: localeToUse, options },
       });
       return String(value);
@@ -99,9 +99,9 @@ export function useTorqIntl() {
       if (Math.abs(diffInMinutes) >= 1) return rtf.format(-diffInMinutes, "minute");
       return rtf.format(-diffInSeconds, "second");
     } catch (error) {
-      errorHandler.handleFormatError(error, 'relativeTime', value, {
-        source: 'useTorqIntl',
-        action: 'formatRelativeTime',
+      errorHandler.handleFormatError(error, "relativeTime", value, {
+        source: "useTorqIntl",
+        action: "formatRelativeTime",
         metadata: { locale: localeToUse, options },
       });
       return formatDate(date);
@@ -119,11 +119,16 @@ export function useTorqIntl() {
     try {
       return new Intl.DateTimeFormat(localeToUse, options).formatRange(start, end);
     } catch (error) {
-      errorHandler.handleFormatError(error, 'dateRange', { startDate, endDate }, {
-        source: 'useTorqIntl',
-        action: 'formatDateRange',
-        metadata: { locale: localeToUse, options },
-      });
+      errorHandler.handleFormatError(
+        error,
+        "dateRange",
+        { startDate, endDate },
+        {
+          source: "useTorqIntl",
+          action: "formatDateRange",
+          metadata: { locale: localeToUse, options },
+        }
+      );
       return `${formatDate(start, options)} - ${formatDate(end, options)}`;
     }
   };
@@ -136,9 +141,9 @@ export function useTorqIntl() {
         ...options,
       }).format(value);
     } catch (error) {
-      errorHandler.handleFormatError(error, 'compactNumber', value, {
-        source: 'useTorqIntl',
-        action: 'formatCompactNumber',
+      errorHandler.handleFormatError(error, "compactNumber", value, {
+        source: "useTorqIntl",
+        action: "formatCompactNumber",
         metadata: { locale: localeToUse, options },
       });
       return formatNumber(value, options);
@@ -153,9 +158,9 @@ export function useTorqIntl() {
     try {
       return new Intl.ListFormat(localeToUse, options).format(items);
     } catch (error) {
-      errorHandler.handleFormatError(error, 'list', items, {
-        source: 'useTorqIntl',
-        action: 'formatList',
+      errorHandler.handleFormatError(error, "list", items, {
+        source: "useTorqIntl",
+        action: "formatList",
         metadata: { locale: localeToUse, options },
       });
       return items.join(", ");

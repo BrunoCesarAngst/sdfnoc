@@ -8,14 +8,9 @@
  * - Mantém contexto sobre onde o erro ocorreu
  */
 
-import { logger } from './logger';
+import { logger } from "./logger";
 
-export type ErrorCategory =
-  | 'validation'
-  | 'network'
-  | 'format'
-  | 'component'
-  | 'unknown';
+export type ErrorCategory = "validation" | "network" | "format" | "component" | "unknown";
 
 export interface ErrorContext {
   /** Componente ou função onde o erro ocorreu */
@@ -65,8 +60,8 @@ class ErrorHandler {
     context?: ErrorContext
   ): HandledError {
     const handledError: HandledError = {
-      category: 'format',
-      userMessage: 'Erro ao formatar dados. Tente novamente.',
+      category: "format",
+      userMessage: "Erro ao formatar dados. Tente novamente.",
       technicalMessage: `Erro ao formatar ${formatType}: ${this.getErrorMessage(error)}`,
       originalError: error,
       context: {
@@ -95,13 +90,13 @@ class ErrorHandler {
     context?: ErrorContext
   ): HandledError {
     const handledError: HandledError = {
-      category: 'validation',
+      category: "validation",
       userMessage: `Erro de validação no campo ${field}.`,
       technicalMessage: `Erro de validação: ${this.getErrorMessage(error)}`,
       originalError: error,
       context: {
         ...context,
-        action: 'validation',
+        action: "validation",
         metadata: {
           ...context?.metadata,
           field,
@@ -125,8 +120,8 @@ class ErrorHandler {
     context?: ErrorContext
   ): HandledError {
     const handledError: HandledError = {
-      category: 'component',
-      userMessage: 'Ocorreu um erro inesperado. Tente recarregar a página.',
+      category: "component",
+      userMessage: "Ocorreu um erro inesperado. Tente recarregar a página.",
       technicalMessage: `Erro no componente ${componentName}: ${this.getErrorMessage(error)}`,
       originalError: error,
       context: {
@@ -144,19 +139,15 @@ class ErrorHandler {
   /**
    * Trata um erro de rede
    */
-  handleNetworkError(
-    error: Error | unknown,
-    url?: string,
-    context?: ErrorContext
-  ): HandledError {
+  handleNetworkError(error: Error | unknown, url?: string, context?: ErrorContext): HandledError {
     const handledError: HandledError = {
-      category: 'network',
-      userMessage: 'Erro de conexão. Verifique sua internet e tente novamente.',
+      category: "network",
+      userMessage: "Erro de conexão. Verifique sua internet e tente novamente.",
       technicalMessage: `Erro de rede: ${this.getErrorMessage(error)}`,
       originalError: error,
       context: {
         ...context,
-        action: 'network_request',
+        action: "network_request",
         metadata: {
           ...context?.metadata,
           url,
@@ -172,13 +163,10 @@ class ErrorHandler {
   /**
    * Trata um erro genérico
    */
-  handleUnknownError(
-    error: Error | unknown,
-    context?: ErrorContext
-  ): HandledError {
+  handleUnknownError(error: Error | unknown, context?: ErrorContext): HandledError {
     const handledError: HandledError = {
-      category: 'unknown',
-      userMessage: 'Ocorreu um erro inesperado.',
+      category: "unknown",
+      userMessage: "Ocorreu um erro inesperado.",
       technicalMessage: `Erro desconhecido: ${this.getErrorMessage(error)}`,
       originalError: error,
       context: context || {},
@@ -194,11 +182,7 @@ class ErrorHandler {
    */
   private processError(error: HandledError): void {
     // Log em desenvolvimento
-    logger.error(
-      error.technicalMessage,
-      error.originalError,
-      error.context
-    );
+    logger.error(error.technicalMessage, error.originalError, error.context);
 
     // Adicionar à fila
     this.errorQueue.push(error);
@@ -211,7 +195,7 @@ class ErrorHandler {
       try {
         this.productionHandler(error);
       } catch (handlerError) {
-        logger.error('Erro ao processar handler de produção', handlerError);
+        logger.error("Erro ao processar handler de produção", handlerError);
       }
     }
   }
@@ -223,10 +207,10 @@ class ErrorHandler {
     if (error instanceof Error) {
       return error.message;
     }
-    if (typeof error === 'string') {
+    if (typeof error === "string") {
       return error;
     }
-    return 'Erro desconhecido';
+    return "Erro desconhecido";
   }
 
   /**
@@ -248,4 +232,3 @@ class ErrorHandler {
 export const errorHandler = new ErrorHandler();
 
 // Tipos já exportados acima como interfaces
-

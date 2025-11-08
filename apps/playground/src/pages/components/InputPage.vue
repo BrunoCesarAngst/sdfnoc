@@ -1,16 +1,11 @@
 <script setup lang="ts">
-import { ref } from 'vue';
-import {
-  TorqInput,
-  TorqCard,
-  TorqSection,
-  TorqBreadcrumb,
-} from '@torq/ds';
+import { ref } from "vue";
+import { TorqInput, TorqCard, TorqSection, TorqBreadcrumb } from "@torq/ds";
 
-const name = ref('');
-const email = ref('');
-const password = ref('');
-const phone = ref('');
+const name = ref("");
+const email = ref("");
+const password = ref("");
+const phone = ref("");
 </script>
 
 <template>
@@ -44,9 +39,7 @@ const phone = ref('');
     <!-- Tipos -->
     <TorqCard>
       <h2 class="text-2xl font-semibold mb-4 text-fg">Tipos de Input</h2>
-      <p class="text-sm text-fg-secondary mb-4">
-        Suporte para diferentes tipos de entrada HTML5.
-      </p>
+      <p class="text-sm text-fg-secondary mb-4">Suporte para diferentes tipos de entrada HTML5.</p>
       <div class="space-y-4 max-w-md">
         <TorqInput v-model="email" type="email" label="Email" />
         <TorqInput v-model="password" type="password" label="Senha" />
@@ -70,9 +63,7 @@ const phone = ref('');
     <!-- Estados -->
     <TorqCard>
       <h2 class="text-2xl font-semibold mb-4 text-fg">Estados</h2>
-      <p class="text-sm text-fg-secondary mb-4">
-        Estados visuais para feedback ao usuário.
-      </p>
+      <p class="text-sm text-fg-secondary mb-4">Estados visuais para feedback ao usuário.</p>
       <div class="space-y-4 max-w-md">
         <TorqInput v-model="name" label="Normal" placeholder="Campo normal" />
         <TorqInput v-model="name" label="Desabilitado" placeholder="Campo desabilitado" disabled />
@@ -82,8 +73,10 @@ const phone = ref('');
     <!-- Código de Exemplo -->
     <TorqCard>
       <h2 class="text-2xl font-semibold mb-4 text-fg">Como Usar</h2>
-      <div class="bg-gray-900 dark:bg-gray-950 rounded-lg p-4 overflow-x-auto">
-        <pre class="text-sm text-gray-100"><code>&lt;script setup lang="ts"&gt;
+      <div
+        class="bg-[var(--color-gray-900)] dark:bg-[var(--color-gray-950)] rounded-lg p-4 overflow-x-auto"
+      >
+        <pre class="text-sm text-[var(--color-gray-50)]"><code>&lt;script setup lang="ts"&gt;
 import { ref } from 'vue';
 import { TorqInput } from '@torq/ds';
 
@@ -101,4 +94,3 @@ const email = ref('');
     </TorqCard>
   </div>
 </template>
-

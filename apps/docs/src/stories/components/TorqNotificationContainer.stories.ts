@@ -1,9 +1,8 @@
-import type { Meta, StoryObj } from '@storybook/vue3';
-import { defineComponent, ref } from 'vue';
-import { TorqNotificationContainer, TorqBtn, useTorqNotifications } from '@torq/ds';
+import type { Meta, StoryObj } from "@storybook/vue3";
+import { TorqNotificationContainer, TorqBtn, useTorqNotifications } from "@torq/ds";
 
 const meta: Meta = {
-  title: 'Components/TorqNotificationContainer',
+  title: "Components/TorqNotificationContainer",
   parameters: {
     docs: {
       description: {
@@ -31,24 +30,24 @@ export const Default: Story = {
     setup() {
       const notifications = useTorqNotifications({
         defaultDuration: 5000,
-        position: 'top-right',
+        position: "top-right",
         maxNotifications: 5,
       });
 
       const addInfo = () => {
-        notifications.info('Esta é uma notificação de informação', 'Info');
+        notifications.info("Esta é uma notificação de informação", "Info");
       };
 
       const addSuccess = () => {
-        notifications.success('Operação realizada com sucesso!', 'Sucesso');
+        notifications.success("Operação realizada com sucesso!", "Sucesso");
       };
 
       const addWarning = () => {
-        notifications.warning('Atenção: Esta ação requer confirmação', 'Aviso');
+        notifications.warning("Atenção: Esta ação requer confirmação", "Aviso");
       };
 
       const addError = () => {
-        notifications.error('Ocorreu um erro ao processar a solicitação', 'Erro');
+        notifications.error("Ocorreu um erro ao processar a solicitação", "Erro");
       };
 
       return {
@@ -98,25 +97,21 @@ export const Positions: Story = {
     components: { TorqNotificationContainer, TorqBtn },
     setup() {
       const positions = [
-        'top-right',
-        'top-left',
-        'bottom-right',
-        'bottom-left',
-        'top-center',
-        'bottom-center',
+        "top-right",
+        "top-left",
+        "bottom-right",
+        "bottom-left",
+        "top-center",
+        "bottom-center",
       ] as const;
 
       const notifications = useTorqNotifications({
         defaultDuration: 3000,
-        position: 'top-right',
+        position: "top-right",
       });
 
-      const addNotification = (position: typeof positions[number]) => {
-        notifications.info(
-          `Notificação na posição ${position}`,
-          'Posição',
-          3000
-        );
+      const addNotification = (position: (typeof positions)[number]) => {
+        notifications.info(`Notificação na posição ${position}`, "Posição", 3000);
       };
 
       return {
@@ -162,19 +157,19 @@ export const AutoDismiss: Story = {
     setup() {
       const notifications = useTorqNotifications({
         defaultDuration: 2000,
-        position: 'top-right',
+        position: "top-right",
       });
 
       const addShort = () => {
-        notifications.info('Esta notificação desaparece em 2 segundos', 'Curta', 2000);
+        notifications.info("Esta notificação desaparece em 2 segundos", "Curta", 2000);
       };
 
       const addLong = () => {
-        notifications.info('Esta notificação desaparece em 5 segundos', 'Longa', 5000);
+        notifications.info("Esta notificação desaparece em 5 segundos", "Longa", 5000);
       };
 
       const addPersistent = () => {
-        notifications.info('Esta notificação não desaparece automaticamente', 'Persistente', 0);
+        notifications.info("Esta notificação não desaparece automaticamente", "Persistente", 0);
       };
 
       return {
@@ -214,4 +209,3 @@ export const AutoDismiss: Story = {
     `,
   }),
 };
-

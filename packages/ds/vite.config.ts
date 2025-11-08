@@ -34,6 +34,7 @@ export default defineConfig({
       fileName: "index",
       formats: ["es", "umd"],
     },
+    emptyOutDir: false,
     rollupOptions: {
       external: ["vue"],
       output: {

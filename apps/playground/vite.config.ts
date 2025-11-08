@@ -80,6 +80,7 @@ export default defineConfig({
   // resolve aliases para usar arquivos fonte diretamente em desenvolvimento
   resolve: {
     alias: {
+      "@": resolve(__dirname, "./src"),
       // usa o arquivo fonte do tokens.css para desenvolvimento (hot reload)
       "@torq/tokens/tokens.css": resolve(__dirname, "../../packages/tokens/src/tokens.css"),
       // mantém compatibilidade com theme.css (redireciona para tokens.css)

@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import { ref } from 'vue';
-import { TorqTextField, TorqCard, TorqSection, TorqBreadcrumb } from '@torq/ds';
+import { ref } from "vue";
+import { TorqTextField, TorqCard, TorqSection, TorqBreadcrumb } from "@torq/ds";
 
-const name = ref('');
-const email = ref('');
-const phone = ref('');
-const cpf = ref('');
+const name = ref("");
+const email = ref("");
+const phone = ref("");
+const cpf = ref("");
 </script>
 
 <template>
@@ -42,12 +42,15 @@ const cpf = ref('');
 
     <TorqCard>
       <h2 class="text-2xl font-semibold mb-4 text-fg">Como Usar</h2>
-      <div class="bg-gray-900 dark:bg-gray-950 rounded-lg p-4 overflow-x-auto">
-        <pre class="text-sm text-gray-100"><code>&lt;TorqTextField v-model="name" label="Nome" hint="Dica de ajuda" /&gt;
+      <div
+        class="bg-[var(--color-gray-900)] dark:bg-[var(--color-gray-950)] rounded-lg p-4 overflow-x-auto"
+      >
+        <pre
+          class="text-sm text-[var(--color-gray-50)]"
+        ><code>&lt;TorqTextField v-model="name" label="Nome" hint="Dica de ajuda" /&gt;
 &lt;TorqTextField v-model="phone" label="Telefone" mask="(##) #####-####" /&gt;
 &lt;TorqTextField v-model="email" label="Email" type="email" required /&gt;</code></pre>
       </div>
     </TorqCard>
   </div>
 </template>
-

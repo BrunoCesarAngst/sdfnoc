@@ -16,9 +16,19 @@ export type { BreadcrumbItem };
 // Tentar obter o router do Vue Router (opcional)
 // Usa getCurrentInstance para acessar o router injetado via globalProperties
 const instance = getCurrentInstance();
-const router = (instance?.appContext?.config?.globalProperties?.$router as {
-  push: (to: string | { name?: string; path?: string; params?: Record<string, unknown>; query?: Record<string, unknown> }) => void;
-} | null) || null;
+const router =
+  (instance?.appContext?.config?.globalProperties?.$router as {
+    push: (
+      to:
+        | string
+        | {
+            name?: string;
+            path?: string;
+            params?: Record<string, unknown>;
+            query?: Record<string, unknown>;
+          }
+    ) => void;
+  } | null) || null;
 
 const props = withDefaults(defineProps<TorqBreadcrumbProps>(), {
   items: () => [],

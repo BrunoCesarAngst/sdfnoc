@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { ref } from 'vue';
-import { TorqDateField, TorqCard, TorqSection, TorqBreadcrumb } from '@torq/ds';
+import { ref } from "vue";
+import { TorqDateField, TorqCard, TorqSection, TorqBreadcrumb } from "@torq/ds";
 
-const dateValue = ref('');
-const birthDate = ref('');
+const dateValue = ref("");
+const birthDate = ref("");
 </script>
 
 <template>
@@ -32,8 +32,10 @@ const birthDate = ref('');
 
     <TorqCard>
       <h2 class="text-2xl font-semibold mb-4 text-fg">Como Usar</h2>
-      <div class="bg-gray-900 dark:bg-gray-950 rounded-lg p-4 overflow-x-auto">
-        <pre class="text-sm text-gray-100"><code>&lt;script setup lang="ts"&gt;
+      <div
+        class="bg-[var(--color-gray-900)] dark:bg-[var(--color-gray-950)] rounded-lg p-4 overflow-x-auto"
+      >
+        <pre class="text-sm text-[var(--color-gray-50)]"><code>&lt;script setup lang="ts"&gt;
 import { ref } from 'vue';
 import { TorqDateField } from '@torq/ds';
 
@@ -47,4 +49,3 @@ const date = ref('');
     </TorqCard>
   </div>
 </template>
-

@@ -1,12 +1,6 @@
 <script setup lang="ts">
-import { ref } from 'vue';
-import {
-  TorqBtn,
-  TorqCard,
-  TorqSection,
-  TorqIcon,
-  TorqBreadcrumb,
-} from '@torq/ds';
+import { ref } from "vue";
+import { TorqBtn, TorqCard, TorqSection, TorqIcon, TorqBreadcrumb } from "@torq/ds";
 
 const loading = ref(false);
 
@@ -75,7 +69,7 @@ function handleLoading() {
         <TorqBtn variant="primary">Normal</TorqBtn>
         <TorqBtn variant="primary" disabled>Disabled</TorqBtn>
         <TorqBtn variant="primary" :loading="loading" @click="handleLoading">
-          {{ loading ? 'Carregando...' : 'Clique para carregar' }}
+          {{ loading ? "Carregando..." : "Clique para carregar" }}
         </TorqBtn>
       </div>
     </TorqCard>
@@ -114,9 +108,7 @@ function handleLoading() {
       </p>
       <div class="p-6 bg-bg-secondary rounded-lg border border-border">
         <div class="flex gap-3 justify-end">
-          <TorqBtn variant="ghost" @click="router.push('/components')">
-            Cancelar
-          </TorqBtn>
+          <TorqBtn variant="ghost" @click="router.push('/components')"> Cancelar </TorqBtn>
           <TorqBtn variant="primary">
             <TorqIcon icon="mdi:content-save" size="16" class="mr-2" />
             Salvar Alterações
@@ -128,8 +120,10 @@ function handleLoading() {
     <!-- Código de Exemplo -->
     <TorqCard>
       <h2 class="text-2xl font-semibold mb-4 text-fg">Como Usar</h2>
-      <div class="bg-gray-900 dark:bg-gray-950 rounded-lg p-4 overflow-x-auto">
-        <pre class="text-sm text-gray-100"><code>&lt;script setup lang="ts"&gt;
+      <div
+        class="bg-[var(--color-gray-900)] dark:bg-[var(--color-gray-950)] rounded-lg p-4 overflow-x-auto"
+      >
+        <pre class="text-sm text-[var(--color-gray-50)]"><code>&lt;script setup lang="ts"&gt;
 import { TorqBtn, TorqIcon } from '@torq/ds';
 &lt;/script&gt;
 
@@ -157,4 +151,3 @@ import { TorqBtn, TorqIcon } from '@torq/ds';
     </TorqCard>
   </div>
 </template>
-

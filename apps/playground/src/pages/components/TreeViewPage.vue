@@ -1,29 +1,29 @@
 <script setup lang="ts">
-import { TorqTreeView, TorqCard, TorqSection, TorqBreadcrumb } from '@torq/ds';
+import { TorqTreeView, TorqCard, TorqSection, TorqBreadcrumb } from "@torq/ds";
 
 const treeData = [
   {
-    id: '1',
-    name: 'Documentos',
+    id: "1",
+    name: "Documentos",
     children: [
-      { id: '1-1', name: 'Relatórios' },
-      { id: '1-2', name: 'Apresentações' },
+      { id: "1-1", name: "Relatórios" },
+      { id: "1-2", name: "Apresentações" },
     ],
   },
   {
-    id: '2',
-    name: 'Imagens',
+    id: "2",
+    name: "Imagens",
     children: [
-      { id: '2-1', name: 'Fotos' },
-      { id: '2-2', name: 'Ilustrações' },
+      { id: "2-1", name: "Fotos" },
+      { id: "2-2", name: "Ilustrações" },
     ],
   },
   {
-    id: '3',
-    name: 'Vídeos',
+    id: "3",
+    name: "Vídeos",
     children: [
-      { id: '3-1', name: 'Tutoriais' },
-      { id: '3-2', name: 'Demonstrações' },
+      { id: "3-1", name: "Tutoriais" },
+      { id: "3-2", name: "Demonstrações" },
     ],
   },
 ];
@@ -59,8 +59,10 @@ const treeData = [
 
     <TorqCard>
       <h2 class="text-2xl font-semibold mb-4 text-fg">Como Usar</h2>
-      <div class="bg-gray-900 dark:bg-gray-950 rounded-lg p-4 overflow-x-auto">
-        <pre class="text-sm text-gray-100"><code>&lt;script setup lang="ts"&gt;
+      <div
+        class="bg-[var(--color-gray-900)] dark:bg-[var(--color-gray-950)] rounded-lg p-4 overflow-x-auto"
+      >
+        <pre class="text-sm text-[var(--color-gray-50)]"><code>&lt;script setup lang="ts"&gt;
 import { TorqTreeView } from '@torq/ds';
 
 const treeData = [
@@ -86,4 +88,3 @@ const treeData = [
     </TorqCard>
   </div>
 </template>
-

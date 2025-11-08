@@ -5,9 +5,9 @@
  * que aparecem e desaparecem automaticamente.
  */
 
-import { ref, type Ref } from 'vue';
+import { ref, type Ref } from "vue";
 
-export type NotificationVariant = 'info' | 'success' | 'warning' | 'error';
+export type NotificationVariant = "info" | "success" | "warning" | "error";
 
 export interface Notification {
   id: string;
@@ -22,7 +22,13 @@ export interface UseTorqNotificationsOptions {
   /** Duração padrão das notificações (ms) */
   defaultDuration?: number;
   /** Posição das notificações */
-  position?: 'top-right' | 'top-left' | 'bottom-right' | 'bottom-left' | 'top-center' | 'bottom-center';
+  position?:
+    | "top-right"
+    | "top-left"
+    | "bottom-right"
+    | "bottom-left"
+    | "top-center"
+    | "bottom-center";
   /** Limite máximo de notificações visíveis */
   maxNotifications?: number;
 }
@@ -31,7 +37,7 @@ export interface UseTorqNotificationsReturn {
   /** Lista de notificações ativas */
   notifications: Ref<Notification[]>;
   /** Adiciona uma notificação */
-  add: (notification: Omit<Notification, 'id' | 'timestamp'>) => string;
+  add: (notification: Omit<Notification, "id" | "timestamp">) => string;
   /** Remove uma notificação por ID */
   remove: (id: string) => void;
   /** Remove todas as notificações */
@@ -55,18 +61,13 @@ function generateNotificationId(): string {
 export function useTorqNotifications(
   options: UseTorqNotificationsOptions = {}
 ): UseTorqNotificationsReturn {
-  const {
-    defaultDuration = 5000,
-    maxNotifications = 5,
-  } = options;
+  const { defaultDuration = 5000, maxNotifications = 5 } = options;
 
   // position é usado pelo TorqNotificationContainer, não precisa ser armazenado aqui
 
   const notifications = ref<Notification[]>([]);
 
-  const add = (
-    notification: Omit<Notification, 'id' | 'timestamp'>
-  ): string => {
+  const add = (notification: Omit<Notification, "id" | "timestamp">): string => {
     const id = generateNotificationId();
     const newNotification: Notification = {
       ...notification,
@@ -103,36 +104,20 @@ export function useTorqNotifications(
     notifications.value = [];
   };
 
-  const info = (
-    message: string,
-    title?: string,
-    duration?: number
-  ): string => {
-    return add({ variant: 'info', message, title, duration });
+  const info = (message: string, title?: string, duration?: number): string => {
+    return add({ variant: "info", message, title, duration });
   };
 
-  const success = (
-    message: string,
-    title?: string,
-    duration?: number
-  ): string => {
-    return add({ variant: 'success', message, title, duration });
+  const success = (message: string, title?: string, duration?: number): string => {
+    return add({ variant: "success", message, title, duration });
   };
 
-  const warning = (
-    message: string,
-    title?: string,
-    duration?: number
-  ): string => {
-    return add({ variant: 'warning', message, title, duration });
+  const warning = (message: string, title?: string, duration?: number): string => {
+    return add({ variant: "warning", message, title, duration });
   };
 
-  const error = (
-    message: string,
-    title?: string,
-    duration?: number
-  ): string => {
-    return add({ variant: 'error', message, title, duration });
+  const error = (message: string, title?: string, duration?: number): string => {
+    return add({ variant: "error", message, title, duration });
   };
 
   return {
@@ -146,4 +131,3 @@ export function useTorqNotifications(
     error,
   };
 }
-

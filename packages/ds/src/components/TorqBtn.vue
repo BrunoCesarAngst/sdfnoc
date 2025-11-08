@@ -50,6 +50,18 @@ const handleButtonClick = (event: MouseEvent | KeyboardEvent): void => {
 };
 
 // apresentação visual - 100% tailwind css com wcag aa compliance
+const contentPaddingClasses = computed(() => {
+  const paddingBySize: Record<NonNullable<UseTorqBtnProps["size"]>, string> = {
+    sm: "px-3",
+    md: "px-4",
+    lg: "px-5",
+  };
+
+  const size = btnState.value.size as NonNullable<UseTorqBtnProps["size"]>;
+
+  return paddingBySize[size] ?? paddingBySize.md;
+});
+
 const buttonClasses = computed(() => {
   const baseClasses = [
     "inline-flex",
@@ -223,10 +235,17 @@ const buttonClasses = computed(() => {
     @keydown.space.prevent="handleButtonClick"
   >
     <slot name="prepend" />
-    <span v-if="!loading || $slots.default" class="inline-flex items-center gap-2 text-inherit">
+    <span
+      v-if="!loading || $slots.default"
+      :class="['inline-flex items-center gap-2 text-inherit', contentPaddingClasses]"
+    >
       <slot />
     </span>
-    <span v-if="loading" class="inline-flex items-center gap-2 text-inherit" aria-live="polite">
+    <span
+      v-if="loading"
+      :class="['inline-flex items-center gap-2 text-inherit', contentPaddingClasses]"
+      aria-live="polite"
+    >
       <slot name="loading">
         <svg class="animate-spin h-4 w-4" fill="none" viewBox="0 0 24 24" aria-hidden="true">
           <circle

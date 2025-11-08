@@ -7,7 +7,7 @@
  * - Fornece diferentes níveis de log (debug, info, warn, error)
  */
 
-type LogLevel = 'debug' | 'info' | 'warn' | 'error';
+type LogLevel = "debug" | "info" | "warn" | "error";
 
 interface LoggerConfig {
   /** Se os logs devem ser exibidos (padrão: apenas em desenvolvimento) */
@@ -26,16 +26,17 @@ class Logger {
     const isDevelopment = (() => {
       try {
         // Node.js - usar type assertion para evitar erro de tipo
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        const nodeProcess = typeof (globalThis as any).process !== 'undefined'
-          ? (globalThis as any).process as { env?: { NODE_ENV?: string } }
-          : null;
+
+        const nodeProcess =
+          typeof (globalThis as any).process !== "undefined"
+            ? ((globalThis as any).process as { env?: { NODE_ENV?: string } })
+            : null;
         if (nodeProcess?.env?.NODE_ENV) {
-          return nodeProcess.env.NODE_ENV !== 'production';
+          return nodeProcess.env.NODE_ENV !== "production";
         }
         // Vite/Browser
-        if (typeof import.meta !== 'undefined' && import.meta.env) {
-          return import.meta.env.MODE !== 'production';
+        if (typeof import.meta !== "undefined" && import.meta.env) {
+          return import.meta.env.MODE !== "production";
         }
         // Fallback: assumir desenvolvimento se não conseguir determinar
         return true;
@@ -46,7 +47,7 @@ class Logger {
 
     this.config = {
       enabled: isDevelopment,
-      minLevel: 'debug',
+      minLevel: "debug",
     };
   }
 
@@ -66,7 +67,7 @@ class Logger {
       return false;
     }
 
-    const levels: LogLevel[] = ['debug', 'info', 'warn', 'error'];
+    const levels: LogLevel[] = ["debug", "info", "warn", "error"];
     const minIndex = levels.indexOf(this.config.minLevel);
     const currentIndex = levels.indexOf(level);
     return currentIndex >= minIndex;
@@ -76,12 +77,12 @@ class Logger {
    * Log de debug (mais detalhado)
    */
   debug(message: string, ...args: unknown[]): void {
-    if (this.shouldLog('debug')) {
+    if (this.shouldLog("debug")) {
       console.debug(`[TorqDS Debug] ${message}`, ...args);
     }
     // Sempre chama handler de produção se configurado, mesmo quando enabled=false
     if (this.config.productionHandler && !this.config.enabled) {
-      this.config.productionHandler('debug', message, ...args);
+      this.config.productionHandler("debug", message, ...args);
     }
   }
 
@@ -89,12 +90,12 @@ class Logger {
    * Log de informação
    */
   info(message: string, ...args: unknown[]): void {
-    if (this.shouldLog('info')) {
+    if (this.shouldLog("info")) {
       console.info(`[TorqDS Info] ${message}`, ...args);
     }
     // Sempre chama handler de produção se configurado, mesmo quando enabled=false
     if (this.config.productionHandler && !this.config.enabled) {
-      this.config.productionHandler('info', message, ...args);
+      this.config.productionHandler("info", message, ...args);
     }
   }
 
@@ -102,12 +103,12 @@ class Logger {
    * Log de aviso
    */
   warn(message: string, ...args: unknown[]): void {
-    if (this.shouldLog('warn')) {
+    if (this.shouldLog("warn")) {
       console.warn(`[TorqDS Warn] ${message}`, ...args);
     }
     // Sempre chama handler de produção se configurado, mesmo quando enabled=false
     if (this.config.productionHandler && !this.config.enabled) {
-      this.config.productionHandler('warn', message, ...args);
+      this.config.productionHandler("warn", message, ...args);
     }
   }
 
@@ -115,7 +116,7 @@ class Logger {
    * Log de erro
    */
   error(message: string, error?: Error | unknown, ...args: unknown[]): void {
-    if (this.shouldLog('error')) {
+    if (this.shouldLog("error")) {
       if (error instanceof Error) {
         console.error(`[TorqDS Error] ${message}`, error, ...args);
       } else {
@@ -124,7 +125,7 @@ class Logger {
     }
     // Sempre chama handler de produção se configurado, mesmo quando enabled=false
     if (this.config.productionHandler && !this.config.enabled) {
-      this.config.productionHandler('error', message, error, ...args);
+      this.config.productionHandler("error", message, error, ...args);
     }
   }
 }
@@ -134,4 +135,3 @@ export const logger = new Logger();
 
 // Exportar tipos
 export type { LogLevel, LoggerConfig };
-

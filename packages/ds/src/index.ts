@@ -30,6 +30,7 @@ export { default as TorqTabs } from "./components/TorqTabs.vue";
 export { default as TorqToolbar } from "./components/TorqToolbar.vue";
 export { default as TorqNotificationContainer } from "./components/TorqNotificationContainer.vue";
 export { default as TorqErrorDashboard } from "./components/TorqErrorDashboard.vue";
+export { default as TorqJsonEditor } from "./components/TorqJsonEditor.vue";
 
 // exportar composables
 export { useTorqDarkMode } from "./composables/useTorqDarkMode";
@@ -62,8 +63,14 @@ export {
   useTorqToolbarSearch,
   useTorqToolbarActions,
 } from "./composables/useTorqToolbar";
+export { useTorqJsonEditor } from "./composables/useTorqJsonEditor";
 export type { TabItem } from "./composables/useTorqTabs";
 export type { TorqToolbarAction } from "./composables/useTorqToolbar";
+export type {
+  UseTorqJsonEditorProps,
+  UseTorqJsonEditorState,
+  JsonEditorStatus,
+} from "./composables/useTorqJsonEditor";
 
 // exportar utilitários
 export { iconRegistry } from "./utils/icon-registry";
@@ -74,8 +81,16 @@ export { useTorqNotifications } from "./composables/useTorqNotifications";
 export { getGlobalNotifications, resetGlobalNotifications } from "./utils/notifications-global";
 export type { LogLevel, LoggerConfig } from "./utils/logger";
 export type { HandledError, ErrorContext, ErrorCategory } from "./utils/error-handler";
-export type { UseTorqErrorHandlerOptions, UseTorqErrorHandlerReturn } from "./composables/useTorqErrorHandler";
-export type { Notification, NotificationVariant, UseTorqNotificationsOptions, UseTorqNotificationsReturn } from "./composables/useTorqNotifications";
+export type {
+  UseTorqErrorHandlerOptions,
+  UseTorqErrorHandlerReturn,
+} from "./composables/useTorqErrorHandler";
+export type {
+  Notification,
+  NotificationVariant,
+  UseTorqNotificationsOptions,
+  UseTorqNotificationsReturn,
+} from "./composables/useTorqNotifications";
 
 // i18n - composables e tipos
 export { useI18n, initI18n } from "./i18n";

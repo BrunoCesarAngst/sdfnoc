@@ -1,18 +1,18 @@
 <script setup lang="ts">
-import { ref } from 'vue';
-import { TorqContextMenu, TorqCard, TorqSection, TorqBreadcrumb } from '@torq/ds';
+import { ref } from "vue";
+import { TorqContextMenu, TorqCard, TorqSection, TorqBreadcrumb } from "@torq/ds";
 
 const contextMenuVisible = ref(false);
 const contextMenuX = ref(200);
 const contextMenuY = ref(100);
 
 const contextMenuItems = ref([
-  { label: 'Novo documento', icon: 'mdi:file', action: () => alert('Novo documento') },
-  { label: 'Abrir pasta', icon: 'mdi:folder', action: () => alert('Abrir pasta') },
-  { label: 'Copiar', icon: 'mdi:copy', shortcut: 'Ctrl+C', action: () => alert('Copiar') },
+  { label: "Novo documento", icon: "mdi:file", action: () => alert("Novo documento") },
+  { label: "Abrir pasta", icon: "mdi:folder", action: () => alert("Abrir pasta") },
+  { label: "Copiar", icon: "mdi:copy", shortcut: "Ctrl+C", action: () => alert("Copiar") },
   { divider: true },
-  { label: 'Renomear', icon: 'mdi:edit', action: () => alert('Renomear') },
-  { label: 'Excluir', icon: 'mdi:delete', danger: true, action: () => alert('Excluir') },
+  { label: "Renomear", icon: "mdi:edit", action: () => alert("Renomear") },
+  { label: "Excluir", icon: "mdi:delete", danger: true, action: () => alert("Excluir") },
 ]);
 </script>
 
@@ -62,8 +62,10 @@ const contextMenuItems = ref([
 
     <TorqCard>
       <h2 class="text-2xl font-semibold mb-4 text-fg">Como Usar</h2>
-      <div class="bg-gray-900 dark:bg-gray-950 rounded-lg p-4 overflow-x-auto">
-        <pre class="text-sm text-gray-100"><code>&lt;script setup lang="ts"&gt;
+      <div
+        class="bg-[var(--color-gray-900)] dark:bg-[var(--color-gray-950)] rounded-lg p-4 overflow-x-auto"
+      >
+        <pre class="text-sm text-[var(--color-gray-50)]"><code>&lt;script setup lang="ts"&gt;
 import { ref } from 'vue';
 import { TorqContextMenu } from '@torq/ds';
 
@@ -87,4 +89,3 @@ const items = [
     </TorqCard>
   </div>
 </template>
-

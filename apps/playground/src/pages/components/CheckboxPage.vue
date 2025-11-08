@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { ref } from 'vue';
-import { TorqCheckbox, TorqCard, TorqSection, TorqBreadcrumb } from '@torq/ds';
+import { ref } from "vue";
+import { TorqCheckbox, TorqCard, TorqSection, TorqBreadcrumb } from "@torq/ds";
 
 const checkbox1 = ref(false);
 const checkbox2 = ref(true);
@@ -43,8 +43,10 @@ const checkbox3 = ref(false);
 
     <TorqCard>
       <h2 class="text-2xl font-semibold mb-4 text-fg">Como Usar</h2>
-      <div class="bg-gray-900 dark:bg-gray-950 rounded-lg p-4 overflow-x-auto">
-        <pre class="text-sm text-gray-100"><code>&lt;script setup lang="ts"&gt;
+      <div
+        class="bg-[var(--color-gray-900)] dark:bg-[var(--color-gray-950)] rounded-lg p-4 overflow-x-auto"
+      >
+        <pre class="text-sm text-[var(--color-gray-50)]"><code>&lt;script setup lang="ts"&gt;
 import { ref } from 'vue';
 import { TorqCheckbox } from '@torq/ds';
 
@@ -60,4 +62,3 @@ const checked = ref(false);
     </TorqCard>
   </div>
 </template>
-

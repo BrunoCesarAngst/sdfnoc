@@ -1,17 +1,23 @@
 <script setup lang="ts">
-import { computed, unref } from 'vue';
-import TorqAlert from './TorqAlert.vue';
-import TorqIcon from './TorqIcon.vue';
-import type { Notification, NotificationVariant } from '../composables/useTorqNotifications';
-import type { Ref } from 'vue';
+import { computed, unref } from "vue";
+import TorqAlert from "./TorqAlert.vue";
+import TorqIcon from "./TorqIcon.vue";
+import type { Notification, NotificationVariant } from "../composables/useTorqNotifications";
+import type { Ref } from "vue";
 
 export interface TorqNotificationContainerProps {
   notifications: Notification[] | Ref<Notification[]>;
-  position?: 'top-right' | 'top-left' | 'bottom-right' | 'bottom-left' | 'top-center' | 'bottom-center';
+  position?:
+    | "top-right"
+    | "top-left"
+    | "bottom-right"
+    | "bottom-left"
+    | "top-center"
+    | "bottom-center";
 }
 
 const props = withDefaults(defineProps<TorqNotificationContainerProps>(), {
-  position: 'top-right',
+  position: "top-right",
 });
 
 const emit = defineEmits<{
@@ -20,21 +26,21 @@ const emit = defineEmits<{
 
 const positionClasses = computed(() => {
   const classes: Record<string, string> = {
-    'top-right': 'top-4 right-4',
-    'top-left': 'top-4 left-4',
-    'bottom-right': 'bottom-4 right-4',
-    'bottom-left': 'bottom-4 left-4',
-    'top-center': 'top-4 left-1/2 -translate-x-1/2',
-    'bottom-center': 'bottom-4 left-1/2 -translate-x-1/2',
+    "top-right": "top-4 right-4",
+    "top-left": "top-4 left-4",
+    "bottom-right": "bottom-4 right-4",
+    "bottom-left": "bottom-4 left-4",
+    "top-center": "top-4 left-1/2 -translate-x-1/2",
+    "bottom-center": "bottom-4 left-1/2 -translate-x-1/2",
   };
-  return classes[props.position] || classes['top-right'];
+  return classes[props.position] || classes["top-right"];
 });
 
-const variantMap: Record<NotificationVariant, 'info' | 'success' | 'warning' | 'error'> = {
-  info: 'info',
-  success: 'success',
-  warning: 'warning',
-  error: 'error',
+const variantMap: Record<NotificationVariant, "info" | "success" | "warning" | "error"> = {
+  info: "info",
+  success: "success",
+  warning: "warning",
+  error: "error",
 };
 
 // Garantir que notifications seja reativo
@@ -43,17 +49,14 @@ const notificationsList = computed(() => {
 });
 
 function handleClose(id: string) {
-  emit('close', id);
+  emit("close", id);
 }
 </script>
 
 <template>
   <Teleport to="body">
     <div
-      :class="[
-        'fixed z-[9999] pointer-events-none',
-        positionClasses,
-      ]"
+      :class="['fixed z-[9999] pointer-events-none', positionClasses]"
       role="region"
       aria-live="polite"
       aria-label="Notificações"
@@ -122,18 +125,17 @@ function handleClose(id: string) {
 }
 
 /* Ajustes para posições diferentes */
-[data-position='top-left'] .notification-enter-from,
-[data-position='top-left'] .notification-leave-to,
-[data-position='bottom-left'] .notification-enter-from,
-[data-position='bottom-left'] .notification-leave-to {
+[data-position="top-left"] .notification-enter-from,
+[data-position="top-left"] .notification-leave-to,
+[data-position="bottom-left"] .notification-enter-from,
+[data-position="bottom-left"] .notification-leave-to {
   transform: translateX(-100%);
 }
 
-[data-position='top-center'] .notification-enter-from,
-[data-position='top-center'] .notification-leave-to,
-[data-position='bottom-center'] .notification-enter-from,
-[data-position='bottom-center'] .notification-leave-to {
+[data-position="top-center"] .notification-enter-from,
+[data-position="top-center"] .notification-leave-to,
+[data-position="bottom-center"] .notification-enter-from,
+[data-position="bottom-center"] .notification-leave-to {
   transform: translateY(-100%);
 }
 </style>
-

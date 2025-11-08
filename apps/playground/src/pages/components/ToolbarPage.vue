@@ -1,9 +1,16 @@
 <script setup lang="ts">
-import { TorqToolbar, TorqCard, TorqSection, TorqBreadcrumb, useTorqToolbar, useTorqToolbarActions } from '@torq/ds';
+import {
+  TorqToolbar,
+  TorqCard,
+  TorqSection,
+  TorqBreadcrumb,
+  useTorqToolbar,
+  useTorqToolbarActions,
+} from "@torq/ds";
 
 const crmToolbar = useTorqToolbar({
   initialDense: false,
-  initialSearchQuery: '',
+  initialSearchQuery: "",
   persistDensity: false,
   onSearch: () => {
     // Lógica de busca
@@ -14,22 +21,22 @@ const crmToolbar = useTorqToolbar({
 const crmActions = useTorqToolbarActions({
   initialActions: [
     {
-      id: 'refresh',
-      label: 'Atualizar',
-      icon: 'mdi:refresh',
-      handler: () => alert('Atualizando dados...'),
+      id: "refresh",
+      label: "Atualizar",
+      icon: "mdi:refresh",
+      handler: () => alert("Atualizando dados..."),
     },
     {
-      id: 'export',
-      label: 'Exportar',
-      icon: 'mdi:download',
-      handler: () => alert('Exportando...'),
+      id: "export",
+      label: "Exportar",
+      icon: "mdi:download",
+      handler: () => alert("Exportando..."),
     },
     {
-      id: 'settings',
-      label: 'Configurações',
-      icon: 'mdi:cog',
-      handler: () => alert('Abrindo configurações...'),
+      id: "settings",
+      label: "Configurações",
+      icon: "mdi:cog",
+      handler: () => alert("Abrindo configurações..."),
     },
   ],
   maxVisible: 3,
@@ -66,8 +73,10 @@ const crmActions = useTorqToolbarActions({
 
     <TorqCard>
       <h2 class="text-2xl font-semibold mb-4 text-fg">Como Usar</h2>
-      <div class="bg-gray-900 dark:bg-gray-950 rounded-lg p-4 overflow-x-auto">
-        <pre class="text-sm text-gray-100"><code>&lt;script setup lang="ts"&gt;
+      <div
+        class="bg-[var(--color-gray-900)] dark:bg-[var(--color-gray-950)] rounded-lg p-4 overflow-x-auto"
+      >
+        <pre class="text-sm text-[var(--color-gray-50)]"><code>&lt;script setup lang="ts"&gt;
 import { TorqToolbar, useTorqToolbar, useTorqToolbarActions } from '@torq/ds';
 
 const toolbar = useTorqToolbar({
@@ -97,4 +106,3 @@ const actions = useTorqToolbarActions({
     </TorqCard>
   </div>
 </template>
-
