@@ -13,8 +13,19 @@ import { initI18n, errorHandler, getGlobalNotifications, logger } from "@torq/ds
 
 // MSW - ativa mocks apenas em desenvolvimento
 if (import.meta.env.DEV) {
-  const { worker } = await import("@/mocks/browser");
-  await worker.start({ quiet: true });
+  try {
+    const { startWorker } = await import("@/mocks/browser");
+    const worker = await startWorker();
+
+    // Verificar se o worker está realmente ativo
+    if (worker) {
+      console.log("✅ MSW Worker configurado e pronto para interceptar requisições");
+    }
+  } catch (error) {
+    // Log apenas em desenvolvimento, não quebra a aplicação
+    console.warn("⚠️ MSW não pôde ser iniciado:", error);
+    console.warn("⚠️ As requisições para /api/* podem não funcionar corretamente");
+  }
 }
 
 // Inicializar i18n

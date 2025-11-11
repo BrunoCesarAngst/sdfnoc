@@ -4,7 +4,9 @@ import { OpcionalServiceMock } from "./opcionalService";
 import { ServicoServiceMock } from "./servicoService";
 import { EntidadeServiceMock } from "./entidadeService";
 import { RegraServiceMock } from "./regraService";
-import type { Opcional, Servico, Entidade, Regra } from "./types";
+import type { Opcional, Servico, Entidade, Regra, ProductConfig } from "./types";
+import { generateProductConfigs, generateProductConfig } from "./product-config.mock";
+import { validateConfig } from "./validate-config";
 
 const opcSvc = new OpcionalServiceMock();
 const svcSvc = new ServicoServiceMock();
@@ -127,5 +129,25 @@ export const handlers = [
     if (!existing) return notFound();
     await regSvc.remover(id);
     return new HttpResponse(null, { status: 204 });
+  }),
+
+  // HANDLERS PARA CONFIGURAÇÕES DE PRODUTOS
+  http.get("/api/configs", async () => {
+    const data = generateProductConfigs(20);
+    return HttpResponse.json(data);
+  }),
+
+  http.get("/api/configs/:id", async ({ params }) => {
+    const { id } = params;
+    // Gera uma config com ID específico
+    const config = generateProductConfig();
+    config.id = id as string;
+    return HttpResponse.json(config);
+  }),
+
+  http.post("/api/validate", async ({ request }) => {
+    const body = (await request.json()) as ProductConfig;
+    const result = validateConfig(body);
+    return HttpResponse.json(result);
   }),
 ];

@@ -198,6 +198,14 @@ const components = [
     category: "Layout",
     color: "info",
   },
+  {
+    id: "crudlist",
+    name: "CrudList",
+    description: "Listagem completa com CRUD integrado",
+    icon: "mdi:table-edit",
+    category: "Dados",
+    color: "success",
+  },
 ];
 
 // Agrupar por categoria

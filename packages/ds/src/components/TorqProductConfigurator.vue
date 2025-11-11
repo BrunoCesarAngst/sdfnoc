@@ -1,0 +1,243 @@
+<script setup lang="ts">
+import { computed, watch } from "vue";
+import type { ConfiguratorStep } from "../types/product-configurator";
+import type { ProductConfig } from "../types/product-config";
+import { useTorqProductConfigurator } from "../composables/useTorqProductConfigurator";
+import type { StepperStep } from "../composables/useTorqStepper";
+import TorqStepper from "./TorqStepper.vue";
+import TorqConfiguratorStep from "./TorqConfiguratorStep.vue";
+import TorqCard from "./TorqCard.vue";
+import TorqBtn from "./TorqBtn.vue";
+import TorqIcon from "./TorqIcon.vue";
+import TorqAlert from "./TorqAlert.vue";
+import { useI18n } from "../i18n";
+
+defineOptions({
+  name: "TorqProductConfigurator",
+});
+
+export interface TorqProductConfiguratorProps {
+  /** Configuração de etapas */
+  steps: ConfiguratorStep[];
+  /** Dados do produto (v-model) */
+  modelValue: ProductConfig;
+  /** Modo: 'create' | 'edit' | 'view' */
+  mode?: "create" | "edit" | "view";
+  /** Se permite navegação livre entre etapas */
+  allowFreeNavigation?: boolean;
+  /** Validação automática ao avançar */
+  validateOnNext?: boolean;
+  /** Título do configurador */
+  title?: string;
+}
+
+const props = withDefaults(defineProps<TorqProductConfiguratorProps>(), {
+  mode: "create",
+  allowFreeNavigation: false,
+  validateOnNext: true,
+  title: "Configurador de Produto",
+});
+
+const emit = defineEmits<{
+  (e: "update:modelValue", value: ProductConfig): void;
+  (e: "save", config: ProductConfig): void;
+  (e: "cancel"): void;
+  (e: "step-change", stepIndex: number, step: ConfiguratorStep): void;
+}>();
+
+const { t } = useI18n();
+
+// Composable do configurador
+const configurator = useTorqProductConfigurator({
+  steps: props.steps,
+  initialData: props.modelValue,
+  allowFreeNavigation: props.allowFreeNavigation,
+  validateOnNext: props.validateOnNext,
+  onSave: async (config) => {
+    emit("save", config);
+  },
+  onCancel: () => {
+    emit("cancel");
+  },
+  onStepChange: (stepIndex, step) => {
+    emit("step-change", stepIndex, step);
+  },
+});
+
+// Sincronizar modelValue com productData
+watch(
+  () => props.modelValue,
+  (newValue) => {
+    if (JSON.stringify(newValue) !== JSON.stringify(configurator.productData.value)) {
+      configurator.productData.value = { ...newValue };
+    }
+  },
+  { deep: true }
+);
+
+watch(
+  () => configurator.productData.value,
+  (newValue) => {
+    emit("update:modelValue", { ...newValue });
+  },
+  { deep: true }
+);
+
+// Converter steps para formato do stepper
+const stepperSteps = computed<StepperStep[]>(() => {
+  return props.steps.map((step) => ({
+    id: step.id,
+    nome: step.nome,
+    icon: step.icon,
+    disabled: step.disabled,
+  }));
+});
+
+// Etapa atual
+const currentStepConfig = computed(() => {
+  return props.steps[configurator.currentStep.value];
+});
+
+// Erros da etapa atual
+const currentStepErrors = computed(() => {
+  if (!currentStepConfig.value) return [];
+  return configurator.validationErrors.value[currentStepConfig.value.id] || [];
+});
+
+// Avisos da etapa atual
+const currentStepWarnings = computed(() => {
+  if (!currentStepConfig.value) return [];
+  return configurator.validationWarnings.value[currentStepConfig.value.id] || [];
+});
+
+// Erros por campo (para passar para os componentes)
+const fieldErrors = computed(() => {
+  const errors: Record<string, string[]> = {};
+  // Implementar mapeamento de erros por campo se necessário
+  return errors;
+});
+
+// Avisos por campo
+const fieldWarnings = computed(() => {
+  const warnings: Record<string, string[]> = {};
+  // Implementar mapeamento de avisos por campo se necessário
+  return warnings;
+});
+</script>
+
+<template>
+  <div class="torq-product-configurator space-y-6">
+    <!-- Header -->
+    <div class="flex items-center justify-between">
+      <div>
+        <h1 class="text-2xl font-bold text-gray-900 dark:text-gray-100">{{ title }}</h1>
+        <p v-if="currentStepConfig" class="text-sm text-gray-600 dark:text-gray-400 mt-1">
+          {{ currentStepConfig.description }}
+        </p>
+      </div>
+      <div v-if="mode === 'view'" class="flex items-center gap-2">
+        <TorqIcon icon="mdi:eye" size="20" class="text-gray-500" />
+        <span class="text-sm text-gray-600 dark:text-gray-400">Modo visualização</span>
+      </div>
+    </div>
+
+    <!-- Stepper -->
+    <TorqStepper
+      :model-value="configurator.currentStep.value + 1"
+      :passos="stepperSteps"
+      :passo-total="configurator.currentStep.value + 1"
+      :habilitado="mode !== 'view'"
+      :passo-habilitado="true"
+      @update:model-value="configurator.goToStep($event - 1)"
+      @proximo-passo="configurator.nextStep"
+    />
+
+    <!-- Alertas de validação da etapa atual -->
+    <div v-if="currentStepErrors.length > 0 || currentStepWarnings.length > 0" class="space-y-2">
+      <TorqAlert
+        v-for="(error, index) in currentStepErrors"
+        :key="`error-${index}`"
+        variant="error"
+      >
+        {{ error }}
+      </TorqAlert>
+      <TorqAlert
+        v-for="(warning, index) in currentStepWarnings"
+        :key="`warning-${index}`"
+        variant="warning"
+      >
+        {{ warning }}
+      </TorqAlert>
+    </div>
+
+    <!-- Conteúdo da etapa atual -->
+    <TorqCard padding="lg">
+      <TorqConfiguratorStep
+        v-if="currentStepConfig"
+        :step="currentStepConfig"
+        :model-value="configurator.productData.value"
+        :field-errors="fieldErrors"
+        :field-warnings="fieldWarnings"
+        @update:model-value="configurator.productData.value = $event"
+      />
+    </TorqCard>
+
+    <!-- Footer com botões de navegação -->
+    <div
+      class="flex items-center justify-between pt-4 border-t border-gray-200 dark:border-gray-700"
+    >
+      <div class="flex items-center gap-3">
+        <TorqBtn
+          variant="ghost"
+          size="lg"
+          :disabled="!configurator.canGoBack || mode === 'view'"
+          @click="configurator.previousStep"
+        >
+          <TorqIcon icon="mdi:chevron-left" size="20" class="mr-2" />
+          {{ t("common.previous" as any) || "Anterior" }}
+        </TorqBtn>
+        <TorqBtn v-if="mode !== 'view'" variant="ghost" size="lg" @click="configurator.cancel">
+          {{ t("common.cancel") }}
+        </TorqBtn>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <!-- Informações de validação -->
+        <div v-if="!configurator.isValid" class="flex items-center gap-2 text-sm text-warning-600">
+          <TorqIcon icon="mdi:alert" size="16" />
+          <span>Existem erros de validação</span>
+        </div>
+
+        <!-- Botão próximo -->
+        <TorqBtn
+          v-if="configurator.currentStep.value < steps.length - 1"
+          variant="primary"
+          size="lg"
+          :disabled="!configurator.canProceed || mode === 'view'"
+          @click="configurator.nextStep"
+        >
+          {{ t("common.next") }}
+          <TorqIcon icon="mdi:chevron-right" size="20" class="ml-2" />
+        </TorqBtn>
+
+        <!-- Botão salvar -->
+        <TorqBtn
+          v-else
+          variant="primary"
+          size="lg"
+          :disabled="!configurator.isValid || mode === 'view'"
+          @click="configurator.save"
+        >
+          <TorqIcon icon="mdi:content-save" size="20" class="mr-2" />
+          {{ t("common.save") }}
+        </TorqBtn>
+      </div>
+    </div>
+  </div>
+</template>
+
+<style scoped>
+.torq-product-configurator {
+  @apply w-full;
+}
+</style>

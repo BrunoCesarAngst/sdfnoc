@@ -1,0 +1,388 @@
+<script setup lang="ts">
+import { computed, watch } from "vue";
+import TorqCard from "./TorqCard.vue";
+import TorqToolbar from "./TorqToolbar.vue";
+import TorqTextField from "./TorqTextField.vue";
+import TorqDataTable from "./TorqDataTable.vue";
+import TorqDialog from "./TorqDialog.vue";
+import TorqBtn from "./TorqBtn.vue";
+import TorqIcon from "./TorqIcon.vue";
+import TorqMoneyField from "./TorqMoneyField.vue";
+import TorqDateField from "./TorqDateField.vue";
+import { useTorqCrudList } from "../composables/useTorqCrudList";
+import { useTorqConfirmDialog } from "../composables/useTorqConfirmDialog";
+import type { CrudField, UseTorqCrudListOptions } from "../composables/useTorqCrudList";
+import type { DataTableColumn } from "../composables/useTorqDataTable";
+
+defineOptions({
+  name: "TorqCrudList",
+});
+
+interface Props extends UseTorqCrudListOptions {
+  /** Colunas da tabela */
+  columns: DataTableColumn[];
+  /** Título da listagem */
+  title: string;
+  /** Subtítulo opcional */
+  subtitle?: string;
+  /** Ícone opcional */
+  icon?: string;
+  /** Placeholder da busca */
+  searchPlaceholder?: string;
+  /** Se mostra botão de novo */
+  showNewButton?: boolean;
+  /** Texto do botão novo */
+  newButtonText?: string;
+  /** Se mostra ações na tabela */
+  showActions?: boolean;
+  /** Largura do diálogo de formulário */
+  dialogWidth?: string;
+  /** Chave do item (padrão: 'id') */
+  itemKey?: string;
+}
+
+const props = withDefaults(defineProps<Props>(), {
+  novoAcao: true,
+  editarAcao: true,
+  excluirAcao: true,
+  searchPlaceholder: "Buscar...",
+  showNewButton: true,
+  newButtonText: "Novo",
+  showActions: true,
+  dialogWidth: "600px",
+  itemKey: "id",
+  subtitle: undefined,
+  icon: undefined,
+  campos: () => [],
+});
+
+const emit = defineEmits<{
+  (e: "create", item: Record<string, unknown>): void;
+  (e: "update", item: Record<string, unknown>): void;
+  (e: "delete", id: string | number): void;
+  (e: "row-click", row: unknown): void;
+  (e: "row-dblclick", row: unknown): void;
+}>();
+
+// i18n não usado diretamente aqui, mas pode ser usado no futuro
+// const { t } = useI18n();
+
+// Composable CRUD
+const crud = useTorqCrudList(props);
+
+// Composable de confirmação
+const confirmDialog = useTorqConfirmDialog();
+
+// Colunas com ações
+const columnsWithActions = computed<DataTableColumn[]>(() => {
+  if (!props.showActions || (!props.editarAcao && !props.excluirAcao)) {
+    return props.columns;
+  }
+
+  return [
+    ...props.columns,
+    {
+      key: "__actions__",
+      label: "Ações",
+      width: "120px",
+      fixed: "right" as const,
+      sortable: false,
+    },
+  ];
+});
+
+// Validar formulário
+function validateForm(): boolean {
+  if (!props.campos || props.campos.length === 0) return true;
+
+  for (const field of props.campos) {
+    if (field.obrigatorio) {
+      const value = crud.item.value[field.value];
+      if (value === undefined || value === null || value === "") {
+        return false;
+      }
+    }
+  }
+  return true;
+}
+
+// Salvar com validação
+async function handleSave() {
+  if (!validateForm()) {
+    await confirmDialog.abrirOkDialog(
+      "Por favor, preencha todos os campos obrigatórios.",
+      "Validação"
+    );
+    return;
+  }
+
+  const itemId = crud.item.value[props.itemKey];
+  if (itemId) {
+    emit("update", crud.item.value);
+  } else {
+    emit("create", crud.item.value);
+  }
+
+  await crud.salvar();
+}
+
+// Confirmar exclusão
+async function handleDelete(item: unknown) {
+  const itemObj = item as Record<string, unknown>;
+  const itemId = itemObj[props.itemKey];
+  const itemName = itemObj.nome || itemObj.name || itemId || "este item";
+
+  const resposta = await confirmDialog.abrirGeneralDialog(
+    `Tem certeza que deseja excluir ${itemName}?`,
+    "Confirmar exclusão"
+  );
+
+  if (resposta === true) {
+    emit("delete", itemId as string | number);
+    crud.removerItem(item);
+    await crud.confirmaExclusao();
+  }
+}
+
+// Abrir para edição
+async function handleEdit(item: unknown) {
+  emit("row-click", item);
+  await crud.abrirItem(item);
+}
+
+// Atualizar valor do campo
+function updateFieldValue(field: CrudField, value: unknown) {
+  crud.item.value[field.value] = value;
+}
+
+// Obter valor do campo
+function getFieldValue(field: CrudField): string | number | null {
+  const value = crud.item.value[field.value];
+
+  if (value === undefined || value === null) {
+    return field.tipo === "decimal" || field.tipo === "number" ? null : "";
+  }
+
+  if (field.tipo === "decimal" || field.tipo === "number") {
+    return typeof value === "number" ? value : Number(value);
+  }
+
+  return typeof value === "string" ? value : String(value);
+}
+
+// Observar mudanças no filtro para atualizar a busca
+watch(
+  () => crud.filtro.value,
+  () => {
+    // A busca já é feita automaticamente pelo composable
+  }
+);
+</script>
+
+<template>
+  <div class="torq-crud-list w-full">
+    <!-- Toolbar com busca -->
+    <TorqCard class="p-0 overflow-hidden">
+      <TorqToolbar :title="props.title" variant="elevated">
+        <template #title>
+          <div class="flex items-center gap-3">
+            <div
+              v-if="props.icon"
+              class="flex items-center justify-center h-10 w-10 rounded-full bg-torq-primary-50 text-torq-primary-600"
+            >
+              <TorqIcon :icon="props.icon" size="lg" />
+            </div>
+
+            <div class="flex flex-col">
+              <span class="text-lg font-semibold text-torq-neutral-900">{{ props.title }}</span>
+              <span v-if="props.subtitle" class="text-sm text-torq-neutral-500">{{
+                props.subtitle
+              }}</span>
+            </div>
+          </div>
+        </template>
+
+        <template #search="{ dense: isDense }">
+          <TorqTextField
+            v-model="crud.filtro.value"
+            :dense="isDense"
+            :placeholder="props.searchPlaceholder"
+            clearable
+            data-testid="torq-crud-list-search"
+          />
+        </template>
+
+        <template #actions="{ dense: isDense }">
+          <div class="flex items-center" :class="isDense ? 'gap-2' : 'gap-3'">
+            <slot name="toolbar-actions" :dense="isDense" :crud="crud">
+              <TorqBtn
+                v-if="props.showNewButton && props.novoAcao"
+                :size="isDense ? 'sm' : 'md'"
+                variant="primary"
+                @click="crud.novoItem"
+              >
+                <TorqIcon icon="mdi:plus" class="mr-2" />
+                {{ props.newButtonText }}
+              </TorqBtn>
+            </slot>
+          </div>
+        </template>
+      </TorqToolbar>
+
+      <!-- Tabela -->
+      <TorqDataTable
+        :data="crud.registros.value as Record<string, unknown>[]"
+        :columns="columnsWithActions"
+        :loading="crud.loading.value"
+        :item-key="props.itemKey"
+        :page="crud.page.value"
+        :items-per-page="crud.itemsPerPage.value"
+        :total-items="crud.totalItems.value"
+        :server-side="true"
+        hide-toolbar
+        hide-search
+        class="border-x border-b border-border rounded-b-xl overflow-hidden"
+        @update:page="(p: number) => (crud.page.value = p)"
+        @update:items-per-page="(ipp: number) => (crud.itemsPerPage.value = ipp)"
+        @row-dblclick="handleEdit"
+      >
+        <!-- Coluna de ações (slot passado para TorqDataTable) -->
+        <template #cell-__actions__="{ row }">
+          <div class="flex items-center justify-end gap-1 min-w-[100px]">
+            <slot name="row-actions" :row="row" :crud="crud">
+              <TorqBtn
+                v-if="props.editarAcao"
+                size="sm"
+                variant="ghost"
+                class="min-w-[32px] h-8"
+                :aria-label="`Editar ${(row as Record<string, unknown>)[props.itemKey]}`"
+                @click.stop="handleEdit(row)"
+              >
+                <TorqIcon icon="mdi:pencil" size="18" />
+              </TorqBtn>
+              <TorqBtn
+                v-if="props.excluirAcao"
+                size="sm"
+                variant="ghost"
+                color="danger"
+                class="min-w-[32px] h-8"
+                :aria-label="`Excluir ${(row as Record<string, unknown>)[props.itemKey]}`"
+                @click.stop="handleDelete(row)"
+              >
+                <TorqIcon icon="mdi:trash-can" size="18" />
+              </TorqBtn>
+            </slot>
+          </div>
+        </template>
+      </TorqDataTable>
+
+      <!-- Estado vazio -->
+      <div
+        v-if="!crud.registros.value.length && !crud.loading.value"
+        class="py-10 text-center text-sm text-torq-neutral-500 border-x border-b border-border rounded-b-xl"
+        data-testid="torq-crud-list-empty"
+      >
+        <slot name="empty">Nenhum registro encontrado.</slot>
+      </div>
+    </TorqCard>
+
+    <!-- Diálogo de criação/edição -->
+    <TorqDialog
+      v-model="crud.dialog.value"
+      :titulo="
+        crud.item.value[props.itemKey] ? `Editar ${props.placeholder}` : `Novo ${props.placeholder}`
+      "
+      :width="props.dialogWidth"
+      :show-actions="true"
+      @click:ok="handleSave"
+      @click:cancelar="crud.dialog.value = false"
+    >
+      <div class="space-y-4">
+        <slot name="form" :item="crud.item" :fields="props.campos">
+          <!-- Campo decimal -->
+          <template v-for="field in props.campos" :key="field.id">
+            <TorqMoneyField
+              v-if="field.tipo === 'decimal'"
+              :id="`field-${field.id}`"
+              :model-value="getFieldValue(field)"
+              :label="field.text"
+              :obrigatorio="field.obrigatorio"
+              :decimais="field.decimais ?? 2"
+              :maxlength="field.maxlength"
+              @update:model-value="(val: unknown) => updateFieldValue(field, val)"
+            />
+
+            <!-- Campo data -->
+            <TorqDateField
+              v-else-if="field.tipo === 'date'"
+              :id="`field-${field.id}`"
+              :model-value="getFieldValue(field) as string"
+              :label="field.text"
+              :obrigatorio="field.obrigatorio"
+              @update:model-value="(val: unknown) => updateFieldValue(field, val)"
+            />
+
+            <!-- Campo número -->
+            <TorqTextField
+              v-else-if="field.tipo === 'number'"
+              :id="`field-${field.id}`"
+              :model-value="getFieldValue(field)"
+              :label="field.text"
+              :obrigatorio="field.obrigatorio"
+              :maxlength="field.maxlength"
+              @update:model-value="(val: unknown) => updateFieldValue(field, val)"
+            />
+
+            <!-- Campo email -->
+            <TorqTextField
+              v-else-if="field.tipo === 'email'"
+              :id="`field-${field.id}`"
+              :model-value="getFieldValue(field)"
+              :label="field.text"
+              :obrigatorio="field.obrigatorio"
+              type="email"
+              :maxlength="field.maxlength"
+              @update:model-value="(val: unknown) => updateFieldValue(field, val)"
+            />
+
+            <!-- Campo telefone -->
+            <TorqTextField
+              v-else-if="field.tipo === 'tel'"
+              :id="`field-${field.id}`"
+              :model-value="getFieldValue(field)"
+              :label="field.text"
+              :obrigatorio="field.obrigatorio"
+              type="tel"
+              :maxlength="field.maxlength"
+              @update:model-value="(val: unknown) => updateFieldValue(field, val)"
+            />
+
+            <!-- Campo texto (padrão) -->
+            <TorqTextField
+              v-else
+              :id="`field-${field.id}`"
+              :model-value="getFieldValue(field)"
+              :label="field.text"
+              :obrigatorio="field.obrigatorio"
+              :maxlength="field.maxlength"
+              @update:model-value="(val: unknown) => updateFieldValue(field, val)"
+            />
+          </template>
+        </slot>
+      </div>
+    </TorqDialog>
+
+    <!-- Diálogo de confirmação de exclusão -->
+    <TorqConfirmDialog
+      v-model="confirmDialog.dialogOpen.value"
+      :mensagem="confirmDialog.dialogMessage.value"
+      :titulo="confirmDialog.dialogTitle.value"
+      :tipo="confirmDialog.dialogType.value"
+      :width="confirmDialog.dialogWidth.value"
+      @sim="confirmDialog.responderSim"
+      @nao="confirmDialog.responderNao"
+      @ok="confirmDialog.responderOk"
+      @cancelar="confirmDialog.responderCancelar"
+    />
+  </div>
+</template>

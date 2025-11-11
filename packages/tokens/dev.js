@@ -7,6 +7,7 @@
 
 const fs = require("fs");
 const path = require("path");
+const chokidar = require("chokidar");
 
 // Lista de arquivos CSS que devem ser copiados
 const FILES_TO_COPY = ["primitives.css", "semantic-tokens.css", "tailwind-theme.css", "tokens.css"];
@@ -60,33 +61,56 @@ function startWatch() {
 
   console.log("\n🔄 Aguardando mudanças nos arquivos...\n");
 
-  // Monitora cada arquivo individualmente
-  FILES_TO_COPY.forEach((file) => {
-    const filePath = path.join(SRC_DIR, file);
+  const usePolling = process.env.CHOKIDAR_USEPOLLING === "1";
+  const interval = process.env.CHOKIDAR_INTERVAL
+    ? parseInt(process.env.CHOKIDAR_INTERVAL, 10)
+    : undefined;
 
-    if (!fs.existsSync(filePath)) {
-      console.warn(`⚠️  Arquivo não encontrado: ${filePath}`);
+  const watcherOptions = {
+    persistent: true,
+    ignoreInitial: true,
+    depth: 0,
+    awaitWriteFinish: {
+      stabilityThreshold: interval ? interval * 2 : 200,
+      pollInterval: interval || 100,
+    },
+    usePolling,
+    interval,
+  };
+
+  const filesToWatch = FILES_TO_COPY.map((file) => path.join(SRC_DIR, file));
+
+  const watcher = chokidar.watch(filesToWatch, watcherOptions);
+
+  let buildTimeout = null;
+
+  function scheduleBuild(filePath) {
+    const fileName = path.basename(filePath);
+    if (!FILES_TO_COPY.includes(fileName)) {
       return;
     }
 
-    // Usa fs.watch para monitorar mudanças
-    fs.watch(filePath, { persistent: true }, (eventType) => {
-      if (eventType === "change") {
-        console.log(`\n📝 Arquivo alterado: ${file}`);
-        runBuild();
-        console.log("🔄 Aguardando próximas mudanças...\n");
-      }
-    });
-  });
+    if (buildTimeout) {
+      clearTimeout(buildTimeout);
+    }
 
-  // Monitora o diretório src também para novos arquivos
-  fs.watch(SRC_DIR, { persistent: true }, (eventType, filename) => {
-    if (filename && FILES_TO_COPY.includes(filename)) {
-      console.log(`\n📝 Arquivo alterado: ${filename}`);
+    buildTimeout = setTimeout(() => {
+      console.log(`\n📝 Arquivo alterado: ${fileName}`);
       runBuild();
       console.log("🔄 Aguardando próximas mudanças...\n");
-    }
+    }, 50);
+  }
+
+  watcher.on("add", scheduleBuild);
+  watcher.on("change", scheduleBuild);
+
+  // Observa o diretório para futuros arquivos (caso sejam recriados)
+  const dirWatcher = chokidar.watch(SRC_DIR, {
+    ...watcherOptions,
+    depth: 0,
   });
+
+  dirWatcher.on("add", scheduleBuild);
 }
 
 // Inicia o watch

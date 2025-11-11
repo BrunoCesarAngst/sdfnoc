@@ -3,10 +3,16 @@ import "./style.css";
 // Importar CSS diretamente do dist ao invés do alias de pacote
 import "../../../packages/ds/dist/index.css";
 import "@torq/tokens/theme.css";
+// MSW para mocks de API
+import { initialize, mswLoader } from "msw-storybook-addon";
+
+// Inicializar MSW
+initialize();
 
 const preview: Preview = {
   // 👇 Enables auto-generated documentation for all stories
   tags: ["autodocs"],
+  loaders: [mswLoader],
   parameters: {
     // 📚 Docs configuration with table of contents
     docs: {

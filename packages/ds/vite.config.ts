@@ -5,6 +5,21 @@ import dts from "vite-plugin-dts";
 import { visualizer } from "rollup-plugin-visualizer";
 import { resolve } from "path";
 
+const usePolling = process.env.CHOKIDAR_USEPOLLING === "1";
+const chokidarInterval = process.env.CHOKIDAR_INTERVAL
+  ? parseInt(process.env.CHOKIDAR_INTERVAL, 10)
+  : undefined;
+const isWatchMode = process.argv.includes("--watch") || process.env.VITE_WATCH_MODE === "1";
+
+const watchOptions = usePolling
+  ? {
+      chokidar: {
+        usePolling: true,
+        interval: chokidarInterval,
+      },
+    }
+  : undefined;
+
 export default defineConfig({
   plugins: [
     vue(),
@@ -28,6 +43,7 @@ export default defineConfig({
     },
   },
   build: {
+    watch: isWatchMode ? watchOptions : undefined,
     lib: {
       entry: "src/index.ts",
       name: "TorqDS",

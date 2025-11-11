@@ -9,6 +9,7 @@ const config: StorybookConfig = {
     "@storybook/addon-a11y",
     "@storybook/addon-interactions",
     "@storybook/addon-coverage",
+    "msw-storybook-addon",
     // @chromatic-com/storybook requer Storybook 9+
     // Usando apenas CLI do Chromatic por enquanto
   ],
@@ -61,9 +62,11 @@ const config: StorybookConfig = {
     // Precisamos subir 2 níveis para chegar ao workspace root (/workspace)
     const workspaceRoot = resolve(process.cwd(), "../..");
     const dsPath = resolve(workspaceRoot, "packages/ds/dist/index.js");
+    const playgroundSrcPath = resolve(workspaceRoot, "apps/playground/src");
     config.resolve.alias = {
       ...config.resolve.alias,
       "@torq/ds": dsPath,
+      "@": playgroundSrcPath,
     };
 
     // Incluir @torq/ds na pré-otimização de dependências

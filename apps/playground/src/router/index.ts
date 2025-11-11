@@ -31,6 +31,7 @@ import TreeViewPage from "../pages/components/TreeViewPage.vue";
 import ContextMenuPage from "../pages/components/ContextMenuPage.vue";
 import ToolbarPage from "../pages/components/ToolbarPage.vue";
 import JsonEditorPage from "../pages/components/JsonEditorPage.vue";
+import CrudListPage from "../pages/components/CrudListPage.vue";
 import TorqDocsPage from "../pages/TorqDocsPage.vue";
 import EntidadeListPage from "../pages/torq/EntidadeListPage.vue";
 import EntidadeDetailPage from "../pages/torq/EntidadeDetailPage.vue";
@@ -40,6 +41,8 @@ import ServicoListPage from "../pages/torq/ServicoListPage.vue";
 import ServicoDetailPage from "../pages/torq/ServicoDetailPage.vue";
 import RegraListPage from "../pages/torq/RegraListPage.vue";
 import RegraDetailPage from "../pages/torq/RegraDetailPage.vue";
+import ConfigsPreview from "../pages/ConfigsPreview.vue";
+import ProductConfiguratorPage from "../pages/ProductConfiguratorPage.vue";
 
 const router = createRouter({
   history: createWebHistory(),
@@ -225,6 +228,12 @@ const router = createRouter({
       meta: { title: "Toolbar - Torq Design System" },
     },
     {
+      path: "/components/crudlist",
+      name: "component-crudlist",
+      component: CrudListPage,
+      meta: { title: "CrudList - Torq Design System" },
+    },
+    {
       path: "/torq/docs",
       name: "torq-docs",
       component: TorqDocsPage,
@@ -301,6 +310,18 @@ const router = createRouter({
       name: "torq-regra-detalhe",
       component: RegraDetailPage,
       meta: { title: "Detalhe de Regra - Torq Playground" },
+    },
+    {
+      path: "/torq/configs",
+      name: "torq-configs",
+      component: ConfigsPreview,
+      meta: { title: "Configurações de Produtos - Torq Playground" },
+    },
+    {
+      path: "/product-configurator",
+      name: "product-configurator",
+      component: ProductConfiguratorPage,
+      meta: { title: "Configurador de Produto - Torq Design System" },
     },
     {
       path: "/:pathMatch(.*)*",

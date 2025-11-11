@@ -3,3 +3,71 @@ import { setupWorker } from "msw/browser";
 import { handlers } from "./handlers";
 
 export const worker = setupWorker(...handlers);
+
+// Garantir que o worker seja iniciado apenas uma vez
+let workerStarted = false;
+let workerStarting = false;
+
+export async function startWorker() {
+  // Se já está iniciado, retorna
+  if (workerStarted) {
+    return worker;
+  }
+
+  // Se já está iniciando, aguarda
+  if (workerStarting) {
+    // Aguarda até que o worker seja iniciado
+    while (!workerStarted) {
+      await new Promise((resolve) => setTimeout(resolve, 100));
+    }
+    return worker;
+  }
+
+  workerStarting = true;
+
+  try {
+    await worker.start({
+      onUnhandledRequest: (request, print) => {
+        // Ignorar recursos estáticos, extensões do navegador e APIs externas
+        const url = new URL(request.url);
+        const isStaticAsset =
+          url.pathname.includes(".svg") ||
+          url.pathname.includes(".png") ||
+          url.pathname.includes(".jpg") ||
+          url.pathname.includes(".jpeg") ||
+          url.pathname.includes(".gif") ||
+          url.pathname.includes(".css") ||
+          url.pathname.includes(".js") ||
+          url.pathname.includes(".woff") ||
+          url.pathname.includes(".woff2") ||
+          url.pathname.includes(".ttf") ||
+          url.pathname.includes(".ico") ||
+          url.pathname.startsWith("/src/") ||
+          url.pathname.startsWith("/@") ||
+          url.origin.includes("chrome-extension://") ||
+          url.origin.includes("moz-extension://") ||
+          url.origin.includes("api.iconify.design") ||
+          url.origin.includes("fonts.googleapis.com") ||
+          url.origin.includes("fonts.gstatic.com");
+
+        if (!isStaticAsset) {
+          // Apenas logar requisições que realmente deveriam ser tratadas
+          print.warning();
+        }
+      },
+      quiet: true,
+    });
+    workerStarted = true;
+    workerStarting = false;
+
+    if (import.meta.env.DEV) {
+      console.log("✅ MSW Worker iniciado com sucesso");
+    }
+  } catch (error) {
+    workerStarting = false;
+    // Não relança o erro para não quebrar a aplicação
+    console.error("❌ Erro ao iniciar MSW worker:", error);
+  }
+
+  return worker;
+}

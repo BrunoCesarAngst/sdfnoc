@@ -18,5 +18,8 @@
     "build": "node build.js",
     "dev": "node dev.js",
     "watch": "node dev.js"
+  },
+  "devDependencies": {
+    "chokidar": "^3.6.0"
   }
 }

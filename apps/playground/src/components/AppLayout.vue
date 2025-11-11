@@ -6,10 +6,12 @@ import {
   TorqIcon,
   TorqBreadcrumb,
   TorqAvatar,
+  TorqHeader,
   useTorqDarkMode,
   TorqNotificationContainer,
   TorqErrorDashboard,
   getGlobalNotifications,
+  type TorqHeaderNavigationItem,
 } from "@torq/ds";
 
 const route = useRoute();
@@ -17,29 +19,38 @@ const router = useRouter();
 const { toggle, isDark } = useTorqDarkMode();
 const notifications = getGlobalNotifications();
 const showErrorDashboard = ref(false);
-const mobileMenuOpen = ref(false);
 const searchTerm = ref("");
 
-const navigation = [
-  { name: "Home", path: "/", icon: "mdi:home" },
-  { name: "Componentes", path: "/components", icon: "mdi:view-grid" },
-  { name: "Notificações", path: "/notifications", icon: "mdi:bell-outline" },
-  { name: "Error Handler", path: "/error-handler", icon: "mdi:alert-circle-outline" },
-  { name: "Dashboard de Erros", path: "/error-dashboard", icon: "mdi:view-dashboard-outline" },
-  { name: "Logger", path: "/logger", icon: "mdi:code-tags" },
-  { name: "Guia Torq", path: "/torq/docs", icon: "mdi:book-open-page-variant" },
-  { name: "Entidades", path: "/torq/entidades", icon: "mdi:source-branch" },
-  { name: "Opcionais", path: "/torq/opcionais", icon: "mdi:puzzle-outline" },
-  { name: "Serviços", path: "/torq/servicos", icon: "mdi:briefcase-outline" },
-  { name: "Regras", path: "/torq/regras", icon: "mdi:code-braces" },
+const navigationItems: TorqHeaderNavigationItem[] = [
+  { id: "home", label: "Home", to: "/", icon: "mdi:home" },
+  { id: "components", label: "Componentes", to: "/components", icon: "mdi:view-grid" },
+  { id: "notifications", label: "Notificações", to: "/notifications", icon: "mdi:bell-outline" },
+  {
+    id: "error-handler",
+    label: "Error Handler",
+    to: "/error-handler",
+    icon: "mdi:alert-circle-outline",
+  },
+  {
+    id: "error-dashboard",
+    label: "Dashboard de Erros",
+    to: "/error-dashboard",
+    icon: "mdi:view-dashboard-outline",
+  },
+  { id: "logger", label: "Logger", to: "/logger", icon: "mdi:code-tags" },
+  { id: "docs", label: "Guia Torq", to: "/torq/docs", icon: "mdi:book-open-page-variant" },
+  { id: "entidades", label: "Entidades", to: "/torq/entidades", icon: "mdi:source-branch" },
+  { id: "opcionais", label: "Opcionais", to: "/torq/opcionais", icon: "mdi:puzzle-outline" },
+  { id: "servicos", label: "Serviços", to: "/torq/servicos", icon: "mdi:briefcase-outline" },
+  { id: "regras", label: "Regras", to: "/torq/regras", icon: "mdi:code-braces" },
+  { id: "configs", label: "Configurações", to: "/torq/configs", icon: "mdi:cog-outline" },
+  {
+    id: "product-configurator",
+    label: "Configurador",
+    to: "/product-configurator",
+    icon: "mdi:wrench",
+  },
 ];
-
-const isActive = (path: string) => {
-  if (path === "/") {
-    return route.path === "/";
-  }
-  return route.path === path || route.path.startsWith(`${path}/`);
-};
 
 const breadcrumbItems = computed(() => {
   const items = route.matched
@@ -63,15 +74,15 @@ const breadcrumbItems = computed(() => {
   }));
 });
 
-function handleNavigation(path: string) {
-  mobileMenuOpen.value = false;
-  if (route.path !== path) {
-    router.push(path);
+function handleNavigation(item: TorqHeaderNavigationItem) {
+  const targetPath = item.to ?? "/";
+  if (route.path !== targetPath) {
+    router.push(targetPath);
   }
 }
 
-function handleSearch() {
-  const query = searchTerm.value.trim();
+function handleSearch(term?: string) {
+  const query = (term ?? searchTerm.value).trim();
   if (!query) return;
   router.push({ name: "components", query: { q: query } });
   searchTerm.value = "";
@@ -97,119 +108,52 @@ if (typeof window !== "undefined") {
 
 <template>
   <div class="min-h-screen bg-bg">
-    <header class="sticky top-0 z-40 border-b border-border/80 bg-surface/90 backdrop-blur-sm">
-      <div class="max-w-7xl mx-auto px-4 md:px-6 py-3 flex items-center gap-3">
-        <button
-          class="flex items-center gap-3 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-300 rounded-lg px-2 py-1"
-          @click="handleLogoClick"
-        >
-          <img src="/logo.svg" alt="Torq" class="h-9 w-9" />
-          <div class="hidden sm:flex flex-col leading-tight">
-            <span class="text-sm font-semibold text-primary-600">Torq Playground</span>
-            <span class="text-xs text-fg-secondary">Design System em ação</span>
-          </div>
-        </button>
-
+    <TorqHeader
+      v-model:search-term="searchTerm"
+      app-name="Torq Playground"
+      app-subtitle="Design System em ação"
+      :logo="{ src: '/logo.svg', alt: 'Torq' }"
+      :navigation-items="navigationItems"
+      :active-path="route.path"
+      show-search
+      show-theme-toggle
+      :is-dark="isDark"
+      search-placeholder="Buscar"
+      search-button-label="Ir"
+      @logo-click="handleLogoClick"
+      @navigate="handleNavigation"
+      @toggle-theme="toggle"
+      @search="handleSearch"
+    >
+      <template #actions="{ toggleTheme, isDark: headerIsDark }">
         <TorqBtn
           variant="ghost"
           size="sm"
-          class="md:hidden"
-          aria-label="Abrir menu"
-          @click="mobileMenuOpen = !mobileMenuOpen"
+          title="Dashboard de Erros (Ctrl+Shift+E)"
+          @click="toggleErrorDashboard"
         >
-          <TorqIcon :icon="mobileMenuOpen ? 'mdi:close' : 'mdi:menu'" size="20" />
+          <TorqIcon icon="mdi:view-dashboard" size="20" />
         </TorqBtn>
+        <TorqBtn variant="ghost" size="sm" aria-label="Alternar tema" @click="toggleTheme">
+          <TorqIcon :icon="headerIsDark ? 'mdi:weather-sunny' : 'mdi:weather-night'" size="20" />
+        </TorqBtn>
+      </template>
 
-        <nav class="hidden md:flex items-center gap-1 flex-1 overflow-x-auto pr-2">
-          <TorqBtn
-            v-for="item in navigation"
-            :key="item.path"
-            size="sm"
-            :variant="isActive(item.path) ? 'primary' : 'ghost'"
-            class="rounded-full flex-shrink-0"
-            @click="handleNavigation(item.path)"
-          >
-            <TorqIcon :icon="item.icon" size="16" class="mr-2" />
-            {{ item.name }}
-          </TorqBtn>
-        </nav>
+      <template #avatar>
+        <TorqAvatar initials="BA" size="sm" />
+      </template>
 
-        <div class="hidden md:flex items-center gap-2">
-          <div class="flex items-center gap-2 bg-bg rounded-full border border-border px-3 py-1.5">
-            <TorqIcon icon="mdi:magnify" size="18" class="text-fg-tertiary" />
-            <input
-              v-model="searchTerm"
-              type="search"
-              class="bg-transparent text-sm text-fg placeholder:text-fg-tertiary focus:outline-none w-[220px]"
-              placeholder="Buscar"
-              @keyup.enter="handleSearch"
-            />
-          </div>
-        </div>
+      <template #secondary-left>
+        <TorqBreadcrumb :items="breadcrumbItems" />
+      </template>
 
-        <div class="flex items-center gap-1">
-          <TorqBtn
-            variant="ghost"
-            size="sm"
-            title="Dashboard de Erros (Ctrl+Shift+E)"
-            @click="toggleErrorDashboard"
-          >
-            <TorqIcon icon="mdi:view-dashboard" size="20" />
-          </TorqBtn>
-          <TorqBtn variant="ghost" size="sm" aria-label="Alternar tema" @click="toggle">
-            <TorqIcon :icon="isDark ? 'mdi:weather-sunny' : 'mdi:weather-night'" size="20" />
-          </TorqBtn>
-          <TorqAvatar initials="BA" size="sm" />
-        </div>
-      </div>
-
-      <div class="border-t border-border/60 bg-surface/80">
-        <div class="max-w-7xl mx-auto px-4 md:px-6 py-2 flex items-center justify-between gap-2">
-          <TorqBreadcrumb :items="breadcrumbItems" />
-
-          <div class="flex items-center gap-2 md:hidden">
-            <div
-              class="flex items-center gap-2 bg-bg rounded-full border border-border px-3 py-1.5"
-            >
-              <TorqIcon icon="mdi:magnify" size="18" class="text-fg-tertiary" />
-              <input
-                v-model="searchTerm"
-                type="search"
-                class="bg-transparent text-sm text-fg placeholder:text-fg-tertiary focus:outline-none"
-                placeholder="Buscar"
-                @keyup.enter="handleSearch"
-              />
-            </div>
-            <TorqBtn variant="secondary" size="sm" @click="handleSearch">Ir</TorqBtn>
-          </div>
-        </div>
-      </div>
-
-      <transition name="fade">
-        <div
-          v-if="mobileMenuOpen"
-          class="lg:hidden border-t border-border/60 bg-bg-secondary backdrop-blur-sm"
-        >
-          <div class="max-w-7xl mx-auto px-4 py-3 grid gap-2">
-            <TorqBtn
-              v-for="item in navigation"
-              :key="item.path"
-              :variant="isActive(item.path) ? 'primary' : 'ghost'"
-              size="md"
-              class="justify-start"
-              @click="handleNavigation(item.path)"
-            >
-              <TorqIcon :icon="item.icon" size="18" class="mr-2" />
-              {{ item.name }}
-            </TorqBtn>
-            <TorqBtn variant="ghost" size="md" class="justify-start" @click="toggleErrorDashboard">
-              <TorqIcon icon="mdi:view-dashboard" size="18" class="mr-2" />
-              Dashboard de Erros
-            </TorqBtn>
-          </div>
-        </div>
-      </transition>
-    </header>
+      <template #mobile-extra>
+        <TorqBtn variant="ghost" size="md" class="justify-start" @click="toggleErrorDashboard">
+          <TorqIcon icon="mdi:view-dashboard" size="18" class="mr-2" />
+          Dashboard de Erros
+        </TorqBtn>
+      </template>
+    </TorqHeader>
 
     <main class="max-w-7xl mx-auto px-4 md:px-6 py-6">
       <slot />
@@ -229,15 +173,3 @@ if (typeof window !== "undefined") {
     />
   </div>
 </template>
-
-<style scoped>
-.fade-enter-active,
-.fade-leave-active {
-  transition: opacity 0.2s ease;
-}
-
-.fade-enter-from,
-.fade-leave-to {
-  opacity: 0;
-}
-</style>

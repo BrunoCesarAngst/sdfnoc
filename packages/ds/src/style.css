@@ -34,15 +34,18 @@ body {
 
 /* Classes utilitárias para tema dinâmico */
 .bg-bg {
-  background-color: var(--color-bg);
+  background-color: var(--color-bg) !important;
+  opacity: 1 !important;
 }
 
 .bg-bg-secondary {
-  background-color: var(--color-bg-secondary);
+  background-color: var(--color-bg-secondary) !important;
+  opacity: 1 !important;
 }
 
 .bg-bg-tertiary {
-  background-color: var(--color-bg-tertiary);
+  background-color: var(--color-bg-tertiary) !important;
+  opacity: 1 !important;
 }
 
 .text-fg {

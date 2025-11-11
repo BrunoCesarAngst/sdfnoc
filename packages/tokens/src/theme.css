@@ -190,9 +190,9 @@
   --shadow-inner: inset 0 2px 4px 0 rgb(0 0 0 / 0.05);
 
   /* Semânticos (aliases) - tema CLARO */
-  --color-bg: white;
-  --color-bg-secondary: var(--color-gray-50);
-  --color-bg-tertiary: var(--color-gray-100);
+  --color-bg: var(--color-gray-50);
+  --color-bg-secondary: var(--color-gray-100);
+  --color-bg-tertiary: var(--color-gray-200);
   --color-fg: var(--color-gray-900);
   --color-fg-secondary: var(--color-gray-600);
   --color-fg-tertiary: var(--color-gray-500);
@@ -436,9 +436,9 @@
   --shadow-inner: inset 0 2px 4px 0 rgb(0 0 0 / 0.05);
 
   /* Semânticos (aliases) mapeados para utilitários Tailwind v4 */
-  --color-bg: white;
-  --color-bg-secondary: var(--color-gray-50);
-  --color-bg-tertiary: var(--color-gray-100);
+  --color-bg: var(--color-gray-50);
+  --color-bg-secondary: var(--color-gray-100);
+  --color-bg-tertiary: var(--color-gray-200);
   --color-fg: var(--color-gray-900);
   --color-fg-secondary: var(--color-gray-600);
   --color-fg-tertiary: var(--color-gray-500);

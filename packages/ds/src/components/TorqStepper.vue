@@ -1,0 +1,224 @@
+<script setup lang="ts">
+// computed não usado neste componente
+import {
+  useTorqStepper,
+  type StepperStep,
+  type UseTorqStepperProps,
+} from "../composables/useTorqStepper";
+import { useI18n } from "../i18n";
+import TorqBtn from "./TorqBtn.vue";
+import TorqIcon from "./TorqIcon.vue";
+import TorqDivider from "./TorqDivider.vue";
+import TorqCard from "./TorqCard.vue";
+
+defineOptions({
+  name: "TorqStepper",
+});
+
+interface Props extends UseTorqStepperProps {}
+
+const props = withDefaults(defineProps<Props>(), {
+  modelValue: 0,
+  habilitado: true,
+  passoHabilitado: true,
+  passoTotal: 0,
+  passos: () => [],
+  escondeNome: false,
+});
+
+const emit = defineEmits<{
+  (e: "update:modelValue", value: number): void;
+  (e: "proximoPasso", event: MouseEvent): void;
+  (e: "step-click", step: StepperStep, index: number): void;
+}>();
+
+const { t } = useI18n();
+
+// Lógica do stepper
+const state = useTorqStepper(props, (event: string, ...args: unknown[]) => {
+  if (event === "update:modelValue") emit("update:modelValue", args[0] as number);
+  if (event === "proximoPasso") emit("proximoPasso", args[0] as MouseEvent);
+});
+
+// Classes para o passo
+const getStepClasses = (index: number) => {
+  const isActive = state.isStepActive(index);
+  const isComplete = state.isStepComplete(index);
+  const isEditable = state.isStepEditable(index);
+
+  return {
+    "torq-stepper-step": true,
+    "torq-stepper-step--active": isActive,
+    "torq-stepper-step--complete": isComplete,
+    "torq-stepper-step--editable": isEditable,
+    "torq-stepper-step--disabled": props.habilitado === false,
+  };
+};
+
+// Cor do passo
+const getStepColor = (index: number): string => {
+  if (state.isStepActive(index)) {
+    return "text-secondary-600 dark:text-secondary-400";
+  }
+  if (state.isStepComplete(index)) {
+    return "text-primary-600 dark:text-primary-400";
+  }
+  return "text-gray-400 dark:text-gray-500";
+};
+
+// Ícone do passo
+const getStepIcon = (step: StepperStep, index: number): string | undefined => {
+  if (step.icon) return step.icon;
+  if (state.isStepComplete(index)) return "mdi:check-circle";
+  return "mdi:circle";
+};
+
+// Handler de clique no passo
+const handleStepClick = (step: StepperStep, index: number): void => {
+  if (state.isStepEditable(index) || state.isStepActive(index)) {
+    state.goToStep(index);
+    emit("step-click", step, index);
+  }
+};
+</script>
+
+<template>
+  <TorqCard class="torq-stepper overflow-hidden" variant="outlined" padding="none">
+    <div class="torq-stepper-header flex items-center h-12 px-4 gap-2 overflow-x-auto">
+      <template v-for="(passo, index) in passos" :key="passo.id">
+        <!-- Passo -->
+        <button
+          :class="getStepClasses(index)"
+          :disabled="!state.isStepEditable(index) && !state.isStepActive(index)"
+          :aria-label="`Passo ${index + 1}: ${passo.nome}`"
+          :aria-current="state.isStepActive(index) ? 'step' : undefined"
+          data-testid="torq-stepper-step"
+          @click="handleStepClick(passo, index)"
+        >
+          <!-- Ícone do passo -->
+          <div
+            class="torq-stepper-step-icon flex items-center justify-center w-8 h-8 rounded-full transition-all"
+            :class="[
+              state.isStepActive(index)
+                ? 'bg-secondary-100 dark:bg-secondary-900'
+                : state.isStepComplete(index)
+                  ? 'bg-primary-100 dark:bg-primary-900'
+                  : 'bg-gray-100 dark:bg-gray-800',
+              getStepColor(index),
+            ]"
+          >
+            <TorqIcon :icon="getStepIcon(passo, index)" :size="20" :class="getStepColor(index)" />
+          </div>
+
+          <!-- Nome do passo -->
+          <span
+            v-if="!escondeNome"
+            class="torq-stepper-step-label text-sm font-medium whitespace-nowrap"
+            :class="getStepColor(index)"
+          >
+            {{ passo.nome }}
+          </span>
+        </button>
+
+        <!-- Divisor entre passos -->
+        <TorqDivider
+          v-if="index < passos.length - 1"
+          :key="`divider-${index}`"
+          class="flex-1 min-w-[40px] mx-2"
+        />
+      </template>
+
+      <!-- Botão Próximo -->
+      <div v-if="state.showNextButton" class="torq-stepper-actions flex items-center ml-auto">
+        <TorqBtn
+          variant="secondary"
+          size="sm"
+          :disabled="!state.canProceed"
+          data-testid="torq-stepper-next"
+          @click="state.proximoPasso"
+        >
+          <TorqIcon icon="mdi:chevron-right" size="16" class="sm:hidden" />
+          <span class="hidden sm:inline">{{ t("common.next") }}</span>
+        </TorqBtn>
+      </div>
+    </div>
+  </TorqCard>
+</template>
+
+<style scoped>
+.torq-stepper-header {
+  min-height: 48px;
+}
+
+.torq-stepper-step {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.5rem;
+  transition: all 0.2s;
+  cursor: pointer;
+}
+
+.torq-stepper-step:hover {
+  background-color: rgb(249 250 251);
+}
+
+.dark .torq-stepper-step:hover {
+  background-color: rgb(31 41 55);
+}
+
+.torq-stepper-step:focus {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px rgb(var(--color-primary-500));
+}
+
+.torq-stepper-step--disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.torq-stepper-step--editable {
+  cursor: pointer;
+}
+
+.torq-stepper-step--active {
+  background-color: rgb(var(--color-secondary-50));
+}
+
+.dark .torq-stepper-step--active {
+  background-color: rgba(var(--color-secondary-900), 0.2);
+}
+
+.torq-stepper-step-icon {
+  flex-shrink: 0;
+}
+
+.torq-stepper-step-label {
+  flex-shrink: 0;
+}
+
+.torq-stepper-actions {
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+/* Scrollbar personalizado para stepper horizontal */
+.torq-stepper-header::-webkit-scrollbar {
+  height: 4px;
+}
+
+.torq-stepper-header::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.torq-stepper-header::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 2px;
+}
+
+.torq-stepper-header::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.3);
+}
+</style>

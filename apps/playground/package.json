@@ -7,7 +7,8 @@
     "dev": "vite",
     "dev:clean": "rm -rf node_modules/.vite && vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "vitest"
   },
   "dependencies": {
     "@faker-js/faker": "^9.1.0",
@@ -20,11 +21,13 @@
   "devDependencies": {
     "@torq/preset-vite": "workspace:*",
     "@vitejs/plugin-vue": "^6.0.1",
+    "happy-dom": "^15.11.7",
     "msw": "^2.7.0",
     "rollup-plugin-visualizer": "^6.0.5",
     "tailwindcss": "^4.1.16",
     "typescript": "^5.9.3",
     "vite": "^7.1.12",
+    "vitest": "^4.0.5",
     "vue-tsc": "^3.1.2"
   },
   "msw": {

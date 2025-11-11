@@ -21,13 +21,28 @@ export { default as TorqTreeView } from "./components/TorqTreeView.vue";
 export { default as TorqTreeNode } from "./components/TorqTreeNode.vue";
 export { default as TorqBreadcrumb } from "./components/TorqBreadcrumb.vue";
 export type { BreadcrumbItem } from "./components/breadcrumb-types";
+export type { TorqHeaderNavigationItem, TorqHeaderLogo } from "./components/TorqHeader.vue";
 export { default as TorqCheckbox } from "./components/TorqCheckbox.vue";
 export { default as TorqChip } from "./components/TorqChip.vue";
 export { default as TorqContextMenu } from "./components/TorqContextMenu.vue";
 export { default as TorqSwitch } from "./components/TorqSwitch.vue";
 export { default as TorqSlider } from "./components/TorqSlider.vue";
+export { default as TorqStepper } from "./components/TorqStepper.vue";
 export { default as TorqTabs } from "./components/TorqTabs.vue";
 export { default as TorqToolbar } from "./components/TorqToolbar.vue";
+export { default as TorqToolbarButton } from "./components/TorqToolbarButton.vue";
+export type { TorqToolbarButtonProps } from "./components/TorqToolbarButton.vue";
+export { default as TorqContextButton } from "./components/TorqContextButton.vue";
+export type { TorqContextButtonProps } from "./components/TorqContextButton.vue";
+export { default as TorqComparadorContextoButton } from "./components/TorqComparadorContextoButton.vue";
+export type { TorqComparadorContextoButtonProps } from "./components/TorqComparadorContextoButton.vue";
+export { default as TorqConfirmDialog } from "./components/TorqConfirmDialog.vue";
+export type { TorqConfirmDialogProps } from "./components/TorqConfirmDialog.vue";
+export { default as TorqCrudList } from "./components/TorqCrudList.vue";
+export { default as TorqProductConfigurator } from "./components/TorqProductConfigurator.vue";
+export { default as TorqConfiguratorStep } from "./components/TorqConfiguratorStep.vue";
+export { default as TorqConfiguratorSection } from "./components/TorqConfiguratorSection.vue";
+export { default as TorqConfiguratorField } from "./components/TorqConfiguratorField.vue";
 export { default as TorqNotificationContainer } from "./components/TorqNotificationContainer.vue";
 export { default as TorqErrorDashboard } from "./components/TorqErrorDashboard.vue";
 export { default as TorqJsonEditor } from "./components/TorqJsonEditor.vue";
@@ -57,6 +72,67 @@ export { useTorqChip } from "./composables/useTorqChip";
 export { useTorqContextMenu } from "./composables/useTorqContextMenu";
 export { useTorqSwitch } from "./composables/useTorqSwitch";
 export { useTorqSlider } from "./composables/useTorqSlider";
+export { useTorqStepper } from "./composables/useTorqStepper";
+export type {
+  StepperStep,
+  UseTorqStepperProps,
+  UseTorqStepperReturn,
+} from "./composables/useTorqStepper";
+export { useTorqCrudList } from "./composables/useTorqCrudList";
+export type {
+  CrudField,
+  UseTorqCrudListOptions,
+  UseTorqCrudListReturn,
+} from "./composables/useTorqCrudList";
+export { useTorqPricing } from "./composables/useTorqPricing";
+export type {
+  PricingData,
+  UseTorqPricingOptions,
+  UseTorqPricingReturn,
+} from "./composables/useTorqPricing";
+export { useTorqEnvironment } from "./composables/useTorqEnvironment";
+export type {
+  UseTorqEnvironmentOptions,
+  UseTorqEnvironmentReturn,
+} from "./composables/useTorqEnvironment";
+export { useTorqConfirmDialog } from "./composables/useTorqConfirmDialog";
+export type {
+  DialogType,
+  UseTorqConfirmDialogOptions,
+  UseTorqConfirmDialogReturn,
+} from "./composables/useTorqConfirmDialog";
+export { useTorqAllocation } from "./composables/useTorqAllocation";
+export type {
+  AllocationError,
+  AllocationOptions,
+  UseTorqAllocationReturn,
+} from "./composables/useTorqAllocation";
+export { useTorqProductConfigurator } from "./composables/useTorqProductConfigurator";
+export type {
+  UseTorqProductConfiguratorOptions,
+  UseTorqProductConfiguratorReturn,
+} from "./composables/useTorqProductConfigurator";
+export type {
+  ConfiguratorStep,
+  StepField,
+  StepSection,
+  StepValidation,
+  StepCalculation,
+  FieldType,
+  SelectOption,
+  ValidationResult,
+  FieldRules,
+  FieldCompatibility,
+  CompatibilityRule,
+} from "./types/product-configurator";
+export type {
+  ProductConfig,
+  MechanicalPart,
+  ElectricalModule,
+  HydraulicModule,
+  BomItem,
+  ModuleType,
+} from "./types/product-config";
 export { useTorqTabs } from "./composables/useTorqTabs";
 export {
   useTorqToolbar,
