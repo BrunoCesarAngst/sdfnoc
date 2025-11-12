@@ -54,6 +54,7 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
+.devcontainer/logs/
 
 # Environment variables
 .env
@@ -72,4 +73,4 @@ apps/*/tailwind.config.js
 .eslintcache
 
 # Backup files
-*.backup
+*.backup.devcontainer/logs/

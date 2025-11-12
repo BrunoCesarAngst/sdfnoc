@@ -129,6 +129,15 @@ pnpm dev:all                # Todos os watch modes
 pnpm safelist               # Gerar safelist Tailwind
 ```
 
+### Gerenciamento de Serviços (Dev Container)
+
+```bash
+pnpm start    # Iniciar Playground + Storybook
+pnpm stop     # Parar todos os serviços
+pnpm restart  # Reiniciar todos os serviços
+pnpm status   # Ver status dos serviços
+```
+
 ### Build
 
 ```bash

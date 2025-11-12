@@ -1,0 +1,162 @@
+#!/bin/bash
+# Torq Design System - Script para parar serviços
+# Este script para os serviços (Playground e Storybook) que estão rodando
+
+set -o pipefail
+
+# Cores para output
+GREEN='\033[0;32m'
+YELLOW='\033[1;33m'
+BLUE='\033[0;34m'
+RED='\033[0;31m'
+NC='\033[0m' # No Color
+
+step() {
+  echo -e "${BLUE}▶${NC} $1"
+}
+
+success() {
+  echo -e "${GREEN}✓${NC} $1"
+}
+
+warning() {
+  echo -e "${YELLOW}⚠${NC} $1"
+}
+
+error() {
+  echo -e "${RED}✗${NC} $1"
+}
+
+echo ""
+echo "🛑 Parando serviços..."
+echo ""
+
+# Função para parar serviço
+stop_service() {
+  local service_name=$1
+  local port=$2
+  local pid_file="/workspace/.devcontainer/logs/${service_name}.pid"
+
+  step "Parando $service_name..."
+
+  # Verificar se a porta está aberta
+  if ! netstat -tlnp 2>/dev/null | grep -q ":$port " && ! ss -tlnp 2>/dev/null | grep -q ":$port "; then
+    warning "$service_name não está rodando na porta $port"
+    return 0
+  fi
+
+  # Tentar parar usando PID salvo
+  if [ -f "$pid_file" ]; then
+    local pid=$(cat "$pid_file" 2>/dev/null)
+    if [ -n "$pid" ] && ps -p "$pid" > /dev/null 2>&1; then
+      kill "$pid" 2>/dev/null && success "$service_name parado (PID: $pid)" || warning "Não foi possível parar $service_name usando PID"
+      rm -f "$pid_file"
+      return 0
+    fi
+  fi
+
+  # Parar usando lsof (mais confiável)
+  if command -v lsof >/dev/null 2>&1; then
+    lsof_pid=$(lsof -ti:$port 2>/dev/null)
+    if [ -n "$lsof_pid" ]; then
+      kill $lsof_pid 2>/dev/null && success "$service_name parado usando lsof (PID: $lsof_pid)"
+      sleep 1
+      # Verificar se parou
+      if ! netstat -tlnp 2>/dev/null | grep -q ":$port " && ! ss -tlnp 2>/dev/null | grep -q ":$port "; then
+        rm -f "$pid_file"
+        return 0
+      fi
+      # Se não parou, forçar
+      kill -9 $lsof_pid 2>/dev/null && success "$service_name parado forçadamente (PID: $lsof_pid)"
+      sleep 1
+    fi
+  fi
+
+  # Parar usando pkill (fallback)
+  case "$service_name" in
+    playground)
+      if pkill -f "pnpm.*playground" 2>/dev/null; then
+        success "$service_name parado usando pkill"
+      elif pkill -f "vite.*5173" 2>/dev/null; then
+        success "$service_name parado usando pkill (vite)"
+      else
+        warning "$service_name não estava rodando"
+      fi
+      ;;
+    storybook)
+      if pkill -f "storybook" 2>/dev/null; then
+        success "$service_name parado usando pkill"
+      else
+        warning "$service_name não estava rodando"
+      fi
+      ;;
+    *)
+      warning "Serviço desconhecido: $service_name"
+      ;;
+  esac
+
+  # Remover arquivo PID se existir
+  rm -f "$pid_file"
+
+  # Aguardar um pouco para garantir que parou
+  sleep 2
+
+  # Verificar se realmente parou
+  if netstat -tlnp 2>/dev/null | grep -q ":$port " || ss -tlnp 2>/dev/null | grep -q ":$port "; then
+    warning "$service_name ainda está rodando na porta $port. Tentando forçar parada..."
+    case "$service_name" in
+      playground)
+        pkill -9 -f "pnpm.*playground" 2>/dev/null || true
+        ;;
+      storybook)
+        pkill -9 -f "storybook" 2>/dev/null || true
+        ;;
+    esac
+    sleep 1
+  fi
+
+  # Verificar novamente após forçar parada
+  sleep 2
+  if ! netstat -tlnp 2>/dev/null | grep -q ":$port " && ! ss -tlnp 2>/dev/null | grep -q ":$port "; then
+    success "$service_name parado com sucesso"
+  else
+    # Última tentativa: matar processo diretamente pela porta
+    if command -v lsof >/dev/null 2>&1; then
+      lsof_pid=$(lsof -ti:$port 2>/dev/null)
+      if [ -n "$lsof_pid" ]; then
+        kill -9 $lsof_pid 2>/dev/null && success "$service_name parado usando lsof (PID: $lsof_pid)"
+        sleep 1
+      fi
+    fi
+    # Verificar uma última vez
+    if ! netstat -tlnp 2>/dev/null | grep -q ":$port " && ! ss -tlnp 2>/dev/null | grep -q ":$port "; then
+      success "$service_name parado com sucesso"
+    else
+      warning "$service_name ainda está rodando na porta $port. Você pode precisar parar manualmente:"
+      echo "   • ${BLUE}lsof -ti:$port | xargs kill -9${NC}"
+      echo "   • ${BLUE}pkill -9 -f 'vite.*$port'${NC}"
+    fi
+  fi
+}
+
+# Parar Playground
+stop_service "playground" "5173"
+
+# Aguardar um pouco antes de parar o Storybook
+sleep 1
+
+# Parar Storybook
+stop_service "storybook" "6006"
+
+echo ""
+success "✅ Serviços parados!"
+echo ""
+echo "💡 Para reiniciar os serviços:"
+echo "   • ${GREEN}pnpm start${NC} (recomendado) - Inicia Playground + Storybook"
+echo "   • ${GREEN}pnpm restart${NC} - Para e reinicia serviços"
+echo "   • ${BLUE}.devcontainer/auto-start-services.sh${NC}"
+echo "   • ${BLUE}pnpm dev:playground${NC} - Inicia apenas o Playground"
+echo "   • ${BLUE}pnpm dev:docs${NC} - Inicia apenas o Storybook"
+echo "   • ${BLUE}pnpm dev:all${NC} - Inicia tudo em modo watch"
+echo ""
+

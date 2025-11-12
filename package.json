@@ -42,7 +42,11 @@
     "analyze": "pnpm build && echo 'Relatórios gerados em:' && echo '- DS: packages/ds/dist/stats.html' && echo '- Playground: apps/playground/dist/stats.html'",
     "analyze:ds": "pnpm --filter @torq/ds build",
     "analyze:playground": "pnpm --filter @torq/playground build",
-    "prepare": "husky install"
+    "prepare": "husky install",
+    "start": "bash .devcontainer/auto-start-services.sh",
+    "stop": "bash .devcontainer/stop-services.sh",
+    "restart": "bash .devcontainer/stop-services.sh && sleep 2 && bash .devcontainer/auto-start-services.sh",
+    "status": "netstat -tlnp 2>/dev/null | grep -E ':(5173|6006)' || ss -tlnp 2>/dev/null | grep -E ':(5173|6006)' || echo 'Nenhum serviço rodando nas portas 5173 ou 6006'"
   },
   "devDependencies": {
     "@commitlint/config-conventional": "^20.0.0",
