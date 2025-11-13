@@ -42,8 +42,14 @@ success "pnpm encontrado ($(pnpm --version))"
 
 # 2. Garantir permissões de execução para scripts
 step "Configurando permissões de execução..."
-chmod +x .devcontainer/setup-dev.sh .devcontainer/start-services.sh .devcontainer/prepare-volumes.sh .devcontainer/auto-start-services.sh .devcontainer/stop-services.sh 2>/dev/null || true
+chmod +x .devcontainer/setup-dev.sh .devcontainer/start-services.sh .devcontainer/prepare-volumes.sh .devcontainer/auto-start-services.sh .devcontainer/stop-services.sh .devcontainer/setup-git.sh 2>/dev/null || true
 success "Permissões configuradas"
+
+# 2.1. Configurar Git (credenciais do host)
+step "Configurando Git..."
+if [ -f ".devcontainer/setup-git.sh" ]; then
+  bash .devcontainer/setup-git.sh || warning "Aviso ao configurar Git (não crítico)"
+fi
 
 # 3. Preparar volumes Docker
 step "Preparando volumes Docker para node_modules..."

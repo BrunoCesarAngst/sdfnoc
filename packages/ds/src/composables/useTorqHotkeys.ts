@@ -47,6 +47,7 @@ export interface UseTorqHotkeysReturn {
 
 // Função mantida para uso futuro, mas atualmente não utilizada
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
+// @ts-expect-error - Função mantida para uso futuro
 function parseHotkey(hotkey: string): { key: string; modifiers: HotkeyModifier[] } {
   const parts = hotkey
     .toLowerCase()

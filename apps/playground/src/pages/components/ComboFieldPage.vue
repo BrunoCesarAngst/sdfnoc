@@ -38,6 +38,9 @@ const items = [
 
     <TorqCard>
       <h2 class="text-2xl font-semibold mb-4 text-fg">Uso Básico</h2>
+      <p class="text-sm text-fg-secondary mb-4">
+        Digite para buscar ou clique para selecionar uma cidade. Veja o valor selecionado abaixo.
+      </p>
       <div class="space-y-4 max-w-md">
         <TorqComboField
           v-model="selectedCity"
@@ -47,14 +50,26 @@ const items = [
           label="Cidade"
           clearable
         />
-        <p v-if="selectedCity" class="text-sm text-fg-secondary">
-          Selecionado: {{ selectedCity.nome }} - {{ selectedCity.estado }}
-        </p>
+        <div v-if="selectedCity" class="p-3 bg-bg-secondary rounded-lg">
+          <p class="text-sm text-fg">
+            <strong>Cidade selecionada:</strong>
+          </p>
+          <p class="text-sm text-fg-secondary mt-1">
+            <span class="font-mono text-primary-600 dark:text-primary-400">{{ selectedCity.nome }}</span> -
+            <span class="font-mono text-primary-600 dark:text-primary-400">{{ selectedCity.estado }}</span>
+          </p>
+        </div>
+        <div v-else class="p-3 bg-bg-secondary rounded-lg">
+          <p class="text-sm text-gray-500">Nenhuma cidade selecionada</p>
+        </div>
       </div>
     </TorqCard>
 
     <TorqCard>
       <h2 class="text-2xl font-semibold mb-4 text-fg">Com Busca</h2>
+      <p class="text-sm text-fg-secondary mb-4">
+        Digite para filtrar as opções disponíveis. O campo suporta busca em tempo real.
+      </p>
       <div class="space-y-4 max-w-md">
         <TorqComboField
           v-model="selectedItem"
@@ -64,6 +79,15 @@ const items = [
           label="Selecione uma opção"
           clearable
         />
+        <div v-if="selectedItem" class="p-3 bg-bg-secondary rounded-lg">
+          <p class="text-sm text-fg">
+            <strong>Opção selecionada:</strong>
+            <span class="ml-2 font-mono text-primary-600 dark:text-primary-400">{{ selectedItem.name }}</span>
+          </p>
+        </div>
+        <div v-else class="p-3 bg-bg-secondary rounded-lg">
+          <p class="text-sm text-gray-500">Nenhuma opção selecionada</p>
+        </div>
       </div>
     </TorqCard>
 

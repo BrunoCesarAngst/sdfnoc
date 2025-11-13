@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref, computed, useAttrs } from "vue";
+import TorqIcon from "./TorqIcon.vue";
 import { useTorqInput, type UseTorqInputProps } from "../composables/useTorqInput";
 
 defineOptions({
@@ -115,10 +116,13 @@ const inputClasses = computed(() => {
   const baseClasses = [
     "w-full",
     "rounded-md",
-    "border",
+    "border-2",
     "bg-white",
+    "dark:bg-gray-800",
     "text-gray-900",
+    "dark:!text-white",
     "placeholder:text-gray-400",
+    "dark:placeholder:text-gray-400",
     "transition-all",
     "duration-200",
     "outline-none",
@@ -136,13 +140,49 @@ const inputClasses = computed(() => {
   };
 
   const variantClasses = {
-    default: ["border-gray-300", "focus:border-primary-500", "focus:ring-primary-300"],
-    success: ["border-success-500", "focus:border-success-500", "focus:ring-success-300"],
-    warning: ["border-warning-500", "focus:border-warning-500", "focus:ring-warning-300"],
-    error: ["error", "border-danger-600", "focus:border-danger-600", "focus:ring-danger-300"],
+    default: [
+      "border-gray-300",
+      "dark:border-gray-600",
+      "focus:border-primary-500",
+      "dark:focus:border-primary-400",
+      "focus:ring-primary-300",
+      "dark:focus:ring-primary-800",
+    ],
+    success: [
+      "border-success-500",
+      "dark:border-success-400",
+      "bg-success-50",
+      "dark:bg-gray-800",
+      "focus:border-success-600",
+      "dark:focus:border-success-400",
+      "focus:ring-success-300",
+      "dark:focus:ring-success-800",
+    ],
+    warning: [
+      "border-warning-500",
+      "dark:border-warning-400",
+      "bg-warning-50",
+      "dark:bg-gray-800",
+      "focus:border-warning-600",
+      "dark:focus:border-warning-400",
+      "focus:ring-warning-300",
+      "dark:focus:ring-warning-800",
+    ],
+    error: [
+      "border-danger-600",
+      "dark:border-danger-500",
+      "bg-danger-50",
+      "dark:bg-gray-800",
+      "focus:border-danger-700",
+      "dark:focus:border-danger-500",
+      "focus:ring-danger-300",
+      "dark:focus:ring-danger-800",
+    ],
   };
 
-  const disabledClasses = state.isDisabled.value ? ["bg-gray-50"] : [];
+  const disabledClasses = state.isDisabled.value
+    ? ["bg-gray-50", "dark:bg-gray-800"]
+    : [];
 
   return [
     ...baseClasses,
@@ -151,6 +191,35 @@ const inputClasses = computed(() => {
     ...disabledClasses,
   ];
 });
+
+// Ícone para cada variante
+const variantIcon = computed(() => {
+  switch (state.computedVariant.value) {
+    case "success":
+      return "mdi:check-circle";
+    case "warning":
+      return "mdi:alert";
+    case "error":
+      return "mdi:alert-circle";
+    default:
+      return null;
+  }
+});
+
+const variantIconColor = computed(() => {
+  switch (state.computedVariant.value) {
+    case "success":
+      return "text-success-600 dark:text-success-400";
+    case "warning":
+      return "text-warning-600 dark:text-warning-400";
+    case "error":
+      return "text-danger-600 dark:text-danger-400";
+    default:
+      return "";
+  }
+});
+
+
 
 // expor métodos
 defineExpose({
@@ -172,48 +241,64 @@ defineExpose({
       <span v-if="state.isRequired.value" class="text-danger-600">*</span>
     </label>
 
-    <!-- Input -->
-    <input
-      :id="id"
-      ref="inputRef"
-      :type="type"
-      :value="state.displayValue.value"
-      :placeholder="placeholder"
-      :disabled="state.isDisabled.value"
-      :readonly="state.isReadonly.value"
-      :required="state.isRequired.value"
-      :maxlength="maxlength"
-      :minlength="minlength"
-      :name="name"
-      :autocomplete="autocomplete"
-      :autofocus="autofocus"
-      :aria-invalid="
-        state.hasError.value || state.computedVariant.value === 'error' ? 'true' : 'false'
-      "
-      :aria-required="state.isRequired.value"
-      :aria-readonly="state.isReadonly.value ? 'true' : undefined"
-      :aria-disabled="state.isDisabled.value ? 'true' : undefined"
-      :aria-describedby="ariaDescribedBy"
-      :aria-label="label || undefined"
-      :role="inputRole"
-      :class="inputClasses"
-      :data-testid="testId"
-      v-bind="filteredAttrs"
-      @input="state.handleInput"
-      @change="state.handleChange"
-      @blur="state.handleBlur"
-      @focus="state.handleFocus"
-      @click="state.handleClick"
-    />
+    <!-- Input Container com Ícone -->
+    <div class="relative">
+      <!-- Input -->
+      <input
+        :id="id"
+        ref="inputRef"
+        :type="type"
+        :value="state.displayValue.value"
+        :placeholder="placeholder"
+        :disabled="state.isDisabled.value"
+        :readonly="state.isReadonly.value"
+        :required="state.isRequired.value"
+        :maxlength="maxlength"
+        :minlength="minlength"
+        :name="name"
+        :autocomplete="autocomplete"
+        :autofocus="autofocus"
+        :aria-invalid="
+          state.hasError.value || state.computedVariant.value === 'error' ? 'true' : 'false'
+        "
+        :aria-required="state.isRequired.value"
+        :aria-readonly="state.isReadonly.value ? 'true' : undefined"
+        :aria-disabled="state.isDisabled.value ? 'true' : undefined"
+        :aria-describedby="ariaDescribedBy"
+        :aria-label="label || undefined"
+        :role="inputRole"
+        :class="[
+          inputClasses,
+          variantIcon ? 'pr-10' : '',
+        ]"
+        :data-testid="testId"
+        v-bind="filteredAttrs"
+        @input="state.handleInput"
+        @change="state.handleChange"
+        @blur="state.handleBlur"
+        @focus="state.handleFocus"
+        @click="state.handleClick"
+      />
+
+      <!-- Ícone de Variante -->
+      <div
+        v-if="variantIcon && !state.isDisabled.value"
+        class="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none"
+        :class="variantIconColor"
+      >
+        <TorqIcon :icon="variantIcon" size="20" />
+      </div>
+    </div>
 
     <!-- Error message -->
     <p
       v-if="state.hasError.value"
       :id="`${id}-error`"
-      class="mt-1 text-sm text-danger-600"
+      class="mt-1 text-sm text-danger-600 dark:text-danger-400 flex items-center gap-1"
       data-testid="torq-input-error"
     >
-      {{ state.error.value }}
+      <TorqIcon icon="mdi:alert-circle" size="16" class="flex-shrink-0" />
+      <span>{{ state.error.value }}</span>
     </p>
   </div>
 </template>

@@ -29,6 +29,7 @@ const props = withDefaults(defineProps<Props>(), {
   title: undefined,
   description: undefined,
   date: undefined,
+  icon: undefined,
 });
 
 // injetar contexto do Timeline

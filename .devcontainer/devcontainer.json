@@ -96,6 +96,9 @@
     "VITE_HOST": "0.0.0.0",
     "VITE_FORCE_OPTIMIZE": "1"
   },
+  "remoteEnv": {
+    "SSH_AUTH_SOCK": "${localEnv:SSH_AUTH_SOCK}"
+  },
   "postStartCommand": "bash -c 'sleep 5 && cd /workspace && bash .devcontainer/auto-start-services.sh'",
   "overrideCommand": false
 }

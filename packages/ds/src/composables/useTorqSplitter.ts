@@ -67,12 +67,13 @@ export function useTorqSplitter(
   function initializeSizes(): void {
     if (!containerRef.value || !props.panels || props.panels.length === 0) return;
 
+    const panels = props.panels; // Garantir que não é undefined após verificação
     const containerSize =
       orientation === "horizontal"
         ? containerRef.value.clientWidth
         : containerRef.value.clientHeight;
 
-    const totalGutterSize = (props.panels.length - 1) * gutterSize;
+    const totalGutterSize = (panels.length - 1) * gutterSize;
     const availableSize = containerSize - totalGutterSize;
 
     // Carregar tamanhos persistidos se disponível
@@ -81,7 +82,7 @@ export function useTorqSplitter(
       if (saved) {
         try {
           const savedSizes = JSON.parse(saved) as Record<string, number>;
-          props.panels.forEach((panel) => {
+          panels.forEach((panel) => {
             if (savedSizes[panel.id] !== undefined) {
               panelSizes.value.set(panel.id, savedSizes[panel.id]);
             }
@@ -94,7 +95,8 @@ export function useTorqSplitter(
     }
 
     // Distribuir tamanhos igualmente ou usar tamanhos definidos
-    props.panels.forEach((panel) => {
+
+    panels.forEach((panel) => {
       if (panel.size !== undefined) {
         const size =
           typeof panel.size === "string" && panel.size.endsWith("%")
@@ -104,7 +106,7 @@ export function useTorqSplitter(
               : parseFloat(panel.size);
         panelSizes.value.set(panel.id, size);
       } else {
-        const defaultSize = availableSize / props.panels.length;
+        const defaultSize = availableSize / panels.length;
         panelSizes.value.set(panel.id, defaultSize);
       }
     });

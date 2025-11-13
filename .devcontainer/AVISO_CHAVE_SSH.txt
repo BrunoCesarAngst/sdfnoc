@@ -1,0 +1,15 @@
+⚠️ AVISO IMPORTANTE: CHAVE SSH
+
+Se você gerou a chave SSH DENTRO do container, ela será PERDIDA quando o container for destruído!
+
+✅ CORRETO:
+  • Gerar chave SSH no HOST (seu computador)
+  • Chave fica em: ~/.ssh/id_ed25519 (no seu computador)
+  • Container usa chaves do host via SSH Agent Forwarding
+
+❌ ERRADO:
+  • Gerar chave SSH dentro do container
+  • Chave fica em: /root/.ssh/id_ed25519 (dentro do container)
+  • Chave será perdida quando container for destruído
+
+📚 Veja: .devcontainer/CORRECAO_CHAVE_SSH.md para mais detalhes

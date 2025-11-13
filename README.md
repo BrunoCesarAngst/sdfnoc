@@ -138,6 +138,18 @@ pnpm restart  # Reiniciar todos os serviços
 pnpm status   # Ver status dos serviços
 ```
 
+### Git e Push (Dev Container)
+
+**Para fazer push no Dev Container**:
+- **SSH (recomendado)**: Configure SSH no seu computador e use `git remote set-url origin git@gitlab.com:unati/torqvueapp.git`
+- **Token**: Use token GitLab para autenticação
+- **Push manual**: Faça push fora do container (mais simples)
+
+**Veja mais detalhes**:
+- [.devcontainer/GIT_RAPIDO.md](.devcontainer/GIT_RAPIDO.md) - ⚡ Guia rápido
+- [.devcontainer/SSH_SETUP.md](.devcontainer/SSH_SETUP.md) - 🔑 Configurar SSH passo a passo
+- [.devcontainer/CONFIGURAR_GIT.md](.devcontainer/CONFIGURAR_GIT.md) - 📚 Guia completo
+
 ### Build
 
 ```bash

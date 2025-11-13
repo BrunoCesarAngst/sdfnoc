@@ -150,4 +150,61 @@ export const handlers = [
     const result = validateConfig(body);
     return HttpResponse.json(result);
   }),
+
+  // HANDLERS PARA CONTEXTO
+  http.get("/api/contexto/:id", async ({ params }) => {
+    const { id } = params;
+    // Retorna um contexto de exemplo
+    const contexto = {
+      id: id,
+      nome: `Contexto ${id}`,
+      descricao: `Descrição do contexto ${id}`,
+      regras: [
+        { id: 1, nome: "Regra 1", ativa: true },
+        { id: 2, nome: "Regra 2", ativa: false },
+      ],
+      entidades: [
+        { id: 1, nome: "Entidade A", tipo: "tipo1" },
+        { id: 2, nome: "Entidade B", tipo: "tipo2" },
+      ],
+      timestamp: new Date().toISOString(),
+    };
+    return HttpResponse.json(contexto);
+  }),
+
+  http.get("/api/contexto/:id/comparaContextos", async ({ params }) => {
+    const { id } = params;
+    // Retorna dados de comparação de contextos
+    const comparacao = {
+      contextoId: id,
+      contextos: [
+        {
+          id: id,
+          nome: `Contexto ${id}`,
+          versao: "1.0",
+          alteracoes: [
+            { tipo: "adicionado", campo: "regra.nova", valor: "Nova regra adicionada" },
+            { tipo: "modificado", campo: "entidade.existente", valorAntigo: "Valor antigo", valorNovo: "Valor novo" },
+            { tipo: "removido", campo: "regra.antiga", valor: "Regra removida" },
+          ],
+        },
+        {
+          id: `${id}-comparacao`,
+          nome: `Contexto ${id} (Comparação)`,
+          versao: "2.0",
+          alteracoes: [
+            { tipo: "adicionado", campo: "config.nova", valor: "Nova configuração" },
+          ],
+        },
+      ],
+      diferencas: {
+        total: 4,
+        adicionados: 2,
+        modificados: 1,
+        removidos: 1,
+      },
+      timestamp: new Date().toISOString(),
+    };
+    return HttpResponse.json(comparacao);
+  }),
 ];

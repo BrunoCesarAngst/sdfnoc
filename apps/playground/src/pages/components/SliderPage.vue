@@ -24,14 +24,39 @@ const volume = ref(75);
 
     <TorqCard>
       <h2 class="text-2xl font-semibold mb-4 text-fg">Uso Básico</h2>
+      <p class="text-sm text-fg-secondary mb-4">
+        Arraste os sliders para alterar os valores. Veja o feedback em tempo real abaixo.
+      </p>
       <div class="space-y-6 max-w-md">
         <div>
           <TorqSlider v-model="sliderValue" :min="0" :max="100" label="Valor" />
-          <p class="text-sm text-fg-secondary mt-2">Valor: {{ sliderValue }}</p>
+          <div class="mt-3 p-3 bg-bg-secondary rounded-lg">
+            <p class="text-sm text-fg">
+              <strong>Valor atual:</strong>
+              <span class="ml-2 font-mono text-primary-600 dark:text-primary-400">{{ sliderValue }}</span>
+            </p>
+            <div class="mt-2 w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+              <div
+                class="bg-primary-600 h-2 rounded-full transition-all duration-200"
+                :style="{ width: `${sliderValue}%` }"
+              ></div>
+            </div>
+          </div>
         </div>
         <div>
           <TorqSlider v-model="volume" :min="0" :max="100" label="Volume" />
-          <p class="text-sm text-fg-secondary mt-2">Volume: {{ volume }}%</p>
+          <div class="mt-3 p-3 bg-bg-secondary rounded-lg">
+            <p class="text-sm text-fg">
+              <strong>Volume atual:</strong>
+              <span class="ml-2 font-mono text-primary-600 dark:text-primary-400">{{ volume }}%</span>
+            </p>
+            <div class="mt-2 w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+              <div
+                class="bg-success-600 h-2 rounded-full transition-all duration-200"
+                :style="{ width: `${volume}%` }"
+              ></div>
+            </div>
+          </div>
         </div>
       </div>
     </TorqCard>

@@ -46,6 +46,8 @@ export { default as TorqConfiguratorField } from "./components/TorqConfiguratorF
 export { default as TorqNotificationContainer } from "./components/TorqNotificationContainer.vue";
 export { default as TorqErrorDashboard } from "./components/TorqErrorDashboard.vue";
 export { default as TorqJsonEditor } from "./components/TorqJsonEditor.vue";
+export { default as TorqTimelineItem } from "./components/TorqTimelineItem.vue";
+export { default as TorqSplitterPanel } from "./components/TorqSplitterPanel.vue";
 
 // exportar composables
 export { useTorqDarkMode } from "./composables/useTorqDarkMode";
@@ -140,6 +142,8 @@ export {
   useTorqToolbarActions,
 } from "./composables/useTorqToolbar";
 export { useTorqJsonEditor } from "./composables/useTorqJsonEditor";
+export { useTorqTimelineItem } from "./composables/useTorqTimelineItem";
+export { useTorqSplitter } from "./composables/useTorqSplitter";
 export type { TabItem } from "./composables/useTorqTabs";
 export type { TorqToolbarAction } from "./composables/useTorqToolbar";
 export type {
@@ -147,6 +151,20 @@ export type {
   UseTorqJsonEditorState,
   JsonEditorStatus,
 } from "./composables/useTorqJsonEditor";
+export type {
+  UseTorqTimelineItemProps,
+  UseTorqTimelineItemReturn,
+  TimelineItemVariant,
+  TimelineItemSize,
+  TimelineItemPosition,
+} from "./composables/useTorqTimelineItem";
+export type {
+  UseTorqSplitterProps,
+  UseTorqSplitterReturn,
+  UseTorqSplitterEmits,
+  SplitterOrientation,
+  SplitterPanel,
+} from "./composables/useTorqSplitter";
 
 // exportar utilitários
 export { iconRegistry } from "./utils/icon-registry";

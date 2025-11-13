@@ -7,6 +7,7 @@ Este diretório contém a configuração para trabalhar remotamente dentro de um
 - Docker instalado e rodando
 - IntelliJ IDEA (2022.3+) ou VS Code/Cursor com extensão Dev Containers
 - Conexão com a internet (para baixar a imagem Docker)
+- Git configurado (opcional, para fazer push)
 
 ## 🚀 Como Usar
 
@@ -78,6 +79,26 @@ Após criar o container, o `postCreateCommand` executa o script `setup-dev.sh` q
 ```bash
 .devcontainer/setup-dev.sh
 ```
+
+### 2.1. Configuração Git (Opcional)
+
+O Dev Container configura Git automaticamente durante o setup. Para fazer push, você precisa configurar autenticação:
+
+**Opção mais simples**: Use SSH (se já tem SSH configurado no seu computador, funciona automaticamente!)
+
+```bash
+# Configurar remote SSH
+git remote set-url origin git@gitlab.com:unati/torqvueapp.git
+
+# Fazer push
+git push origin torqapp
+```
+
+**Veja mais detalhes em**:
+- [GIT_RAPIDO.md](./GIT_RAPIDO.md) - ⚡ Guia rápido (3 passos, 5 minutos)
+- [SSH_SETUP.md](./SSH_SETUP.md) - 🔑 Guia completo para configurar SSH (recomendado)
+- [CONFIGURAR_GIT.md](./CONFIGURAR_GIT.md) - 📚 Guia completo de Git
+- [SSH_SEGURANCA.md](./SSH_SEGURANCA.md) - 🔒 Por que não guardar chaves no repositório
 
 ### 3. Hot Reload Automático
 

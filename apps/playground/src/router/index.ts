@@ -32,6 +32,15 @@ import ContextMenuPage from "../pages/components/ContextMenuPage.vue";
 import ToolbarPage from "../pages/components/ToolbarPage.vue";
 import JsonEditorPage from "../pages/components/JsonEditorPage.vue";
 import CrudListPage from "../pages/components/CrudListPage.vue";
+import StepperPage from "../pages/components/StepperPage.vue";
+import HeaderPage from "../pages/components/HeaderPage.vue";
+import SplitterPanelPage from "../pages/components/SplitterPanelPage.vue";
+import TimelineItemPage from "../pages/components/TimelineItemPage.vue";
+import ConfirmDialogPage from "../pages/components/ConfirmDialogPage.vue";
+import ContextButtonPage from "../pages/components/ContextButtonPage.vue";
+import NotificationContainerPage from "../pages/components/NotificationContainerPage.vue";
+import ErrorDashboardPage from "../pages/components/ErrorDashboardPage.vue";
+import ComparadorContextoButtonPage from "../pages/components/ComparadorContextoButtonPage.vue";
 import TorqDocsPage from "../pages/TorqDocsPage.vue";
 import EntidadeListPage from "../pages/torq/EntidadeListPage.vue";
 import EntidadeDetailPage from "../pages/torq/EntidadeDetailPage.vue";
@@ -43,6 +52,7 @@ import RegraListPage from "../pages/torq/RegraListPage.vue";
 import RegraDetailPage from "../pages/torq/RegraDetailPage.vue";
 import ConfigsPreview from "../pages/ConfigsPreview.vue";
 import ProductConfiguratorPage from "../pages/ProductConfiguratorPage.vue";
+import GenericConfiguratorPage from "../pages/GenericConfiguratorPage.vue";
 
 const router = createRouter({
   history: createWebHistory(),
@@ -234,6 +244,66 @@ const router = createRouter({
       meta: { title: "CrudList - Torq Design System" },
     },
     {
+      path: "/components/stepper",
+      name: "component-stepper",
+      component: StepperPage,
+      meta: { title: "Stepper - Torq Design System" },
+    },
+    {
+      path: "/components/header",
+      name: "component-header",
+      component: HeaderPage,
+      meta: { title: "Header - Torq Design System" },
+    },
+    {
+      path: "/components/splitterpanel",
+      name: "component-splitterpanel",
+      component: SplitterPanelPage,
+      meta: { title: "SplitterPanel - Torq Design System" },
+    },
+    {
+      path: "/components/timelineitem",
+      name: "component-timelineitem",
+      component: TimelineItemPage,
+      meta: { title: "TimelineItem - Torq Design System" },
+    },
+    {
+      path: "/components/confirmdialog",
+      name: "component-confirmdialog",
+      component: ConfirmDialogPage,
+      meta: { title: "ConfirmDialog - Torq Design System" },
+    },
+    {
+      path: "/components/contextbutton",
+      name: "component-contextbutton",
+      component: ContextButtonPage,
+      meta: { title: "ContextButton - Torq Design System" },
+    },
+    {
+      path: "/components/notificationcontainer",
+      name: "component-notificationcontainer",
+      component: NotificationContainerPage,
+      meta: { title: "NotificationContainer - Torq Design System" },
+    },
+    {
+      path: "/components/errordashboard",
+      name: "component-errordashboard",
+      component: ErrorDashboardPage,
+      meta: { title: "ErrorDashboard - Torq Design System" },
+    },
+    {
+      path: "/components/comparadorcontextobutton",
+      name: "component-comparadorcontextobutton",
+      component: ComparadorContextoButtonPage,
+      meta: { title: "ComparadorContextoButton - Torq Design System" },
+    },
+    {
+      path: "/components/productconfigurator",
+      name: "component-productconfigurator",
+      component: ProductConfiguratorPage,
+      meta: { title: "ProductConfigurator - Torq Design System" },
+    },
+    {
       path: "/torq/docs",
       name: "torq-docs",
       component: TorqDocsPage,
@@ -322,6 +392,12 @@ const router = createRouter({
       name: "product-configurator",
       component: ProductConfiguratorPage,
       meta: { title: "Configurador de Produto - Torq Design System" },
+    },
+    {
+      path: "/generic-configurator",
+      name: "generic-configurator",
+      component: GenericConfiguratorPage,
+      meta: { title: "Configurador Genérico - Torq Design System" },
     },
     {
       path: "/:pathMatch(.*)*",

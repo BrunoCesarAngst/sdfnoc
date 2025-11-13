@@ -73,4 +73,15 @@ apps/*/tailwind.config.js
 .eslintcache
 
 # Backup files
-*.backup.devcontainer/logs/
+*.backup
+
+# SSH Keys (NUNCA commitar chaves SSH)
+*.pem
+*.key
+id_*
+*_rsa
+*_ed25519
+*.pub
+.ssh/
+ssh_config
+known_hosts

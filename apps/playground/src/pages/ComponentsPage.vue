@@ -206,6 +206,86 @@ const components = [
     category: "Dados",
     color: "success",
   },
+  {
+    id: "stepper",
+    name: "Stepper",
+    description: "Navegação por etapas com indicador de progresso",
+    icon: "mdi:step-forward",
+    category: "Navegação",
+    color: "info",
+  },
+  {
+    id: "header",
+    name: "Header",
+    description: "Cabeçalho da aplicação com navegação e busca",
+    icon: "mdi:header",
+    category: "Layout",
+    color: "info",
+  },
+  {
+    id: "splitterpanel",
+    name: "SplitterPanel",
+    description: "Painel divisível redimensionável",
+    icon: "mdi:view-split-vertical",
+    category: "Layout",
+    color: "info",
+  },
+  {
+    id: "timelineitem",
+    name: "TimelineItem",
+    description: "Item de linha do tempo cronológica",
+    icon: "mdi:timeline",
+    category: "Dados",
+    color: "success",
+  },
+  {
+    id: "confirmdialog",
+    name: "ConfirmDialog",
+    description: "Diálogo de confirmação com ações",
+    icon: "mdi:alert-circle-check",
+    category: "Feedback",
+    color: "warning",
+  },
+  {
+    id: "contextbutton",
+    name: "ContextButton",
+    description: "Botão com menu de contexto",
+    icon: "mdi:dots-vertical",
+    category: "Formulários",
+    color: "primary",
+  },
+  {
+    id: "productconfigurator",
+    name: "ProductConfigurator",
+    description: "Configurador de produto com etapas",
+    icon: "mdi:wrench",
+    category: "Layout",
+    color: "info",
+  },
+  {
+    id: "notificationcontainer",
+    name: "NotificationContainer",
+    description: "Container para exibir notificações do sistema",
+    icon: "mdi:bell-ring",
+    category: "Feedback",
+    color: "warning",
+  },
+  {
+    id: "errordashboard",
+    name: "ErrorDashboard",
+    description: "Dashboard para visualização e gerenciamento de erros",
+    icon: "mdi:alert-circle",
+    category: "Feedback",
+    color: "warning",
+  },
+  {
+    id: "comparadorcontextobutton",
+    name: "ComparadorContextoButton",
+    description: "Botão para comparar e selecionar contextos",
+    icon: "mdi:compare-horizontal",
+    category: "Formulários",
+    color: "primary",
+  },
 ];
 
 // Agrupar por categoria
@@ -276,9 +356,9 @@ function getIconColorClasses(color: string) {
           @click="router.push(`/components/${comp.id}`)"
         >
           <div class="flex items-start gap-4">
-            <div class="flex-shrink-0">
+            <div class="shrink-0">
               <div
-                class="p-3 rounded-lg bg-bg-secondary dark:bg-[color:var(--color-gray-800)] backdrop-blur-sm"
+                class="p-3 rounded-lg bg-bg-secondary dark:bg-gray-800 backdrop-blur-sm"
                 :class="getIconColorClasses(comp.color)"
               >
                 <TorqIcon :icon="comp.icon" size="32" />

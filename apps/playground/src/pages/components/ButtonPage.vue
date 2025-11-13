@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import { ref } from "vue";
+import { useRouter } from "vue-router";
 import { TorqBtn, TorqCard, TorqSection, TorqIcon, TorqBreadcrumb } from "@torq/ds";
 
+const router = useRouter();
 const loading = ref(false);
 
 function handleLoading() {
@@ -63,7 +65,7 @@ function handleLoading() {
     <TorqCard>
       <h2 class="text-2xl font-semibold mb-4 text-fg">Estados</h2>
       <p class="text-sm text-fg-secondary mb-4">
-        Estados especiais para feedback visual e controle de interação.
+        Estados especiais para feedback visual e controle de interação. Clique no botão de loading para ver a animação.
       </p>
       <div class="flex flex-wrap gap-3">
         <TorqBtn variant="primary">Normal</TorqBtn>
@@ -71,6 +73,11 @@ function handleLoading() {
         <TorqBtn variant="primary" :loading="loading" @click="handleLoading">
           {{ loading ? "Carregando..." : "Clique para carregar" }}
         </TorqBtn>
+      </div>
+      <div v-if="loading" class="mt-4 p-3 bg-primary-50 dark:bg-primary-950 rounded-lg">
+        <p class="text-sm text-fg">
+          <strong>Estado:</strong> <span class="text-primary-600 dark:text-primary-400">Carregando...</span>
+        </p>
       </div>
     </TorqCard>
 
