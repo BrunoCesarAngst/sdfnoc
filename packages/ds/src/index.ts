@@ -73,6 +73,8 @@ export { useTorqCheckbox } from "./composables/useTorqCheckbox";
 export { useTorqChip } from "./composables/useTorqChip";
 export { useTorqContextMenu } from "./composables/useTorqContextMenu";
 export { useTorqSwitch } from "./composables/useTorqSwitch";
+export { useTorqAlert } from "./composables/useTorqAlert";
+export type { UseTorqAlertProps } from "./composables/useTorqAlert";
 export { useTorqSlider } from "./composables/useTorqSlider";
 export { useTorqStepper } from "./composables/useTorqStepper";
 export type {

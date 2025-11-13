@@ -137,7 +137,7 @@ function confirmar() {
     @cancel="fechar(false)"
   >
     <div class="space-y-4">
-      <TorqAlert v-if="parentLabel" variant="info" icon="mdi-alert-outline" class="text-sm">
+      <TorqAlert v-if="parentLabel" variant="info" class="text-sm">
         Inserindo como filho de <strong>{{ parentLabel }}</strong>
       </TorqAlert>
 
@@ -173,7 +173,7 @@ function confirmar() {
         placeholder="Valor exibido quando restrição ativa"
       />
 
-      <TorqAlert v-if="erro" variant="danger" icon="mdi-alert-circle">
+      <TorqAlert v-if="erro" variant="error">
         {{ erro }}
       </TorqAlert>
 

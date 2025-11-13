@@ -4,7 +4,9 @@
     "vue.vscode-typescript-vue-plugin",
     "dbaeumer.vscode-eslint",
     "bradlc.vscode-tailwindcss",
-    "vivaxy.vscode-conventional-commits"
+    "vivaxy.vscode-conventional-commits",
+    "esbenp.prettier-vscode",
+    "streetsidesoftware.code-spell-checker"
   ],
   "unwantedRecommendations": ["octref.vetur", "zardoy.vetur-extended", "vue.vscode-vue"]
 }

@@ -1,0 +1,105 @@
+{
+  "name": "Torq Design System (Pre-built Image)",
+  "image": "jb-devcontainer-torq_design_system:latest",
+  "workspaceFolder": "/workspace",
+  "shutdownAction": "stopContainer",
+  "customizations": {
+    "jetbrains": {
+      "backend": "IntelliJ"
+    },
+    "vscode": {
+      "extensions": [
+        "Vue.volar",
+        "Vue.vscode-typescript-vue-plugin",
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode",
+        "eamodio.gitlens",
+        "ms-azuretools.vscode-docker",
+        "bradlc.vscode-tailwindcss",
+        "vitest.explorer",
+        "ms-vscode.vscode-typescript-next",
+        "usernamehw.errorlens",
+        "streetsidesoftware.code-spell-checker",
+        "streetsidesoftware.code-spell-checker-portuguese"
+      ],
+      "settings": {
+        "typescript.tsdk": "node_modules/typescript/lib",
+        "typescript.enablePromptUseWorkspaceTsdk": true,
+        "volar.autoCompleteRefs": true,
+        "volar.codeLens.pugTools": false,
+        "volar.codeLens.scriptSetupTools": true,
+        "editor.defaultFormatter": "esbenp.prettier-vscode",
+        "editor.formatOnSave": true,
+        "editor.codeActionsOnSave": {
+          "source.fixAll.eslint": "explicit"
+        },
+        "editor.tabSize": 2,
+        "editor.insertSpaces": true,
+        "files.eol": "\n",
+        "files.trimTrailingWhitespace": true,
+        "files.insertFinalNewline": true,
+        "tailwindCSS.experimental.classRegex": [
+          ["class[:]\\s*?[\"'`]([^\"'`]*).*?[\"'`]", "([^\"'`]*)"],
+          ["className[:]\\s*?[\"'`]([^\"'`]*).*?[\"'`]", "([^\"'`]*)"]
+        ],
+        "terminal.integrated.defaultProfile.linux": "bash",
+        "terminal.integrated.profiles.linux": {
+          "bash": {
+            "path": "/bin/bash"
+          }
+        },
+        "git.autofetch": true,
+        "git.confirmSync": false,
+        "vitest.nodeEnv": {
+          "PNPM_IGNORE_SYMLINKS": "1",
+          "NODE_ENV": "development"
+        },
+        "vitest.include": ["**/*.{test,spec}.{js,mjs,cjs,ts,mts,cts,jsx,tsx}"],
+        "vitest.exclude": ["**/node_modules/**", "**/dist/**", "**/coverage/**"]
+      }
+    }
+  },
+  "postCreateCommand": "bash .devcontainer/setup-dev.sh",
+  "features": {
+    "ghcr.io/devcontainers/features/git:1": {
+      "version": "latest"
+    }
+  },
+  "forwardPorts": [5173, 6006],
+  "portsAttributes": {
+    "5173": {
+      "label": "Playground",
+      "onAutoForward": "notify"
+    },
+    "6006": {
+      "label": "Storybook",
+      "onAutoForward": "notify"
+    }
+  },
+  "remoteUser": "root",
+  "mounts": [
+    "source=${localWorkspaceFolder}/,target=/workspace,type=bind,consistency=cached",
+    "source=torq-dev-node_modules,target=/workspace/node_modules,type=volume",
+    "source=torq-dev-ds-node_modules,target=/workspace/packages/ds/node_modules,type=volume",
+    "source=torq-dev-tokens-node_modules,target=/workspace/packages/tokens/node_modules,type=volume",
+    "source=torq-dev-playground-node_modules,target=/workspace/apps/playground/node_modules,type=volume",
+    "source=torq-dev-docs-node_modules,target=/workspace/apps/docs/node_modules,type=volume"
+  ],
+  "runArgs": [
+    "--init"
+  ],
+  "containerEnv": {
+    "CHOKIDAR_USEPOLLING": "1",
+    "CHOKIDAR_INTERVAL": "100",
+    "PNPM_IGNORE_SYMLINKS": "1",
+    "NODE_ENV": "development",
+    "VITE_HOST": "0.0.0.0",
+    "VITE_FORCE_OPTIMIZE": "1"
+  },
+  "remoteEnv": {
+    "SSH_AUTH_SOCK": "${localEnv:SSH_AUTH_SOCK}"
+  },
+  "postStartCommand": "bash -c 'sleep 5 && cd /workspace && bash .devcontainer/auto-start-services.sh'",
+  "overrideCommand": false
+}
+

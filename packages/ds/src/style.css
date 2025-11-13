@@ -229,3 +229,78 @@ input[type="range"].torq-slider::-moz-range-progress {
   -ms-overflow-style: none;
   /* IE/Edge */
 }
+
+/* TorqAlert - Componente baseado 100% em tokens CSS */
+.torq-alert {
+  display: flex !important;
+  align-items: flex-start !important;
+  gap: var(--spacing-3, 0.75rem) !important;
+  padding: var(--spacing-4, 1rem) !important;
+  border-radius: var(--radius-md, 0.375rem) !important;
+  border-left-width: 4px !important;
+  border-left-style: solid !important;
+  border-top-width: 0 !important;
+  border-right-width: 0 !important;
+  border-bottom-width: 0 !important;
+  background-color: var(--alert-bg) !important;
+  color: var(--alert-fg) !important;
+  border-left-color: var(--alert-border) !important;
+}
+
+/* Variantes do TorqAlert - mapeiam tokens semânticos */
+.torq-alert--info {
+  --alert-bg: var(--alert-info-bg);
+  --alert-fg: var(--alert-info-fg);
+  --alert-border: var(--alert-info-border);
+  border-left-color: var(--alert-info-border) !important;
+  background-color: var(--alert-info-bg) !important;
+  color: var(--alert-info-fg) !important;
+}
+
+.torq-alert--success {
+  --alert-bg: var(--alert-success-bg);
+  --alert-fg: var(--alert-success-fg);
+  --alert-border: var(--alert-success-border);
+  border-left-color: var(--alert-success-border) !important;
+  background-color: var(--alert-success-bg) !important;
+  color: var(--alert-success-fg) !important;
+}
+
+.torq-alert--warning {
+  --alert-bg: var(--alert-warning-bg);
+  --alert-fg: var(--alert-warning-fg);
+  --alert-border: var(--alert-warning-border);
+  border-left-color: var(--alert-warning-border) !important;
+  background-color: var(--alert-warning-bg) !important;
+  color: var(--alert-warning-fg) !important;
+}
+
+.torq-alert--error {
+  --alert-bg: var(--alert-error-bg);
+  --alert-fg: var(--alert-error-fg);
+  --alert-border: var(--alert-error-border);
+  border-left-color: var(--alert-error-border) !important;
+  background-color: var(--alert-error-bg) !important;
+  color: var(--alert-error-fg) !important;
+}
+
+/* Ícone do TorqAlert */
+.torq-alert__icon {
+  flex-shrink: 0;
+}
+
+.torq-alert__icon--info {
+  color: var(--alert-info-icon);
+}
+
+.torq-alert__icon--success {
+  color: var(--alert-success-icon);
+}
+
+.torq-alert__icon--warning {
+  color: var(--alert-warning-icon);
+}
+
+.torq-alert__icon--error {
+  color: var(--alert-error-icon);
+}

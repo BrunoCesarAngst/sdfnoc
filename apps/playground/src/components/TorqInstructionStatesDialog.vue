@@ -133,7 +133,7 @@ function confirmar() {
     @cancel="fechar(false)"
   >
     <div class="space-y-4">
-      <TorqAlert v-if="parentLabel" variant="info" icon="mdi-information-outline" class="text-sm">
+      <TorqAlert v-if="parentLabel" variant="info" class="text-sm">
         Inserindo como filho de <strong>{{ parentLabel }}</strong>
       </TorqAlert>
 

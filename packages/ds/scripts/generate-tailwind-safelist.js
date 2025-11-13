@@ -99,6 +99,11 @@ const SAFELIST_REQUIRED = [
   "bg-bg-secondary",
   "bg-bg-tertiary",
   "border-border",
+  "border-l-4",
+  "border-l-error-600",
+  "border-l-info-600",
+  "border-l-success-600",
+  "border-l-warning-600",
 
   // torqchip classes (arrays em computed properties)
   "bg-gray-100",

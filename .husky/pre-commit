@@ -1,10 +1,16 @@
 #!/usr/bin/env sh
 
 # Husky v9+ (sem husky.sh)
-set -euo pipefail
+set -eu
 
 # Se não há arquivos staged, não há o que checar
 if git diff --cached --quiet --exit-code; then
+  exit 0
+fi
+
+# Permite pular lint-staged em casos especiais (CI, hotfix, etc.)
+if [ "${SKIP_LINT_STAGED:-}" = "1" ]; then
+  echo "[husky] pre-commit: SKIP_LINT_STAGED=1, pulando lint-staged"
   exit 0
 fi
 
@@ -16,9 +22,8 @@ if command -v pnpm >/dev/null 2>&1; then
   }
 else
   # Fallback para npx, caso pnpm não esteja disponível neste ambiente
-  npx --no lint-staged --quiet || {
+  npx lint-staged --quiet || {
     echo "[husky] pre-commit: lint-staged falhou via npx" 1>&2
     exit 1
   }
 fi
-

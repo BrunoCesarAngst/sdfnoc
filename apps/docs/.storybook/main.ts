@@ -20,6 +20,8 @@ const config: StorybookConfig = {
   core: {
     disableTelemetry: true, // Desabilita telemetria anônima do Storybook
   },
+  // 📁 Configurar diretório estático para servir arquivos públicos (ex: mockServiceWorker.js)
+  staticDirs: ["../public"],
   // 📚 Docs configuration
   docs: {
     defaultName: "Documentação",
@@ -49,6 +51,21 @@ const config: StorybookConfig = {
       ];
     }
 
+    // Configurar watch para hot reload em containers remotos
+    if (!config.server) {
+      config.server = {};
+    }
+    if (!config.server.watch) {
+      config.server.watch = {};
+    }
+    // Usar polling em containers remotos (detecta mudanças em volumes montados)
+    config.server.watch = {
+      usePolling: process.env.CHOKIDAR_USEPOLLING === "1",
+      interval: process.env.CHOKIDAR_INTERVAL
+        ? parseInt(process.env.CHOKIDAR_INTERVAL, 10)
+        : undefined,
+    };
+
     // Configurar resolução do pacote @torq/ds para funcionar corretamente no monorepo
     if (!config.resolve) {
       config.resolve = {};
@@ -63,10 +80,19 @@ const config: StorybookConfig = {
     const workspaceRoot = resolve(process.cwd(), "../..");
     const dsPath = resolve(workspaceRoot, "packages/ds/dist/index.js");
     const playgroundSrcPath = resolve(workspaceRoot, "apps/playground/src");
+    const tokensSrcPath = resolve(workspaceRoot, "packages/tokens/src");
+
     config.resolve.alias = {
       ...config.resolve.alias,
       "@torq/ds": dsPath,
       "@": playgroundSrcPath,
+      // Resolver tokens diretamente do source para hot reload automático
+      // Isso permite que mudanças nos arquivos fonte sejam detectadas imediatamente
+      "@torq/tokens/tokens.css": resolve(tokensSrcPath, "tokens.css"),
+      "@torq/tokens/theme.css": resolve(tokensSrcPath, "tokens.css"),
+      "@torq/tokens/semantic-tokens.css": resolve(tokensSrcPath, "semantic-tokens.css"),
+      "@torq/tokens/primitives.css": resolve(tokensSrcPath, "primitives.css"),
+      "@torq/tokens/tailwind-theme.css": resolve(tokensSrcPath, "tailwind-theme.css"),
     };
 
     // Incluir @torq/ds na pré-otimização de dependências

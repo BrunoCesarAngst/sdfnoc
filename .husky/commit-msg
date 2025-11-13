@@ -1,7 +1,7 @@
 #!/usr/bin/env sh
 
 # Husky v9+ (sem husky.sh)
-set -euo pipefail
+set -eu
 
 # Determinar o arquivo de mensagem de commit
 MSG_FILE="${1:-.git/COMMIT_EDITMSG}"
@@ -18,16 +18,14 @@ fi
 
 # Verificar se npx está disponível
 if ! command -v npx >/dev/null 2>&1; then
+  echo "[husky] commit-msg: npx não encontrado" 1>&2
   exit 1
 fi
 
-# Verificar se commitlint está instalado
-if ! npx --yes --no commitlint --version >/dev/null 2>&1; then
+# Se commitlint não estiver instalado no projeto, não bloqueia o commit
+if ! npx commitlint --version >/dev/null 2>&1; then
   exit 0
 fi
 
-# Executar commitlint com fallback: tentar --edit, se falhar tenta stdin
-cat "$MSG_FILE" | npx --no commitlint
-
-# Se chegou aqui, deu certo
-exit 0
+# Validar usando o arquivo diretamente
+npx commitlint --edit "$MSG_FILE"

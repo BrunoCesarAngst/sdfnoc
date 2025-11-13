@@ -4,6 +4,7 @@ import { torqPreset } from "@torq/preset-vite";
 import { visualizer } from "rollup-plugin-visualizer";
 import { resolve, dirname } from "path";
 import { fileURLToPath } from "url";
+import { existsSync } from "fs";
 import type { Plugin } from "vite";
 
 // resolve __dirname para es modules
@@ -37,6 +38,165 @@ function watchPackagesCSS(): Plugin {
   };
 }
 
+// plugin para assistir mudanças nos componentes do DS e forçar hot reload
+function watchDSPackages(): Plugin {
+  return {
+    name: "watch-ds-packages",
+    configureServer(server) {
+      // caminho para os componentes do DS
+      const dsComponentsPath = resolve(__dirname, "../../packages/ds/src/components");
+      const dsComposablesPath = resolve(__dirname, "../../packages/ds/src/composables");
+      const dsIndexPath = resolve(__dirname, "../../packages/ds/src/index.ts");
+      const dsDistIndexPath = resolve(__dirname, "../../packages/ds/dist/index.js");
+      const dsDistIndexDtsPath = resolve(__dirname, "../../packages/ds/dist/index.d.ts");
+
+      // assiste a pasta de componentes e composables
+      server.watcher.add(dsComponentsPath);
+      server.watcher.add(dsComposablesPath);
+      server.watcher.add(dsIndexPath);
+
+      // assiste os arquivos buildados (quando o watch mode do DS rebuilda)
+      if (dsDistIndexPath) {
+        server.watcher.add(dsDistIndexPath);
+      }
+      if (dsDistIndexDtsPath) {
+        server.watcher.add(dsDistIndexDtsPath);
+      }
+
+      // quando detecta mudanças, invalida o cache e força reload
+      server.watcher.on("change", async (file) => {
+        const normalizedFile = file.replace(/\\/g, "/");
+
+        if (
+          normalizedFile.includes("packages/ds/src/components") ||
+          normalizedFile.includes("packages/ds/src/composables") ||
+          normalizedFile.includes("packages/ds/src/index.ts") ||
+          normalizedFile.includes("packages/ds/dist/index.js") ||
+          normalizedFile.includes("packages/ds/dist/index.d.ts")
+        ) {
+          console.log("🔄 Mudança detectada no DS:", normalizedFile);
+
+          // invalida todos os módulos que importam @torq/ds
+          const modules = Array.from(server.moduleGraph.urlToModuleMap.values());
+          for (const module of modules) {
+            if (module.id && module.id.includes("@torq/ds")) {
+              server.moduleGraph.invalidateModule(module);
+            }
+            // também invalida módulos que dependem de @torq/ds
+            if (module.importers && module.importers.size > 0) {
+              for (const importer of module.importers) {
+                if (importer.id && importer.id.includes("@torq/ds")) {
+                  server.moduleGraph.invalidateModule(importer);
+                }
+              }
+            }
+          }
+
+          // força re-otimização das dependências
+          const dsModule = server.moduleGraph.urlToModuleMap.get("node_modules/@torq/ds/dist/index.js");
+          if (dsModule) {
+            await server.reloadModule(dsModule);
+          }
+
+          // envia evento HMR para o cliente forçar reload completo
+          server.ws.send({
+            type: "full-reload",
+          });
+        }
+      });
+
+      console.log("🔍 Assistindo mudanças nos componentes do DS:");
+      console.log("  -", dsComponentsPath);
+      console.log("  -", dsComposablesPath);
+      console.log("  -", dsIndexPath);
+      console.log("  -", dsDistIndexPath);
+    },
+  };
+}
+
+// plugin para assistir mudanças no safelist e forçar reload do Tailwind
+function watchSafelist(): Plugin {
+  return {
+    name: "watch-safelist",
+    configureServer(server) {
+      // caminhos dos arquivos de safelist e config do Tailwind
+      const safelistPath = resolve(__dirname, "../../packages/ds/safelist.temp.js");
+      const safelistTsPath = resolve(__dirname, "../../packages/ds/src/safelist.ts");
+      const tailwindConfigPath = resolve(__dirname, "./tailwind.config.js");
+
+      // verifica se os arquivos existem antes de assistir
+      if (existsSync(safelistPath)) {
+        server.watcher.add(safelistPath);
+      }
+      if (existsSync(safelistTsPath)) {
+        server.watcher.add(safelistTsPath);
+      }
+      if (existsSync(tailwindConfigPath)) {
+        server.watcher.add(tailwindConfigPath);
+      }
+
+      // quando detecta mudanças, força reload completo para regenerar CSS do Tailwind
+      server.watcher.on("change", async (file) => {
+        const normalizedFile = file.replace(/\\/g, "/");
+
+        if (
+          normalizedFile.includes("safelist.temp.js") ||
+          normalizedFile.includes("safelist.ts") ||
+          normalizedFile.includes("tailwind.config.js")
+        ) {
+          console.log("🔄 Mudança detectada no safelist/Tailwind config:", normalizedFile);
+          console.log("   Forçando reload completo para regenerar CSS...");
+
+          // aguarda um pouco para garantir que o arquivo foi escrito completamente
+          await new Promise((resolve) => setTimeout(resolve, 100));
+
+          // invalida todos os módulos CSS e relacionados ao Tailwind
+          const modules = Array.from(server.moduleGraph.urlToModuleMap.values());
+          for (const module of modules) {
+            if (
+              module.id &&
+              (module.id.includes(".css") ||
+                module.id.includes("tailwind") ||
+                module.id.includes("safelist") ||
+                module.id.includes("tailwind.config"))
+            ) {
+              server.moduleGraph.invalidateModule(module);
+            }
+          }
+
+          // também invalida módulos que importam o tailwind.config.js
+          const configModule = server.moduleGraph.urlToModuleMap.get(tailwindConfigPath);
+          if (configModule) {
+            server.moduleGraph.invalidateModule(configModule);
+            // invalida todos os importers do config
+            if (configModule.importers) {
+              for (const importer of configModule.importers) {
+                server.moduleGraph.invalidateModule(importer);
+              }
+            }
+          }
+
+          // força reload completo para regenerar o CSS do Tailwind
+          server.ws.send({
+            type: "full-reload",
+          });
+        }
+      });
+
+      console.log("🔍 Assistindo mudanças no safelist e Tailwind config:");
+      if (existsSync(safelistPath)) {
+        console.log("  -", safelistPath);
+      }
+      if (existsSync(safelistTsPath)) {
+        console.log("  -", safelistTsPath);
+      }
+      if (existsSync(tailwindConfigPath)) {
+        console.log("  -", tailwindConfigPath);
+      }
+    },
+  };
+}
+
 export default defineConfig({
   plugins: [
     vue({
@@ -53,6 +213,8 @@ export default defineConfig({
     }),
     torqPreset(),
     watchPackagesCSS(),
+    watchDSPackages(),
+    watchSafelist(),
     // análise de bundle size - gera relatório em dist/stats.html (apenas em build)
     visualizer({
       filename: "dist/stats.html",

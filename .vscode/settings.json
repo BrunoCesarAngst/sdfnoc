@@ -41,5 +41,13 @@
     "config"
   ],
   "conventionalCommits.autoCommit": false,
-  "conventionalCommits.lineBreak": "\n"
+  "conventionalCommits.lineBreak": "\n",
+  "cSpell.language": "pt,pt-BR,en",
+  "cSpell.enabled": true,
+  "cSpell.words": [
+    "pwsh",
+    "safelist",
+    "tlnp",
+    "torq"
+  ]
 }

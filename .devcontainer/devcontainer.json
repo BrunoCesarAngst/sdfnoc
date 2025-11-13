@@ -1,12 +1,12 @@
 {
   "name": "Torq Design System",
-  "build": {
-    "dockerfile": "Dockerfile",
-    "context": ".."
-  },
+  "image": "jb-devcontainer-torq_design_system:latest",
   "workspaceFolder": "/workspace",
   "shutdownAction": "stopContainer",
   "customizations": {
+    "jetbrains": {
+      "backend": "IntelliJ"
+    },
     "vscode": {
       "extensions": [
         "Vue.volar",

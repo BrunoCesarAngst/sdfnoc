@@ -1346,7 +1346,7 @@ onBeforeUnmount(() => {
             />
           </div>
 
-          <TorqAlert v-if="dicaUsabilidade" variant="info" icon="mdi-information-outline">
+          <TorqAlert v-if="dicaUsabilidade" variant="info">
             Dica: use copiar/colar para reaproveitar instruções ou movê-las rapidamente.
           </TorqAlert>
         </TorqCard>
