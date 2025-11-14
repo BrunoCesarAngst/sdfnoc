@@ -53,6 +53,7 @@ import RegraDetailPage from "../pages/torq/RegraDetailPage.vue";
 import ConfigsPreview from "../pages/ConfigsPreview.vue";
 import ProductConfiguratorPage from "../pages/ProductConfiguratorPage.vue";
 import GenericConfiguratorPage from "../pages/GenericConfiguratorPage.vue";
+import OpportunitiesBoardPage from "../pages/opportunities/OpportunitiesBoardPage.vue";
 
 const router = createRouter({
   history: createWebHistory(),
@@ -398,6 +399,12 @@ const router = createRouter({
       name: "generic-configurator",
       component: GenericConfiguratorPage,
       meta: { title: "Configurador Genérico - Torq Design System" },
+    },
+    {
+      path: "/opportunities",
+      name: "opportunities",
+      component: OpportunitiesBoardPage,
+      meta: { title: "Oportunidades de Negócio - Torq Playground" },
     },
     {
       path: "/:pathMatch(.*)*",

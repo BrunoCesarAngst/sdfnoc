@@ -6,7 +6,9 @@ const route = useRoute();
 </script>
 
 <template>
-  <AppLayout>
-    <RouterView :key="route.path" />
-  </AppLayout>
+  <div class="min-h-screen w-screen flex flex-col">
+    <AppLayout>
+      <RouterView :key="route.path" />
+    </AppLayout>
+  </div>
 </template>

@@ -298,8 +298,12 @@ watch(
 
           <!-- Tab Label -->
           <span
-            class="max-w-[200px] overflow-hidden text-ellipsis"
-            :class="dense ? 'max-w-[150px]' : ''"
+            class="overflow-hidden text-ellipsis"
+            :style="{
+              maxWidth: dense
+                ? 'min(150px, max(120px, 25vw))'
+                : 'min(200px, max(150px, 30vw))'
+            }"
           >
             {{ getTabLabel(tab) }}
           </span>

@@ -59,7 +59,28 @@ export type { UseTorqTextFieldProps } from "./composables/useTorqTextField";
 export { useTorqComboField } from "./composables/useTorqComboField";
 export { useTorqMoneyField } from "./composables/useTorqMoneyField";
 export { useTorqDataTable } from "./composables/useTorqDataTable";
-export type { UseTorqDataTableProps, DataTableColumn } from "./composables/useTorqDataTable";
+export type {
+  UseTorqDataTableProps,
+  DataTableColumn,
+  FetchDataParams,
+  FetchDataResponse,
+  FetchDataFunction,
+  CacheOptions,
+  PollingOptions,
+  RetryOptions,
+  ErrorState,
+  LoadingState,
+} from "./composables/useTorqDataTable";
+export {
+  normalizeQuarkusResponse,
+  normalizeSpringResponse,
+  normalizeDjangoResponse,
+  normalizeNodeResponse,
+  buildQuarkusQueryParams,
+  buildSpringQueryParams,
+  buildDjangoQueryParams,
+  buildNodeQueryParams,
+} from "./utils/data-table-helpers";
 export { useTorqDialog } from "./composables/useTorqDialog";
 export type { UseTorqDialogProps } from "./composables/useTorqDialog";
 export { useTorqFieldPermissions } from "./composables/useTorqFieldPermissions";

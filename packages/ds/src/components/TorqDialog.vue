@@ -65,11 +65,26 @@ const dialogStyle = computed(() => {
         ? `${props.height}px`
         : props.height
       : undefined;
+
+  // Usar largura fluida com clamp() se for o padrão, caso contrário usar o valor fornecido
+  const defaultWidth = "500px";
+  const isDefaultWidth = props.width === defaultWidth;
+  const width = isDefaultWidth
+    ? "min(500px, 90vw, calc(100vw - 2rem))"
+    : props.width;
+
   return {
-    width: props.width,
-    maxWidth: "95vw",
+    width,
+    maxWidth: isDefaultWidth ? "none" : "95vw",
+    minWidth: "280px", // Suporte para telas muito pequenas
     overflowX: "hidden",
-    ...(h ? { height: h, maxHeight: "90vh", overflowY: "auto" } : {}),
+    ...(h
+      ? {
+          height: h,
+          maxHeight: "90dvh", // Usar dvh para mobile (fallback para 90vh)
+          overflowY: "auto"
+        }
+      : {}),
   } as Record<string, string>;
 });
 
@@ -102,7 +117,7 @@ function handleOk(): void {
     <div
       v-show="props.modelValue"
       data-testid="torq-dialog-container"
-      class="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-4 sm:p-6 lg:p-8 overflow-y-auto"
+      class="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-3 sm:p-4 md:p-6 overflow-y-auto"
     >
       <div
         ref="dialogEl"
@@ -115,7 +130,7 @@ function handleOk(): void {
         tabindex="-1"
       >
         <div
-          class="flex items-center gap-4 px-6 py-4 bg-gray-50 dark:bg-gray-800 rounded-t-2xl w-full border-b border-gray-200 dark:border-gray-700"
+          class="flex items-center gap-3 sm:gap-4 px-4 sm:px-6 py-3 sm:py-4 bg-gray-50 dark:bg-gray-800 rounded-t-2xl w-full border-b border-gray-200 dark:border-gray-700"
         >
           <svg
             class="h-6 w-6 text-primary-600 dark:text-primary-400 flex-shrink-0"
@@ -135,7 +150,7 @@ function handleOk(): void {
           <h2
             :id="titleId"
             data-testid="torq-dialog-title"
-            class="text-lg sm:text-xl font-semibold text-gray-900 dark:text-gray-100 flex-1"
+            class="text-fluid-lg sm:text-fluid-xl font-semibold text-gray-900 dark:text-gray-100 flex-1"
           >
             {{ props.titulo }}
           </h2>
@@ -143,20 +158,21 @@ function handleOk(): void {
 
         <div
           v-if="props.html"
-          class="px-6 py-5 bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-300"
+          class="px-4 sm:px-6 py-4 sm:py-5 bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-300"
           v-html="props.html"
         ></div>
 
         <div
           data-testid="torq-dialog-content"
-          class="px-6 py-5 bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-300 max-h-[60vh] overflow-y-auto"
+          class="px-4 sm:px-6 py-4 sm:py-5 bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-300 overflow-y-auto"
+          style="max-height: 60dvh;"
         >
           <slot />
         </div>
 
         <div
           v-if="props.showActions && !$slots.footer"
-          class="flex flex-col-reverse sm:flex-row items-stretch sm:items-center gap-3 px-6 py-4 bg-gray-50 dark:bg-gray-800 rounded-b-2xl w-full border-t border-gray-200 dark:border-gray-700"
+          class="flex flex-col-reverse sm:flex-row items-stretch sm:items-center gap-3 px-4 sm:px-6 py-3 sm:py-4 bg-gray-50 dark:bg-gray-800 rounded-b-2xl w-full border-t border-gray-200 dark:border-gray-700"
         >
           <div class="flex-grow"></div>
 
@@ -214,7 +230,7 @@ function handleOk(): void {
 
         <div
           v-if="$slots.footer"
-          class="px-6 py-4 bg-gray-50 dark:bg-gray-800 rounded-b-2xl w-full border-t border-gray-200 dark:border-gray-700"
+          class="px-4 sm:px-6 py-3 sm:py-4 bg-gray-50 dark:bg-gray-800 rounded-b-2xl w-full border-t border-gray-200 dark:border-gray-700"
         >
           <slot name="footer" />
         </div>

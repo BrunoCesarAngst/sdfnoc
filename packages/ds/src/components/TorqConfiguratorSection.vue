@@ -30,22 +30,51 @@ const emit = defineEmits<{
   (e: "field-change", value: unknown, fieldId: string): void;
 }>();
 
+// Mapeamento de classes de grid para evitar interpolação de strings
+const gridColsClasses: Record<number, string> = {
+  1: "md:grid-cols-1",
+  2: "md:grid-cols-2",
+  3: "md:grid-cols-3",
+  4: "md:grid-cols-4",
+  5: "md:grid-cols-5",
+  6: "md:grid-cols-6",
+};
+
 // Layout da seção
 const layoutClass = computed(() => {
   if (props.section.layout === "grid") {
-    const columns = props.section.columns || 1;
-    return `grid grid-cols-1 md:grid-cols-${columns} gap-4`;
+    const columns = Math.max(1, props.section.columns || 1); // Garantir valor mínimo de 1
+    // Para valores comuns (1-6), usar classes Tailwind
+    // Para valores maiores ou customizados, usar CSS Grid dinâmico
+    if (columns >= 1 && columns <= 6 && gridColsClasses[columns]) {
+      return `grid grid-cols-1 ${gridColsClasses[columns]} gap-4`;
+    }
+    // Para valores maiores ou inválidos, usar CSS Grid com auto-fit e minmax
+    return "grid grid-cols-1 md:grid-cols-[repeat(auto-fit,minmax(250px,1fr))] gap-4";
   }
   if (props.section.layout === "column") {
     return "flex flex-col gap-4";
   }
   return "space-y-4";
 });
+
+// Estilo dinâmico para grid com número de colunas customizado (> 6)
+const gridStyle = computed(() => {
+  if (props.section.layout === "grid" && props.section.columns) {
+    const columns = Math.max(1, props.section.columns); // Garantir valor mínimo de 1
+    if (columns > 6) {
+      return {
+        gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`,
+      };
+    }
+  }
+  return {};
+});
 </script>
 
 <template>
   <TorqSection :title="section.title" :description="section.description">
-    <div :class="layoutClass">
+    <div :class="layoutClass" :style="gridStyle">
       <TorqConfiguratorField
         v-for="field in section.fields"
         :key="field.id"

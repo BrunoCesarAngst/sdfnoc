@@ -107,8 +107,9 @@ if (typeof window !== "undefined") {
 </script>
 
 <template>
-  <div class="min-h-screen bg-bg">
+  <div class="min-h-screen w-screen flex flex-col bg-bg">
     <TorqHeader
+      class="shrink-0"
       v-model:search-term="searchTerm"
       app-name="Torq Playground"
       app-subtitle="Design System em ação"
@@ -155,7 +156,7 @@ if (typeof window !== "undefined") {
       </template>
     </TorqHeader>
 
-    <main class="max-w-7xl mx-auto px-4 md:px-6 py-6">
+    <main class="flex-1 w-full overflow-auto px-4 md:px-6 py-6">
       <slot />
     </main>
 

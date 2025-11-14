@@ -244,22 +244,22 @@ function formatTimestamp(date: Date): string {
 <template>
   <div
     v-if="visible"
-    class="torq-error-dashboard fixed inset-0 z-[10000] bg-black/50 flex items-center justify-center p-4"
+    class="torq-error-dashboard fixed inset-0 z-[10000] bg-black/50 flex items-center justify-center p-3 sm:p-4"
   >
-    <TorqCard class="w-full max-w-6xl max-h-[90vh] flex flex-col">
+    <TorqCard class="w-full max-w-6xl flex flex-col" style="max-height: 90dvh;">
       <!-- Header -->
-      <div class="flex items-center justify-between p-4 border-b">
-        <div class="flex items-center gap-3">
-          <TorqIcon icon="mdi:alert-circle" size="24" class="text-red-600" />
-          <div>
-            <h2 class="text-xl font-semibold">Dashboard de Erros</h2>
-            <p class="text-sm text-gray-600">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 p-3 sm:p-4 border-b">
+        <div class="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
+          <TorqIcon icon="mdi:alert-circle" size="24" class="text-red-600 flex-shrink-0" />
+          <div class="min-w-0 flex-1">
+            <h2 class="text-fluid-lg sm:text-fluid-xl font-semibold truncate">Dashboard de Erros</h2>
+            <p class="text-xs sm:text-sm text-gray-600">
               {{ stats.total }} erro(s) único(s) • {{ stats.totalOccurrences }} ocorrência(s)
               total(is)
             </p>
           </div>
         </div>
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-2 flex-shrink-0">
           <TorqBtn variant="secondary" size="sm" @click="updateErrors">
             <TorqIcon icon="mdi:refresh" size="16" />
             Atualizar
@@ -272,7 +272,7 @@ function formatTimestamp(date: Date): string {
       </div>
 
       <!-- Stats -->
-      <div class="p-4 border-b bg-gray-50">
+      <div class="p-3 sm:p-4 border-b bg-gray-50">
         <div class="flex flex-wrap gap-2">
           <TorqChip
             label="Todos"
@@ -297,17 +297,17 @@ function formatTimestamp(date: Date): string {
       </div>
 
       <!-- Search -->
-      <div class="p-4 border-b">
+      <div class="p-3 sm:p-4 border-b">
         <input
           v-model="searchQuery"
           type="text"
           placeholder="Buscar erros..."
-          class="w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500"
+          class="w-full px-3 py-2 text-sm sm:text-base border rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500"
         />
       </div>
 
       <!-- Content -->
-      <div class="flex-1 overflow-auto p-4">
+      <div class="flex-1 overflow-auto p-3 sm:p-4">
         <div v-if="filteredErrors.length === 0" class="text-center py-8 text-gray-500">
           <TorqIcon icon="mdi:check-circle" size="48" class="mx-auto mb-2 text-green-500" />
           <p>Nenhum erro encontrado</p>
@@ -318,7 +318,7 @@ function formatTimestamp(date: Date): string {
             v-for="(groupedError, index) in filteredErrors"
             :key="`${groupedError.error.timestamp.getTime()}-${groupedError.count}-${index}`"
             :class="[
-              'p-4 border rounded-lg cursor-pointer transition-colors relative',
+              'p-3 sm:p-4 border rounded-lg cursor-pointer transition-colors relative',
               selectedError?.timestamp === groupedError.error.timestamp
                 ? 'border-primary-500 bg-primary-50'
                 : 'border-gray-200 hover:border-gray-300 hover:bg-gray-50',
@@ -328,7 +328,7 @@ function formatTimestamp(date: Date): string {
             <!-- Badge de repetições no topo direito -->
             <div
               v-if="groupedError.count > 1"
-              class="absolute top-2 right-2 bg-red-500 text-white text-xs font-bold rounded-full min-w-[24px] h-6 px-1.5 flex items-center justify-center shadow-lg z-10 border-2 border-white pointer-events-none"
+              class="absolute top-1.5 right-1.5 sm:top-2 sm:right-2 bg-red-500 text-white text-xs font-bold rounded-full min-w-[20px] h-5 sm:min-w-[24px] sm:h-6 px-1 sm:px-1.5 flex items-center justify-center shadow-lg z-10 border-2 border-white pointer-events-none"
               :title="`Este erro ocorreu ${groupedError.count} vezes`"
               style="line-height: 1; position: absolute"
             >
@@ -370,9 +370,9 @@ function formatTimestamp(date: Date): string {
       </div>
 
       <!-- Selected Error Details -->
-      <div v-if="selectedError" class="p-4 border-t bg-gray-50">
-        <h3 class="font-semibold mb-2">Detalhes do Erro</h3>
-        <div class="space-y-2 text-sm">
+      <div v-if="selectedError" class="p-3 sm:p-4 border-t bg-gray-50">
+        <h3 class="text-fluid-base sm:text-fluid-lg font-semibold mb-2">Detalhes do Erro</h3>
+        <div class="space-y-2 text-xs sm:text-sm">
           <div><strong>Categoria:</strong> {{ selectedError.category }}</div>
           <div>
             <strong>Mensagem Técnica:</strong>

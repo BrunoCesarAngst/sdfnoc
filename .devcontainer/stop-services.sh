@@ -8,7 +8,9 @@ set -o pipefail
 GREEN='\033[0;32m'
 YELLOW='\033[1;33m'
 BLUE='\033[0;34m'
+CYAN='\033[0;36m'
 RED='\033[0;31m'
+BOLD='\033[1m'
 NC='\033[0m' # No Color
 
 step() {
@@ -27,9 +29,23 @@ error() {
   echo -e "${RED}✗${NC} $1"
 }
 
-echo ""
-echo "🛑 Parando serviços..."
-echo ""
+separator() {
+  echo -e "${CYAN}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${NC}"
+}
+
+header() {
+  echo ""
+  separator
+  echo -e "${BOLD}${CYAN}$1${NC}"
+  separator
+  echo ""
+}
+
+section() {
+  echo -e "${BOLD}${BLUE}$1${NC}"
+}
+
+header "🛑 Parando Serviços"
 
 # Função para parar serviço
 stop_service() {
@@ -57,9 +73,11 @@ stop_service() {
 
   # Parar usando lsof (mais confiável)
   if command -v lsof >/dev/null 2>&1; then
-    lsof_pid=$(lsof -ti:$port 2>/dev/null)
-    if [ -n "$lsof_pid" ]; then
-      kill $lsof_pid 2>/dev/null && success "$service_name parado usando lsof (PID: $lsof_pid)"
+    lsof_pids=$(lsof -ti:$port 2>/dev/null | tr '\n' ' ')
+    if [ -n "$lsof_pids" ]; then
+      # Formatar PIDs para exibição
+      pid_list=$(echo "$lsof_pids" | tr ' ' '\n' | grep -v '^$' | tr '\n' ' ')
+      kill $lsof_pids 2>/dev/null && success "$service_name parado (PID: ${pid_list})"
       sleep 1
       # Verificar se parou
       if ! netstat -tlnp 2>/dev/null | grep -q ":$port " && ! ss -tlnp 2>/dev/null | grep -q ":$port "; then
@@ -67,7 +85,7 @@ stop_service() {
         return 0
       fi
       # Se não parou, forçar
-      kill -9 $lsof_pid 2>/dev/null && success "$service_name parado forçadamente (PID: $lsof_pid)"
+      kill -9 $lsof_pids 2>/dev/null && success "$service_name parado forçadamente (PID: ${pid_list})"
       sleep 1
     fi
   fi
@@ -122,9 +140,10 @@ stop_service() {
   else
     # Última tentativa: matar processo diretamente pela porta
     if command -v lsof >/dev/null 2>&1; then
-      lsof_pid=$(lsof -ti:$port 2>/dev/null)
-      if [ -n "$lsof_pid" ]; then
-        kill -9 $lsof_pid 2>/dev/null && success "$service_name parado usando lsof (PID: $lsof_pid)"
+      lsof_pids=$(lsof -ti:$port 2>/dev/null | tr '\n' ' ')
+      if [ -n "$lsof_pids" ]; then
+        pid_list=$(echo "$lsof_pids" | tr ' ' '\n' | grep -v '^$' | tr '\n' ' ')
+        kill -9 $lsof_pids 2>/dev/null && success "$service_name parado (PID: ${pid_list})"
         sleep 1
       fi
     fi
@@ -149,14 +168,17 @@ sleep 1
 stop_service "storybook" "6006"
 
 echo ""
+separator
 success "✅ Serviços parados!"
+separator
 echo ""
-echo "💡 Para reiniciar os serviços:"
-echo "   • ${GREEN}pnpm start${NC} (recomendado) - Inicia Playground + Storybook"
-echo "   • ${GREEN}pnpm restart${NC} - Para e reinicia serviços"
-echo "   • ${BLUE}.devcontainer/auto-start-services.sh${NC}"
-echo "   • ${BLUE}pnpm dev:playground${NC} - Inicia apenas o Playground"
-echo "   • ${BLUE}pnpm dev:docs${NC} - Inicia apenas o Storybook"
-echo "   • ${BLUE}pnpm dev:all${NC} - Inicia tudo em modo watch"
+
+section "💡 Para reiniciar os serviços:"
+echo -e "   ${GREEN}►${NC} ${BOLD}pnpm start${NC} ${YELLOW}(recomendado)${NC} - Inicia Playground + Storybook"
+echo -e "   ${GREEN}►${NC} ${BOLD}pnpm restart${NC} - Para e reinicia serviços"
+echo -e "   ${BLUE}►${NC} ${CYAN}.devcontainer/auto-start-services.sh${NC}"
+echo -e "   ${BLUE}►${NC} ${CYAN}pnpm dev:playground${NC} - Inicia apenas o Playground"
+echo -e "   ${BLUE}►${NC} ${CYAN}pnpm dev:docs${NC} - Inicia apenas o Storybook"
+echo -e "   ${BLUE}►${NC} ${CYAN}pnpm dev:all${NC} - Inicia tudo em modo watch"
 echo ""
 

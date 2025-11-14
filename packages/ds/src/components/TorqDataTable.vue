@@ -1,23 +1,90 @@
 <script setup lang="ts">
-import { useTorqDataTable, type UseTorqDataTableProps } from "../composables/useTorqDataTable";
+import { computed } from "vue";
+import { useTorqDataTable, type UseTorqDataTableProps, type DataTableColumn } from "../composables/useTorqDataTable";
 
 defineOptions({ name: "TorqDataTable" });
 
 interface Props extends UseTorqDataTableProps {
+  /** Altura da tabela em pixels (padrão: 600) */
   height?: number;
+  /** Altura de cada linha em pixels (padrão: 40) */
   rowHeight?: number;
+  /** Chave única para identificar cada item (padrão: "id") */
   itemKey?: string;
+  /** Se a tabela permite seleção de linhas (padrão: false) */
   selectable?: boolean;
+  /** Se a tabela está em estado de carregamento (padrão: false) */
   loading?: boolean;
+  /** Se deve ocultar a barra de ferramentas (padrão: false) */
   hideToolbar?: boolean;
+  /** Se deve ocultar o campo de busca (padrão: false) */
   hideSearch?: boolean;
+  /** Se deve ocultar o seletor de colunas (padrão: false) */
   hideColumnSelector?: boolean;
+  /** Se deve ocultar o rodapé (padrão: false) */
   hideFooter?: boolean;
+  /** Página atual (padrão: 1) */
   page?: number;
+  /** Itens por página (padrão: 50) */
   itemsPerPage?: number;
+  /** Total de itens (usado em modo server-side) (padrão: 0) */
   totalItems?: number;
+  /** Se a paginação é gerenciada pelo servidor (padrão: false) */
   serverSide?: boolean;
+  /** Se deve ocultar a paginação (padrão: false) */
   hidePagination?: boolean;
+  /** Array de chaves de linhas expandidas */
+  expanded?: readonly (string | number)[];
+  /** Classe CSS para cada item (pode ser string ou função) */
+  itemClass?: string | ((item: unknown) => string);
+  /** Estilo CSS para cada item (pode ser string, objeto ou função) */
+  itemStyle?: string | Record<string, string> | ((item: unknown) => Record<string, string>);
+  /** Se a tabela deve usar modo denso (linhas menores) (padrão: false) */
+  dense?: boolean;
+  /** Coluna(s) para agrupamento */
+  groupBy?: string | readonly string[];
+  /** Ordem de agrupamento (descendente) */
+  groupDesc?: readonly boolean[];
+  /** Se permite ordenação múltipla (padrão: false) */
+  multiSort?: boolean;
+  /** Modo de seleção "Selecionar Tudo" - "page" ou "all" (padrão: "page") */
+  selectAllMode?: "page" | "all";
+  /** Filtros por coluna */
+  columnFilters?: Record<string, unknown>;
+  /** Se mostra botão de expansão de linhas (padrão: false) */
+  showExpand?: boolean;
+  /** Tempo de debounce para busca em milissegundos (padrão: 300) */
+  searchDebounce?: number;
+  /** Callback para buscar dados do servidor (server-side) */
+  fetchData?: UseTorqDataTableProps["fetchData"];
+  /** Opções de cache */
+  cacheOptions?: UseTorqDataTableProps["cacheOptions"];
+  /** Opções de polling/auto-refresh */
+  polling?: UseTorqDataTableProps["polling"];
+  /** Opções de retry */
+  retryOptions?: UseTorqDataTableProps["retryOptions"];
+  /** Transforma dados recebidos da API antes de exibir */
+  transformData?: UseTorqDataTableProps["transformData"];
+  /** Normaliza resposta da API para formato esperado */
+  normalizeResponse?: UseTorqDataTableProps["normalizeResponse"];
+  /** Callback para edição otimista (retorna Promise) */
+  onEdit?: UseTorqDataTableProps["onEdit"];
+  /** Se mostra coluna de ações CRUD (padrão: false) */
+  showActions?: boolean;
+  /** Se mostra botão de criar (padrão: true quando showActions é true) */
+  showCreate?: boolean;
+  /** Se mostra botão de editar (padrão: true quando showActions é true) */
+  showEdit?: boolean;
+  /** Se mostra botão de deletar (padrão: true quando showActions é true) */
+  showDelete?: boolean;
+  /** Largura da coluna de ações (padrão: "120px") */
+  actionsWidth?: string;
+  /** Texto do botão criar (padrão: "Criar") */
+  createButtonText?: string;
+  /** Texto do botão editar (padrão: "Editar") */
+  editButtonText?: string;
+  /** Texto do botão deletar (padrão: "Deletar") */
+  deleteButtonText?: string;
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -35,36 +102,124 @@ const props = withDefaults(defineProps<Props>(), {
   totalItems: 0,
   serverSide: false,
   hidePagination: false,
+  expanded: () => [],
+  itemClass: undefined,
+  itemStyle: undefined,
+  dense: false,
+  groupBy: undefined,
+  groupDesc: undefined,
+  multiSort: false,
+  selectAllMode: "page",
+  columnFilters: () => ({}),
+  showExpand: false,
+  searchDebounce: 300,
+  fetchData: undefined,
+  cacheOptions: undefined,
+  polling: undefined,
+  retryOptions: undefined,
+  transformData: undefined,
+  normalizeResponse: undefined,
+  onEdit: undefined,
+  showActions: false,
+  showCreate: true,
+  showEdit: true,
+  showDelete: true,
+  actionsWidth: "120px",
+  createButtonText: "Criar",
+  editButtonText: "Editar",
+  deleteButtonText: "Deletar",
 });
 
 const emit = defineEmits<{
   (e: "select", rows: readonly unknown[]): void;
-  (e: "sort", column: string, order: "asc" | "desc"): void;
+  (e: "sort", column: string | string[], order: "asc" | "desc" | ("asc" | "desc")[]): void;
   (e: "edit", row: unknown, column: string, value: unknown): void;
   (e: "update:page", page: number): void;
   (e: "update:itemsPerPage", itemsPerPage: number): void;
   (e: "paginate", page: number, itemsPerPage: number): void;
   (e: "filter", filters: Record<string, unknown>): void;
   (e: "row-dblclick", row: unknown): void;
+  (e: "update:expanded", expanded: (string | number)[]): void;
+  (e: "expand", row: unknown): void;
+  (e: "collapse", row: unknown): void;
+  (e: "fetch", params: {
+    page: number;
+    itemsPerPage: number;
+    sortBy?: string | string[];
+    sortOrder?: "asc" | "desc" | ("asc" | "desc")[];
+    searchQuery?: string;
+    columnFilters?: Record<string, unknown>;
+  }): void;
+  (e: "server-sort", column: string, order: "asc" | "desc"): void;
+  (e: "server-filter", filters: Record<string, unknown>): void;
+  (e: "server-search", query: string): void;
+  (e: "error", error: {
+    type: "network" | "server" | "timeout" | "unauthorized" | "unknown";
+    message: string;
+    retryable: boolean;
+    error?: Error;
+  }): void;
+  (e: "update:data", data: unknown[]): void;
+  (e: "update:totalItems", total: number): void;
+  (e: "create"): void;
+  (e: "update", row: unknown): void;
+  (e: "delete", row: unknown): void;
 }>();
 
 const state = useTorqDataTable(props, (event: string, ...args: unknown[]) => {
   if (event === "select") emit("select", args[0] as readonly unknown[]);
-  if (event === "sort") emit("sort", args[0] as string, args[1] as "asc" | "desc");
+  if (event === "sort") emit("sort", args[0] as string | string[], args[1] as "asc" | "desc" | ("asc" | "desc")[]);
   if (event === "edit") emit("edit", args[0], args[1] as string, args[2]);
   if (event === "update:page") emit("update:page", args[0] as number);
   if (event === "update:itemsPerPage") emit("update:itemsPerPage", args[0] as number);
   if (event === "paginate") emit("paginate", args[0] as number, args[1] as number);
   if (event === "filter") emit("filter", args[0] as Record<string, unknown>);
+  if (event === "update:expanded") emit("update:expanded", args[0] as (string | number)[]);
+  if (event === "expand") emit("expand", args[0]);
+  if (event === "collapse") emit("collapse", args[0]);
 });
+
+// Colunas com ações CRUD
+const columnsWithActions = computed(() => {
+  if (!props.showActions) {
+    return state.visibleColumns.value;
+  }
+
+  return [
+    ...state.visibleColumns.value,
+    {
+      key: "__actions__",
+      label: "Ações",
+      width: props.actionsWidth,
+      fixed: "right" as const,
+      sortable: false,
+    } as DataTableColumn,
+  ];
+});
+
+// Handlers para ações CRUD
+function handleCreate() {
+  emit("create");
+}
+
+function handleUpdate(row: unknown) {
+  emit("update", row);
+}
+
+function handleDelete(row: unknown) {
+  emit("delete", row);
+}
 </script>
 
 <template>
   <div
     class="torq-datatable"
+    :class="{ 'torq-datatable-dense': dense }"
     data-testid="torq-datatable"
     :data-loading="loading ? 'true' : undefined"
   >
+    <!-- Slot top -->
+    <slot name="top" />
     <div
       v-if="!hideToolbar"
       class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 p-3 border-b border-border bg-bg-secondary transition-colors"
@@ -93,18 +248,42 @@ const state = useTorqDataTable(props, (event: string, ...args: unknown[]) => {
             />
           </svg>
         </div>
-        <div class="hidden sm:block">
-          <slot name="toolbar-left" />
+        <div class="hidden sm:flex items-center gap-2">
+          <slot name="toolbar-left">
+            <button
+              v-if="props.showActions && props.showCreate"
+              type="button"
+              class="px-4 py-2.5 min-h-[44px] text-sm font-medium bg-primary-600 text-white rounded-lg hover:bg-primary-700 active:bg-primary-800 transition-colors flex items-center justify-center gap-2 touch-manipulation"
+              @click="handleCreate"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+              </svg>
+              <span>{{ props.createButtonText }}</span>
+            </button>
+          </slot>
         </div>
       </div>
       <div class="flex items-center gap-2 flex-shrink-0">
-        <div class="block sm:hidden">
-          <slot name="toolbar-left" />
+        <div class="flex sm:hidden items-center gap-2">
+          <slot name="toolbar-left">
+            <button
+              v-if="props.showActions && props.showCreate"
+              type="button"
+              class="px-3 py-2 min-h-[44px] text-sm font-medium bg-primary-600 text-white rounded-lg hover:bg-primary-700 active:bg-primary-800 transition-colors flex items-center justify-center gap-1.5 touch-manipulation flex-1"
+              @click="handleCreate"
+            >
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+              </svg>
+              <span class="sm:hidden">{{ props.createButtonText }}</span>
+            </button>
+          </slot>
         </div>
         <slot name="toolbar-right" />
         <button
           v-if="!hideColumnSelector"
-          class="px-2 sm:px-3 py-2 text-sm text-fg-secondary hover:bg-bg-tertiary rounded-lg transition-colors flex-shrink-0"
+          class="px-3 py-2.5 min-h-[44px] min-w-[44px] text-sm text-fg-secondary hover:bg-bg-tertiary active:bg-bg-secondary rounded-lg transition-colors flex items-center justify-center flex-shrink-0 touch-manipulation"
           data-testid="torq-datatable-column-selector"
           aria-label="Selecionar colunas visíveis"
           :aria-expanded="state.showColumnSelector.value"
@@ -131,38 +310,42 @@ const state = useTorqDataTable(props, (event: string, ...args: unknown[]) => {
 
     <div
       v-if="state.showColumnSelector.value"
-      class="fixed sm:absolute right-2 sm:right-4 top-20 sm:top-auto z-50 w-[calc(100vw-1rem)] sm:w-64 max-w-sm bg-bg border border-border rounded-lg shadow-xl p-3 transition-colors"
+      class="fixed sm:absolute right-2 sm:right-4 top-20 sm:top-auto z-50 w-[calc(100vw-2rem)] sm:w-64 max-w-sm bg-bg border border-border rounded-lg shadow-xl p-3 sm:p-4 transition-colors"
       data-testid="torq-datatable-column-selector-panel"
     >
-      <h3 class="text-sm font-semibold mb-2 text-fg">Colunas Visíveis</h3>
-      <div class="space-y-2 max-h-64 overflow-y-auto">
+      <h3 class="text-sm font-semibold mb-3 text-fg">Colunas Visíveis</h3>
+      <div class="space-y-2 max-h-[60vh] sm:max-h-64 overflow-y-auto">
         <label
           v-for="col in props.columns"
           :key="col.key"
-          class="flex items-center gap-2 text-sm cursor-pointer hover:bg-bg-secondary p-2 rounded text-fg transition-colors"
+          class="flex items-center gap-2 sm:gap-3 text-sm cursor-pointer hover:bg-bg-secondary active:bg-bg-tertiary p-2.5 sm:p-2 rounded text-fg transition-colors min-h-[44px] sm:min-h-auto touch-manipulation"
         >
           <input
             type="checkbox"
             :checked="state.isColumnVisible(col.key)"
-            class="rounded border-border text-primary-600 focus:ring-2 focus:ring-primary-500 bg-bg transition-colors"
+            class="w-4 h-4 sm:w-4 sm:h-4 rounded border-border text-primary-600 focus:ring-2 focus:ring-primary-500 bg-bg transition-colors flex-shrink-0"
             @change="state.toggleColumn(col.key)"
           />
-          <span>{{ col.label }}</span>
+          <span class="flex-1">{{ col.label }}</span>
         </label>
       </div>
     </div>
 
     <div
       :ref="(el) => (state.containerRef.value = el as HTMLElement)"
-      class="relative overflow-x-auto border-x border-border bg-bg transition-colors"
+      class="relative overflow-x-auto border-x border-border bg-bg transition-colors focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2"
       :style="{ height: `${height}px`, minHeight: '300px' }"
       data-testid="torq-datatable-container"
-      tabindex="0"
-      role="region"
-      aria-label="Conteúdo da tabela"
+      role="grid"
+      :tabindex="0"
+      :aria-label="`Tabela de dados com ${state.filteredData.value.length} itens`"
+      :aria-rowcount="state.filteredData.value.length"
       @scroll="state.handleScroll"
+      @keydown="state.keyboardState.handleKeydown"
+      @focus="state.keyboardState.hasFocus.value = true"
+      @blur="state.keyboardState.hasFocus.value = false"
     >
-      <table class="w-full min-w-full table-fixed sm:table-auto">
+      <table class="w-full min-w-full table-fixed sm:table-auto" :class="{ 'torq-datatable-dense': dense }">
         <thead
           class="bg-bg-secondary sticky top-0 z-10 border-b border-border transition-colors"
           data-testid="torq-datatable-header"
@@ -182,11 +365,12 @@ const state = useTorqDataTable(props, (event: string, ...args: unknown[]) => {
               />
             </th>
             <th
-              v-for="col in state.visibleColumns.value"
+              v-for="col in columnsWithActions"
               :key="col.key"
               :style="{ width: col.width, minWidth: col.width }"
               :class="[
-                'px-2 sm:px-4 py-2 sm:py-3 text-left text-xs font-semibold text-fg-secondary uppercase tracking-wider transition-colors whitespace-nowrap',
+                dense ? 'px-2 py-1.5 text-xs' : 'px-2 sm:px-4 py-2 sm:py-3',
+                'text-left font-semibold text-fg-secondary uppercase tracking-wider transition-colors whitespace-nowrap',
                 col.sortable ? 'cursor-pointer hover:bg-bg-tertiary' : '',
                 col.fixed
                   ? col.fixed === 'left'
@@ -196,8 +380,8 @@ const state = useTorqDataTable(props, (event: string, ...args: unknown[]) => {
               ]"
               :aria-sort="
                 col.sortable
-                  ? state.sortBy.value === col.key
-                    ? state.sortOrder.value === 'asc'
+                  ? state.getSortInfo(col).sorted
+                    ? state.getSortInfo(col).order === 'asc'
                       ? 'ascending'
                       : 'descending'
                     : 'none'
@@ -207,11 +391,11 @@ const state = useTorqDataTable(props, (event: string, ...args: unknown[]) => {
               @click="col.sortable ? state.handleSort(col.key) : null"
             >
               <div class="flex items-center gap-1 sm:gap-2">
-                <span class="truncate">{{ col.label }}</span>
+                <span class="truncate" :title="col.headerTooltip || col.label">{{ col.label }}</span>
                 <svg
-                  v-if="col.sortable && state.sortBy.value === col.key"
+                  v-if="col.sortable && state.getSortInfo(col).sorted"
                   class="w-3 h-3 sm:w-4 sm:h-4 text-primary-600 flex-shrink-0"
-                  :class="state.sortOrder.value === 'asc' ? 'rotate-180' : ''"
+                  :class="state.getSortInfo(col).order === 'asc' ? 'rotate-180' : ''"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -223,16 +407,41 @@ const state = useTorqDataTable(props, (event: string, ...args: unknown[]) => {
                     d="M19 9l-7 7-7-7"
                   />
                 </svg>
+                <span
+                  v-if="props.multiSort && state.getSortInfo(col).sorted"
+                  class="text-xs text-primary-600 font-bold"
+                >
+                  {{
+                    props.multiSort &&
+                    Array.isArray(state.sortBy.value) &&
+                    state.sortBy.value.indexOf(col.key) + 1
+                  }}
+                </span>
+              </div>
+              <!-- Filtro por coluna -->
+              <div v-if="col.filterable" class="mt-1">
+                <input
+                  :value="state.columnFilters.value[col.key] || ''"
+                  type="text"
+                  :placeholder="`Filtrar ${col.label.toLowerCase()}...`"
+                  :aria-label="`Filtrar por ${col.label}`"
+                  class="w-full px-2 py-1 text-xs border border-border rounded bg-bg text-fg focus:ring-1 focus:ring-primary-500 focus:border-primary-600 transition-colors"
+                  @input="state.setColumnFilter(col.key, ($event.target as HTMLInputElement).value)"
+                  @click.stop
+                />
               </div>
             </th>
           </tr>
         </thead>
 
         <tbody data-testid="torq-datatable-body" class="relative">
+          <!-- Slot body.prepend -->
+          <slot name="body.prepend" />
+
           <!-- Espaçador antes das linhas visíveis (virtualização) -->
           <tr v-if="state.offsetBefore.value > 0" class="pointer-events-none" aria-hidden="true">
             <td
-              :colspan="state.visibleColumns.value.length + (selectable ? 1 : 0)"
+              :colspan="columnsWithActions.length + (selectable ? 1 : 0) + (showExpand ? 1 : 0)"
               :style="{
                 height: `${state.offsetBefore.value}px`,
                 padding: 0,
@@ -244,9 +453,8 @@ const state = useTorqDataTable(props, (event: string, ...args: unknown[]) => {
           </tr>
 
           <!-- Linhas visíveis renderizadas -->
+          <template v-for="(row, rowIndex) in state.visibleRows.value" :key="`row-${state.startIndex.value + rowIndex}-${state.getRowKey(row, state.startIndex.value + rowIndex)}`">
           <tr
-            v-for="(row, rowIndex) in state.visibleRows.value"
-            :key="`row-${state.startIndex.value + rowIndex}-${state.getRowKey(row, state.startIndex.value + rowIndex)}`"
             :class="[
               // Aplica borda inferior em todas as linhas exceto a última da tabela completa
               state.startIndex.value + rowIndex < state.filteredData.value.length - 1
@@ -260,10 +468,36 @@ const state = useTorqDataTable(props, (event: string, ...args: unknown[]) => {
               state.getRowKey(row, state.startIndex.value + rowIndex)
                 ? 'bg-warning-50 dark:bg-warning-950/30'
                 : '',
+              state.keyboardState.focusedRowIndex.value === rowIndex && state.keyboardState.hasFocus.value
+                ? 'ring-2 ring-primary-500 ring-offset-1'
+                : '',
+              state.getItemClass(row),
             ]"
+            :style="state.getItemStyle(row)"
+            v-bind="state.keyboardState.getRowAttrs(rowIndex)"
             :data-testid="`torq-datatable-row-${state.startIndex.value + rowIndex}`"
             @dblclick="$emit('row-dblclick', row)"
           >
+            <!-- Coluna de expansão -->
+            <td v-if="showExpand" class="w-10 sm:w-12 px-2 sm:px-4 py-2">
+              <button
+                type="button"
+                class="w-5 h-5 flex items-center justify-center hover:bg-bg-tertiary rounded transition-colors"
+                :aria-label="state.isExpanded(row, state.startIndex.value + rowIndex) ? 'Recolher linha' : 'Expandir linha'"
+                @click="state.toggleExpand(row, state.startIndex.value + rowIndex)"
+              >
+                <svg
+                  class="w-4 h-4 text-fg-secondary transition-transform"
+                  :class="{ 'rotate-90': state.isExpanded(row, state.startIndex.value + rowIndex) }"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                </svg>
+              </button>
+            </td>
+
             <td v-if="selectable" class="w-10 sm:w-12 px-2 sm:px-4 py-2">
               <input
                 type="checkbox"
@@ -280,53 +514,101 @@ const state = useTorqDataTable(props, (event: string, ...args: unknown[]) => {
             </td>
 
             <td
-              v-for="col in state.visibleColumns.value"
+              v-for="col in columnsWithActions"
               :key="col.key"
               :class="[
-                'px-2 sm:px-4 py-2 text-xs sm:text-sm text-fg transition-colors',
+                dense ? 'px-2 py-1 text-xs' : 'px-2 sm:px-4 py-2 text-xs sm:text-sm',
+                'text-fg transition-colors',
                 col.fixed
                   ? col.fixed === 'left'
                     ? 'sticky left-0 z-10 bg-bg'
                     : 'sticky right-0 z-10 bg-bg'
                   : '',
+                col.key === '__actions__' ? '' : state.getCellClass(col, row, (row as Record<string, unknown>)[col.key]),
               ]"
+              :style="col.key === '__actions__' ? {} : state.getCellStyle(col, row, (row as Record<string, unknown>)[col.key])"
               :data-testid="`torq-datatable-cell-${state.startIndex.value + rowIndex}-${col.key}`"
               @dblclick="
-                col.editable
+                col.editable && col.key !== '__actions__'
                   ? state.startEdit(row, col.key, state.startIndex.value + rowIndex)
                   : null
               "
             >
-              <input
-                v-if="
-                  state.editingCell.value?.rowKey ===
-                    state.getRowKey(row, state.startIndex.value + rowIndex) &&
-                  state.editingCell.value?.colKey === col.key
-                "
-                :value="state.editValue.value"
-                class="w-full px-2 py-1 border border-primary-500 rounded focus:outline-none focus:ring-2 focus:ring-primary-500 bg-bg text-fg transition-colors"
-                data-testid="torq-datatable-edit-input"
-                @input="state.editValue.value = ($event.target as HTMLInputElement).value"
-                @blur="state.saveEdit"
-                @keydown.enter="state.saveEdit"
-                @keydown.esc="state.cancelEdit"
-              />
-              <slot
-                v-else
-                :name="`cell-${col.key}`"
-                :row="row"
-                :value="(row as any)[col.key]"
-                :column="col"
-              >
-                {{ col.format ? col.format((row as any)[col.key]) : (row as any)[col.key] }}
+              <slot v-if="col.key === '__actions__'" name="cell-__actions__" :row="row">
+                <div class="flex items-center justify-end gap-1 sm:gap-2 min-w-[80px] sm:min-w-[100px]">
+                  <button
+                    v-if="props.showEdit"
+                    type="button"
+                    class="px-2 sm:px-2.5 py-2 sm:py-1.5 min-h-[36px] sm:min-h-[32px] min-w-[36px] sm:min-w-auto text-xs sm:text-xs text-primary-600 hover:bg-primary-50 dark:hover:bg-primary-900/20 active:bg-primary-100 rounded transition-colors flex items-center justify-center gap-1 touch-manipulation"
+                    :aria-label="`${props.editButtonText} ${(row as Record<string, unknown>)[props.itemKey]}`"
+                    @click.stop="handleUpdate(row)"
+                  >
+                    <svg class="w-4 h-4 sm:w-4 sm:h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                    </svg>
+                    <span class="hidden md:inline">{{ props.editButtonText }}</span>
+                  </button>
+                  <button
+                    v-if="props.showDelete"
+                    type="button"
+                    class="px-2 sm:px-2.5 py-2 sm:py-1.5 min-h-[36px] sm:min-h-[32px] min-w-[36px] sm:min-w-auto text-xs sm:text-xs text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 active:bg-red-100 rounded transition-colors flex items-center justify-center gap-1 touch-manipulation"
+                    :aria-label="`${props.deleteButtonText} ${(row as Record<string, unknown>)[props.itemKey]}`"
+                    @click.stop="handleDelete(row)"
+                  >
+                    <svg class="w-4 h-4 sm:w-4 sm:h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                    </svg>
+                    <span class="hidden md:inline">{{ props.deleteButtonText }}</span>
+                  </button>
+                </div>
               </slot>
+              <template v-else>
+                <input
+                  v-if="
+                    state.editingCell.value?.rowKey ===
+                      state.getRowKey(row, state.startIndex.value + rowIndex) &&
+                    state.editingCell.value?.colKey === col.key
+                  "
+                  :value="state.editValue.value"
+                  class="w-full px-2 py-1 border border-primary-500 rounded focus:outline-none focus:ring-2 focus:ring-primary-500 bg-bg text-fg transition-colors"
+                  data-testid="torq-datatable-edit-input"
+                  @input="state.editValue.value = ($event.target as HTMLInputElement).value"
+                  @blur="state.saveEdit"
+                  @keydown.enter="state.saveEdit"
+                  @keydown.esc="state.cancelEdit"
+                />
+                <slot
+                  v-else
+                  :name="`cell-${col.key}`"
+                  :row="row"
+                  :value="(row as Record<string, unknown>)[col.key]"
+                  :column="col"
+                >
+                  {{ col.format ? col.format((row as Record<string, unknown>)[col.key]) : (row as Record<string, unknown>)[col.key] }}
+                </slot>
+              </template>
             </td>
           </tr>
+
+          <!-- Linha expandida -->
+          <tr
+            v-if="state.isExpanded(row, state.startIndex.value + rowIndex)"
+            class="bg-bg-secondary border-b border-border"
+            :data-testid="`torq-datatable-expanded-${state.startIndex.value + rowIndex}`"
+          >
+            <td
+              :colspan="columnsWithActions.length + (selectable ? 1 : 0) + (showExpand ? 1 : 0)"
+              class="px-4 py-3"
+            >
+              <slot name="expanded-item" :row="row" :index="state.startIndex.value + rowIndex" />
+            </td>
+          </tr>
+          </template>
 
           <!-- Espaçador depois das linhas visíveis (virtualização) -->
           <tr v-if="state.offsetAfter.value > 0" class="pointer-events-none" aria-hidden="true">
             <td
-              :colspan="state.visibleColumns.value.length + (selectable ? 1 : 0)"
+              :colspan="columnsWithActions.length + (selectable ? 1 : 0) + (showExpand ? 1 : 0)"
               :style="{
                 height: `${state.offsetAfter.value}px`,
                 padding: 0,
@@ -337,42 +619,81 @@ const state = useTorqDataTable(props, (event: string, ...args: unknown[]) => {
             ></td>
           </tr>
 
-          <tr v-if="state.filteredData.value.length === 0 && !loading">
+          <!-- Slot body.append -->
+          <slot name="body.append" />
+
+          <!-- Estado de erro -->
+          <tr v-if="state.errorState.value">
             <td
-              :colspan="state.visibleColumns.value.length + (selectable ? 1 : 0)"
-              class="px-4 py-8 text-center text-fg-tertiary"
+              :colspan="columnsWithActions.length + (selectable ? 1 : 0) + (showExpand ? 1 : 0)"
+              class="px-4 py-8 text-center"
             >
-              <p class="text-sm">Nenhum dado disponível</p>
+              <slot name="error" :error="state.errorState.value" :retry="state.refresh">
+                <div class="flex flex-col items-center gap-3">
+                  <div class="text-red-600 dark:text-red-400">
+                    <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                  </div>
+                  <p class="text-sm font-semibold text-fg">{{ state.errorState.value.message }}</p>
+                  <button
+                    v-if="state.errorState.value.retryable"
+                    class="px-4 py-2 bg-primary-600 text-white rounded hover:bg-primary-700 transition-colors text-sm"
+                    @click="state.refresh"
+                  >
+                    Tentar novamente
+                  </button>
+                </div>
+              </slot>
             </td>
           </tr>
 
-          <tr v-if="loading">
+          <tr v-else-if="state.filteredData.value.length === 0 && !loading && !state.loadingState.value.fetching">
             <td
-              :colspan="state.visibleColumns.value.length + (selectable ? 1 : 0)"
+              :colspan="columnsWithActions.length + (selectable ? 1 : 0) + (showExpand ? 1 : 0)"
+              class="px-4 py-8 text-center text-fg-tertiary"
+            >
+              <slot name="empty" :filtered-count="state.filteredData.value.length" :total-count="props.data.length">
+                <p class="text-sm">Nenhum dado disponível</p>
+              </slot>
+            </td>
+          </tr>
+
+          <tr v-if="loading || state.loadingState.value.fetching">
+            <td
+              :colspan="columnsWithActions.length + (selectable ? 1 : 0) + (showExpand ? 1 : 0)"
               class="px-4 py-8 text-center"
             >
-              <svg
-                class="animate-spin h-8 w-8 text-primary mx-auto"
-                fill="none"
-                viewBox="0 0 24 24"
-              >
-                <circle
-                  class="opacity-25"
-                  cx="12"
-                  cy="12"
-                  r="10"
-                  stroke="currentColor"
-                  stroke-width="4"
-                ></circle>
-                <path
-                  class="opacity-75"
-                  fill="currentColor"
-                  d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-                />
-              </svg>
+              <div class="flex items-center justify-center gap-2 text-fg-secondary">
+                <svg class="animate-spin h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                  <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                  <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+                <span class="text-sm">
+                  {{ state.loadingState.value.sorting ? "Ordenando..." : state.loadingState.value.filtering ? "Filtrando..." : state.loadingState.value.paginating ? "Carregando página..." : "Carregando..." }}
+                </span>
+              </div>
             </td>
           </tr>
         </tbody>
+        <!-- Footer da tabela -->
+        <tfoot v-if="state.visibleColumns.value.some((col) => col.footer)" class="bg-bg-secondary border-t border-border">
+          <tr>
+            <td v-if="selectable || showExpand" class="px-2 sm:px-4 py-2"></td>
+            <td
+              v-for="col in columnsWithActions"
+              :key="col.key"
+              :class="[
+                dense ? 'px-2 py-1 text-xs' : 'px-2 sm:px-4 py-2 text-xs sm:text-sm',
+                'font-semibold text-fg-secondary',
+              ]"
+            >
+              <slot v-if="col.key !== '__actions__'" :name="`footer-${col.key}`" :column="col" :items="state.filteredData.value">
+                {{ typeof col.footer === "function" ? col.footer(state.filteredData.value) : col.footer }}
+              </slot>
+            </td>
+          </tr>
+        </tfoot>
       </table>
     </div>
 

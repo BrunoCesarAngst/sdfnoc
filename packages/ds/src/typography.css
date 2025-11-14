@@ -1,6 +1,6 @@
 /* Typography System - Baseado em tokens semânticos */
 
-/* Headings */
+/* Headings com tipografia fluida */
 .ds-text-display {
   font-size: var(--ds-text-display);
   font-weight: var(--font-weight-bold);
@@ -8,36 +8,37 @@
   color: var(--color-fg);
 }
 
+/* Tipografia fluida para títulos - usa clamp() para adaptação suave */
 .ds-text-h1 {
-  font-size: var(--ds-text-heading-1);
+  font-size: clamp(1.75rem, 4vw + 0.5rem, var(--ds-text-heading-1, 2.25rem));
   font-weight: var(--font-weight-bold);
   line-height: var(--line-height-tight);
   color: var(--color-fg);
 }
 
 .ds-text-h2 {
-  font-size: var(--ds-text-heading-2);
+  font-size: clamp(1.5rem, 3vw + 0.5rem, var(--ds-text-heading-2, 1.875rem));
   font-weight: var(--font-weight-semibold);
   line-height: var(--line-height-snug);
   color: var(--color-fg);
 }
 
 .ds-text-h3 {
-  font-size: var(--ds-text-heading-3);
+  font-size: clamp(1.25rem, 2.5vw + 0.5rem, var(--ds-text-heading-3, 1.5rem));
   font-weight: var(--font-weight-semibold);
   line-height: var(--line-height-snug);
   color: var(--color-fg);
 }
 
 .ds-text-h4 {
-  font-size: var(--ds-text-heading-4);
+  font-size: clamp(1.125rem, 2vw + 0.5rem, var(--ds-text-heading-4, 1.25rem));
   font-weight: var(--font-weight-semibold);
   line-height: var(--line-height-normal);
   color: var(--color-fg);
 }
 
 .ds-text-h5 {
-  font-size: var(--ds-text-heading-5);
+  font-size: clamp(1rem, 1.5vw + 0.5rem, var(--ds-text-heading-5, 1.125rem));
   font-weight: var(--font-weight-medium);
   line-height: var(--line-height-normal);
   color: var(--color-fg);

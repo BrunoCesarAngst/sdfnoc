@@ -8,9 +8,12 @@ set -o pipefail
 GREEN='\033[0;32m'
 YELLOW='\033[1;33m'
 BLUE='\033[0;34m'
+CYAN='\033[0;36m'
 RED='\033[0;31m'
+BOLD='\033[1m'
 NC='\033[0m' # No Color
 
+# Funções de output formatado
 step() {
   echo -e "${BLUE}▶${NC} $1"
 }
@@ -27,9 +30,24 @@ error() {
   echo -e "${RED}✗${NC} $1"
 }
 
+separator() {
+  echo -e "${CYAN}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${NC}"
+}
+
+header() {
+  echo ""
+  separator
+  echo -e "${BOLD}${CYAN}$1${NC}"
+  separator
+  echo ""
+}
+
+section() {
+  echo -e "${BOLD}${BLUE}$1${NC}"
+}
+
 echo ""
-echo "🚀 Iniciando serviços automaticamente..."
-echo ""
+header "🚀 Iniciando Serviços Automáticamente"
 
 # Verificar se pnpm está instalado
 if ! command -v pnpm &> /dev/null; then
@@ -71,7 +89,8 @@ start_service() {
 
   # Verificar se já está rodando
   if netstat -tlnp 2>/dev/null | grep -q ":$port " || ss -tlnp 2>/dev/null | grep -q ":$port "; then
-    success "$service_name já está rodando na porta $port"
+    success "$service_name já está rodando"
+    echo -e "   ${CYAN}└─${NC} Porta: ${GREEN}$port${NC}"
     return 0
   fi
 
@@ -101,11 +120,14 @@ start_service() {
   done
 
   if [ "$started" = true ]; then
-    success "$service_name iniciado (PID: $pid, Porta: $port)"
-    echo "   Logs: /workspace/.devcontainer/logs/${service_name}.log"
+    success "$service_name iniciado"
+    echo -e "   ${CYAN}├─${NC} PID: ${GREEN}$pid${NC} | Porta: ${GREEN}$port${NC}"
+    echo -e "   ${CYAN}└─${NC} Logs: ${BLUE}/workspace/.devcontainer/logs/${service_name}.log${NC}"
     return 0
   else
-    warning "$service_name ainda está iniciando (PID: $pid). Verifique os logs: /workspace/.devcontainer/logs/${service_name}.log"
+    warning "$service_name ainda está iniciando"
+    echo -e "   ${CYAN}├─${NC} PID: ${GREEN}$pid${NC}"
+    echo -e "   ${CYAN}└─${NC} Verifique os logs: ${BLUE}/workspace/.devcontainer/logs/${service_name}.log${NC}"
     # Não retornar erro, pode estar ainda iniciando
     return 0
   fi
@@ -121,20 +143,27 @@ sleep 2
 start_service "storybook" "pnpm --filter @torq/docs storybook" "6006"
 
 echo ""
-success "✅ Serviços iniciados em background!"
+separator
+success "✅ Todos os serviços iniciados em background!"
+separator
 echo ""
-echo "📍 Acesse:"
-echo "   • Playground: ${GREEN}http://localhost:5173${NC}"
-echo "   • Storybook:  ${GREEN}http://localhost:6006${NC}"
+
+section "📍 URLs para Acessar:"
+echo -e "   ${GREEN}►${NC} Playground: ${CYAN}http://localhost:5173${NC}"
+echo -e "   ${GREEN}►${NC} Storybook:  ${CYAN}http://localhost:6006${NC}"
 echo ""
-echo "📊 Para ver os logs:"
-echo "   • Playground: ${BLUE}tail -f /workspace/.devcontainer/logs/playground.log${NC}"
-echo "   • Storybook:  ${BLUE}tail -f /workspace/.devcontainer/logs/storybook.log${NC}"
+
+section "📊 Comandos para Ver Logs:"
+echo -e "   ${BLUE}►${NC} Playground: ${CYAN}tail -f /workspace/.devcontainer/logs/playground.log${NC}"
+echo -e "   ${BLUE}►${NC} Storybook:  ${CYAN}tail -f /workspace/.devcontainer/logs/storybook.log${NC}"
 echo ""
-echo "🛑 Para parar os serviços:"
-echo "   • ${GREEN}pnpm stop${NC} (recomendado)"
-echo "   • ${BLUE}.devcontainer/stop-services.sh${NC}"
-echo "   • ${BLUE}pkill -f 'pnpm.*playground'${NC}"
-echo "   • ${BLUE}pkill -f 'storybook'${NC}"
+
+section "🛑 Comandos para Parar os Serviços:"
+echo -e "   ${GREEN}►${NC} ${BOLD}pnpm stop${NC} ${YELLOW}(recomendado)${NC}"
+echo -e "   ${BLUE}►${NC} ${CYAN}.devcontainer/stop-services.sh${NC}"
+echo -e "   ${BLUE}►${NC} ${CYAN}pkill -f 'pnpm.*playground'${NC}"
+echo -e "   ${BLUE}►${NC} ${CYAN}pkill -f 'storybook'${NC}"
+echo ""
+separator
 echo ""
 

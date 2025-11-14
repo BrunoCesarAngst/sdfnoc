@@ -25,13 +25,14 @@ const emit = defineEmits<{
 }>();
 
 const positionClasses = computed(() => {
+  // Padding responsivo: menor em mobile, maior em desktop
   const classes: Record<string, string> = {
-    "top-right": "top-4 right-4",
-    "top-left": "top-4 left-4",
-    "bottom-right": "bottom-4 right-4",
-    "bottom-left": "bottom-4 left-4",
-    "top-center": "top-4 left-1/2 -translate-x-1/2",
-    "bottom-center": "bottom-4 left-1/2 -translate-x-1/2",
+    "top-right": "top-2 right-2 sm:top-4 sm:right-4",
+    "top-left": "top-2 left-2 sm:top-4 sm:left-4",
+    "bottom-right": "bottom-2 right-2 sm:bottom-4 sm:right-4",
+    "bottom-left": "bottom-2 left-2 sm:bottom-4 sm:left-4",
+    "top-center": "top-2 left-1/2 -translate-x-1/2 sm:top-4",
+    "bottom-center": "bottom-2 left-1/2 -translate-x-1/2 sm:bottom-4",
   };
   return classes[props.position] || classes["top-right"];
 });
@@ -64,7 +65,7 @@ function handleClose(id: string) {
       <TransitionGroup
         name="notification"
         tag="div"
-        class="flex flex-col gap-2 min-w-[320px] max-w-[420px]"
+        class="flex flex-col gap-2 w-[calc(100vw-1rem)] min-w-[280px] max-w-[calc(100vw-1rem)] sm:min-w-[320px] sm:max-w-[420px]"
       >
         <div
           v-for="notification in notificationsList"

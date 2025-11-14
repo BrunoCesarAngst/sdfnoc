@@ -6,6 +6,68 @@ html,
 body,
 #app {
   height: 100%;
+  width: 100%;
+  margin: 0;
+}
+
+/* Unidades viewport modernas para melhor suporte mobile */
+/* dvh (dynamic viewport height) se adapta à barra de endereço móvel */
+@supports (height: 100dvh) {
+  .min-h-screen {
+    min-height: 100dvh;
+  }
+
+  .h-screen {
+    height: 100dvh;
+  }
+}
+
+/* Tipografia fluida - usa clamp() para adaptação suave entre breakpoints */
+/* Útil para títulos e textos importantes que devem se adaptar ao tamanho da tela */
+.text-fluid-xs {
+  font-size: clamp(0.625rem, 0.5vw + 0.5rem, 0.75rem);
+}
+
+.text-fluid-sm {
+  font-size: clamp(0.75rem, 0.75vw + 0.5rem, 0.875rem);
+}
+
+.text-fluid-base {
+  font-size: clamp(0.875rem, 1vw + 0.5rem, 1rem);
+}
+
+.text-fluid-lg {
+  font-size: clamp(1rem, 1.25vw + 0.5rem, 1.125rem);
+}
+
+.text-fluid-xl {
+  font-size: clamp(1.125rem, 1.5vw + 0.5rem, 1.25rem);
+}
+
+.text-fluid-2xl {
+  font-size: clamp(1.25rem, 2vw + 0.5rem, 1.5rem);
+}
+
+.text-fluid-3xl {
+  font-size: clamp(1.5rem, 2.5vw + 0.5rem, 1.875rem);
+}
+
+.text-fluid-4xl {
+  font-size: clamp(1.875rem, 3.5vw + 0.5rem, 2.25rem);
+}
+
+.text-fluid-5xl {
+  font-size: clamp(2.25rem, 4.5vw + 0.5rem, 3rem);
+}
+
+.text-fluid-6xl {
+  font-size: clamp(2.5rem, 5vw + 0.5rem, 3.75rem);
+}
+
+/* Melhorias de performance para mobile - touch manipulation */
+.touch-manipulation {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
