@@ -21,23 +21,17 @@ const sizeClasses = {
 };
 
 const colorClasses = {
-  red: "bg-red-500",
-  yellow: "bg-yellow-500",
-  green: "bg-green-500",
-  blue: "bg-blue-500",
+  red: "bg-danger-600",
+  yellow: "bg-warning-600",
+  green: "bg-success-600",
+  blue: "bg-primary-600",
 };
 </script>
 
 <template>
   <div
-    :class="[
-      'rounded-full',
-      sizeClasses[props.size],
-      colorClasses[props.color],
-      'shrink-0',
-    ]"
+    :class="['rounded-full', sizeClasses[props.size], colorClasses[props.color], 'shrink-0']"
     :aria-label="`Status: ${props.color}`"
     data-testid="opportunity-status-dot"
   />
 </template>
-

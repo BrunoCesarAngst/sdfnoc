@@ -16,6 +16,14 @@ export interface OpportunityStatusIndicator {
   reason: string; // por que está com essa cor e tamanho
 }
 
+export interface OpportunityComment {
+  id: string;
+  text: string;
+  userId: string;
+  userName?: string; // nome do usuário (para exibição)
+  createdAt: string;
+}
+
 export interface Opportunity {
   id: string;
   title: string; // ex.: nome da pessoa
@@ -32,6 +40,7 @@ export interface Opportunity {
   createdAt: string;
   updatedAt: string;
   history: OpportunityHistoryEvent[];
+  comments: OpportunityComment[]; // comentários do card
   origin?: string; // origem da oportunidade
   campaign?: string; // campanha
   city?: string; // cidade
@@ -84,4 +93,3 @@ export interface OpportunityFilters {
   dateFrom?: string;
   dateTo?: string;
 }
-

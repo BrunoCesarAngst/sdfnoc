@@ -3,6 +3,7 @@ import { computed, useSlots } from "vue";
 import TorqBtn from "./TorqBtn.vue";
 import TorqIcon from "./TorqIcon.vue";
 import TorqInput from "./TorqInput.vue";
+import TorqBreadcrumb from "./TorqBreadcrumb.vue";
 import {
   useTorqHeader,
   type UseTorqHeaderProps,
@@ -48,7 +49,13 @@ const slots = useSlots();
 
 // Wrapper para converter o emit do Vue para o formato esperado pelo composable
 const emitWrapper = (
-  event: "logo-click" | "navigate" | "toggle-theme" | "search" | "update:search-term" | "mobile-menu-toggle",
+  event:
+    | "logo-click"
+    | "navigate"
+    | "toggle-theme"
+    | "search"
+    | "update:search-term"
+    | "mobile-menu-toggle",
   ...args: unknown[]
 ) => {
   if (event === "logo-click") {
@@ -90,9 +97,7 @@ const {
 const headerClasses = computed(() => {
   return [
     "sticky top-0 z-50 w-full transition-all duration-300 ease-in-out",
-    isScrolled.value
-      ? "bg-bg/95 backdrop-blur-md shadow-sm border-b border-border/20"
-      : "bg-bg",
+    isScrolled.value ? "bg-bg/95 backdrop-blur-md shadow-sm border-b border-border/20" : "bg-bg",
   ];
 });
 
@@ -115,9 +120,9 @@ const containerClasses = computed(() => {
   >
     <div :class="containerClasses">
       <!-- Logo/Brand Section -->
-      <div class="flex items-center gap-3 flex-shrink-0 min-w-0">
+      <div class="flex min-w-0 flex-shrink-0 items-center gap-3">
         <button
-          class="flex items-center gap-2.5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-300 focus-visible:ring-offset-2 rounded-lg px-2 py-1.5 transition-colors hover:bg-bg-secondary touch-manipulation"
+          class="focus-visible:ring-primary-300 hover:bg-bg-secondary flex touch-manipulation items-center gap-2.5 rounded-lg px-2 py-1.5 text-left transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
           :aria-label="appName"
           @click="handleLogoClick"
         >
@@ -126,17 +131,17 @@ const containerClasses = computed(() => {
               <img
                 :src="logo.src"
                 :alt="logo.alt || appName"
-                class="h-7 w-7 sm:h-9 sm:w-9 rounded-md object-contain flex-shrink-0"
+                class="h-7 w-7 flex-shrink-0 rounded-md object-contain sm:h-9 sm:w-9"
               />
             </template>
             <template v-else>
-              <div class="flex flex-col leading-tight min-w-0">
-                <span class="text-sm sm:text-base font-semibold text-fg truncate">
+              <div class="flex min-w-0 flex-col leading-tight">
+                <span class="text-fg truncate text-sm font-semibold sm:text-base">
                   {{ appName }}
                 </span>
                 <span
                   v-if="appSubtitle"
-                  class="text-xs text-fg-secondary truncate hidden sm:block"
+                  class="text-fg-secondary hidden truncate text-xs sm:block"
                 >
                   {{ appSubtitle }}
                 </span>
@@ -149,7 +154,7 @@ const containerClasses = computed(() => {
       <!-- Navigation - Desktop -->
       <nav
         v-if="hasNavigation || slots.navigation"
-        class="hidden lg:flex items-center gap-1 flex-1 justify-center px-4"
+        class="hidden flex-1 items-center justify-center gap-1 px-4 lg:flex"
         role="navigation"
         aria-label="Navegação principal"
       >
@@ -165,15 +170,20 @@ const containerClasses = computed(() => {
             :key="item.id"
             :variant="isItemActive(item) ? 'primary' : 'ghost'"
             size="sm"
-            class="rounded-full flex-shrink-0 relative"
+            class="relative flex-shrink-0 rounded-full"
             :aria-current="isItemActive(item) ? 'page' : undefined"
             @click="handleNavigate(item)"
           >
-            <TorqIcon v-if="item.icon" :icon="item.icon" size="18" class="mr-1.5" />
+            <TorqIcon
+              v-if="item.icon"
+              :icon="item.icon"
+              size="18"
+              class="mr-1.5"
+            />
             <span>{{ item.label }}</span>
             <span
               v-if="item.badge"
-              class="absolute -top-1 -right-1 bg-danger-600 text-white text-xs font-bold rounded-full min-w-[18px] h-[18px] flex items-center justify-center px-1"
+              class="bg-danger-600 absolute -top-1 -right-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full px-1 text-xs font-bold text-white"
             >
               {{ item.badge }}
             </span>
@@ -184,7 +194,7 @@ const containerClasses = computed(() => {
       <!-- Search - Desktop -->
       <div
         v-if="showSearch"
-        class="hidden md:flex items-center flex-shrink-0"
+        class="hidden flex-shrink-0 items-center md:flex"
         role="search"
         aria-label="Busca"
       >
@@ -196,8 +206,12 @@ const containerClasses = computed(() => {
         >
           <div class="relative flex items-center gap-2">
             <div class="relative w-56">
-              <div class="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none z-10">
-                <TorqIcon icon="mdi:magnify" size="18" class="text-fg-tertiary" />
+              <div class="pointer-events-none absolute top-1/2 left-3 z-10 -translate-y-1/2">
+                <TorqIcon
+                  icon="mdi:magnify"
+                  size="18"
+                  class="text-fg-tertiary"
+                />
               </div>
               <TorqInput
                 :model-value="searchQuery"
@@ -222,9 +236,13 @@ const containerClasses = computed(() => {
       </div>
 
       <!-- Actions Section -->
-      <div class="flex items-center gap-1 flex-shrink-0">
+      <div class="flex flex-shrink-0 items-center gap-1">
         <!-- Custom Actions Slot -->
-        <slot name="actions" :toggle-theme="toggleTheme" :is-dark="isDark">
+        <slot
+          name="actions"
+          :toggle-theme="toggleTheme"
+          :is-dark="isDark"
+        >
           <TorqBtn
             v-if="showThemeToggle"
             variant="ghost"
@@ -233,7 +251,10 @@ const containerClasses = computed(() => {
             class="touch-manipulation"
             @click="toggleTheme"
           >
-            <TorqIcon :icon="themeIcon" size="20" />
+            <TorqIcon
+              :icon="themeIcon"
+              size="20"
+            />
           </TorqBtn>
         </slot>
 
@@ -245,13 +266,16 @@ const containerClasses = computed(() => {
           v-if="hasNavigation || slots.navigation || slots['mobile-menu']"
           variant="ghost"
           size="sm"
-          class="lg:hidden touch-manipulation"
+          class="touch-manipulation lg:hidden"
           :aria-label="mobileMenuLabel"
           :aria-expanded="mobileMenuOpen"
           aria-controls="torq-header-mobile-menu"
           @click="toggleMobileMenu"
         >
-          <TorqIcon :icon="mobileMenuOpen ? 'mdi:close' : 'mdi:menu'" size="24" />
+          <TorqIcon
+            :icon="mobileMenuOpen ? 'mdi:close' : 'mdi:menu'"
+            size="24"
+          />
         </TorqBtn>
       </div>
     </div>
@@ -268,12 +292,12 @@ const containerClasses = computed(() => {
       <div
         v-if="mobileMenuOpen"
         id="torq-header-mobile-menu"
-        class="lg:hidden bg-bg shadow-xl"
+        class="bg-bg shadow-xl lg:hidden"
         data-testid="torq-header-mobile-menu"
         role="navigation"
         aria-label="Menu mobile"
       >
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 space-y-2">
+        <div class="mx-auto max-w-7xl space-y-2 px-4 py-4 sm:px-6">
           <!-- Mobile Search -->
           <div
             v-if="showSearch"
@@ -288,8 +312,12 @@ const containerClasses = computed(() => {
               :submit="handleSearch"
             >
               <div class="relative w-full">
-                <div class="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none z-10">
-                  <TorqIcon icon="mdi:magnify" size="20" class="text-fg-tertiary" />
+                <div class="pointer-events-none absolute top-1/2 left-3 z-10 -translate-y-1/2">
+                  <TorqIcon
+                    icon="mdi:magnify"
+                    size="20"
+                    class="text-fg-tertiary"
+                  />
                 </div>
                 <TorqInput
                   :model-value="searchQuery"
@@ -322,11 +350,16 @@ const containerClasses = computed(() => {
               :aria-current="isItemActive(item) ? 'page' : undefined"
               @click="handleNavigate(item)"
             >
-              <TorqIcon v-if="item.icon" :icon="item.icon" size="20" class="mr-3" />
+              <TorqIcon
+                v-if="item.icon"
+                :icon="item.icon"
+                size="20"
+                class="mr-3"
+              />
               <span class="flex-1 text-left">{{ item.label }}</span>
               <span
                 v-if="item.badge"
-                class="bg-danger-600 text-white text-xs font-bold rounded-full min-w-[20px] h-[20px] flex items-center justify-center px-1.5"
+                class="bg-danger-600 flex h-[20px] min-w-[20px] items-center justify-center rounded-full px-1.5 text-xs font-bold text-white"
               >
                 {{ item.badge }}
               </span>
@@ -334,21 +367,33 @@ const containerClasses = computed(() => {
           </slot>
 
           <!-- Mobile Extra Content -->
-          <slot name="mobile-extra" :close="closeMobileMenu" />
+          <slot
+            name="mobile-extra"
+            :close="closeMobileMenu"
+          />
         </div>
       </div>
     </transition>
 
     <!-- Secondary Row (Breadcrumbs, etc) -->
     <div
-      v-if="slots['secondary-left'] || slots['secondary-right']"
-      class="bg-bg"
+      v-if="slots['secondary-left'] || slots['secondary-right'] || breadcrumbItems?.length"
+      class="bg-bg-secondary border-border border-t"
     >
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-4">
-        <div class="flex-1 min-w-0">
-          <slot name="secondary-left" />
+      <div
+        class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2.5 sm:px-6 lg:px-8"
+      >
+        <div class="min-w-0 flex-1">
+          <!-- Slot permite customização completa -->
+          <slot name="secondary-left">
+            <!-- Renderização automática do breadcrumb se prop fornecida e slot não usado -->
+            <TorqBreadcrumb
+              v-if="breadcrumbItems?.length && !slots['secondary-left']"
+              :items="breadcrumbItems"
+            />
+          </slot>
         </div>
-        <div class="flex items-center gap-2 flex-shrink-0">
+        <div class="flex flex-shrink-0 items-center gap-2">
           <slot name="secondary-right" />
         </div>
       </div>

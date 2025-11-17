@@ -1,4 +1,4 @@
-import { ref, computed, type Ref } from "vue";
+import { ref, computed } from "vue";
 import type {
   Opportunity,
   OpportunityStage,
@@ -24,7 +24,7 @@ export function useOpportunitiesBoard() {
   function calculateStatusIndicator(
     nextFollowUp: string | null,
     amount: number,
-    score: number
+    score: number,
   ): OpportunityStatusIndicator {
     const today = new Date();
     today.setHours(0, 0, 0, 0);
@@ -69,12 +69,12 @@ export function useOpportunitiesBoard() {
   // Calcular métricas de uma etapa
   function calculateStageMetrics(stageId: OpportunityStageId) {
     const stageOpportunities = opportunities.value.filter(
-      (opp: Opportunity) => opp.stageId === stageId
+      (opp: Opportunity) => opp.stageId === stageId,
     );
     const leadsCount = stageOpportunities.length;
     const expectedRevenue = stageOpportunities.reduce(
       (sum: number, opp: Opportunity) => sum + opp.amount,
-      0
+      0,
     );
 
     return { leadsCount, expectedRevenue };
@@ -117,7 +117,7 @@ export function useOpportunitiesBoard() {
     // Filtro por nome
     if (filters.value.name) {
       result = result.filter((opp) =>
-        opp.title.toLowerCase().includes(filters.value.name!.toLowerCase())
+        opp.title.toLowerCase().includes(filters.value.name!.toLowerCase()),
       );
     }
 
@@ -129,7 +129,7 @@ export function useOpportunitiesBoard() {
     // Filtro por empresa (busca parcial)
     if (filters.value.company) {
       result = result.filter((opp) =>
-        opp.companyName.toLowerCase().includes(filters.value.company!.toLowerCase())
+        opp.companyName.toLowerCase().includes(filters.value.company!.toLowerCase()),
       );
     }
 
@@ -175,7 +175,7 @@ export function useOpportunitiesBoard() {
       fieldName?: string;
       oldValue?: unknown;
       newValue?: unknown;
-    }
+    },
   ): void {
     const opportunity = opportunities.value.find((opp) => opp.id === opportunityId);
     if (!opportunity) return;
@@ -214,7 +214,7 @@ export function useOpportunitiesBoard() {
     const statusIndicator = calculateStatusIndicator(
       data.nextFollowUp || null,
       data.amount,
-      data.score || 50
+      data.score || 50,
     );
 
     const opportunity: Opportunity = {
@@ -233,6 +233,7 @@ export function useOpportunitiesBoard() {
       createdAt: now,
       updatedAt: now,
       history: [],
+      comments: [],
       origin: data.origin,
       campaign: data.campaign,
       city: data.city,
@@ -248,10 +249,7 @@ export function useOpportunitiesBoard() {
   }
 
   // Mover oportunidade para outra etapa
-  function moveOpportunityToStage(
-    opportunityId: string,
-    toStageId: OpportunityStageId
-  ): void {
+  function moveOpportunityToStage(opportunityId: string, toStageId: OpportunityStageId): void {
     const opportunity = opportunities.value.find((opp) => opp.id === opportunityId);
     if (!opportunity) return;
 
@@ -268,7 +266,7 @@ export function useOpportunitiesBoard() {
     opportunity.statusIndicator = calculateStatusIndicator(
       opportunity.nextFollowUp,
       opportunity.amount,
-      opportunity.score
+      opportunity.score,
     );
 
     // Logar evento
@@ -284,7 +282,7 @@ export function useOpportunitiesBoard() {
   // Atualizar oportunidade
   function updateOpportunity(
     opportunityId: string,
-    updates: Partial<Omit<Opportunity, "id" | "createdAt" | "history">>
+    updates: Partial<Omit<Opportunity, "id" | "createdAt" | "history">>,
   ): void {
     const opportunity = opportunities.value.find((opp) => opp.id === opportunityId);
     if (!opportunity) return;
@@ -296,16 +294,11 @@ export function useOpportunitiesBoard() {
       const newValue = updates[fieldName];
 
       if (oldValue !== newValue && fieldName !== "updatedAt") {
-        logHistoryEvent(
-          opportunityId,
-          "field_updated",
-          `Campo "${fieldName}" atualizado`,
-          {
-            fieldName,
-            oldValue,
-            newValue,
-          }
-        );
+        logHistoryEvent(opportunityId, "field_updated", `Campo "${fieldName}" atualizado`, {
+          fieldName,
+          oldValue,
+          newValue,
+        });
       }
     });
 
@@ -314,11 +307,15 @@ export function useOpportunitiesBoard() {
     opportunity.updatedAt = new Date().toISOString();
 
     // Recalcular status indicator se campos relevantes mudaram
-    if (updates.nextFollowUp !== undefined || updates.amount !== undefined || updates.score !== undefined) {
+    if (
+      updates.nextFollowUp !== undefined ||
+      updates.amount !== undefined ||
+      updates.score !== undefined
+    ) {
       opportunity.statusIndicator = calculateStatusIndicator(
         opportunity.nextFollowUp,
         opportunity.amount,
-        opportunity.score
+        opportunity.score,
       );
     }
 
@@ -327,9 +324,7 @@ export function useOpportunitiesBoard() {
 
   // Adicionar nova etapa
   function addStage(name: string, order?: number): OpportunityStage {
-    const maxOrder = stages.value.length > 0
-      ? Math.max(...stages.value.map((s) => s.order))
-      : -1;
+    const maxOrder = stages.value.length > 0 ? Math.max(...stages.value.map((s) => s.order)) : -1;
 
     const newOrder = order !== undefined ? order : maxOrder + 1;
 
@@ -362,9 +357,7 @@ export function useOpportunitiesBoard() {
     }
 
     // Encontrar todas as oportunidades nesta etapa
-    const opportunitiesInStage = opportunities.value.filter(
-      (opp) => opp.stageId === stageId
-    );
+    const opportunitiesInStage = opportunities.value.filter((opp) => opp.stageId === stageId);
 
     // Para cada oportunidade, encontrar a última etapa do histórico e mover para lá
     opportunitiesInStage.forEach((opp) => {
@@ -415,11 +408,7 @@ export function useOpportunitiesBoard() {
         opp.updatedAt = new Date().toISOString();
 
         // Recalcular status indicator (caso necessário)
-        opp.statusIndicator = calculateStatusIndicator(
-          opp.nextFollowUp,
-          opp.amount,
-          opp.score
-        );
+        opp.statusIndicator = calculateStatusIndicator(opp.nextFollowUp, opp.amount, opp.score);
 
         // Registrar evento específico de remoção de etapa
         logHistoryEvent(
@@ -429,7 +418,7 @@ export function useOpportunitiesBoard() {
           {
             fromStageId: fromStageId,
             toStageId: lastStageId,
-          }
+          },
         );
       }
     });
@@ -450,11 +439,46 @@ export function useOpportunitiesBoard() {
   function loadMockData(): void {
     // Etapas padrão (não criadas pelo usuário)
     stages.value = [
-      { id: "prospection", name: "PROSPECÇÃO", order: 0, expectedRevenue: 0, leadsCount: 0, isUserCreated: false },
-      { id: "research", name: "PESQUISA", order: 1, expectedRevenue: 0, leadsCount: 0, isUserCreated: false },
-      { id: "contact", name: "CONTATO", order: 2, expectedRevenue: 0, leadsCount: 0, isUserCreated: false },
-      { id: "proposal", name: "PROPOSTA", order: 3, expectedRevenue: 0, leadsCount: 0, isUserCreated: false },
-      { id: "negotiation", name: "NEGOCIAÇÃO", order: 4, expectedRevenue: 0, leadsCount: 0, isUserCreated: false },
+      {
+        id: "prospection",
+        name: "PROSPECÇÃO",
+        order: 0,
+        expectedRevenue: 0,
+        leadsCount: 0,
+        isUserCreated: false,
+      },
+      {
+        id: "research",
+        name: "PESQUISA",
+        order: 1,
+        expectedRevenue: 0,
+        leadsCount: 0,
+        isUserCreated: false,
+      },
+      {
+        id: "contact",
+        name: "CONTATO",
+        order: 2,
+        expectedRevenue: 0,
+        leadsCount: 0,
+        isUserCreated: false,
+      },
+      {
+        id: "proposal",
+        name: "PROPOSTA",
+        order: 3,
+        expectedRevenue: 0,
+        leadsCount: 0,
+        isUserCreated: false,
+      },
+      {
+        id: "negotiation",
+        name: "NEGOCIAÇÃO",
+        order: 4,
+        expectedRevenue: 0,
+        leadsCount: 0,
+        isUserCreated: false,
+      },
     ];
 
     // Oportunidades baseadas na imagem
@@ -654,7 +678,7 @@ export function useOpportunitiesBoard() {
               {
                 fromStageId: fromStage,
                 toStageId: opp.stageId,
-              }
+              },
             );
           }
         }
@@ -705,11 +729,7 @@ export function useOpportunitiesBoard() {
     opportunity.updatedAt = new Date().toISOString();
 
     // Registrar evento no histórico
-    logHistoryEvent(
-      opportunityId,
-      "archived",
-      `Oportunidade "${opportunity.title}" foi arquivada`
-    );
+    logHistoryEvent(opportunityId, "archived", `Oportunidade "${opportunity.title}" foi arquivada`);
 
     // Atualizar métricas das etapas
     updateStageMetrics();
@@ -728,7 +748,7 @@ export function useOpportunitiesBoard() {
     logHistoryEvent(
       opportunityId,
       "unarchived",
-      `Oportunidade "${opportunity.title}" foi recuperada do arquivo`
+      `Oportunidade "${opportunity.title}" foi recuperada do arquivo`,
     );
 
     // Atualizar métricas das etapas
@@ -746,7 +766,7 @@ export function useOpportunitiesBoard() {
     logHistoryEvent(
       opportunityId,
       "deleted",
-      `Oportunidade "${opportunity.title}" foi deletada permanentemente`
+      `Oportunidade "${opportunity.title}" foi deletada permanentemente`,
     );
 
     // Remover da lista
@@ -773,6 +793,35 @@ export function useOpportunitiesBoard() {
       });
   });
 
+  // Adicionar comentário a uma oportunidade
+  function addComment(opportunityId: string, text: string): void {
+    const opportunity = opportunities.value.find((opp: Opportunity) => opp.id === opportunityId);
+    if (!opportunity) return;
+
+    // Garantir que o array de comentários existe
+    if (!opportunity.comments) {
+      opportunity.comments = [];
+    }
+
+    const comment = {
+      id: `comment-${Date.now()}-${Math.random().toString(36).slice(2)}`,
+      text: text.trim(),
+      userId: CURRENT_USER_ID,
+      userName: CURRENT_USER_NAME,
+      createdAt: new Date().toISOString(),
+    };
+
+    opportunity.comments.push(comment);
+    opportunity.updatedAt = new Date().toISOString();
+
+    // Registrar evento no histórico
+    logHistoryEvent(
+      opportunityId,
+      "note_added",
+      `Comentário adicionado: "${text.substring(0, 50)}${text.length > 50 ? "..." : ""}"`,
+    );
+  }
+
   return {
     // Estado
     stages,
@@ -792,10 +841,10 @@ export function useOpportunitiesBoard() {
     unarchiveOpportunity,
     deleteArchivedOpportunity,
     archivedOpportunities,
+    addComment,
     logHistoryEvent,
     calculateStatusIndicator,
     getOpportunitiesByStage,
     updateStageMetrics,
   };
 }
-

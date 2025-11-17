@@ -24,6 +24,7 @@ const emit = defineEmits<{
   "add-stage": [];
   "stages-reordered": [stages: OpportunityStage[]];
   "delete-stage": [stageId: OpportunityStageId];
+  "card-add-comment": [opportunityId: string, text: string];
 }>();
 
 // Lista local de etapas para drag and drop
@@ -35,7 +36,7 @@ watch(
   (newStages) => {
     localStages.value = [...newStages];
   },
-  { deep: true, immediate: true }
+  { deep: true, immediate: true },
 );
 
 function getOpportunitiesForStage(stageId: OpportunityStageId): Opportunity[] {
@@ -52,6 +53,10 @@ function handleCardEdit(opportunity: Opportunity) {
 
 function handleCardArchive(opportunity: Opportunity) {
   emit("card-archive", opportunity);
+}
+
+function handleCardAddComment(opportunityId: string, text: string) {
+  emit("card-add-comment", opportunityId, text);
 }
 
 function handleCardMoved(opportunityId: string, toStageId: OpportunityStageId) {
@@ -77,8 +82,8 @@ function handleStagesDragEnd() {
 </script>
 
 <template>
-  <div class="flex-1 overflow-x-auto overflow-y-auto bg-gray-50 dark:bg-gray-900">
-    <div class="flex gap-4 min-w-max p-4 items-start">
+  <div class="bg-bg flex-1 overflow-x-auto overflow-y-auto">
+    <div class="flex min-w-max items-start gap-4 p-4">
       <draggable
         v-model="localStages"
         item-key="id"
@@ -99,21 +104,26 @@ function handleStagesDragEnd() {
             @card-archive="handleCardArchive"
             @card-moved="handleCardMoved"
             @delete-stage="handleDeleteStage"
+            @card-add-comment="handleCardAddComment"
           />
         </template>
       </draggable>
 
       <!-- Botão Adicionar Etapa (não arrastável, fora do draggable) -->
-      <div class="shrink-0 w-80">
+      <div class="w-80 shrink-0">
         <div
-          class="min-h-[200px] flex items-center justify-center border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-lg hover:border-primary-400 dark:hover:border-primary-500 transition-colors cursor-pointer bg-white dark:bg-gray-800"
+          class="border-border hover:border-primary-500 bg-bg flex min-h-[200px] cursor-pointer items-center justify-center rounded-lg border-2 border-dashed transition-colors"
           @click="handleAddStage"
         >
-          <div class="text-center p-4">
-            <TorqBtn variant="ghost" size="md" class="mb-2">
+          <div class="p-4 text-center">
+            <TorqBtn
+              variant="ghost"
+              size="md"
+              class="mb-2"
+            >
               + Adicionar Etapa
             </TorqBtn>
-            <p class="text-sm text-fg-secondary">Clique para criar nova etapa</p>
+            <p class="text-fg-secondary text-sm">Clique para criar nova etapa</p>
           </div>
         </div>
       </div>
@@ -145,4 +155,3 @@ function handleStagesDragEnd() {
   background: #475569;
 }
 </style>
-

@@ -22,6 +22,8 @@ export interface TorqHeaderNavigationItem {
   badge?: string | number;
 }
 
+import type { BreadcrumbItem } from "../components/breadcrumb-types";
+
 export interface UseTorqHeaderProps {
   appName?: string;
   appSubtitle?: string;
@@ -36,10 +38,18 @@ export interface UseTorqHeaderProps {
   isDark?: boolean;
   mobileMenuOpenLabel?: string;
   mobileMenuCloseLabel?: string;
+  /** Itens do breadcrumb para renderização automática no secondary-left */
+  breadcrumbItems?: readonly BreadcrumbItem[];
 }
 
 export type UseTorqHeaderEmit = (
-  event: "logo-click" | "navigate" | "toggle-theme" | "search" | "update:search-term" | "mobile-menu-toggle",
+  event:
+    | "logo-click"
+    | "navigate"
+    | "toggle-theme"
+    | "search"
+    | "update:search-term"
+    | "mobile-menu-toggle",
   ...args: unknown[]
 ) => void;
 
@@ -71,7 +81,7 @@ export interface UseTorqHeaderReturn {
 
 export function useTorqHeader(
   props: UseTorqHeaderProps,
-  emit: UseTorqHeaderEmit
+  emit: UseTorqHeaderEmit,
 ): UseTorqHeaderReturn {
   // ===== estado =====
 
@@ -185,7 +195,7 @@ export function useTorqHeader(
       if (typeof value === "string" && value !== searchQuery.value) {
         searchQuery.value = value;
       }
-    }
+    },
   );
 
   watch(searchQuery, (value) => {
@@ -198,7 +208,7 @@ export function useTorqHeader(
       if (mobileMenuOpen.value) {
         closeMobileMenu();
       }
-    }
+    },
   );
 
   // ===== lifecycle =====
@@ -252,4 +262,3 @@ export function useTorqHeader(
     isItemActive,
   };
 }
-

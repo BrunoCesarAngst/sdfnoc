@@ -18,6 +18,8 @@ export interface TorqTabsProps {
   orientation?: "horizontal" | "vertical";
   /** Se pode fechar tabs */
   closable?: boolean;
+  /** Se mostra o botão de fechar (X) nos tabs */
+  showCloseButton?: boolean;
   /** Se pode adicionar tabs */
   addable?: boolean;
   /** Tamanho do ícone */
@@ -39,6 +41,7 @@ const props = withDefaults(defineProps<TorqTabsProps>(), {
   orientation: "horizontal",
   labelKey: "label",
   closable: true,
+  showCloseButton: true,
   addable: false,
   iconSize: 16,
   dense: false,
@@ -145,7 +148,7 @@ const focusTab = (index: number): void => {
   const tab = props.tabs[index];
   if (tab?.disabled) return;
   const tabElement = tabsContainerRef.value.querySelector(
-    `[data-testid="torq-tab-${index}"]`
+    `[data-testid="torq-tab-${index}"]`,
   ) as HTMLElement;
   if (tabElement) {
     tabElement.focus();
@@ -225,15 +228,15 @@ watch(
   () => props.tabs.length,
   () => {
     nextTick(() => updateScrollState());
-  }
+  },
 );
 </script>
 
 <template>
   <div
-    class="flex items-center gap-1 bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-700 relative"
+    class="bg-bg border-border relative flex items-center gap-1 border-b"
     :class="{
-      'flex-col border-b-0 border-r': props.orientation === 'vertical',
+      'flex-col border-r border-b-0': props.orientation === 'vertical',
     }"
     :aria-orientation="props.orientation"
     role="tablist"
@@ -242,13 +245,16 @@ watch(
     <!-- Scroll Left Button -->
     <button
       v-if="showScrollButtons && canScrollLeft"
-      class="inline-flex items-center justify-center w-8 h-full p-0 bg-white dark:bg-gray-900 border-r border-gray-200 dark:border-gray-700 text-gray-500 dark:text-gray-400 cursor-pointer transition-all hover:bg-gray-50 dark:hover:bg-gray-800 hover:text-gray-700 dark:hover:text-gray-200"
+      class="bg-bg border-border text-fg-secondary hover:bg-bg-secondary hover:text-fg inline-flex h-full w-8 cursor-pointer items-center justify-center border-r p-0 transition-all duration-200"
       :class="props.orientation === 'vertical' ? 'border-r-0 border-l' : ''"
       aria-label="Scroll left"
       type="button"
       @click="scrollLeft"
     >
-      <TorqIcon icon="mdi:chevron-left" :size="16" />
+      <TorqIcon
+        icon="mdi:chevron-left"
+        :size="16"
+      />
     </button>
 
     <!-- Tabs Container -->
@@ -257,24 +263,26 @@ watch(
       class="torq-tabs-container flex-1 overflow-x-auto overflow-y-hidden"
       @scroll="updateScrollState"
     >
-      <div class="flex items-center gap-0.5 min-w-min px-2 py-1">
+      <div class="flex min-w-min items-center gap-2 px-2 py-1">
         <!-- Tab Items -->
         <div
           v-for="(tab, index) in tabs"
           :key="getTabKey(tab, index)"
-          class="inline-flex items-center gap-1.5 px-3 py-2 bg-transparent border border-transparent rounded-t-md text-gray-600 dark:text-gray-400 text-sm cursor-pointer transition-all whitespace-nowrap select-none relative"
+          class="text-fg-secondary relative inline-flex cursor-pointer items-center gap-2 rounded-t-lg border border-transparent bg-transparent px-4 py-2.5 text-sm whitespace-nowrap transition-all duration-200 select-none"
           :class="{
-            'bg-white dark:bg-gray-900 border-gray-200 dark:border-gray-700 border-b-white dark:border-b-gray-900 text-gray-900 dark:text-gray-100 font-medium':
+            'bg-bg border-border border-b-primary-600 text-primary-600 border-b-2 font-semibold shadow-sm':
               isTabActive(tab, index) && variant === 'tabs',
-            'bg-primary-600 text-white border-primary-600 rounded-full':
+            'bg-primary-600 border-primary-600 rounded-full text-white shadow-md':
               isTabActive(tab, index) && variant === 'pills',
-            'opacity-50 cursor-not-allowed': tab.disabled,
-            'hover:bg-gray-50 dark:hover:bg-gray-800 hover:text-gray-900 dark:hover:text-gray-100':
-              !tab.disabled && (!isTabActive(tab, index) || variant === 'tabs'),
-            'hover:bg-primary/10': !tab.disabled && variant === 'pills' && !isTabActive(tab, index),
-            'hover:opacity-90': isTabActive(tab, index) && variant === 'pills',
-            'focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 rounded-lg': true,
-            'py-1.5 px-2.5 text-[13px] gap-1': dense,
+            'cursor-not-allowed opacity-50': tab.disabled,
+            'hover:bg-bg-secondary hover:text-fg hover:border-border':
+              !tab.disabled && !isTabActive(tab, index) && variant === 'tabs',
+            'hover:bg-primary-50 dark:hover:bg-primary-950 hover:text-primary-600 dark:hover:text-primary-400':
+              !tab.disabled && variant === 'pills' && !isTabActive(tab, index),
+            'hover:bg-primary-700 hover:shadow-lg':
+              isTabActive(tab, index) && variant === 'pills' && !tab.disabled,
+            'focus:ring-primary-500 rounded-lg focus:ring-2 focus:ring-offset-2 focus:outline-none': true,
+            'gap-1.5 px-3 py-1.5 text-[13px]': dense,
           }"
           :aria-selected="isTabActive(tab, index)"
           :aria-disabled="tab.disabled"
@@ -287,22 +295,28 @@ watch(
           <!-- Pinned indicator -->
           <span
             v-if="tab.pinned"
-            class="inline-flex text-gray-500 dark:text-gray-400"
+            class="text-fg-tertiary inline-flex"
             aria-label="Pinned"
           >
-            <TorqIcon icon="mdi:pin" :size="12" />
+            <TorqIcon
+              icon="mdi:pin"
+              :size="12"
+            />
           </span>
 
           <!-- Tab Icon -->
-          <TorqIcon v-if="tab.icon" :icon="tab.icon" :size="iconSize" class="flex-shrink-0" />
+          <TorqIcon
+            v-if="tab.icon"
+            :icon="tab.icon"
+            :size="iconSize"
+            class="flex-shrink-0"
+          />
 
           <!-- Tab Label -->
           <span
             class="overflow-hidden text-ellipsis"
             :style="{
-              maxWidth: dense
-                ? 'min(150px, max(120px, 25vw))'
-                : 'min(200px, max(150px, 30vw))'
+              maxWidth: dense ? 'min(150px, max(120px, 25vw))' : 'min(200px, max(150px, 30vw))',
             }"
           >
             {{ getTabLabel(tab) }}
@@ -311,39 +325,52 @@ watch(
           <!-- Tab Badge -->
           <span
             v-if="tab.badge"
-            class="inline-flex items-center justify-center min-w-[18px] h-[18px] px-[5px] bg-danger-600 text-white text-[11px] font-semibold rounded-full"
+            class="bg-danger-600 inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full px-[5px] text-[11px] font-semibold text-white"
             :aria-label="`${tab.badge} notifications`"
           >
             {{ tab.badge }}
           </span>
 
           <!-- Modified indicator -->
-          <span v-if="tab.modified" class="inline-flex text-primary-600" aria-label="Modified">
-            <TorqIcon icon="mdi:circle" :size="8" />
+          <span
+            v-if="tab.modified"
+            class="text-primary-600 inline-flex"
+            aria-label="Modified"
+          >
+            <TorqIcon
+              icon="mdi:circle"
+              :size="8"
+            />
           </span>
 
           <!-- Close Button -->
           <button
-            v-if="closable && !tab.pinned && !tab.disableClose"
-            class="inline-flex items-center justify-center w-5 h-5 p-0 bg-transparent border-0 rounded text-gray-500 dark:text-gray-400 cursor-pointer transition-all ml-0.5 hover:bg-gray-100 dark:hover:bg-gray-800 hover:text-gray-700 dark:hover:text-gray-200"
+            v-if="closable && showCloseButton && !tab.pinned && !tab.disableClose"
+            class="text-fg-tertiary hover:bg-bg-tertiary hover:text-fg ml-0.5 inline-flex h-5 w-5 cursor-pointer items-center justify-center rounded border-0 bg-transparent p-0 transition-all duration-200"
             :aria-label="`Close ${getTabLabel(tab)}`"
             type="button"
             @click.stop="handleTabClose(tab, index)"
           >
-            <TorqIcon icon="mdi:close" :size="14" />
+            <TorqIcon
+              icon="mdi:close"
+              :size="14"
+            />
           </button>
         </div>
 
         <!-- Add Button -->
         <button
           v-if="addable"
-          class="inline-flex items-center justify-center w-8 h-8 p-0 bg-transparent border border-gray-200 dark:border-gray-700 rounded-md text-gray-500 dark:text-gray-400 cursor-pointer transition-all hover:bg-gray-50 dark:hover:bg-gray-800 hover:border-primary-500 hover:text-primary-600"
+          class="border-border text-fg-secondary hover:bg-bg-secondary hover:border-primary-500 hover:text-primary-600 inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-md border bg-transparent p-0 transition-all duration-200"
           aria-label="Add new tab"
           type="button"
           data-testid="torq-tabs-add"
           @click="handleAddTab"
         >
-          <TorqIcon icon="mdi:plus" :size="16" />
+          <TorqIcon
+            icon="mdi:plus"
+            :size="16"
+          />
         </button>
       </div>
     </div>
@@ -351,25 +378,31 @@ watch(
     <!-- Scroll Right Button -->
     <button
       v-if="showScrollButtons && canScrollRight"
-      class="inline-flex items-center justify-center w-8 h-full p-0 bg-white dark:bg-gray-900 border-0 border-l border-gray-200 dark:border-gray-700 text-gray-500 dark:text-gray-400 cursor-pointer transition-all hover:bg-gray-50 dark:hover:bg-gray-800 hover:text-gray-700 dark:hover:text-gray-200"
+      class="bg-bg border-border text-fg-secondary hover:bg-bg-secondary hover:text-fg inline-flex h-full w-8 cursor-pointer items-center justify-center border-0 border-l p-0 transition-all duration-200"
       aria-label="Scroll right"
       type="button"
       @click="scrollRight"
     >
-      <TorqIcon icon="mdi:chevron-right" :size="16" />
+      <TorqIcon
+        icon="mdi:chevron-right"
+        :size="16"
+      />
     </button>
 
     <!-- Overflow Menu -->
     <button
       v-if="showOverflowMenu && tabs.length > 0"
       ref="overflowButtonRef"
-      class="inline-flex items-center justify-center w-8 h-full p-0 bg-white dark:bg-gray-900 border-0 border-l border-gray-200 dark:border-gray-700 text-gray-500 dark:text-gray-400 cursor-pointer transition-all hover:bg-gray-50 dark:hover:bg-gray-800 hover:text-gray-700 dark:hover:text-gray-200"
+      class="bg-bg border-border text-fg-secondary hover:bg-bg-secondary hover:text-fg inline-flex h-full w-8 cursor-pointer items-center justify-center border-0 border-l p-0 transition-all duration-200"
       aria-label="More tabs"
       type="button"
       data-testid="torq-tabs-overflow"
       @click="toggleOverflowMenu"
     >
-      <TorqIcon icon="mdi:dots-horizontal" :size="16" />
+      <TorqIcon
+        icon="mdi:dots-horizontal"
+        :size="16"
+      />
     </button>
 
     <!-- Overflow Dropdown -->
@@ -377,28 +410,33 @@ watch(
       <div
         v-if="overflowMenuOpen"
         ref="overflowMenuRef"
-        class="min-w-[200px] max-w-[300px] max-h-[400px] overflow-y-auto bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-lg shadow-lg p-1"
+        class="bg-bg border-border max-h-[400px] max-w-[300px] min-w-[200px] overflow-y-auto rounded-lg border p-1 shadow-lg"
         :style="dropdownStyle"
         data-testid="torq-tabs-dropdown"
       >
         <div
           v-for="(tab, index) in tabs"
           :key="getTabKey(tab, index)"
-          class="flex items-center gap-2 px-3 py-2 rounded-md text-gray-600 dark:text-gray-400 text-sm cursor-pointer transition-[background] duration-150"
+          class="text-fg-secondary flex cursor-pointer items-center gap-2 rounded-md px-3 py-2 text-sm transition-all duration-200"
           :class="{
             'bg-primary-50 dark:bg-primary-950 text-primary-600 dark:text-primary-400 font-medium':
               isTabActive(tab, index),
-            'hover:bg-gray-50 dark:hover:bg-gray-800': !isTabActive(tab, index),
+            'hover:bg-bg-secondary hover:text-fg': !isTabActive(tab, index),
           }"
           @click="handleDropdownItemClick(tab, index)"
         >
-          <TorqIcon v-if="tab.icon" :icon="tab.icon" :size="16" class="flex-shrink-0" />
+          <TorqIcon
+            v-if="tab.icon"
+            :icon="tab.icon"
+            :size="16"
+            class="flex-shrink-0"
+          />
           <span class="flex-1 overflow-hidden text-ellipsis whitespace-nowrap">{{
             getTabLabel(tab)
           }}</span>
           <span
             v-if="tab.badge"
-            class="inline-flex items-center justify-center min-w-[18px] h-[18px] px-[5px] bg-danger-600 text-white text-[11px] font-semibold rounded-full"
+            class="bg-danger-600 inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full px-[5px] text-[11px] font-semibold text-white"
           >
             {{ tab.badge }}
           </span>

@@ -26,7 +26,7 @@ const router =
             path?: string;
             params?: Record<string, unknown>;
             query?: Record<string, unknown>;
-          }
+          },
     ) => void;
   } | null) || null;
 
@@ -67,8 +67,11 @@ const visibleItems = computed(() => {
   return { first, collapsed, last };
 });
 
-const getItemLabel = (item: BreadcrumbItem): string =>
-  String((item as any)[props.itemLabel!] || item.label || "");
+const getItemLabel = (item: BreadcrumbItem): string => {
+  const labelKey = props.itemLabel || "label";
+  const itemRecord = item as Record<string, unknown>;
+  return String(itemRecord[labelKey] || item.label || "");
+};
 const getItemKey = (item: BreadcrumbItem, index: number): string | number =>
   item.id || item.key || index;
 
@@ -83,7 +86,11 @@ const handleItemClick = (item: BreadcrumbItem, index: number) => {
       }
     } catch (error) {
       // Se a navegação falhar, apenas emite o evento
-      console.warn("Erro ao navegar no breadcrumb:", error);
+      // Erro silencioso - o evento item-click permite tratamento customizado
+      if (import.meta.env.DEV) {
+        // eslint-disable-next-line no-console
+        console.warn("Erro ao navegar no breadcrumb:", error);
+      }
     }
   }
   // Sempre emite o evento para permitir handlers customizados
@@ -102,7 +109,11 @@ const handleCollapsedItemClick = (item: BreadcrumbItem, collapsedIndex: number) 
       }
     } catch (error) {
       // Se a navegação falhar, apenas emite o evento
-      console.warn("Erro ao navegar no breadcrumb:", error);
+      // Erro silencioso - o evento item-click permite tratamento customizado
+      if (import.meta.env.DEV) {
+        // eslint-disable-next-line no-console
+        console.warn("Erro ao navegar no breadcrumb:", error);
+      }
     }
   }
   // Sempre emite o evento para permitir handlers customizados
@@ -156,8 +167,9 @@ const BreadcrumbItemComponent = defineComponent({
 
     return () => {
       const isClickable = !props.isLast;
-      const icon = (props.item as any).icon as string | undefined;
-      const label = (props.item as any).label || "";
+      const itemRecord = props.item as Record<string, unknown>;
+      const icon = itemRecord.icon as string | undefined;
+      const label = (itemRecord.label || props.item.label || "") as string;
 
       return h("div", { class: "flex items-center gap-2" }, [
         h(
@@ -166,8 +178,8 @@ const BreadcrumbItemComponent = defineComponent({
             class: [
               "inline-flex items-center gap-1.5 px-2 py-1.5 text-sm bg-transparent border-0 rounded-md cursor-default no-underline transition-all whitespace-nowrap",
               {
-                "font-medium text-gray-900": props.isLast,
-                "cursor-pointer text-brand-500 hover:bg-brand-50 hover:text-brand-600 active:bg-brand-100":
+                "font-medium text-fg": props.isLast,
+                "cursor-pointer text-primary-600 hover:bg-bg-secondary hover:text-primary-700 active:bg-bg-tertiary":
                   isClickable,
               },
             ],
@@ -180,13 +192,13 @@ const BreadcrumbItemComponent = defineComponent({
               icon &&
               h(TorqIcon, { icon, size: props.iconSize, class: "flex-shrink-0" }),
             h("span", { class: "overflow-hidden text-ellipsis" }, label),
-          ]
+          ],
         ),
         !props.isLast &&
           h(
             "span",
-            { class: "text-gray-300 text-sm select-none", "aria-hidden": "true" },
-            props.separator
+            { class: "text-fg-tertiary text-sm select-none", "aria-hidden": "true" },
+            props.separator,
           ),
       ]);
     };
@@ -198,8 +210,12 @@ onUnmounted(() => document.removeEventListener("click", handleClickOutside));
 </script>
 
 <template>
-  <nav class="flex items-center" :aria-label="ariaLabel" data-testid="torq-breadcrumb">
-    <ol class="flex items-center flex-wrap list-none m-0 p-0 gap-1">
+  <nav
+    class="flex items-center"
+    :aria-label="ariaLabel"
+    data-testid="torq-breadcrumb"
+  >
+    <ol class="m-0 flex list-none flex-wrap items-center gap-1 p-0">
       <template v-if="showCollapsed">
         <li
           v-if="visibleItems.first"
@@ -216,17 +232,21 @@ onUnmounted(() => document.removeEventListener("click", handleClickOutside));
           />
         </li>
 
-        <li class="flex items-center gap-1 relative">
+        <li class="relative flex items-center gap-1">
           <button
             ref="ellipsisRef"
-            class="inline-flex items-center justify-center w-8 h-8 p-0 bg-transparent border-0 rounded-md text-gray-500 cursor-pointer transition-all font-medium hover:bg-gray-100 hover:text-gray-900"
-            :class="dense ? 'w-7 h-7' : 'w-8 h-8'"
+            class="text-fg-secondary hover:bg-bg-secondary hover:text-fg inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-md border-0 bg-transparent p-0 font-medium transition-all"
+            :class="dense ? 'h-7 w-7' : 'h-8 w-8'"
             :aria-label="`Mostrar ${visibleItems.collapsed.length} itens ocultos`"
             data-testid="torq-breadcrumb-ellipsis"
             type="button"
             @click="toggleEllipsisMenu"
           >
-            <TorqIcon v-if="showIcon" icon="mdi:dots-horizontal" :size="iconSize" />
+            <TorqIcon
+              v-if="showIcon"
+              icon="mdi:dots-horizontal"
+              :size="iconSize"
+            />
             <span v-else>...</span>
           </button>
 
@@ -234,14 +254,14 @@ onUnmounted(() => document.removeEventListener("click", handleClickOutside));
             <div
               v-if="ellipsisMenuOpen"
               ref="menuRef"
-              class="min-w-[200px] max-w-[300px] bg-white border border-gray-200 rounded-lg shadow-[0_10px_15px_-3px_rgba(0,0,0,0.1)] overflow-hidden"
+              class="bg-bg border-border max-w-[300px] min-w-[200px] overflow-hidden rounded-lg border shadow-lg"
               :style="dropdownStyle"
               data-testid="torq-breadcrumb-dropdown"
             >
               <div
                 v-for="(collapsedItem, index) in visibleItems.collapsed"
                 :key="getItemKey(collapsedItem, index)"
-                class="flex items-center gap-2 px-4 py-2.5 text-sm text-gray-700 cursor-pointer transition-[background] duration-150 hover:bg-gray-50 active:bg-gray-100"
+                class="text-fg hover:bg-bg-secondary active:bg-bg-tertiary flex cursor-pointer items-center gap-2 px-4 py-2.5 text-sm transition-[background] duration-150"
                 @click="handleCollapsedItemClick(collapsedItem, index)"
               >
                 <TorqIcon
@@ -255,7 +275,10 @@ onUnmounted(() => document.removeEventListener("click", handleClickOutside));
             </div>
           </Teleport>
 
-          <span class="text-gray-300 text-sm select-none" aria-hidden="true">{{ separator }}</span>
+          <span
+            class="text-fg-tertiary text-sm select-none"
+            aria-hidden="true"
+            >{{ separator }}</span>
         </li>
 
         <li

@@ -2,7 +2,7 @@
 import { computed, ref, watch } from "vue";
 import draggable from "vuedraggable";
 import type { Opportunity, OpportunityStage, OpportunityStageId } from "../../types/opportunities";
-import { TorqCard } from "@torq/ds";
+import { TorqCard, TorqDivider } from "@torq/ds";
 import OpportunityCard from "./OpportunityCard.vue";
 
 defineOptions({
@@ -22,6 +22,7 @@ const emit = defineEmits<{
   "card-archive": [opportunity: Opportunity];
   "card-moved": [opportunityId: string, toStageId: OpportunityStageId];
   "delete-stage": [stageId: OpportunityStageId];
+  "card-add-comment": [opportunityId: string, text: string];
 }>();
 
 const localOpportunities = ref<Opportunity[]>([...props.opportunities]);
@@ -32,7 +33,7 @@ watch(
   (newOpps: Opportunity[]) => {
     localOpportunities.value = [...newOpps];
   },
-  { deep: true, immediate: true }
+  { deep: true, immediate: true },
 );
 
 function formatCurrency(value: number): string {
@@ -42,20 +43,26 @@ function formatCurrency(value: number): string {
   }).format(value);
 }
 
-const expectedRevenueFormatted = computed(() =>
-  formatCurrency(props.stage.expectedRevenue)
-);
+const expectedRevenueFormatted = computed(() => formatCurrency(props.stage.expectedRevenue));
 
 function handleCardClick(opportunity: Opportunity) {
   emit("card-click", opportunity);
 }
 
+// Funções mantidas para uso futuro ou customização via props
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 function handleCardEdit(opportunity: Opportunity) {
   emit("card-edit", opportunity);
 }
 
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 function handleCardArchive(opportunity: Opportunity) {
   emit("card-archive", opportunity);
+}
+
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+function handleCardAddComment(opportunityId: string, text: string) {
+  emit("card-add-comment", opportunityId, text);
 }
 
 function handleDragEnd(event: { item: HTMLElement; to: HTMLElement; from: HTMLElement }) {
@@ -78,15 +85,19 @@ function handleDragEnd(event: { item: HTMLElement; to: HTMLElement; from: HTMLEl
 <template>
   <div
     :data-stage-id="stage.id"
-    class="shrink-0 w-80"
+    class="w-80 shrink-0"
     data-testid="opportunity-column"
   >
-    <TorqCard padding="sm" variant="outlined" class="flex flex-col bg-white dark:bg-gray-800">
+    <TorqCard
+      padding="sm"
+      variant="outlined"
+      class="bg-bg flex flex-col"
+    >
       <!-- Header da coluna -->
-      <div class="mb-3 flex items-start justify-between border-b border-gray-200 dark:border-gray-700 pb-2 shrink-0">
+      <div class="mb-3 flex shrink-0 items-start justify-between pb-2">
         <div class="flex-1">
-          <h3 class="font-bold text-sm text-fg mb-1">{{ stage.name }}</h3>
-          <div class="flex items-center gap-4 text-xs text-fg-secondary">
+          <h3 class="text-fg mb-1 text-sm font-bold">{{ stage.name }}</h3>
+          <div class="text-fg-secondary flex items-center gap-4 text-xs">
             <span>Leads: {{ stage.leadsCount }}</span>
             <span>Previsto: {{ expectedRevenueFormatted }}</span>
           </div>
@@ -96,7 +107,7 @@ function handleDragEnd(event: { item: HTMLElement; to: HTMLElement; from: HTMLEl
           <button
             v-if="stage.isUserCreated"
             type="button"
-            class="text-gray-400 dark:text-gray-500 hover:text-danger-600 dark:hover:text-danger-400 transition-colors p-1"
+            class="text-fg-tertiary hover:text-danger-600 p-1 transition-colors"
             title="Deletar etapa"
             @click="emit('delete-stage', stage.id)"
           >
@@ -117,7 +128,7 @@ function handleDragEnd(event: { item: HTMLElement; to: HTMLElement; from: HTMLEl
             </svg>
           </button>
           <div
-            class="column-drag-handle text-gray-400 dark:text-gray-500 cursor-move hover:text-gray-600 dark:hover:text-gray-300 transition-colors ml-2"
+            class="column-drag-handle text-fg-tertiary hover:text-fg ml-2 cursor-move transition-colors"
             title="Arrastar coluna"
           >
             <svg
@@ -131,16 +142,41 @@ function handleDragEnd(event: { item: HTMLElement; to: HTMLElement; from: HTMLEl
               stroke-linecap="round"
               stroke-linejoin="round"
             >
-              <circle cx="9" cy="12" r="1" />
-              <circle cx="9" cy="5" r="1" />
-              <circle cx="9" cy="19" r="1" />
-              <circle cx="15" cy="12" r="1" />
-              <circle cx="15" cy="5" r="1" />
-              <circle cx="15" cy="19" r="1" />
+              <circle
+                cx="9"
+                cy="12"
+                r="1"
+              />
+              <circle
+                cx="9"
+                cy="5"
+                r="1"
+              />
+              <circle
+                cx="9"
+                cy="19"
+                r="1"
+              />
+              <circle
+                cx="15"
+                cy="12"
+                r="1"
+              />
+              <circle
+                cx="15"
+                cy="5"
+                r="1"
+              />
+              <circle
+                cx="15"
+                cy="19"
+                r="1"
+              />
             </svg>
           </div>
         </div>
       </div>
+      <TorqDivider class="mb-3" />
 
       <!-- Lista de cards com drag and drop -->
       <div class="flex flex-col">
@@ -156,13 +192,14 @@ function handleDragEnd(event: { item: HTMLElement; to: HTMLElement; from: HTMLEl
           @end="handleDragEnd"
         >
           <template #item="{ element: opportunity }">
-            <div :data-opportunity-id="opportunity.id" class="opportunity-card">
-                    <OpportunityCard
-                      :opportunity="opportunity"
-                      @click="handleCardClick"
-                      @edit="handleCardEdit"
-                      @archive="handleCardArchive"
-                    />
+            <div
+              :data-opportunity-id="opportunity.id"
+              class="opportunity-card"
+            >
+              <OpportunityCard
+                :opportunity="opportunity"
+                @click="handleCardClick"
+              />
             </div>
           </template>
         </draggable>
@@ -190,4 +227,3 @@ function handleDragEnd(event: { item: HTMLElement; to: HTMLElement; from: HTMLEl
   background: #475569;
 }
 </style>
-

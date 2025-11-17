@@ -2,13 +2,7 @@
 import { ref, computed, onMounted } from "vue";
 import { useOpportunitiesBoard } from "../../composables/useOpportunitiesBoard";
 import type { Opportunity, OpportunityStageId, OpportunityStage } from "../../types/opportunities";
-import {
-  TorqBtn,
-  TorqDialog,
-  TorqInput,
-  TorqComboField,
-  TorqIcon,
-} from "@torq/ds";
+import { TorqBtn, TorqDialog, TorqInput, TorqComboField, TorqIcon } from "@torq/ds";
 import OpportunityBoard from "../../components/opportunities/OpportunityBoard.vue";
 import OpportunityFilters from "../../components/opportunities/OpportunityFilters.vue";
 import OpportunityStatusLegend from "../../components/opportunities/OpportunityStatusLegend.vue";
@@ -34,6 +28,7 @@ const {
   unarchiveOpportunity,
   deleteArchivedOpportunity,
   getOpportunitiesByStage,
+  addComment,
 } = useOpportunitiesBoard();
 
 // Estado da UI
@@ -228,7 +223,11 @@ function handleDeleteStage(stageId: OpportunityStageId) {
   if (!stage) return;
 
   // Confirmar antes de deletar
-  if (confirm(`Tem certeza que deseja deletar a etapa "${stage.name}"?\n\nTodas as oportunidades nesta etapa serão movidas para a última etapa do histórico.`)) {
+  if (
+    confirm(
+      `Tem certeza que deseja deletar a etapa "${stage.name}"?\n\nTodas as oportunidades nesta etapa serão movidas para a última etapa do histórico.`,
+    )
+  ) {
     const success = deleteStage(stageId);
     if (!success) {
       alert("Não é possível deletar etapas padrão do sistema.");
@@ -237,7 +236,11 @@ function handleDeleteStage(stageId: OpportunityStageId) {
 }
 
 function handleCardArchive(opportunity: Opportunity) {
-  if (confirm(`Tem certeza que deseja arquivar a oportunidade "${opportunity.title}"?\n\nEla será movida para o arquivo e poderá ser recuperada depois.`)) {
+  if (
+    confirm(
+      `Tem certeza que deseja arquivar a oportunidade "${opportunity.title}"?\n\nEla será movida para o arquivo e poderá ser recuperada depois.`,
+    )
+  ) {
     archiveOpportunity(opportunity.id);
   }
 }
@@ -247,29 +250,53 @@ function handleUnarchiveOpportunity(opportunityId: string) {
 }
 
 function handleDeleteArchivedOpportunity(opportunityId: string) {
-  const opportunity = archivedOpportunities.value.find((opp: Opportunity) => opp.id === opportunityId);
+  const opportunity = archivedOpportunities.value.find(
+    (opp: Opportunity) => opp.id === opportunityId,
+  );
   if (!opportunity) return;
 
-  if (confirm(`Tem certeza que deseja deletar permanentemente a oportunidade "${opportunity.title}"?\n\nEsta ação não pode ser desfeita.`)) {
+  if (
+    confirm(
+      `Tem certeza que deseja deletar permanentemente a oportunidade "${opportunity.title}"?\n\nEsta ação não pode ser desfeita.`,
+    )
+  ) {
     const success = deleteArchivedOpportunity(opportunityId);
     if (!success) {
       alert("Apenas oportunidades arquivadas podem ser deletadas permanentemente.");
     }
   }
 }
+
+function handleCardAddComment(opportunityId: string, text: string) {
+  addComment(opportunityId, text);
+}
+
+function handleUpdateOpportunityInline(opportunityId: string, updates: Partial<Opportunity>) {
+  updateOpportunity(opportunityId, updates);
+}
 </script>
 
 <template>
-  <div class="h-full flex flex-col bg-gray-50 dark:bg-gray-900">
+  <div class="flex h-full flex-col bg-gray-50 dark:bg-gray-900">
     <!-- Header -->
-    <div class="shrink-0 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 px-4 py-3">
+    <div
+      class="shrink-0 border-b border-gray-200 bg-white px-4 py-3 dark:border-gray-700 dark:bg-gray-800"
+    >
       <div class="flex items-center justify-between gap-4">
-        <h1 class="text-2xl font-bold text-fg">OPORTUNIDADES DE NEGÓCIO</h1>
+        <h1 class="text-fg text-2xl font-bold">OPORTUNIDADES DE NEGÓCIO</h1>
         <div class="flex items-center gap-2">
-          <TorqBtn variant="success" size="sm" @click="showNewOpportunityDialog = true">
+          <TorqBtn
+            variant="success"
+            size="sm"
+            @click="showNewOpportunityDialog = true"
+          >
             Nova Oportunidade
           </TorqBtn>
-          <TorqBtn variant="success" size="sm" @click="showImportDialog = true">
+          <TorqBtn
+            variant="success"
+            size="sm"
+            @click="showImportDialog = true"
+          >
             Importar Oportunidades
           </TorqBtn>
           <TorqBtn
@@ -277,11 +304,15 @@ function handleDeleteArchivedOpportunity(opportunityId: string) {
             size="sm"
             @click="showArchivedDialog = true"
           >
-            <TorqIcon icon="mdi:archive" size="18" class="mr-1" />
+            <TorqIcon
+              icon="mdi:archive"
+              size="18"
+              class="mr-1"
+            />
             Arquivados
             <span
               v-if="archivedOpportunities.length > 0"
-              class="ml-1 px-1.5 py-0.5 text-xs bg-primary-100 dark:bg-primary-900 text-primary-700 dark:text-primary-300 rounded-full"
+              class="bg-primary-100 dark:bg-primary-900 text-primary-700 dark:text-primary-300 ml-1 rounded-full px-1.5 py-0.5 text-xs"
             >
               {{ archivedOpportunities.length }}
             </span>
@@ -291,7 +322,9 @@ function handleDeleteArchivedOpportunity(opportunityId: string) {
     </div>
 
     <!-- Barra de Filtros e Legenda -->
-    <div class="shrink-0 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 px-4 py-2">
+    <div
+      class="shrink-0 border-b border-gray-200 bg-white px-4 py-2 dark:border-gray-700 dark:bg-gray-800"
+    >
       <div class="flex items-center justify-between gap-4">
         <!-- Legenda de Status -->
         <div class="flex-1">
@@ -318,7 +351,7 @@ function handleDeleteArchivedOpportunity(opportunityId: string) {
       <!-- Painel de Filtros (colapsável) -->
       <div
         v-if="showFilters"
-        class="mt-3 pt-3 border-t border-gray-200 dark:border-gray-700"
+        class="mt-3 border-t border-gray-200 pt-3 dark:border-gray-700"
       >
         <OpportunityFilters
           v-model="filters"
@@ -333,7 +366,7 @@ function handleDeleteArchivedOpportunity(opportunityId: string) {
     </div>
 
     <!-- Board (Destaque Principal) -->
-    <div class="flex-1 min-h-0 overflow-hidden">
+    <div class="min-h-0 flex-1 overflow-hidden">
       <OpportunityBoard
         :stages="stages"
         :get-opportunities-by-stage="getOpportunitiesByStage"
@@ -344,6 +377,7 @@ function handleDeleteArchivedOpportunity(opportunityId: string) {
         @add-stage="handleAddStageClick"
         @stages-reordered="handleStagesReordered"
         @delete-stage="handleDeleteStage"
+        @card-add-comment="handleCardAddComment"
       />
     </div>
 
@@ -351,6 +385,11 @@ function handleDeleteArchivedOpportunity(opportunityId: string) {
     <OpportunityDetailDialog
       v-model="showDetailDialog"
       :opportunity="selectedOpportunity"
+      :stages="stages.map((s: OpportunityStage) => ({ id: s.id, name: s.name }))"
+      @edit="handleCardEdit"
+      @archive="handleCardArchive"
+      @add-comment="handleCardAddComment"
+      @update="handleUpdateOpportunityInline"
     />
 
     <!-- Dialog Nova Oportunidade -->
@@ -380,7 +419,12 @@ function handleDeleteArchivedOpportunity(opportunityId: string) {
         <TorqComboField
           v-model="newOpportunityForm.stageId"
           label="Etapa"
-          :itens="stages.map((s: { id: OpportunityStageId; name: string }) => ({ value: s.id, label: s.name }))"
+          :itens="
+            stages.map((s: { id: OpportunityStageId; name: string }) => ({
+              value: s.id,
+              label: s.name,
+            }))
+          "
           item-text="label"
           item-value="value"
         />
@@ -400,10 +444,16 @@ function handleDeleteArchivedOpportunity(opportunityId: string) {
       </div>
       <template #footer>
         <div class="flex justify-end gap-2">
-          <TorqBtn variant="secondary" @click="showNewOpportunityDialog = false">
+          <TorqBtn
+            variant="secondary"
+            @click="showNewOpportunityDialog = false"
+          >
             Cancelar
           </TorqBtn>
-          <TorqBtn variant="primary" @click="handleCreateOpportunity">
+          <TorqBtn
+            variant="primary"
+            @click="handleCreateOpportunity"
+          >
             Criar
           </TorqBtn>
         </div>
@@ -437,7 +487,12 @@ function handleDeleteArchivedOpportunity(opportunityId: string) {
         <TorqComboField
           v-model="editOpportunityForm.stageId"
           label="Etapa"
-          :itens="stages.map((s: { id: OpportunityStageId; name: string }) => ({ value: s.id, label: s.name }))"
+          :itens="
+            stages.map((s: { id: OpportunityStageId; name: string }) => ({
+              value: s.id,
+              label: s.name,
+            }))
+          "
           item-text="label"
           item-value="value"
         />
@@ -477,10 +532,16 @@ function handleDeleteArchivedOpportunity(opportunityId: string) {
       </div>
       <template #footer>
         <div class="flex justify-end gap-2">
-          <TorqBtn variant="secondary" @click="showEditOpportunityDialog = false">
+          <TorqBtn
+            variant="secondary"
+            @click="showEditOpportunityDialog = false"
+          >
             Cancelar
           </TorqBtn>
-          <TorqBtn variant="primary" @click="handleUpdateOpportunity">
+          <TorqBtn
+            variant="primary"
+            @click="handleUpdateOpportunity"
+          >
             Salvar
           </TorqBtn>
         </div>
@@ -503,10 +564,16 @@ function handleDeleteArchivedOpportunity(opportunityId: string) {
       </div>
       <template #footer>
         <div class="flex justify-end gap-2">
-          <TorqBtn variant="secondary" @click="showAddStageDialog = false">
+          <TorqBtn
+            variant="secondary"
+            @click="showAddStageDialog = false"
+          >
             Cancelar
           </TorqBtn>
-          <TorqBtn variant="primary" @click="handleCreateStage">
+          <TorqBtn
+            variant="primary"
+            @click="handleCreateStage"
+          >
             Adicionar
           </TorqBtn>
         </div>
@@ -522,13 +589,18 @@ function handleDeleteArchivedOpportunity(opportunityId: string) {
     >
       <div class="space-y-4">
         <p class="text-fg-secondary">
-          Funcionalidade de importação será implementada no futuro. Por enquanto, use o botão
-          "Nova Oportunidade" para adicionar oportunidades manualmente.
+          Funcionalidade de importação será implementada no futuro. Por enquanto, use o botão "Nova
+          Oportunidade" para adicionar oportunidades manualmente.
         </p>
       </div>
       <template #footer>
         <div class="flex justify-end">
-          <TorqBtn variant="primary" @click="handleImport"> OK </TorqBtn>
+          <TorqBtn
+            variant="primary"
+            @click="handleImport"
+          >
+            OK
+          </TorqBtn>
         </div>
       </template>
     </TorqDialog>
@@ -541,32 +613,55 @@ function handleDeleteArchivedOpportunity(opportunityId: string) {
       @close="showArchivedDialog = false"
     >
       <div class="space-y-4">
-        <div v-if="archivedOpportunities.length === 0" class="text-center py-8">
-          <TorqIcon icon="mdi:archive-outline" size="48" class="mx-auto mb-4 text-gray-400" />
+        <div
+          v-if="archivedOpportunities.length === 0"
+          class="py-8 text-center"
+        >
+          <TorqIcon
+            icon="mdi:archive-outline"
+            size="48"
+            class="mx-auto mb-4 text-gray-400"
+          />
           <p class="text-fg-secondary">Nenhuma oportunidade arquivada</p>
         </div>
 
-        <div v-else class="space-y-2 max-h-[60vh] overflow-y-auto">
+        <div
+          v-else
+          class="max-h-[60vh] space-y-2 overflow-y-auto"
+        >
           <div
             v-for="opportunity in archivedOpportunities"
             :key="opportunity.id"
-            class="flex items-center justify-between p-3 border border-gray-200 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors"
+            class="flex items-center justify-between rounded-lg border border-gray-200 p-3 transition-colors hover:bg-gray-50 dark:border-gray-700 dark:hover:bg-gray-800"
           >
-            <div class="flex-1 min-w-0">
-              <h4 class="font-semibold text-sm text-fg mb-1">{{ opportunity.title }}</h4>
-              <p class="text-xs text-fg-secondary truncate mb-1">{{ opportunity.companyName }}</p>
-              <div class="flex items-center gap-4 text-xs text-fg-secondary">
-                <span>Etapa: {{ stages.find((s: OpportunityStage) => s.id === opportunity.stageId)?.name || opportunity.stageId }}</span>
-                <span>Arquivado em: {{ opportunity.archivedAt ? new Date(opportunity.archivedAt).toLocaleDateString('pt-BR') : '---' }}</span>
+            <div class="min-w-0 flex-1">
+              <h4 class="text-fg mb-1 text-sm font-semibold">{{ opportunity.title }}</h4>
+              <p class="text-fg-secondary mb-1 truncate text-xs">{{ opportunity.companyName }}</p>
+              <div class="text-fg-secondary flex items-center gap-4 text-xs">
+                <span>Etapa:
+                  {{
+                    stages.find((s: OpportunityStage) => s.id === opportunity.stageId)?.name ||
+                    opportunity.stageId
+                  }}</span>
+                <span>Arquivado em:
+                  {{
+                    opportunity.archivedAt
+                      ? new Date(opportunity.archivedAt).toLocaleDateString("pt-BR")
+                      : "---"
+                  }}</span>
               </div>
             </div>
-            <div class="flex items-center gap-2 shrink-0 ml-4">
+            <div class="ml-4 flex shrink-0 items-center gap-2">
               <TorqBtn
                 variant="primary"
                 size="sm"
                 @click="handleUnarchiveOpportunity(opportunity.id)"
               >
-                <TorqIcon icon="mdi:archive-arrow-up" size="16" class="mr-1" />
+                <TorqIcon
+                  icon="mdi:archive-arrow-up"
+                  size="16"
+                  class="mr-1"
+                />
                 Recuperar
               </TorqBtn>
               <TorqBtn
@@ -574,7 +669,11 @@ function handleDeleteArchivedOpportunity(opportunityId: string) {
                 size="sm"
                 @click="handleDeleteArchivedOpportunity(opportunity.id)"
               >
-                <TorqIcon icon="mdi:delete" size="16" class="mr-1" />
+                <TorqIcon
+                  icon="mdi:delete"
+                  size="16"
+                  class="mr-1"
+                />
                 Deletar
               </TorqBtn>
             </div>
@@ -583,7 +682,10 @@ function handleDeleteArchivedOpportunity(opportunityId: string) {
       </div>
       <template #footer>
         <div class="flex justify-end">
-          <TorqBtn variant="secondary" @click="showArchivedDialog = false">
+          <TorqBtn
+            variant="secondary"
+            @click="showArchivedDialog = false"
+          >
             Fechar
           </TorqBtn>
         </div>
@@ -598,4 +700,3 @@ function handleDeleteArchivedOpportunity(opportunityId: string) {
   flex-shrink: 0;
 }
 </style>
-
