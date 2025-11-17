@@ -34,6 +34,8 @@ const emit = defineEmits<{
   edit: [opportunity: Opportunity];
   archive: [opportunity: Opportunity];
   "add-comment": [opportunityId: string, text: string];
+  "edit-comment": [opportunityId: string, commentId: string, text: string];
+  "delete-comment": [opportunityId: string, commentId: string];
   update: [opportunityId: string, updates: Partial<Opportunity>];
 }>();
 
@@ -41,6 +43,9 @@ const showCommentInput = ref(false);
 const commentText = ref("");
 const activeTab = ref<string | number>("comments");
 const isEditing = ref(false);
+const editingCommentId = ref<string | null>(null);
+const editingCommentText = ref("");
+const expandedHistoryEvents = ref<Set<string>>(new Set());
 
 // Formulário de edição
 const editForm = ref({
@@ -115,6 +120,10 @@ function getHistoryIcon(event: OpportunityHistoryEvent): string {
       return "mdi:pencil";
     case "note_added":
       return "mdi:note";
+    case "note_edited":
+      return "mdi:note-edit";
+    case "note_deleted":
+      return "mdi:note-remove";
     default:
       return "mdi:information";
   }
@@ -130,6 +139,10 @@ function getHistoryColor(event: OpportunityHistoryEvent): string {
       return "bg-warning-600";
     case "note_added":
       return "bg-info-600";
+    case "note_edited":
+      return "bg-warning-600";
+    case "note_deleted":
+      return "bg-danger-600";
     default:
       return "bg-gray-500";
   }
@@ -216,6 +229,54 @@ function handleCancelComment() {
   commentText.value = "";
   showCommentInput.value = false;
 }
+
+function handleEditComment(commentId: string, currentText: string) {
+  editingCommentId.value = commentId;
+  editingCommentText.value = currentText;
+}
+
+function handleSaveEditComment() {
+  if (props.opportunity && editingCommentId.value && editingCommentText.value.trim()) {
+    emit("edit-comment", props.opportunity.id, editingCommentId.value, editingCommentText.value);
+    editingCommentId.value = null;
+    editingCommentText.value = "";
+  }
+}
+
+function handleCancelEditComment() {
+  editingCommentId.value = null;
+  editingCommentText.value = "";
+}
+
+function handleDeleteComment(commentId: string) {
+  if (props.opportunity) {
+    emit("delete-comment", props.opportunity.id, commentId);
+  }
+}
+
+// Computed para filtrar comentários deletados
+const visibleComments = computed(() => {
+  if (!props.opportunity || !props.opportunity.comments) return [];
+  return props.opportunity.comments.filter((comment) => !comment.deletedAt);
+});
+
+// Funções para expandir/colapsar eventos do histórico
+function toggleHistoryEvent(eventId: string) {
+  if (expandedHistoryEvents.value.has(eventId)) {
+    expandedHistoryEvents.value.delete(eventId);
+  } else {
+    expandedHistoryEvents.value.add(eventId);
+  }
+}
+
+function isHistoryEventExpanded(eventId: string): boolean {
+  return expandedHistoryEvents.value.has(eventId);
+}
+
+// Função para verificar se um texto é grande (mais de 150 caracteres)
+function isLongText(text: string | undefined): boolean {
+  return text ? text.length > 150 : false;
+}
 </script>
 
 <template>
@@ -223,17 +284,16 @@ function handleCancelComment() {
     v-model="isOpen"
     titulo="Detalhes da Oportunidade"
     width="1200px"
-    height="90vh"
     :persistent="false"
     :show-actions="false"
     @close="isOpen = false"
   >
     <div
       v-if="opportunity"
-      class="-my-4 flex flex-col gap-6 pb-0"
+      class="dialog-content-wrapper"
     >
-      <!-- Header com Botões de Ação -->
-      <div class="border-border flex items-center justify-between border-b pb-4">
+      <!-- Header -->
+      <div class="border-border flex items-center justify-between border-b pb-3">
         <div class="flex items-center gap-3">
           <h2 class="text-fg text-lg font-semibold">{{ opportunity.title }}</h2>
           <div
@@ -254,172 +314,115 @@ function handleCancelComment() {
             {{ opportunity.statusIndicator.reason }}
           </div>
         </div>
-        <div class="flex items-center gap-2">
-          <template v-if="!isEditing">
-            <TorqBtn
-              variant="secondary"
-              size="sm"
-              @click="isOpen = false"
-            >
-              <TorqIcon
-                icon="mdi:close"
-                size="16"
-                class="mr-1"
-              />
-              Fechar
-            </TorqBtn>
-            <TorqBtn
-              variant="primary"
-              size="sm"
-              @click="handleEdit"
-            >
-              <TorqIcon
-                icon="mdi:pencil"
-                size="16"
-                class="mr-1"
-              />
-              Editar
-            </TorqBtn>
-            <TorqBtn
-              variant="warning"
-              size="sm"
-              @click="handleArchive"
-            >
-              <TorqIcon
-                icon="mdi:archive"
-                size="16"
-                class="mr-1"
-              />
-              Arquivar
-            </TorqBtn>
-          </template>
-          <template v-else>
-            <TorqBtn
-              variant="secondary"
-              size="sm"
-              @click="handleCancelEdit"
-            >
-              <TorqIcon
-                icon="mdi:close"
-                size="16"
-                class="mr-1"
-              />
-              Cancelar
-            </TorqBtn>
-            <TorqBtn
-              variant="primary"
-              size="sm"
-              @click="handleSave"
-            >
-              <TorqIcon
-                icon="mdi:check"
-                size="16"
-                class="mr-1"
-              />
-              Salvar
-            </TorqBtn>
-          </template>
+        <!-- Informações rápidas no header -->
+        <div class="text-fg-secondary flex items-center gap-4 text-xs">
+          <div class="flex items-center gap-1">
+            <TorqIcon
+              icon="mdi:currency-usd"
+              size="14"
+            />
+            <span class="font-medium">{{ formatCurrency(opportunity.amount) }}</span>
+          </div>
+          <div class="flex items-center gap-1">
+            <TorqIcon
+              icon="mdi:account"
+              size="14"
+            />
+            <span>{{ opportunity.ownerName || opportunity.ownerId }}</span>
+          </div>
         </div>
       </div>
 
       <!-- Conteúdo Principal -->
-      <div class="flex min-h-0 flex-1 gap-6">
-        <!-- Coluna Esquerda (60%) - Informações Principais -->
-        <div class="min-w-0 flex-[3] overflow-y-auto pr-4">
+      <div class="flex min-h-0 flex-1 gap-4 overflow-hidden">
+        <!-- Coluna Esquerda (55%) - Informações Principais -->
+        <div class="min-w-0 flex-[11] overflow-y-auto pr-3">
           <!-- Informações Principais -->
-          <div class="space-y-6">
+          <div class="space-y-4">
             <!-- Modo Leitura -->
             <template v-if="!isEditing">
-              <!-- Seção: Informações Básicas -->
-              <div class="bg-bg-secondary border-border rounded-lg border p-4">
-                <h3 class="text-fg mb-4 flex items-center gap-2 text-sm font-semibold">
+              <!-- Seção Consolidada: Informações Principais -->
+              <div class="bg-bg-secondary border-border rounded-lg border p-3">
+                <h3
+                  class="text-fg mb-3 flex items-center gap-2 text-xs font-semibold tracking-wide uppercase"
+                >
                   <TorqIcon
                     icon="mdi:information"
-                    size="18"
+                    size="16"
                     class="text-primary-600"
                   />
-                  Informações Básicas
+                  Informações Principais
                 </h3>
-                <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+                <div class="grid grid-cols-2 gap-x-4 gap-y-3">
                   <div>
                     <label
-                      class="text-fg-secondary mb-1 block text-xs font-medium tracking-wide uppercase"
+                      class="text-fg-secondary mb-0.5 block text-[10px] font-medium tracking-wider uppercase"
                       >Empresa</label>
-                    <p class="text-fg font-medium">{{ opportunity.companyName }}</p>
+                    <p class="text-fg text-sm font-medium">{{ opportunity.companyName }}</p>
                   </div>
                   <div>
                     <label
-                      class="text-fg-secondary mb-1 block text-xs font-medium tracking-wide uppercase"
+                      class="text-fg-secondary mb-0.5 block text-[10px] font-medium tracking-wider uppercase"
                       >Vendedor</label>
-                    <p class="text-fg">{{ opportunity.ownerName || opportunity.ownerId }}</p>
+                    <p class="text-fg text-sm">
+                      {{ opportunity.ownerName || opportunity.ownerId }}
+                    </p>
                   </div>
                   <div v-if="opportunity.origin">
                     <label
-                      class="text-fg-secondary mb-1 block text-xs font-medium tracking-wide uppercase"
+                      class="text-fg-secondary mb-0.5 block text-[10px] font-medium tracking-wider uppercase"
                       >Origem</label>
-                    <p class="text-fg">{{ opportunity.origin }}</p>
+                    <p class="text-fg text-sm">{{ opportunity.origin }}</p>
                   </div>
                   <div v-if="opportunity.campaign">
                     <label
-                      class="text-fg-secondary mb-1 block text-xs font-medium tracking-wide uppercase"
+                      class="text-fg-secondary mb-0.5 block text-[10px] font-medium tracking-wider uppercase"
                       >Campanha</label>
-                    <p class="text-fg">{{ opportunity.campaign }}</p>
+                    <p class="text-fg text-sm">{{ opportunity.campaign }}</p>
                   </div>
                   <div v-if="opportunity.city">
                     <label
-                      class="text-fg-secondary mb-1 block text-xs font-medium tracking-wide uppercase"
+                      class="text-fg-secondary mb-0.5 block text-[10px] font-medium tracking-wider uppercase"
                       >Cidade</label>
-                    <p class="text-fg">{{ opportunity.city }}</p>
+                    <p class="text-fg text-sm">{{ opportunity.city }}</p>
                   </div>
                 </div>
               </div>
 
-              <!-- Seção: Financeiro -->
-              <div class="bg-bg-secondary border-border rounded-lg border p-4">
-                <h3 class="text-fg mb-4 flex items-center gap-2 text-sm font-semibold">
+              <!-- Seção Consolidada: Financeiro e Acompanhamento -->
+              <div class="bg-bg-secondary border-border rounded-lg border p-3">
+                <h3
+                  class="text-fg mb-3 flex items-center gap-2 text-xs font-semibold tracking-wide uppercase"
+                >
                   <TorqIcon
-                    icon="mdi:currency-usd"
-                    size="18"
+                    icon="mdi:chart-line"
+                    size="16"
                     class="text-success-600"
                   />
-                  Financeiro
+                  Métricas e Acompanhamento
                 </h3>
-                <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+                <div class="grid grid-cols-2 gap-x-4 gap-y-3">
                   <div>
                     <label
-                      class="text-fg-secondary mb-1 block text-xs font-medium tracking-wide uppercase"
+                      class="text-fg-secondary mb-0.5 block text-[10px] font-medium tracking-wider uppercase"
                       >Valor</label>
-                    <p class="text-success-600 text-lg font-semibold">
+                    <p class="text-success-600 text-base font-semibold">
                       {{ formatCurrency(opportunity.amount) }}
                     </p>
                   </div>
                   <div>
                     <label
-                      class="text-fg-secondary mb-1 block text-xs font-medium tracking-wide uppercase"
+                      class="text-fg-secondary mb-0.5 block text-[10px] font-medium tracking-wider uppercase"
                       >Probabilidade</label>
-                    <p class="text-fg font-semibold">
+                    <p class="text-fg text-base font-semibold">
                       {{ Math.round(opportunity.probability * 100) }}%
                     </p>
                   </div>
-                </div>
-              </div>
-
-              <!-- Seção: Acompanhamento -->
-              <div class="bg-bg-secondary border-border rounded-lg border p-4">
-                <h3 class="text-fg mb-4 flex items-center gap-2 text-sm font-semibold">
-                  <TorqIcon
-                    icon="mdi:calendar-clock"
-                    size="18"
-                    class="text-primary-600"
-                  />
-                  Acompanhamento
-                </h3>
-                <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
                   <div>
                     <label
-                      class="text-fg-secondary mb-1 block text-xs font-medium tracking-wide uppercase"
+                      class="text-fg-secondary mb-0.5 block text-[10px] font-medium tracking-wider uppercase"
                       >Próximo Follow-up</label>
-                    <p class="text-fg">
+                    <p class="text-fg text-sm">
                       {{
                         opportunity.nextFollowUp
                           ? formatDate(opportunity.nextFollowUp)
@@ -429,11 +432,11 @@ function handleCancelComment() {
                   </div>
                   <div>
                     <label
-                      class="text-fg-secondary mb-1 block text-xs font-medium tracking-wide uppercase"
+                      class="text-fg-secondary mb-0.5 block text-[10px] font-medium tracking-wider uppercase"
                       >Score</label>
                     <div class="flex items-center gap-2">
-                      <p class="text-fg font-semibold">{{ opportunity.score }}</p>
-                      <div class="bg-bg-tertiary h-2 flex-1 overflow-hidden rounded-full">
+                      <p class="text-fg text-sm font-semibold">{{ opportunity.score }}</p>
+                      <div class="bg-bg-tertiary h-1.5 flex-1 overflow-hidden rounded-full">
                         <div
                           class="h-full rounded-full transition-all"
                           :class="{
@@ -449,28 +452,20 @@ function handleCancelComment() {
                 </div>
               </div>
 
-              <!-- Seção: Metadados -->
-              <div class="bg-bg-secondary border-border rounded-lg border p-4">
-                <h3 class="text-fg mb-4 flex items-center gap-2 text-sm font-semibold">
-                  <TorqIcon
-                    icon="mdi:clock-outline"
-                    size="18"
-                    class="text-fg-tertiary"
-                  />
-                  Informações do Sistema
-                </h3>
-                <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+              <!-- Seção Compacta: Metadados -->
+              <div class="bg-bg-secondary border-border rounded-lg border p-3">
+                <div class="grid grid-cols-2 gap-x-4 gap-y-2">
                   <div>
                     <label
-                      class="text-fg-secondary mb-1 block text-xs font-medium tracking-wide uppercase"
+                      class="text-fg-secondary mb-0.5 block text-[10px] font-medium tracking-wider uppercase"
                       >Criada em</label>
-                    <p class="text-fg text-sm">{{ formatDate(opportunity.createdAt) }}</p>
+                    <p class="text-fg text-xs">{{ formatDate(opportunity.createdAt) }}</p>
                   </div>
                   <div>
                     <label
-                      class="text-fg-secondary mb-1 block text-xs font-medium tracking-wide uppercase"
+                      class="text-fg-secondary mb-0.5 block text-[10px] font-medium tracking-wider uppercase"
                       >Atualizada em</label>
-                    <p class="text-fg text-sm">{{ formatDate(opportunity.updatedAt) }}</p>
+                    <p class="text-fg text-xs">{{ formatDate(opportunity.updatedAt) }}</p>
                   </div>
                 </div>
               </div>
@@ -479,16 +474,18 @@ function handleCancelComment() {
             <!-- Modo Edição -->
             <template v-else>
               <!-- Seção: Informações Básicas -->
-              <div class="bg-bg-secondary border-border rounded-lg border p-4">
-                <h3 class="text-fg mb-4 flex items-center gap-2 text-sm font-semibold">
+              <div class="bg-bg-secondary border-border rounded-lg border p-3">
+                <h3
+                  class="text-fg mb-3 flex items-center gap-2 text-xs font-semibold tracking-wide uppercase"
+                >
                   <TorqIcon
                     icon="mdi:information"
-                    size="18"
+                    size="16"
                     class="text-primary-600"
                   />
                   Informações Básicas
                 </h3>
-                <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+                <div class="grid grid-cols-1 gap-3 md:grid-cols-2">
                   <div>
                     <TorqInput
                       v-model="editForm.title"
@@ -544,16 +541,18 @@ function handleCancelComment() {
               </div>
 
               <!-- Seção: Financeiro -->
-              <div class="bg-bg-secondary border-border rounded-lg border p-4">
-                <h3 class="text-fg mb-4 flex items-center gap-2 text-sm font-semibold">
+              <div class="bg-bg-secondary border-border rounded-lg border p-3">
+                <h3
+                  class="text-fg mb-3 flex items-center gap-2 text-xs font-semibold tracking-wide uppercase"
+                >
                   <TorqIcon
                     icon="mdi:currency-usd"
-                    size="18"
+                    size="16"
                     class="text-success-600"
                   />
                   Financeiro
                 </h3>
-                <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+                <div class="grid grid-cols-1 gap-3 md:grid-cols-2">
                   <div>
                     <TorqInput
                       v-model.number="editForm.amount"
@@ -574,16 +573,18 @@ function handleCancelComment() {
               </div>
 
               <!-- Seção: Acompanhamento -->
-              <div class="bg-bg-secondary border-border rounded-lg border p-4">
-                <h3 class="text-fg mb-4 flex items-center gap-2 text-sm font-semibold">
+              <div class="bg-bg-secondary border-border rounded-lg border p-3">
+                <h3
+                  class="text-fg mb-3 flex items-center gap-2 text-xs font-semibold tracking-wide uppercase"
+                >
                   <TorqIcon
                     icon="mdi:calendar-clock"
-                    size="18"
+                    size="16"
                     class="text-primary-600"
                   />
                   Acompanhamento
                 </h3>
-                <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+                <div class="grid grid-cols-1 gap-3 md:grid-cols-2">
                   <div>
                     <TorqDateField
                       v-model="editForm.nextFollowUp"
@@ -624,16 +625,18 @@ function handleCancelComment() {
               </div>
 
               <!-- Seção: Metadados -->
-              <div class="bg-bg-secondary border-border rounded-lg border p-4">
-                <h3 class="text-fg mb-4 flex items-center gap-2 text-sm font-semibold">
+              <div class="bg-bg-secondary border-border rounded-lg border p-3">
+                <h3
+                  class="text-fg mb-3 flex items-center gap-2 text-xs font-semibold tracking-wide uppercase"
+                >
                   <TorqIcon
                     icon="mdi:clock-outline"
-                    size="18"
+                    size="16"
                     class="text-fg-tertiary"
                   />
                   Informações do Sistema
                 </h3>
-                <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+                <div class="grid grid-cols-1 gap-3 md:grid-cols-2">
                   <div>
                     <label
                       class="text-fg-secondary mb-1 block text-xs font-medium tracking-wide uppercase"
@@ -652,8 +655,8 @@ function handleCancelComment() {
           </div>
         </div>
 
-        <!-- Coluna Direita (40%) - Comentários e Histórico em Tabs -->
-        <div class="border-border flex min-w-0 flex-[2] flex-col border-l pl-4">
+        <!-- Coluna Direita (45%) - Comentários e Histórico em Tabs -->
+        <div class="border-border flex min-w-0 flex-[9] flex-col border-l pl-3">
           <!-- Tabs -->
           <TorqTabs
             v-model="activeTab"
@@ -662,7 +665,7 @@ function handleCancelComment() {
                 id: 'comments',
                 label: 'Comentários',
                 icon: 'mdi:comment-text-multiple',
-                badge: opportunity?.comments?.length || undefined,
+                badge: visibleComments.length || undefined,
               },
               {
                 id: 'history',
@@ -673,7 +676,7 @@ function handleCancelComment() {
             variant="tabs"
             :closable="false"
             :show-close-button="false"
-            class="mb-4"
+            class="mb-3"
           />
 
           <!-- Conteúdo das Tabs -->
@@ -681,7 +684,7 @@ function handleCancelComment() {
             <!-- Tab Comentários -->
             <div
               v-show="String(activeTab) === 'comments'"
-              class="space-y-4"
+              class="space-y-3"
             >
               <div class="flex justify-end">
                 <TorqBtn
@@ -702,12 +705,12 @@ function handleCancelComment() {
               <!-- Campo de adicionar comentário -->
               <div
                 v-if="showCommentInput"
-                class="bg-bg-secondary border-border mb-4 rounded-lg border p-4"
+                class="bg-bg-secondary border-border mb-3 rounded-lg border p-3"
               >
                 <textarea
                   v-model="commentText"
                   placeholder="Digite seu comentário..."
-                  class="border-border bg-bg text-fg placeholder-fg-tertiary focus:ring-primary-500 w-full resize-none rounded border p-3 focus:border-transparent focus:ring-2 focus:outline-none"
+                  class="border-border bg-bg text-fg placeholder-fg-tertiary focus:ring-primary-500 max-h-[400px] min-h-[100px] w-full resize-y overflow-y-auto rounded border p-3 focus:border-transparent focus:ring-2 focus:outline-none"
                   rows="4"
                   @keydown.enter.ctrl="handleAddComment"
                   @keydown.escape="handleCancelComment"
@@ -733,7 +736,7 @@ function handleCancelComment() {
 
               <!-- Lista de comentários -->
               <div
-                v-if="!opportunity.comments || opportunity.comments.length === 0"
+                v-if="visibleComments.length === 0"
                 class="text-fg-secondary py-12 text-center"
               >
                 <TorqIcon
@@ -748,33 +751,116 @@ function handleCancelComment() {
               </div>
               <div
                 v-else
-                class="space-y-3 pr-2"
+                class="space-y-2 pr-1"
               >
                 <div
-                  v-for="comment in opportunity.comments"
+                  v-for="comment in visibleComments"
                   :key="comment.id"
-                  class="bg-bg-secondary border-border hover:border-primary-300 rounded-lg border p-4 transition-colors"
+                  class="group bg-bg-secondary border-border hover:border-primary-300 rounded-lg border p-3 transition-colors"
                 >
-                  <p class="text-fg mb-3 text-sm leading-relaxed whitespace-pre-wrap">
-                    {{ comment.text }}
-                  </p>
-                  <div
-                    class="text-fg-secondary border-border flex items-center gap-2 border-t pt-2 text-xs"
-                  >
-                    <TorqIcon
-                      icon="mdi:account-circle"
-                      size="14"
-                      class="text-fg-tertiary"
+                  <!-- Modo de edição -->
+                  <div v-if="editingCommentId === comment.id">
+                    <textarea
+                      v-model="editingCommentText"
+                      placeholder="Digite seu comentário..."
+                      class="border-border bg-bg text-fg placeholder-fg-tertiary focus:ring-primary-500 mb-3 max-h-[400px] min-h-[100px] w-full resize-y overflow-y-auto rounded border p-3 focus:border-transparent focus:ring-2 focus:outline-none"
+                      rows="4"
+                      @keydown.enter.ctrl="handleSaveEditComment"
+                      @keydown.escape="handleCancelEditComment"
                     />
-                    <span class="font-medium">{{ comment.userName || "Usuário" }}</span>
-                    <span class="text-fg-tertiary">•</span>
-                    <TorqIcon
-                      icon="mdi:clock-outline"
-                      size="12"
-                      class="text-fg-tertiary"
-                    />
-                    <span>{{ formatDate(comment.createdAt) }}</span>
+                    <div class="flex justify-end gap-2">
+                      <TorqBtn
+                        variant="secondary"
+                        size="sm"
+                        @click="handleCancelEditComment"
+                      >
+                        Cancelar
+                      </TorqBtn>
+                      <TorqBtn
+                        variant="primary"
+                        size="sm"
+                        :disabled="!editingCommentText.trim()"
+                        @click="handleSaveEditComment"
+                      >
+                        Salvar
+                      </TorqBtn>
+                    </div>
                   </div>
+
+                  <!-- Modo de visualização -->
+                  <template v-else>
+                    <div class="mb-2 flex items-start gap-2">
+                      <div class="min-w-0 flex-1">
+                        <div
+                          class="text-fg max-h-60 overflow-y-auto pr-2 text-sm leading-relaxed break-words whitespace-pre-wrap"
+                        >
+                          {{ comment.text }}
+                        </div>
+                      </div>
+                      <div class="flex shrink-0 items-center gap-1">
+                        <button
+                          type="button"
+                          class="text-fg-tertiary hover:text-primary-600 hover:bg-primary-50 dark:hover:bg-primary-900/20 rounded p-1.5 opacity-60 transition-all hover:opacity-100"
+                          title="Editar comentário"
+                          @click="handleEditComment(comment.id, comment.text)"
+                        >
+                          <TorqIcon
+                            icon="mdi:pencil"
+                            size="18"
+                          />
+                        </button>
+                        <button
+                          type="button"
+                          class="text-fg-tertiary hover:text-danger-600 hover:bg-danger-50 dark:hover:bg-danger-900/20 rounded p-1.5 opacity-60 transition-all hover:opacity-100"
+                          title="Deletar comentário"
+                          @click="handleDeleteComment(comment.id)"
+                        >
+                          <TorqIcon
+                            icon="mdi:delete"
+                            size="18"
+                          />
+                        </button>
+                      </div>
+                    </div>
+                    <div
+                      class="text-fg-secondary border-border flex flex-wrap items-center gap-1.5 border-t pt-1.5 text-[10px]"
+                    >
+                      <div class="flex items-center gap-1">
+                        <TorqIcon
+                          icon="mdi:account-circle"
+                          size="14"
+                          class="text-fg-tertiary"
+                        />
+                        <span class="font-medium">{{ comment.userName || "Usuário" }}</span>
+                      </div>
+                      <span class="text-fg-tertiary">•</span>
+                      <div class="flex items-center gap-1">
+                        <TorqIcon
+                          icon="mdi:clock-outline"
+                          size="12"
+                          class="text-fg-tertiary"
+                        />
+                        <span>{{ formatDate(comment.createdAt) }}</span>
+                      </div>
+                      <template v-if="comment.editedAt">
+                        <span class="text-fg-tertiary">•</span>
+                        <div class="flex items-center gap-1">
+                          <TorqIcon
+                            icon="mdi:pencil"
+                            size="12"
+                            class="text-fg-tertiary"
+                          />
+                          <span>Editado em {{ formatDate(comment.editedAt) }}</span>
+                          <span
+                            v-if="comment.editedByName"
+                            class="text-fg-tertiary"
+                          >
+                            por {{ comment.editedByName }}
+                          </span>
+                        </div>
+                      </template>
+                    </div>
+                  </template>
                 </div>
               </div>
             </div>
@@ -782,11 +868,11 @@ function handleCancelComment() {
             <!-- Tab Histórico -->
             <div
               v-show="String(activeTab) === 'history'"
-              class="pr-2"
+              class="pr-1"
             >
               <div
                 v-if="sortedHistory.length === 0"
-                class="text-fg-secondary py-12 text-center"
+                class="text-fg-secondary py-8 text-center"
               >
                 <TorqIcon
                   icon="mdi:history"
@@ -800,62 +886,208 @@ function handleCancelComment() {
               </div>
               <div
                 v-else
-                class="space-y-4"
+                class="space-y-3"
               >
                 <div
                   v-for="event in sortedHistory"
                   :key="event.id"
-                  class="relative pl-10"
+                  class="relative pl-8"
                 >
                   <div
                     :class="[
-                      'absolute top-0 left-0 flex h-8 w-8 items-center justify-center rounded-full shadow-sm',
+                      'absolute top-0 left-0 flex h-6 w-6 items-center justify-center rounded-full shadow-sm',
                       getHistoryColor(event),
                     ]"
                   >
                     <TorqIcon
                       :icon="getHistoryIcon(event)"
-                      size="16"
+                      size="14"
                       class="text-white"
                     />
                   </div>
-                  <div class="border-border bg-bg-secondary rounded-r-lg border-l-2 p-3 pb-4 pl-5">
-                    <div class="mb-2 flex items-start justify-between">
-                      <p class="text-fg text-sm leading-snug font-semibold">
+                  <div
+                    class="border-border bg-bg-secondary rounded-r-lg border-l-2 p-2.5 pb-3 pl-4"
+                  >
+                    <div class="mb-1.5 flex items-start justify-between gap-2">
+                      <p class="text-fg flex-1 text-xs leading-snug font-semibold break-words">
                         {{ event.description }}
                       </p>
                       <span
-                        class="text-fg-secondary ml-4 flex items-center gap-1 text-xs whitespace-nowrap"
+                        class="text-fg-secondary flex shrink-0 items-center gap-1 text-[10px] whitespace-nowrap"
                       >
                         <TorqIcon
                           icon="mdi:clock-outline"
-                          size="12"
+                          size="10"
                         />
                         {{ formatDate(event.timestamp) }}
                       </span>
                     </div>
-                    <div class="text-fg-secondary mb-2 flex items-center gap-2 text-xs">
+                    <div class="text-fg-secondary mb-1.5 flex items-center gap-1.5 text-[10px]">
                       <TorqIcon
                         icon="mdi:account-circle"
                         size="12"
                       />
                       <span>{{ event.userName || event.userId }}</span>
                     </div>
+
+                    <!-- Informações de Etapa -->
                     <div
                       v-if="event.fromStageId && event.toStageId"
-                      class="text-fg-secondary bg-bg-tertiary mt-2 inline-block rounded px-2 py-1 text-xs"
+                      class="text-fg-secondary bg-bg-tertiary mt-1.5 inline-block rounded px-1.5 py-0.5 text-[10px]"
                     >
                       <span class="font-medium">Etapa:</span> {{ event.fromStageId }} →
                       {{ event.toStageId }}
                     </div>
+
+                    <!-- Informações de Campo -->
                     <div
                       v-if="event.fieldName"
-                      class="text-fg-secondary bg-bg-tertiary mt-2 inline-block rounded px-2 py-1 text-xs"
+                      class="text-fg-secondary bg-bg-tertiary mt-1.5 inline-block rounded px-1.5 py-0.5 text-[10px] break-words"
                     >
                       <span class="font-medium">Campo:</span> {{ event.fieldName }}
                       <span v-if="event.oldValue !== undefined && event.newValue !== undefined">
                         ({{ event.oldValue }} → {{ event.newValue }})
                       </span>
+                    </div>
+
+                    <!-- Informações de Comentário -->
+                    <div
+                      v-if="event.commentId"
+                      class="text-fg-secondary bg-bg-tertiary mt-1.5 rounded px-2 py-1.5 text-[10px]"
+                    >
+                      <div class="mb-1 flex items-center justify-between">
+                        <span class="font-medium">Comentário ID:</span>
+                        <span class="text-fg-tertiary font-mono text-[9px]">{{ event.commentId.substring(0, 8) }}...</span>
+                      </div>
+
+                      <!-- Edição de Comentário -->
+                      <template
+                        v-if="
+                          event.type === 'note_edited' && event.commentOldText && event.commentText
+                        "
+                      >
+                        <div class="mt-1.5 space-y-1.5">
+                          <!-- Texto Antes -->
+                          <div>
+                            <div class="mb-0.5 flex items-center justify-between">
+                              <span
+                                class="text-warning-600 dark:text-warning-400 text-[10px] font-medium"
+                                >Texto Antes:</span>
+                              <button
+                                v-if="isLongText(event.commentOldText)"
+                                type="button"
+                                class="text-fg-tertiary hover:text-primary-600 flex items-center gap-0.5 text-[9px]"
+                                @click="toggleHistoryEvent(event.id + '-old')"
+                              >
+                                <TorqIcon
+                                  :icon="
+                                    isHistoryEventExpanded(event.id + '-old')
+                                      ? 'mdi:chevron-up'
+                                      : 'mdi:chevron-down'
+                                  "
+                                  size="10"
+                                />
+                                {{
+                                  isHistoryEventExpanded(event.id + "-old")
+                                    ? "Ocultar"
+                                    : "Ver completo"
+                                }}
+                              </button>
+                            </div>
+                            <div
+                              :class="[
+                                'text-fg bg-bg border-border rounded border p-1.5 text-[10px] leading-relaxed break-words whitespace-pre-wrap',
+                                isLongText(event.commentOldText) &&
+                                !isHistoryEventExpanded(event.id + '-old')
+                                  ? 'max-h-16 overflow-hidden'
+                                  : 'max-h-80 overflow-y-auto',
+                              ]"
+                            >
+                              {{ event.commentOldText }}
+                            </div>
+                          </div>
+
+                          <!-- Texto Depois -->
+                          <div>
+                            <div class="mb-0.5 flex items-center justify-between">
+                              <span
+                                class="text-success-600 dark:text-success-400 text-[10px] font-medium"
+                                >Texto Depois:</span>
+                              <button
+                                v-if="isLongText(event.commentText)"
+                                type="button"
+                                class="text-fg-tertiary hover:text-primary-600 flex items-center gap-0.5 text-[9px]"
+                                @click="toggleHistoryEvent(event.id + '-new')"
+                              >
+                                <TorqIcon
+                                  :icon="
+                                    isHistoryEventExpanded(event.id + '-new')
+                                      ? 'mdi:chevron-up'
+                                      : 'mdi:chevron-down'
+                                  "
+                                  size="10"
+                                />
+                                {{
+                                  isHistoryEventExpanded(event.id + "-new")
+                                    ? "Ocultar"
+                                    : "Ver completo"
+                                }}
+                              </button>
+                            </div>
+                            <div
+                              :class="[
+                                'text-fg bg-bg border-border rounded border p-1.5 text-[10px] leading-relaxed break-words whitespace-pre-wrap',
+                                isLongText(event.commentText) &&
+                                !isHistoryEventExpanded(event.id + '-new')
+                                  ? 'max-h-16 overflow-hidden'
+                                  : 'max-h-80 overflow-y-auto',
+                              ]"
+                            >
+                              {{ event.commentText }}
+                            </div>
+                          </div>
+                        </div>
+                      </template>
+
+                      <!-- Adição ou Deleção de Comentário -->
+                      <template v-else-if="event.commentText">
+                        <div class="mt-1.5">
+                          <div class="mb-0.5 flex items-center justify-between">
+                            <span class="text-[10px] font-medium">Texto do Comentário:</span>
+                            <button
+                              v-if="isLongText(event.commentText)"
+                              type="button"
+                              class="text-fg-tertiary hover:text-primary-600 flex items-center gap-0.5 text-[9px]"
+                              @click="toggleHistoryEvent(event.id + '-text')"
+                            >
+                              <TorqIcon
+                                :icon="
+                                  isHistoryEventExpanded(event.id + '-text')
+                                    ? 'mdi:chevron-up'
+                                    : 'mdi:chevron-down'
+                                "
+                                size="10"
+                              />
+                              {{
+                                isHistoryEventExpanded(event.id + "-text")
+                                  ? "Ocultar"
+                                  : "Ver completo"
+                              }}
+                            </button>
+                          </div>
+                          <div
+                            :class="[
+                              'text-fg bg-bg border-border rounded border p-1.5 text-[10px] leading-relaxed break-words whitespace-pre-wrap',
+                              isLongText(event.commentText) &&
+                              !isHistoryEventExpanded(event.id + '-text')
+                                ? 'max-h-16 overflow-hidden'
+                                : 'max-h-80 overflow-y-auto',
+                            ]"
+                          >
+                            {{ event.commentText }}
+                          </div>
+                        </div>
+                      </template>
                     </div>
                   </div>
                 </div>
@@ -865,31 +1097,121 @@ function handleCancelComment() {
         </div>
       </div>
     </div>
+
+    <!-- Footer com Botões de Ação -->
+    <template #footer>
+      <div class="flex items-center justify-end gap-2 py-2">
+        <template v-if="!isEditing">
+          <TorqBtn
+            variant="secondary"
+            size="sm"
+            @click="isOpen = false"
+          >
+            <TorqIcon
+              icon="mdi:close"
+              size="16"
+              class="mr-1"
+            />
+            Fechar
+          </TorqBtn>
+          <TorqBtn
+            variant="primary"
+            size="sm"
+            @click="handleEdit"
+          >
+            <TorqIcon
+              icon="mdi:pencil"
+              size="16"
+              class="mr-1"
+            />
+            Editar
+          </TorqBtn>
+          <TorqBtn
+            variant="warning"
+            size="sm"
+            @click="handleArchive"
+          >
+            <TorqIcon
+              icon="mdi:archive"
+              size="16"
+              class="mr-1"
+            />
+            Arquivar
+          </TorqBtn>
+        </template>
+        <template v-else>
+          <TorqBtn
+            variant="secondary"
+            size="sm"
+            @click="handleCancelEdit"
+          >
+            <TorqIcon
+              icon="mdi:close"
+              size="16"
+              class="mr-1"
+            />
+            Cancelar
+          </TorqBtn>
+          <TorqBtn
+            variant="primary"
+            size="sm"
+            @click="handleSave"
+          >
+            <TorqIcon
+              icon="mdi:check"
+              size="16"
+              class="mr-1"
+            />
+            Salvar
+          </TorqBtn>
+        </template>
+      </div>
+    </template>
   </TorqDialog>
 </template>
 
 <style scoped>
-/* Remover padding padrão do TorqDialog e ajustar altura */
-:deep([data-testid="torq-dialog-content"]) {
-  max-height: calc(90vh - 120px) !important;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  padding: 0 !important;
-  padding-top: 0 !important;
-  padding-bottom: 0 !important;
+/* Estrutura limpa do dialog usando flexbox */
+:deep([data-testid="torq-dialog"]) {
+  display: flex !important;
+  flex-direction: column !important;
+  max-height: 90vh !important;
+  overflow: hidden !important;
 }
 
-:deep([data-testid="torq-dialog-content"] > *) {
-  flex: 1;
-  min-height: 0;
+:deep([data-testid="torq-dialog-content"]) {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  max-height: none !important; /* Remove o max-height: 60dvh inline */
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  padding: 1rem 1.5rem !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+/* Footer sem padding extra - seleciona a última div filha (footer) */
+:deep([data-testid="torq-dialog"] > div:last-of-type) {
+  padding-top: 0.75rem !important;
+  padding-bottom: 0.75rem !important;
+  flex-shrink: 0 !important;
+}
+
+/* Wrapper do conteúdo principal */
+.dialog-content-wrapper {
   display: flex;
   flex-direction: column;
-  padding-top: 1.25rem !important;
-  padding-left: 1.5rem !important;
-  padding-right: 1.5rem !important;
-  padding-bottom: 0 !important;
+  flex: 1 1 auto;
+  min-height: 0;
+  gap: 1rem;
+  overflow: hidden;
+}
+
+/* Garantir que o conteúdo principal ocupe o espaço disponível */
+.dialog-content-wrapper > div:nth-child(2) {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
 }
 
 /* Remover espaçamento extra do grid */
@@ -905,5 +1227,86 @@ function handleCancelComment() {
 .grid > div:last-child {
   margin-bottom: 0;
   padding-bottom: 0;
+}
+
+/* Scrollbar customizado para comentários */
+.max-h-60::-webkit-scrollbar {
+  width: 6px;
+}
+
+.max-h-60::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 3px;
+}
+
+.max-h-60::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+
+.max-h-60::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+.dark .max-h-60::-webkit-scrollbar-thumb {
+  background: #475569;
+}
+
+.dark .max-h-60::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}
+
+/* Scrollbar customizado para textareas */
+textarea::-webkit-scrollbar {
+  width: 8px;
+}
+
+textarea::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 4px;
+}
+
+textarea::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+textarea::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+.dark textarea::-webkit-scrollbar-thumb {
+  background: #475569;
+}
+
+.dark textarea::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}
+
+/* Scrollbar customizado para textos do histórico */
+.max-h-96::-webkit-scrollbar {
+  width: 6px;
+}
+
+.max-h-96::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 3px;
+}
+
+.max-h-96::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+
+.max-h-96::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+.dark .max-h-96::-webkit-scrollbar-thumb {
+  background: #475569;
+}
+
+.dark .max-h-96::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
 }
 </style>

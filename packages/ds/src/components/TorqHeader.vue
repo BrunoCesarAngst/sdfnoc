@@ -1,15 +1,15 @@
 <script setup lang="ts">
 import { computed, useSlots } from "vue";
+import {
+  useTorqHeader,
+  type TorqHeaderLogo,
+  type TorqHeaderNavigationItem,
+  type UseTorqHeaderProps,
+} from "../composables/useTorqHeader";
+import TorqBreadcrumb from "./TorqBreadcrumb.vue";
 import TorqBtn from "./TorqBtn.vue";
 import TorqIcon from "./TorqIcon.vue";
 import TorqInput from "./TorqInput.vue";
-import TorqBreadcrumb from "./TorqBreadcrumb.vue";
-import {
-  useTorqHeader,
-  type UseTorqHeaderProps,
-  type TorqHeaderNavigationItem,
-  type TorqHeaderLogo,
-} from "../composables/useTorqHeader";
 
 defineOptions({
   name: "TorqHeader",
@@ -78,6 +78,7 @@ const {
   mobileMenuOpen,
   searchQuery,
   isScrolled,
+  searchFocused,
   hasNavigation,
   activeItem,
   themeIcon,
@@ -97,32 +98,61 @@ const {
 const headerClasses = computed(() => {
   return [
     "sticky top-0 z-50 w-full transition-all duration-300 ease-in-out",
-    isScrolled.value ? "bg-bg/95 backdrop-blur-md shadow-sm border-b border-border/20" : "bg-bg",
+    isScrolled.value ? "backdrop-blur-md" : "",
   ];
+});
+
+// Computed para estilos inline do header (usando tokens)
+const headerStyles = computed(() => {
+  return {
+    backgroundColor: isScrolled.value
+      ? "var(--color-bg-surface-elevated)"
+      : "var(--color-bg-surface-elevated)",
+    boxShadow: isScrolled.value ? "var(--shadow-sm)" : "none",
+    borderBottom: `1px solid var(--color-border-subtle)`,
+    height: "var(--size-header-height)",
+  };
 });
 
 // Computed para classes do container principal
 const containerClasses = computed(() => {
-  return [
-    "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8",
-    "flex items-center justify-between gap-4",
-    "h-14 lg:h-16", // Altura mais compacta e moderna
-  ];
+  return ["max-w-7xl mx-auto", "flex items-center justify-between"];
+});
+
+// Computed para estilos do container (usando tokens)
+const containerStyles = computed(() => {
+  return {
+    paddingLeft: "var(--spacing-4)",
+    paddingRight: "var(--spacing-4)",
+    gap: "var(--spacing-4)",
+  };
 });
 </script>
 
 <template>
   <header
     :class="headerClasses"
+    :style="headerStyles"
     data-component="torq-header"
     role="banner"
     aria-label="Cabeçalho principal"
   >
-    <div :class="containerClasses">
-      <!-- Logo/Brand Section -->
-      <div class="flex min-w-0 flex-shrink-0 items-center gap-3">
+    <div
+      :class="containerClasses"
+      :style="containerStyles"
+    >
+      <!-- Zona Esquerda: Identidade + Contexto -->
+      <div
+        class="flex min-w-0 flex-shrink-0 items-center"
+        style="gap: var(--spacing-3)"
+      >
         <button
-          class="focus-visible:ring-primary-300 hover:bg-bg-secondary flex touch-manipulation items-center gap-2.5 rounded-lg px-2 py-1.5 text-left transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
+          class="torq-header-brand-button flex touch-manipulation items-center text-left transition-colors focus-visible:outline-none"
+          style="
+            gap: var(--spacing-2_5);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-2) var(--spacing-2);
+          "
           :aria-label="appName"
           @click="handleLogoClick"
         >
@@ -131,17 +161,33 @@ const containerClasses = computed(() => {
               <img
                 :src="logo.src"
                 :alt="logo.alt || appName"
-                class="h-7 w-7 flex-shrink-0 rounded-md object-contain sm:h-9 sm:w-9"
+                class="flex-shrink-0 object-contain"
+                style="
+                  height: var(--spacing-7);
+                  width: var(--spacing-7);
+                  border-radius: var(--radius-md);
+                "
               />
             </template>
             <template v-else>
-              <div class="flex min-w-0 flex-col leading-tight">
-                <span class="text-fg truncate text-sm font-semibold sm:text-base">
+              <div
+                class="flex min-w-0 flex-col"
+                style="line-height: var(--line-height-tight)"
+              >
+                <span
+                  class="truncate"
+                  style="
+                    color: var(--color-fg-strong);
+                    font-size: var(--text-sm);
+                    font-weight: var(--font-weight-semibold);
+                  "
+                >
                   {{ appName }}
                 </span>
                 <span
                   v-if="appSubtitle"
-                  class="text-fg-secondary hidden truncate text-xs sm:block"
+                  class="hidden truncate sm:block"
+                  style="color: var(--color-fg-muted); font-size: var(--text-xs)"
                 >
                   {{ appSubtitle }}
                 </span>
@@ -151,12 +197,17 @@ const containerClasses = computed(() => {
         </button>
       </div>
 
-      <!-- Navigation - Desktop -->
+      <!-- Zona Centro: Navegação Principal -->
       <nav
         v-if="hasNavigation || slots.navigation"
-        class="hidden flex-1 items-center justify-center gap-1 px-4 lg:flex"
+        class="hidden flex-1 items-center justify-center lg:flex"
         role="navigation"
         aria-label="Navegação principal"
+        style="
+          gap: var(--spacing-1);
+          padding-left: var(--spacing-4);
+          padding-right: var(--spacing-4);
+        "
       >
         <slot
           name="navigation"
@@ -191,26 +242,37 @@ const containerClasses = computed(() => {
         </slot>
       </nav>
 
-      <!-- Search - Desktop -->
+      <!-- Zona Direita: Ações Rápidas + Busca + Usuário -->
       <div
-        v-if="showSearch"
-        class="hidden flex-shrink-0 items-center md:flex"
-        role="search"
-        aria-label="Busca"
+        class="flex flex-shrink-0 items-center"
+        style="gap: var(--spacing-2)"
       >
-        <slot
-          name="search"
-          :search-term="searchQuery"
-          :set-search-term="handleSearchInput"
-          :submit="handleSearch"
+        <!-- Área de Ações Rápidas (Slot) -->
+        <slot name="quick-actions" />
+
+        <!-- Busca - Desktop -->
+        <div
+          v-if="showSearch"
+          class="hidden flex-shrink-0 items-center md:flex"
+          role="search"
+          aria-label="Busca"
+          style="gap: var(--spacing-2)"
         >
-          <div class="relative flex items-center gap-2">
-            <div class="relative w-56">
+          <slot
+            name="search"
+            :search-term="searchQuery"
+            :set-search-term="handleSearchInput"
+            :submit="handleSearch"
+          >
+            <div
+              class="relative flex items-center"
+              style="width: 14rem"
+            >
               <div class="pointer-events-none absolute top-1/2 left-3 z-10 -translate-y-1/2">
                 <TorqIcon
                   icon="mdi:magnify"
                   size="18"
-                  class="text-fg-tertiary"
+                  style="color: var(--color-fg-muted)"
                 />
               </div>
               <TorqInput
@@ -218,25 +280,44 @@ const containerClasses = computed(() => {
                 type="search"
                 :placeholder="searchPlaceholder"
                 size="sm"
-                class="w-full pl-10"
+                class="w-full"
+                style="padding-left: var(--spacing-10)"
+                data-header-search-input
+                :aria-label="`${searchPlaceholder} (Pressione Ctrl+K para focar)`"
                 @update:model-value="handleSearchInput"
                 @keyup.enter="handleSearch(searchQuery)"
               />
+              <!-- Dica de atalho de teclado (visível apenas quando não está focado) -->
+              <span
+                v-if="!searchFocused && !searchQuery"
+                class="pointer-events-none absolute top-1/2 right-3 hidden -translate-y-1/2 text-xs md:block"
+                style="color: var(--color-fg-muted)"
+              >
+                <kbd
+                  class="rounded px-1.5 py-0.5"
+                  style="
+                    background-color: var(--color-bg-subtle);
+                    border: 1px solid var(--color-border-subtle);
+                  "
+                >
+                  Ctrl
+                </kbd>
+                <span class="mx-1">+</span>
+                <kbd
+                  class="rounded px-1.5 py-0.5"
+                  style="
+                    background-color: var(--color-bg-subtle);
+                    border: 1px solid var(--color-border-subtle);
+                  "
+                >
+                  K
+                </kbd>
+              </span>
             </div>
-            <TorqBtn
-              variant="secondary"
-              size="sm"
-              class="flex-shrink-0"
-              @click="handleSearch(searchQuery)"
-            >
-              Ir
-            </TorqBtn>
-          </div>
-        </slot>
-      </div>
+          </slot>
+        </div>
 
-      <!-- Actions Section -->
-      <div class="flex flex-shrink-0 items-center gap-1">
+        <!-- Área de Usuário e Ações -->
         <!-- Custom Actions Slot -->
         <slot
           name="actions"
@@ -254,6 +335,7 @@ const containerClasses = computed(() => {
             <TorqIcon
               :icon="themeIcon"
               size="20"
+              style="color: var(--color-fg-muted)"
             />
           </TorqBtn>
         </slot>
@@ -292,12 +374,21 @@ const containerClasses = computed(() => {
       <div
         v-if="mobileMenuOpen"
         id="torq-header-mobile-menu"
-        class="bg-bg shadow-xl lg:hidden"
+        class="lg:hidden"
         data-testid="torq-header-mobile-menu"
         role="navigation"
         aria-label="Menu mobile"
+        style="background-color: var(--color-bg-surface-elevated); box-shadow: var(--shadow-xl)"
       >
-        <div class="mx-auto max-w-7xl space-y-2 px-4 py-4 sm:px-6">
+        <div
+          class="mx-auto max-w-7xl"
+          style="
+            padding: var(--spacing-4);
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-2);
+          "
+        >
           <!-- Mobile Search -->
           <div
             v-if="showSearch"
@@ -316,7 +407,7 @@ const containerClasses = computed(() => {
                   <TorqIcon
                     icon="mdi:magnify"
                     size="20"
-                    class="text-fg-tertiary"
+                    style="color: var(--color-fg-muted)"
                   />
                 </div>
                 <TorqInput
@@ -378,10 +469,14 @@ const containerClasses = computed(() => {
     <!-- Secondary Row (Breadcrumbs, etc) -->
     <div
       v-if="slots['secondary-left'] || slots['secondary-right'] || breadcrumbItems?.length"
-      class="bg-bg-secondary border-border border-t"
+      style="
+        background-color: var(--color-bg-subtle);
+        border-top: 1px solid var(--color-border-subtle);
+      "
     >
       <div
-        class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2.5 sm:px-6 lg:px-8"
+        class="mx-auto flex max-w-7xl items-center justify-between"
+        style="padding: var(--spacing-2_5) var(--spacing-4); gap: var(--spacing-4)"
       >
         <div class="min-w-0 flex-1">
           <!-- Slot permite customização completa -->
@@ -393,7 +488,10 @@ const containerClasses = computed(() => {
             />
           </slot>
         </div>
-        <div class="flex flex-shrink-0 items-center gap-2">
+        <div
+          class="flex flex-shrink-0 items-center"
+          style="gap: var(--spacing-2)"
+        >
           <slot name="secondary-right" />
         </div>
       </div>
@@ -408,10 +506,26 @@ const containerClasses = computed(() => {
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Melhorias de acessibilidade para foco */
-button:focus-visible {
-  outline: 2px solid var(--color-primary-500);
+/* Botão de brand/logo com hover e foco usando tokens */
+.torq-header-brand-button {
+  color: var(--color-fg-strong);
+}
+
+.torq-header-brand-button:hover {
+  background-color: var(--color-bg-hover);
+}
+
+.torq-header-brand-button:focus-visible {
+  outline: 2px solid var(--color-border-focus);
   outline-offset: 2px;
-  border-radius: 0.5rem;
+  box-shadow: var(--shadow-focus-ring);
+}
+
+/* Melhorias de acessibilidade para foco em todos os botões */
+button:focus-visible {
+  outline: 2px solid var(--color-border-focus);
+  outline-offset: 2px;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-focus-ring);
 }
 </style>

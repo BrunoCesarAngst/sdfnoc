@@ -1,6 +1,6 @@
 import js from "@eslint/js";
-import ts from "typescript-eslint";
 import vue from "eslint-plugin-vue";
+import ts from "typescript-eslint";
 
 export default [
   {
@@ -29,13 +29,67 @@ export default [
   ...ts.configs.recommended,
   ...vue.configs["flat/recommended"],
   {
-    files: ["**/*.{ts,vue}"],
+    files: ["**/*.ts"],
+    languageOptions: {
+      globals: {
+        MouseEvent: "readonly",
+        KeyboardEvent: "readonly",
+        FocusEvent: "readonly",
+        HTMLInputElement: "readonly",
+        HTMLElement: "readonly",
+        Node: "readonly",
+        Event: "readonly",
+        setTimeout: "readonly",
+        setInterval: "readonly",
+        clearTimeout: "readonly",
+        clearInterval: "readonly",
+        console: "readonly",
+        document: "readonly",
+        window: "readonly",
+        URL: "readonly",
+        process: "readonly",
+        alert: "readonly",
+        confirm: "readonly",
+        prompt: "readonly",
+        Element: "readonly",
+        HTMLButtonElement: "readonly",
+        HTMLFormElement: "readonly",
+        HTMLSelectElement: "readonly",
+        HTMLTextAreaElement: "readonly",
+      },
+    },
     rules: {
       "no-console": "warn",
+      "no-undef": "error",
       "@typescript-eslint/no-empty-object-type": "off",
       "@typescript-eslint/no-explicit-any": "warn",
       "@typescript-eslint/no-unsafe-assignment": "off",
       "@typescript-eslint/no-unsafe-member-access": "off",
+      "@typescript-eslint/no-unused-vars": [
+        "error",
+        {
+          argsIgnorePattern: "^_",
+          varsIgnorePattern: "^_",
+        },
+      ],
+    },
+  },
+  {
+    files: ["**/*.{ts,vue}"],
+    rules: {
+      "no-console": "warn",
+      "no-undef": "error",
+      "@typescript-eslint/no-empty-object-type": "off",
+      "@typescript-eslint/no-explicit-any": "warn",
+      "@typescript-eslint/no-unsafe-assignment": "off",
+      "@typescript-eslint/no-unsafe-member-access": "off",
+      "@typescript-eslint/no-unused-vars": [
+        "error",
+        {
+          argsIgnorePattern: "^_",
+          varsIgnorePattern: "^_",
+        },
+      ],
       "vue/multi-word-component-names": "off",
       "vue/html-self-closing": "off",
       "vue/max-attributes-per-line": "off",
@@ -48,6 +102,8 @@ export default [
       "vue/no-unused-vars": "error",
       "vue/no-multiple-template-root": "off",
       "vue/no-v-model-argument": "off",
+      "vue/no-unused-refs": "error",
+      "vue/no-setup-props-destructure": "off",
     },
   },
   {

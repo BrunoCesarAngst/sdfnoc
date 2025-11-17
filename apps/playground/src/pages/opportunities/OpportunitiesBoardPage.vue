@@ -29,6 +29,8 @@ const {
   deleteArchivedOpportunity,
   getOpportunitiesByStage,
   addComment,
+  editComment,
+  deleteComment,
 } = useOpportunitiesBoard();
 
 // Estado da UI
@@ -271,6 +273,16 @@ function handleCardAddComment(opportunityId: string, text: string) {
   addComment(opportunityId, text);
 }
 
+function handleCardEditComment(opportunityId: string, commentId: string, text: string) {
+  editComment(opportunityId, commentId, text);
+}
+
+function handleCardDeleteComment(opportunityId: string, commentId: string) {
+  if (confirm("Tem certeza que deseja deletar este comentário?")) {
+    deleteComment(opportunityId, commentId);
+  }
+}
+
 function handleUpdateOpportunityInline(opportunityId: string, updates: Partial<Opportunity>) {
   updateOpportunity(opportunityId, updates);
 }
@@ -389,6 +401,8 @@ function handleUpdateOpportunityInline(opportunityId: string, updates: Partial<O
       @edit="handleCardEdit"
       @archive="handleCardArchive"
       @add-comment="handleCardAddComment"
+      @edit-comment="handleCardEditComment"
+      @delete-comment="handleCardDeleteComment"
       @update="handleUpdateOpportunityInline"
     />
 

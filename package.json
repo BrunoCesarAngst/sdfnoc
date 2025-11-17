@@ -73,7 +73,10 @@
   "lint-staged": {
     "*.{ts,tsx,vue,js,cjs,mjs}": [
       "prettier --write",
-      "eslint --fix --cache --cache-location .eslintcache"
+      "eslint --fix --cache --cache-location .eslintcache --no-warn-ignored"
+    ],
+    "eslint.config.js": [
+      "prettier --write"
     ],
     "*.{json,md,mdx,yml,yaml,css,scss,html}": [
       "prettier --write"

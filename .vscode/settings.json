@@ -1,20 +1,54 @@
 {
-  "editor.formatOnSave": false,
+  "editor.formatOnSave": true,
+  "editor.formatOnPaste": true,
+  "editor.formatOnType": false,
   "editor.codeActionsOnSave": {
-    "source.fixAll.eslint": "never"
+    "source.fixAll.eslint": "explicit",
+    "source.organizeImports": "explicit"
   },
-  "eslint.format.enable": false,
+  "eslint.format.enable": true,
+  "eslint.validate": ["javascript", "javascriptreact", "typescript", "typescriptreact", "vue"],
   "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "prettier.requireConfig": true,
+  "prettier.enable": true,
   "[vue]": {
-    "editor.formatOnSave": false,
+    "editor.formatOnSave": true,
     "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
   "[typescript]": {
-    "editor.formatOnSave": false,
+    "editor.formatOnSave": true,
     "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
   "[javascript]": {
-    "editor.formatOnSave": false,
+    "editor.formatOnSave": true,
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[json]": {
+    "editor.formatOnSave": true,
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[jsonc]": {
+    "editor.formatOnSave": true,
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[css]": {
+    "editor.formatOnSave": true,
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[scss]": {
+    "editor.formatOnSave": true,
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[html]": {
+    "editor.formatOnSave": true,
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[markdown]": {
+    "editor.formatOnSave": true,
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[yaml]": {
+    "editor.formatOnSave": true,
     "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
   "files.eol": "\n",
@@ -42,26 +76,31 @@
   ],
   "conventionalCommits.autoCommit": false,
   "conventionalCommits.lineBreak": "\n",
-  "cSpell.language": "pt,pt-BR,en",
   "cSpell.enabled": true,
-  "cSpell.words": [
-    "customizado",
-    "Customizável",
-    "datatable",
-    "Espaçador",
-    "gerenciada",
-    "gerencie",
-    "npmjs",
-    "Prospecção",
-    "prospection",
-    "pwsh",
-    "Quarkus",
-    "retryable",
-    "safelist",
-    "SEÇÃO",
-    "Souza",
-    "tlnp",
-    "torq",
-    "vite"
-  ]
+  "cSpell.configFile": "cspell.json",
+  "volar.takeOverMode.enabled": true,
+  "volar.autoCompleteRefs": true,
+  "volar.codeLens.pugTools": false,
+  "volar.codeLens.scriptSetupTools": true,
+  "volar.completion.preferredTagNameCase": "pascal",
+  "volar.completion.autoImportComponent": true,
+  "volar.inlayHints.eventArgumentInInlineHandlers": true,
+  "volar.inlayHints.missingProps": true,
+  "volar.inlayHints.optionsWrapper": true,
+  "volar.inlayHints.vBindArgument": true,
+  "volar.inlayHints.vSlotArgument": true,
+  "volar.server.hover": {
+    "documentation": true,
+    "references": true
+  },
+  "volar.server.completion": {
+    "defaultTagNameCase": "pascal",
+    "defaultAttrNameCase": "kebab"
+  },
+  "typescript.tsdk": "node_modules/typescript/lib",
+  "typescript.enablePromptUseWorkspaceTsdk": true,
+  "typescript.preferences.includePackageJsonAutoImports": "on",
+  "typescript.validate.enable": true,
+  "typescript.preferences.quoteStyle": "double",
+  "typescript.tsserver.experimental.enableProjectDiagnostics": true
 }

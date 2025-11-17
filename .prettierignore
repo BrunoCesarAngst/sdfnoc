@@ -1,8 +1,63 @@
+# Dependencies
 node_modules
+.pnpm-store
+
+# Build outputs
 dist
+*.local
+build
+*.tsbuildinfo
+
+# Test coverage
 coverage
+
+# Storybook
+.storybook-out
+storybook-static
+.chromatic
+
+# Cache
 .vite
-*.min.js
+.cache
+.eslintcache
+node-compile-cache
+
+# Lock files
 pnpm-lock.yaml
+package-lock.json
+yarn.lock
+
+# Minified files
+*.min.js
+*.min.css
+
+# Temporary files
 *.temp.js
+safelist.temp.js
+*.backup
+
+# Generated files
+**/safelist.ts
+tailwind.config.js
+apps/*/tailwind.config.js
+
+# Logs
+*.log
+logs
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
 

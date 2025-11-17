@@ -22,6 +22,13 @@ export interface OpportunityComment {
   userId: string;
   userName?: string; // nome do usuário (para exibição)
   createdAt: string;
+  editedAt?: string; // data da última edição
+  deletedAt?: string; // data de exclusão (soft delete)
+  originalText?: string; // texto original antes da edição
+  editedBy?: string; // ID do usuário que editou
+  editedByName?: string; // nome do usuário que editou
+  deletedBy?: string; // ID do usuário que deletou
+  deletedByName?: string; // nome do usuário que deletou
 }
 
 export interface Opportunity {
@@ -62,6 +69,8 @@ export type OpportunityHistoryEventType =
   | "stage_changed"
   | "field_updated"
   | "note_added"
+  | "note_edited"
+  | "note_deleted"
   | "archived"
   | "unarchived"
   | "deleted";
@@ -79,6 +88,9 @@ export interface OpportunityHistoryEvent {
   fieldName?: string;
   oldValue?: unknown;
   newValue?: unknown;
+  commentId?: string; // ID do comentário editado/deletado
+  commentText?: string; // texto do comentário (para edição: novo texto, para deleção: texto deletado)
+  commentOldText?: string; // texto anterior do comentário (apenas para edição)
 }
 
 export interface OpportunityFilters {

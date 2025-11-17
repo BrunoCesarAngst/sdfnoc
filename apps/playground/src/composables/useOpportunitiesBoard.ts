@@ -175,6 +175,9 @@ export function useOpportunitiesBoard() {
       fieldName?: string;
       oldValue?: unknown;
       newValue?: unknown;
+      commentId?: string;
+      commentText?: string;
+      commentOldText?: string;
     },
   ): void {
     const opportunity = opportunities.value.find((opp) => opp.id === opportunityId);
@@ -819,6 +822,69 @@ export function useOpportunitiesBoard() {
       opportunityId,
       "note_added",
       `Comentário adicionado: "${text.substring(0, 50)}${text.length > 50 ? "..." : ""}"`,
+      {
+        commentId: comment.id,
+        commentText: text.trim(),
+      },
+    );
+  }
+
+  // Editar comentário de uma oportunidade
+  function editComment(opportunityId: string, commentId: string, newText: string): void {
+    const opportunity = opportunities.value.find((opp: Opportunity) => opp.id === opportunityId);
+    if (!opportunity || !opportunity.comments) return;
+
+    const comment = opportunity.comments.find((c) => c.id === commentId);
+    if (!comment) return;
+
+    // Salvar texto original se for a primeira edição
+    if (!comment.originalText) {
+      comment.originalText = comment.text;
+    }
+
+    const oldText = comment.text;
+    comment.text = newText.trim();
+    comment.editedAt = new Date().toISOString();
+    comment.editedBy = CURRENT_USER_ID;
+    comment.editedByName = CURRENT_USER_NAME;
+    opportunity.updatedAt = new Date().toISOString();
+
+    // Registrar evento no histórico
+    logHistoryEvent(
+      opportunityId,
+      "note_edited",
+      `Comentário editado: "${newText.substring(0, 50)}${newText.length > 50 ? "..." : ""}"`,
+      {
+        commentId: comment.id,
+        commentText: newText.trim(),
+        commentOldText: oldText,
+      },
+    );
+  }
+
+  // Deletar comentário de uma oportunidade (soft delete)
+  function deleteComment(opportunityId: string, commentId: string): void {
+    const opportunity = opportunities.value.find((opp: Opportunity) => opp.id === opportunityId);
+    if (!opportunity || !opportunity.comments) return;
+
+    const comment = opportunity.comments.find((c) => c.id === commentId);
+    if (!comment) return;
+
+    // Soft delete: marcar como deletado mas manter no array
+    comment.deletedAt = new Date().toISOString();
+    comment.deletedBy = CURRENT_USER_ID;
+    comment.deletedByName = CURRENT_USER_NAME;
+    opportunity.updatedAt = new Date().toISOString();
+
+    // Registrar evento no histórico
+    logHistoryEvent(
+      opportunityId,
+      "note_deleted",
+      `Comentário deletado: "${comment.text.substring(0, 50)}${comment.text.length > 50 ? "..." : ""}"`,
+      {
+        commentId: comment.id,
+        commentText: comment.text,
+      },
     );
   }
 
@@ -842,6 +908,8 @@ export function useOpportunitiesBoard() {
     deleteArchivedOpportunity,
     archivedOpportunities,
     addComment,
+    editComment,
+    deleteComment,
     logHistoryEvent,
     calculateStatusIndicator,
     getOpportunitiesByStage,

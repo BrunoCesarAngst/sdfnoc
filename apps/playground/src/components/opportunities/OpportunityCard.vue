@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import type { Opportunity } from "../../types/opportunities";
+import { TorqIcon } from "@torq/ds";
 import OpportunityStatusDot from "./OpportunityStatusDot.vue";
 
 defineOptions({
@@ -41,6 +42,14 @@ function formatDate(dateString: string | null): string {
 const followUpFormatted = computed(() => formatDate(props.opportunity.nextFollowUp));
 const amountFormatted = computed(() => formatCurrency(props.opportunity.amount));
 
+// Contar comentários visíveis (não deletados)
+const visibleCommentsCount = computed(() => {
+  if (!props.opportunity.comments) return 0;
+  return props.opportunity.comments.filter((comment) => !comment.deletedAt).length;
+});
+
+const hasComments = computed(() => visibleCommentsCount.value > 0);
+
 function handleClick() {
   emit("click", props.opportunity);
 }
@@ -54,9 +63,25 @@ function handleClick() {
   >
     <div class="flex items-start justify-between gap-2">
       <div class="min-w-0 flex-1">
-        <h4 class="text-fg mb-1 truncate text-sm font-semibold">
-          {{ opportunity.title }}
-        </h4>
+        <div class="mb-1 flex items-center gap-2">
+          <h4 class="text-fg truncate text-sm font-semibold">
+            {{ opportunity.title }}
+          </h4>
+          <!-- Indicador de comentários -->
+          <div
+            v-if="hasComments"
+            class="text-primary-600 dark:text-primary-400 flex shrink-0 items-center gap-0.5"
+            title="Comentários"
+          >
+            <TorqIcon
+              icon="mdi:comment-text"
+              size="14"
+            />
+            <span class="text-fg-secondary text-[10px] font-medium">{{
+              visibleCommentsCount
+            }}</span>
+          </div>
+        </div>
         <p class="text-fg-secondary mb-1.5 truncate text-xs">
           {{ opportunity.companyName }}
         </p>

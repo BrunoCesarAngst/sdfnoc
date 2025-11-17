@@ -58,6 +58,7 @@ export interface UseTorqHeaderReturn {
   mobileMenuOpen: Ref<boolean>;
   searchQuery: Ref<string>;
   isScrolled: Ref<boolean>;
+  searchFocused: Ref<boolean>;
 
   // Computed
   hasNavigation: ComputedRef<boolean>;
@@ -75,6 +76,7 @@ export interface UseTorqHeaderReturn {
   handleSearchInput: (value: string | number | null) => void;
   toggleTheme: () => void;
   isItemActive: (item: TorqHeaderNavigationItem) => boolean;
+  focusSearch: () => void;
 }
 
 // ==================== composable ====================
@@ -88,6 +90,7 @@ export function useTorqHeader(
   const mobileMenuOpen = ref(false);
   const searchQuery = ref(props.searchTerm ?? "");
   const isScrolled = ref(false);
+  const searchFocused = ref(false);
 
   // ===== computed =====
 
@@ -181,10 +184,50 @@ export function useTorqHeader(
     return false;
   }
 
+  function focusSearch(): void {
+    if (props.showSearch && typeof document !== "undefined") {
+      const searchInput = document.querySelector<HTMLInputElement>(
+        '[data-component="torq-header"] input[type="search"]',
+      );
+      if (searchInput) {
+        searchInput.focus();
+        searchFocused.value = true;
+      }
+    }
+  }
+
   // ===== scroll detection =====
 
   function handleScroll(): void {
     isScrolled.value = window.scrollY > 10;
+  }
+
+  // ===== keyboard shortcuts =====
+
+  function handleKeydown(event: KeyboardEvent): void {
+    // Ctrl+K ou Cmd+K para focar busca
+    if ((event.ctrlKey || event.metaKey) && event.key === "k") {
+      event.preventDefault();
+      focusSearch();
+    }
+
+    // Alt+1, Alt+2, etc. para navegar entre itens (se houver navegação)
+    if (event.altKey && !event.ctrlKey && !event.metaKey && props.navigationItems) {
+      const num = parseInt(event.key, 10);
+      if (!isNaN(num) && num >= 1 && num <= props.navigationItems.length) {
+        event.preventDefault();
+        const item = props.navigationItems[num - 1];
+        if (item) {
+          handleNavigate(item);
+        }
+      }
+    }
+
+    // Escape para fechar menu mobile
+    if (event.key === "Escape" && mobileMenuOpen.value) {
+      event.preventDefault();
+      closeMobileMenu();
+    }
   }
 
   // ===== watchers =====
@@ -216,6 +259,7 @@ export function useTorqHeader(
   onMounted(() => {
     if (typeof window !== "undefined") {
       window.addEventListener("scroll", handleScroll, { passive: true });
+      document.addEventListener("keydown", handleKeydown);
       // Fecha menu mobile ao clicar fora
       document.addEventListener("click", (e) => {
         const target = e.target as HTMLElement;
@@ -227,12 +271,31 @@ export function useTorqHeader(
           closeMobileMenu();
         }
       });
+      // Detecta quando busca perde foco
+      document.addEventListener("focusin", (e) => {
+        const target = e.target as HTMLElement;
+        if (target.tagName === "INPUT" && target.type === "search") {
+          searchFocused.value = true;
+        }
+      });
+      document.addEventListener("focusout", (e) => {
+        const target = e.target as HTMLElement;
+        if (target.tagName === "INPUT" && target.type === "search") {
+          // Delay para permitir que outros elementos recebam foco
+          setTimeout(() => {
+            if (document.activeElement?.tagName !== "INPUT") {
+              searchFocused.value = false;
+            }
+          }, 100);
+        }
+      });
     }
   });
 
   onUnmounted(() => {
     if (typeof window !== "undefined") {
       window.removeEventListener("scroll", handleScroll);
+      document.removeEventListener("keydown", handleKeydown);
     }
   });
 
@@ -243,6 +306,7 @@ export function useTorqHeader(
     mobileMenuOpen,
     searchQuery,
     isScrolled,
+    searchFocused,
 
     // Computed
     hasNavigation,

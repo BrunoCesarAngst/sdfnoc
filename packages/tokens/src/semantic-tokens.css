@@ -94,6 +94,33 @@
   --ds-text-body: var(--text-base);
   --ds-text-body-sm: var(--text-sm);
   --ds-text-caption: var(--text-xs);
+
+  /* Tokens semânticos para Header/App Shell */
+  /* Superfícies */
+  --color-bg-surface-elevated: var(--color-bg-secondary);
+  --color-bg-subtle: var(--color-bg-tertiary);
+
+  /* Textos */
+  --color-fg-strong: var(--color-fg);
+  --color-fg-muted: var(--color-fg-tertiary);
+
+  /* Bordas */
+  --color-border-subtle: var(--color-border);
+
+  /* Ações */
+  --color-bg-brand-solid: var(--color-primary);
+  --color-fg-on-brand: var(--color-gray-50); /* branco para texto sobre brand */
+  --color-bg-hover: var(--color-bg-secondary);
+  --color-border-focus: var(--color-primary);
+
+  /* Sombras */
+  --shadow-focus-ring: 0 0 0 3px rgb(37 99 235 / 0.2); /* baseado em brand-600 (#2563EB) com opacidade */
+
+  /* Tamanhos */
+  --size-header-height: 4rem; /* 64px */
+
+  /* Tipografia (aliases) */
+  --font-size-md: var(--text-base);
 }
 
 /* Tema ESCURO via data-attribute */
@@ -138,4 +165,31 @@
   --alert-error-fg: var(--color-error-300);
   --alert-error-border: var(--color-error-600);
   --alert-error-icon: var(--color-error-400);
+
+  /* Tokens semânticos para Header/App Shell (dark mode) */
+  /* Superfícies */
+  --color-bg-surface-elevated: var(--color-bg-secondary);
+  --color-bg-subtle: var(--color-bg-tertiary);
+
+  /* Textos */
+  --color-fg-strong: var(--color-fg);
+  --color-fg-muted: var(--color-fg-tertiary);
+
+  /* Bordas */
+  --color-border-subtle: var(--color-border);
+
+  /* Ações */
+  --color-bg-brand-solid: var(--color-primary);
+  --color-fg-on-brand: var(--color-gray-50); /* branco para texto sobre brand */
+  --color-bg-hover: var(--color-bg-secondary);
+  --color-border-focus: var(--color-primary);
+
+  /* Sombras */
+  --shadow-focus-ring: 0 0 0 3px rgb(96 165 250 / 0.2); /* baseado em brand-400 (tema escuro) com opacidade */
+
+  /* Tamanhos */
+  --size-header-height: 4rem; /* 64px */
+
+  /* Tipografia (aliases) */
+  --font-size-md: var(--text-base);
 }
