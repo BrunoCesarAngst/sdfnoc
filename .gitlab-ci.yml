@@ -247,10 +247,13 @@ pages:
     - pnpm --filter @torq/preset-vite build
     - echo "🏗️  Buildando playground para produção..."
     - pnpm --filter @torq/playground build
-    - echo "✅ Build concluído! Arquivos em apps/playground/dist/"
+    - echo "📦 Copiando arquivos para public/ (requerido pelo GitLab Pages)..."
+    - mkdir -p public
+    - cp -r apps/playground/dist/* public/
+    - echo "✅ Build concluído! Arquivos prontos em public/"
   artifacts:
     paths:
-      - apps/playground/dist/
+      - public/
     expire_in: 30 days
   only:
     - main
