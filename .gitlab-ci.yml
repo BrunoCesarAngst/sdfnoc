@@ -22,6 +22,7 @@ cache:
     - .pnpm-store
 
 stages:
+  - pages
   - validate
   - lint
   - test
@@ -229,3 +230,26 @@ publish:npm:
   environment:
     name: npm
     url: https://www.npmjs.com/package/@torq/ds
+
+# ============================================================================
+# STAGE: PAGES
+# ============================================================================
+# Publica o playground no GitLab Pages (executa primeiro, antes dos outros stages)
+
+pages:
+  stage: pages
+  <<: *install-deps
+  script:
+    - echo "🏗️  Buildando packages necessários para o playground..."
+    - pnpm --filter @torq/ds safelist
+    - pnpm build:packages
+    - echo "🏗️  Buildando playground para produção..."
+    - pnpm --filter @torq/playground build
+    - echo "✅ Build concluído! Arquivos em apps/playground/dist/"
+  artifacts:
+    paths:
+      - apps/playground/dist/
+    expire_in: 30 days
+  only:
+    - main
+    - develop
