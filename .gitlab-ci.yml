@@ -243,6 +243,8 @@ pages:
     - echo "🏗️  Buildando packages necessários para o playground..."
     - pnpm --filter @torq/ds safelist
     - pnpm build:packages
+    - echo "🏗️  Buildando @torq/preset-vite..."
+    - pnpm --filter @torq/preset-vite build
     - echo "🏗️  Buildando playground para produção..."
     - pnpm --filter @torq/playground build
     - echo "✅ Build concluído! Arquivos em apps/playground/dist/"
