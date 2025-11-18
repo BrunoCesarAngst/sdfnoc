@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { inject, computed } from "vue";
+import { computed, inject } from "vue";
 import {
   useTorqTimelineItem,
   type UseTorqTimelineItemProps,
@@ -58,17 +58,19 @@ const state = useTorqTimelineItem({
 
 <template>
   <div
-    :class="state.itemClasses.value"
-    :style="isLast && !timelineContext?.showConnector ? { marginBottom: 0 } : undefined"
+    :class="[
+      state.itemClasses.value,
+      isLast && !timelineContext?.showConnector ? 'torq-timeline-item-last' : '',
+    ]"
     data-testid="torq-timeline-item"
   >
     <!-- Marcador -->
     <div
-      :class="state.markerClasses.value"
-      :style="{
-        marginLeft: computedPosition === 'left' ? '-2px' : undefined,
-        marginRight: computedPosition === 'right' ? '-2px' : undefined,
-      }"
+      :class="[
+        state.markerClasses.value,
+        computedPosition === 'left' ? 'torq-timeline-marker-left' : '',
+        computedPosition === 'right' ? 'torq-timeline-marker-right' : '',
+      ]"
       data-testid="torq-timeline-item-marker"
     >
       <slot name="marker">
@@ -82,11 +84,14 @@ const state = useTorqTimelineItem({
     </div>
 
     <!-- Conteúdo -->
-    <div :class="state.contentClasses.value" data-testid="torq-timeline-item-content">
+    <div
+      :class="state.contentClasses.value"
+      data-testid="torq-timeline-item-content"
+    >
       <!-- Título -->
       <div
         v-if="title || $slots.title"
-        class="font-semibold text-gray-900 dark:text-gray-100 mb-1"
+        class="mb-1 font-semibold text-gray-900 dark:text-gray-100"
         data-testid="torq-timeline-item-title"
       >
         <slot name="title">
@@ -97,7 +102,7 @@ const state = useTorqTimelineItem({
       <!-- Descrição -->
       <div
         v-if="description || $slots.description"
-        class="text-sm text-gray-600 dark:text-gray-400 mb-2"
+        class="mb-2 text-sm text-gray-600 dark:text-gray-400"
         data-testid="torq-timeline-item-description"
       >
         <slot name="description">
@@ -117,7 +122,10 @@ const state = useTorqTimelineItem({
       </div>
 
       <!-- Conteúdo customizado -->
-      <div v-if="$slots.default" class="mt-2">
+      <div
+        v-if="$slots.default"
+        class="mt-2"
+      >
         <slot />
       </div>
     </div>
@@ -125,5 +133,15 @@ const state = useTorqTimelineItem({
 </template>
 
 <style scoped>
-/* Estilos são aplicados via classes Tailwind */
+.torq-timeline-item-last {
+  margin-bottom: 0;
+}
+
+.torq-timeline-marker-left {
+  margin-left: -2px;
+}
+
+.torq-timeline-marker-right {
+  margin-right: -2px;
+}
 </style>

@@ -4,7 +4,7 @@
  * Lógica reutilizável para gerenciar estado e comportamento do header.
  * Separa a lógica da apresentação, seguindo o padrão headless do Design System.
  */
-import { ref, computed, watch, onMounted, onUnmounted, type Ref, type ComputedRef } from "vue";
+import { computed, onMounted, onUnmounted, ref, watch, type ComputedRef, type Ref } from "vue";
 
 // ==================== types ====================
 
@@ -273,14 +273,14 @@ export function useTorqHeader(
       });
       // Detecta quando busca perde foco
       document.addEventListener("focusin", (e) => {
-        const target = e.target as HTMLElement;
-        if (target.tagName === "INPUT" && target.type === "search") {
+        const target = e.target;
+        if (target instanceof HTMLInputElement && target.type === "search") {
           searchFocused.value = true;
         }
       });
       document.addEventListener("focusout", (e) => {
-        const target = e.target as HTMLElement;
-        if (target.tagName === "INPUT" && target.type === "search") {
+        const target = e.target;
+        if (target instanceof HTMLInputElement && target.type === "search") {
           // Delay para permitir que outros elementos recebam foco
           setTimeout(() => {
             if (document.activeElement?.tagName !== "INPUT") {
@@ -324,5 +324,6 @@ export function useTorqHeader(
     handleSearchInput,
     toggleTheme,
     isItemActive,
+    focusSearch,
   };
 }

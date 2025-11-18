@@ -36,12 +36,11 @@ services:
       pnpm install --frozen-lockfile --prefer-frozen-lockfile || pnpm install --no-frozen-lockfile &&
       echo '🧹 Limpando cache do Vite (se existir)...' &&
       rm -rf apps/playground/node_modules/.vite || true &&
-      echo '🔨 Buildando packages inicialmente...' &&
-      pnpm --filter @torq/tokens build &&
-      pnpm --filter @torq/ds build &&
-      echo '🚀 Iniciando modo watch para packages e servidor de desenvolvimento...' &&
-      pnpm --filter @torq/ds safelist 2>/dev/null || true &&
-      npx concurrently --kill-others-on-fail=false -c 'blue,green,yellow' --names 'tokens,ds,playground' 'pnpm --filter @torq/tokens dev' 'pnpm --filter @torq/ds dev' 'pnpm --filter @torq/playground dev'"
+      echo '🔨 Buildando packages inicialmente com Turborepo...' &&
+      pnpm turbo build --filter=@torq/tokens --filter=@torq/ds --filter=@torq/preset-vite --output-logs=new-only &&
+      pnpm turbo safelist --output-logs=new-only &&
+      echo '🚀 Iniciando modo watch para packages e servidor de desenvolvimento com Turborepo...' &&
+      pnpm turbo dev --filter=@torq/tokens --filter=@torq/ds --filter=@torq/playground"
     ports:
       - "5173:5173"
     restart: unless-stopped
@@ -77,12 +76,11 @@ services:
       sh -c "set -e &&
       echo '📦 Instalando dependências...' &&
       pnpm install --frozen-lockfile --prefer-frozen-lockfile || pnpm install --no-frozen-lockfile &&
-      echo '🔨 Buildando packages inicialmente...' &&
-      pnpm --filter @torq/tokens build &&
-      pnpm --filter @torq/ds build &&
-      echo '📚 Iniciando modo watch para packages e Storybook...' &&
-      pnpm --filter @torq/ds safelist 2>/dev/null || true &&
-      npx concurrently --kill-others-on-fail=false -c 'blue,green,yellow' --names 'tokens,ds,storybook' 'pnpm --filter @torq/tokens dev' 'pnpm --filter @torq/ds dev' 'pnpm --filter @torq/docs storybook:docker'"
+      echo '🔨 Buildando packages inicialmente com Turborepo...' &&
+      pnpm turbo build --filter=@torq/tokens --filter=@torq/ds --filter=@torq/preset-vite --output-logs=new-only &&
+      pnpm turbo safelist --output-logs=new-only &&
+      echo '📚 Iniciando modo watch para packages e Storybook com Turborepo...' &&
+      pnpm turbo dev --filter=@torq/tokens --filter=@torq/ds & pnpm turbo storybook:docker --filter=@torq/docs"
     ports:
       - "6006:6006"
     restart: unless-stopped

@@ -728,7 +728,6 @@ Algumas cores são aliases (primary=brand, error=danger, info=brand) mas estão 
                       <!-- Background View -->
                       <div
                         :class="[getBgClass(color.name, tone), 'h-20 rounded-lg border-2 transition-all cursor-pointer mb-2']"
-                        :style="tone <= 400 ? 'border-gray-300 dark:border-gray-600' : 'border-gray-700 dark:border-gray-400'"
                         @mouseenter="$event.target.classList.add('scale-105', 'shadow-lg')"
                         @mouseleave="$event.target.classList.remove('scale-105', 'shadow-lg')"
                       >
@@ -790,7 +789,6 @@ Algumas cores são aliases (primary=brand, error=danger, info=brand) mas estão 
                       <!-- Background View -->
                       <div
                         :class="[getBgClass(color.name, tone), 'h-20 rounded-lg border-2 transition-all cursor-pointer mb-2']"
-                        :style="tone <= 400 ? 'border-gray-300 dark:border-gray-600' : 'border-gray-700 dark:border-gray-400'"
                         @mouseenter="$event.target.classList.add('scale-105', 'shadow-lg')"
                         @mouseleave="$event.target.classList.remove('scale-105', 'shadow-lg')"
                       >

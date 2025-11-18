@@ -55,12 +55,15 @@ const displayValue = computed(() => {
 <template>
   <div class="w-full py-1">
     <!-- Label -->
-    <div v-if="props.label || props.showValue" class="flex justify-between items-center mb-2">
+    <div
+      v-if="props.label || props.showValue"
+      class="mb-2 flex items-center justify-between"
+    >
       <label
         v-if="props.label"
         :for="state.id"
         :class="[
-          'text-sm font-medium select-none transition-all duration-200',
+          'text-sm font-medium transition-all duration-200 select-none',
           {
             'text-gray-900 dark:text-gray-100': !state.isDisabled.value,
             'text-gray-500 dark:text-gray-500': state.isDisabled.value,
@@ -68,7 +71,10 @@ const displayValue = computed(() => {
         ]"
       >
         {{ props.label }}
-        <span v-if="props.required" class="text-danger-600 ml-0.5">*</span>
+        <span
+          v-if="props.required"
+          class="text-danger-600 ml-0.5"
+          >*</span>
       </label>
       <span
         v-if="props.showValue"
@@ -88,13 +94,13 @@ const displayValue = computed(() => {
     <p
       v-if="props.description"
       :id="`${state.id}-description`"
-      class="text-sm text-gray-600 dark:text-gray-400 mb-3"
+      class="mb-3 text-sm text-gray-600 dark:text-gray-400"
     >
       {{ props.description }}
     </p>
 
     <!-- Slider Container -->
-    <div class="relative py-2 mb-6">
+    <div class="relative mb-6 py-2">
       <input
         :id="state.id"
         type="range"
@@ -113,9 +119,9 @@ const displayValue = computed(() => {
         "
         :aria-invalid="!!state.error.value"
         :class="[
-          'torq-slider w-full h-2 bg-gray-200 dark:bg-gray-700 rounded-lg appearance-none cursor-pointer outline-none transition-all duration-200',
+          'torq-slider h-2 w-full cursor-pointer appearance-none rounded-lg bg-gray-200 transition-all duration-200 outline-none dark:bg-gray-700',
           {
-            'opacity-60 cursor-not-allowed': state.isDisabled.value,
+            'cursor-not-allowed opacity-60': state.isDisabled.value,
             'cursor-default': state.isReadonly.value,
             'hover:bg-gray-300 dark:hover:bg-gray-600': state.isInteractive.value,
           },
@@ -128,19 +134,20 @@ const displayValue = computed(() => {
     </div>
 
     <!-- Marks -->
-    <div v-if="props.marks && props.marks.length" class="flex justify-between mb-2 -mx-1">
+    <div
+      v-if="props.marks && props.marks.length"
+      class="-mx-1 mb-2 flex justify-between"
+    >
       <div
         v-for="mark in props.marks"
         :key="mark.value"
-        class="flex flex-col items-center"
-        :style="{
-          width: `${100 / props.marks!.length}%`,
-        }"
+        class="torq-slider-mark flex flex-col items-center"
+        :data-marks-count="props.marks!.length"
       >
-        <div class="w-0.5 h-2 bg-gray-300 dark:bg-gray-600"></div>
+        <div class="h-2 w-0.5 bg-gray-300 dark:bg-gray-600"></div>
         <span
           v-if="mark.label"
-          class="block text-xs text-gray-600 dark:text-gray-400 mt-1 text-center"
+          class="mt-1 block text-center text-xs text-gray-600 dark:text-gray-400"
         >
           {{ mark.label }}
         </span>
@@ -150,9 +157,13 @@ const displayValue = computed(() => {
     <!-- Error message -->
     <p
       v-if="state.error.value"
-      class="text-sm text-danger-600 mt-1 font-medium flex items-center gap-1.5"
+      class="text-danger-600 mt-1 flex items-center gap-1.5 text-sm font-medium"
     >
-      <svg class="w-4 h-4 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+      <svg
+        class="h-4 w-4 flex-shrink-0"
+        fill="currentColor"
+        viewBox="0 0 20 20"
+      >
         <path
           fill-rule="evenodd"
           d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z"
@@ -163,3 +174,36 @@ const displayValue = computed(() => {
     </p>
   </div>
 </template>
+
+<style scoped>
+.torq-slider-mark[data-marks-count="1"] {
+  width: 100%;
+}
+.torq-slider-mark[data-marks-count="2"] {
+  width: 50%;
+}
+.torq-slider-mark[data-marks-count="3"] {
+  width: 33.333%;
+}
+.torq-slider-mark[data-marks-count="4"] {
+  width: 25%;
+}
+.torq-slider-mark[data-marks-count="5"] {
+  width: 20%;
+}
+.torq-slider-mark[data-marks-count="6"] {
+  width: 16.666%;
+}
+.torq-slider-mark[data-marks-count="7"] {
+  width: 14.285%;
+}
+.torq-slider-mark[data-marks-count="8"] {
+  width: 12.5%;
+}
+.torq-slider-mark[data-marks-count="9"] {
+  width: 11.111%;
+}
+.torq-slider-mark[data-marks-count="10"] {
+  width: 10%;
+}
+</style>

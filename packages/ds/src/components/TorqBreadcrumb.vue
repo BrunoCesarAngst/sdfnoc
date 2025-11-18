@@ -5,9 +5,9 @@
   Suporta clique para navegação e ícones customizados.
 -->
 <script setup lang="ts">
-import { ref, computed, onMounted, onUnmounted, defineComponent, h, getCurrentInstance } from "vue";
+import { computed, defineComponent, getCurrentInstance, h, onMounted, onUnmounted, ref } from "vue";
 import TorqIcon from "./TorqIcon.vue";
-import type { TorqBreadcrumbProps, BreadcrumbItem } from "./breadcrumb-types";
+import type { BreadcrumbItem, TorqBreadcrumbProps } from "./breadcrumb-types";
 
 defineOptions({ name: "TorqBreadcrumb" });
 
@@ -47,7 +47,6 @@ const emit = defineEmits<{ "item-click": [item: BreadcrumbItem, index: number] }
 const ellipsisMenuOpen = ref(false);
 const ellipsisRef = ref<globalThis.HTMLElement | null>(null);
 const menuRef = ref<globalThis.HTMLElement | null>(null);
-const dropdownStyle = ref<Record<string, string>>({});
 
 const showCollapsed = computed(() => props.maxItems < props.items.length && props.items.length > 0);
 
@@ -69,7 +68,7 @@ const visibleItems = computed(() => {
 
 const getItemLabel = (item: BreadcrumbItem): string => {
   const labelKey = props.itemLabel || "label";
-  const itemRecord = item as Record<string, unknown>;
+  const itemRecord = item as unknown as Record<string, unknown>;
   return String(itemRecord[labelKey] || item.label || "");
 };
 const getItemKey = (item: BreadcrumbItem, index: number): string | number =>
@@ -123,18 +122,6 @@ const handleCollapsedItemClick = (item: BreadcrumbItem, collapsedIndex: number) 
 
 const toggleEllipsisMenu = () => {
   ellipsisMenuOpen.value = !ellipsisMenuOpen.value;
-  if (ellipsisMenuOpen.value) updateDropdownPosition();
-};
-
-const updateDropdownPosition = () => {
-  if (!ellipsisRef.value) return;
-  const rect = ellipsisRef.value.getBoundingClientRect();
-  dropdownStyle.value = {
-    position: "fixed",
-    top: `${rect.bottom + 4}px`,
-    left: `${rect.left}px`,
-    zIndex: "1000",
-  };
 };
 
 const handleClickOutside = (event: MouseEvent) => {
@@ -167,7 +154,7 @@ const BreadcrumbItemComponent = defineComponent({
 
     return () => {
       const isClickable = !props.isLast;
-      const itemRecord = props.item as Record<string, unknown>;
+      const itemRecord = props.item as unknown as Record<string, unknown>;
       const icon = itemRecord.icon as string | undefined;
       const label = (itemRecord.label || props.item.label || "") as string;
 
@@ -254,8 +241,7 @@ onUnmounted(() => document.removeEventListener("click", handleClickOutside));
             <div
               v-if="ellipsisMenuOpen"
               ref="menuRef"
-              class="bg-bg border-border max-w-[300px] min-w-[200px] overflow-hidden rounded-lg border shadow-lg"
-              :style="dropdownStyle"
+              class="bg-bg border-border torq-breadcrumb-dropdown max-w-[300px] min-w-[200px] overflow-hidden rounded-lg border shadow-lg"
               data-testid="torq-breadcrumb-dropdown"
             >
               <div
@@ -318,3 +304,10 @@ onUnmounted(() => document.removeEventListener("click", handleClickOutside));
     </ol>
   </nav>
 </template>
+
+<style scoped>
+.torq-breadcrumb-dropdown {
+  position: fixed;
+  z-index: 1000;
+}
+</style>

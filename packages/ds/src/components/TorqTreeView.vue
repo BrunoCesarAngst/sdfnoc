@@ -1,12 +1,12 @@
 <script setup lang="ts">
-import { ref, computed } from "vue";
+import { computed, ref } from "vue";
+import { useTorqTreeKeyboard } from "../composables/useTorqTreeKeyboard";
 import {
   useTorqTreeView,
-  type UseTorqTreeViewProps,
   type TorqTreeItem,
+  type UseTorqTreeViewProps,
 } from "../composables/useTorqTreeView";
-import { useTorqVirtualScroll, flattenTree } from "../composables/useTorqVirtualScroll";
-import { useTorqTreeKeyboard } from "../composables/useTorqTreeKeyboard";
+import { flattenTree, useTorqVirtualScroll } from "../composables/useTorqVirtualScroll";
 import TorqTreeNode from "./TorqTreeNode.vue";
 
 defineOptions({
@@ -77,7 +77,7 @@ const flatNodes = computed(() => {
     state.filteredItems.value,
     (item) => state.getItemChildren(item),
     (item) => state.getItemKey(item),
-    state.openItemsSet.value
+    state.openItemsSet.value,
   );
 });
 
@@ -95,7 +95,7 @@ const keyboardState = useTorqTreeKeyboard({
       state.filteredItems.value,
       (item) => state.getItemChildren(item),
       (item) => state.getItemKey(item),
-      state.openItemsSet.value
+      state.openItemsSet.value,
     );
   }),
   getItemKey: state.getItemKey,
@@ -151,7 +151,7 @@ function handleScroll(event: Event): void {
 <template>
   <div
     ref="treeContainer"
-    class="w-full select-none relative focus-ring-primary"
+    class="focus-ring-primary relative w-full select-none"
     :class="{ 'overflow-hidden': virtual }"
     data-testid="torq-treeview"
     tabindex="0"
@@ -166,7 +166,7 @@ function handleScroll(event: Event): void {
     <!-- Loading indicator para search debounce -->
     <div
       v-if="isSearching"
-      class="px-4 py-2 bg-primary/10 border-l-[3px] border-primary text-[13px] text-primary"
+      class="bg-primary/10 border-primary text-primary border-l-[3px] px-4 py-2 text-[13px]"
       data-testid="torq-treeview-search-loading"
     >
       <span class="animate-pulse">🔍 Buscando...</span>
@@ -205,13 +205,22 @@ function handleScroll(event: Event): void {
         @contextmenu="state.handleContextMenu"
       >
         <template #prepend="slotProps">
-          <slot name="prepend" v-bind="slotProps" />
+          <slot
+            name="prepend"
+            v-bind="slotProps"
+          />
         </template>
         <template #label="slotProps">
-          <slot name="label" v-bind="slotProps" />
+          <slot
+            name="label"
+            v-bind="slotProps"
+          />
         </template>
         <template #append="slotProps">
-          <slot name="append" v-bind="slotProps" />
+          <slot
+            name="append"
+            v-bind="slotProps"
+          />
         </template>
       </TorqTreeNode>
     </template>
@@ -219,14 +228,17 @@ function handleScroll(event: Event): void {
     <!-- Virtual rendering (com virtualização) -->
     <template v-else>
       <div
-        class="relative overflow-y-auto overflow-x-hidden"
-        :style="{ height: `${containerHeight}px` }"
+        class="torq-treeview-container relative overflow-x-hidden overflow-y-auto"
+        :data-height="containerHeight"
         @scroll="handleScroll"
       >
-        <div class="relative w-full" :style="{ height: `${totalVirtualHeight}px` }">
+        <div
+          class="torq-treeview-virtual relative w-full"
+          :data-height="totalVirtualHeight"
+        >
           <div
-            class="absolute top-0 left-0 right-0 will-change-transform"
-            :style="{ transform: `translateY(${virtualOffset}px)` }"
+            class="torq-treeview-transform absolute top-0 right-0 left-0 will-change-transform"
+            :data-offset="virtualOffset"
           >
             <TorqTreeNode
               v-for="(item, index) in visibleItems"
@@ -259,13 +271,22 @@ function handleScroll(event: Event): void {
               @contextmenu="state.handleContextMenu"
             >
               <template #prepend="slotProps">
-                <slot name="prepend" v-bind="slotProps" />
+                <slot
+                  name="prepend"
+                  v-bind="slotProps"
+                />
               </template>
               <template #label="slotProps">
-                <slot name="label" v-bind="slotProps" />
+                <slot
+                  name="label"
+                  v-bind="slotProps"
+                />
               </template>
               <template #append="slotProps">
-                <slot name="append" v-bind="slotProps" />
+                <slot
+                  name="append"
+                  v-bind="slotProps"
+                />
               </template>
             </TorqTreeNode>
           </div>
@@ -302,5 +323,17 @@ function handleScroll(event: Event): void {
 :global(.dark) :deep(.drop-inside) {
   background-color: var(--color-primary-950);
   border-color: var(--color-primary-500);
+}
+
+.torq-treeview-container[data-height] {
+  height: attr(data-height px);
+}
+
+.torq-treeview-virtual[data-height] {
+  height: attr(data-height px);
+}
+
+.torq-treeview-transform[data-offset] {
+  transform: translateY(attr(data-offset px));
 }
 </style>

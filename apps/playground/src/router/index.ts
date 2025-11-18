@@ -1,59 +1,9 @@
 import { createRouter, createWebHistory } from "vue-router";
+// Import estático apenas para a Home (primeira página carregada)
 import Home from "../pages/Home.vue";
-import NotificationsPage from "../pages/NotificationsPage.vue";
-import ErrorHandlerPage from "../pages/ErrorHandlerPage.vue";
-import ErrorDashboardPage from "../pages/ErrorDashboardPage.vue";
-import LoggerPage from "../pages/LoggerPage.vue";
-import ComponentsPage from "../pages/ComponentsPage.vue";
 
-// Páginas de componentes
-import ButtonPage from "../pages/components/ButtonPage.vue";
-import InputPage from "../pages/components/InputPage.vue";
-import TextFieldPage from "../pages/components/TextFieldPage.vue";
-import ComboFieldPage from "../pages/components/ComboFieldPage.vue";
-import DateFieldPage from "../pages/components/DateFieldPage.vue";
-import MoneyFieldPage from "../pages/components/MoneyFieldPage.vue";
-import CheckboxPage from "../pages/components/CheckboxPage.vue";
-import SwitchPage from "../pages/components/SwitchPage.vue";
-import SliderPage from "../pages/components/SliderPage.vue";
-import CardPage from "../pages/components/CardPage.vue";
-import SectionPage from "../pages/components/SectionPage.vue";
-import DividerPage from "../pages/components/DividerPage.vue";
-import AlertPage from "../pages/components/AlertPage.vue";
-import DialogPage from "../pages/components/DialogPage.vue";
-import AvatarPage from "../pages/components/AvatarPage.vue";
-import ChipPage from "../pages/components/ChipPage.vue";
-import IconPage from "../pages/components/IconPage.vue";
-import BreadcrumbPage from "../pages/components/BreadcrumbPage.vue";
-import TabsPage from "../pages/components/TabsPage.vue";
-import DataTablePage from "../pages/components/DataTablePage.vue";
-import TreeViewPage from "../pages/components/TreeViewPage.vue";
-import ContextMenuPage from "../pages/components/ContextMenuPage.vue";
-import ToolbarPage from "../pages/components/ToolbarPage.vue";
-import JsonEditorPage from "../pages/components/JsonEditorPage.vue";
-import CrudListPage from "../pages/components/CrudListPage.vue";
-import StepperPage from "../pages/components/StepperPage.vue";
-import HeaderPage from "../pages/components/HeaderPage.vue";
-import SplitterPanelPage from "../pages/components/SplitterPanelPage.vue";
-import TimelineItemPage from "../pages/components/TimelineItemPage.vue";
-import ConfirmDialogPage from "../pages/components/ConfirmDialogPage.vue";
-import ContextButtonPage from "../pages/components/ContextButtonPage.vue";
-import NotificationContainerPage from "../pages/components/NotificationContainerPage.vue";
-import ErrorDashboardPage from "../pages/components/ErrorDashboardPage.vue";
-import ComparadorContextoButtonPage from "../pages/components/ComparadorContextoButtonPage.vue";
-import TorqDocsPage from "../pages/TorqDocsPage.vue";
-import EntidadeListPage from "../pages/torq/EntidadeListPage.vue";
-import EntidadeDetailPage from "../pages/torq/EntidadeDetailPage.vue";
-import OpcionalListPage from "../pages/torq/OpcionalListPage.vue";
-import OpcionalDetailPage from "../pages/torq/OpcionalDetailPage.vue";
-import ServicoListPage from "../pages/torq/ServicoListPage.vue";
-import ServicoDetailPage from "../pages/torq/ServicoDetailPage.vue";
-import RegraListPage from "../pages/torq/RegraListPage.vue";
-import RegraDetailPage from "../pages/torq/RegraDetailPage.vue";
-import ConfigsPreview from "../pages/ConfigsPreview.vue";
-import ProductConfiguratorPage from "../pages/ProductConfiguratorPage.vue";
-import GenericConfiguratorPage from "../pages/GenericConfiguratorPage.vue";
-import OpportunitiesBoardPage from "../pages/opportunities/OpportunitiesBoardPage.vue";
+// Todos os outros componentes usam lazy loading (carregamento sob demanda)
+// Isso reduz drasticamente a carga inicial do servidor Vite
 
 const router = createRouter({
   history: createWebHistory(),
@@ -67,343 +17,343 @@ const router = createRouter({
     {
       path: "/components/jsoneditor",
       name: "component-jsoneditor",
-      component: JsonEditorPage,
+      component: () => import("../pages/components/JsonEditorPage.vue"),
       meta: { title: "JSON Editor - Torq Design System" },
     },
     {
       path: "/notifications",
       name: "notifications",
-      component: NotificationsPage,
+      component: () => import("../pages/NotificationsPage.vue"),
       meta: { title: "Notificações - Torq Design System" },
     },
     {
       path: "/error-handler",
       name: "error-handler",
-      component: ErrorHandlerPage,
+      component: () => import("../pages/ErrorHandlerPage.vue"),
       meta: { title: "Error Handler - Torq Design System" },
     },
     {
       path: "/error-dashboard",
       name: "error-dashboard",
-      component: ErrorDashboardPage,
+      component: () => import("../pages/ErrorDashboardPage.vue"),
       meta: { title: "Dashboard de Erros - Torq Design System" },
     },
     {
       path: "/logger",
       name: "logger",
-      component: LoggerPage,
+      component: () => import("../pages/LoggerPage.vue"),
       meta: { title: "Logger - Torq Design System" },
     },
     {
       path: "/components",
       name: "components",
-      component: ComponentsPage,
+      component: () => import("../pages/ComponentsPage.vue"),
       meta: { title: "Componentes - Torq Design System" },
     },
     {
       path: "/components/button",
       name: "component-button",
-      component: ButtonPage,
+      component: () => import("../pages/components/ButtonPage.vue"),
       meta: { title: "Botão - Torq Design System" },
     },
     {
       path: "/components/input",
       name: "component-input",
-      component: InputPage,
+      component: () => import("../pages/components/InputPage.vue"),
       meta: { title: "Input - Torq Design System" },
     },
     {
       path: "/components/textfield",
       name: "component-textfield",
-      component: TextFieldPage,
+      component: () => import("../pages/components/TextFieldPage.vue"),
       meta: { title: "TextField - Torq Design System" },
     },
     {
       path: "/components/combofield",
       name: "component-combofield",
-      component: ComboFieldPage,
+      component: () => import("../pages/components/ComboFieldPage.vue"),
       meta: { title: "ComboField - Torq Design System" },
     },
     {
       path: "/components/datefield",
       name: "component-datefield",
-      component: DateFieldPage,
+      component: () => import("../pages/components/DateFieldPage.vue"),
       meta: { title: "DateField - Torq Design System" },
     },
     {
       path: "/components/moneyfield",
       name: "component-moneyfield",
-      component: MoneyFieldPage,
+      component: () => import("../pages/components/MoneyFieldPage.vue"),
       meta: { title: "MoneyField - Torq Design System" },
     },
     {
       path: "/components/checkbox",
       name: "component-checkbox",
-      component: CheckboxPage,
+      component: () => import("../pages/components/CheckboxPage.vue"),
       meta: { title: "Checkbox - Torq Design System" },
     },
     {
       path: "/components/switch",
       name: "component-switch",
-      component: SwitchPage,
+      component: () => import("../pages/components/SwitchPage.vue"),
       meta: { title: "Switch - Torq Design System" },
     },
     {
       path: "/components/slider",
       name: "component-slider",
-      component: SliderPage,
+      component: () => import("../pages/components/SliderPage.vue"),
       meta: { title: "Slider - Torq Design System" },
     },
     {
       path: "/components/card",
       name: "component-card",
-      component: CardPage,
+      component: () => import("../pages/components/CardPage.vue"),
       meta: { title: "Card - Torq Design System" },
     },
     {
       path: "/components/section",
       name: "component-section",
-      component: SectionPage,
+      component: () => import("../pages/components/SectionPage.vue"),
       meta: { title: "Section - Torq Design System" },
     },
     {
       path: "/components/divider",
       name: "component-divider",
-      component: DividerPage,
+      component: () => import("../pages/components/DividerPage.vue"),
       meta: { title: "Divider - Torq Design System" },
     },
     {
       path: "/components/alert",
       name: "component-alert",
-      component: AlertPage,
+      component: () => import("../pages/components/AlertPage.vue"),
       meta: { title: "Alert - Torq Design System" },
     },
     {
       path: "/components/dialog",
       name: "component-dialog",
-      component: DialogPage,
+      component: () => import("../pages/components/DialogPage.vue"),
       meta: { title: "Dialog - Torq Design System" },
     },
     {
       path: "/components/avatar",
       name: "component-avatar",
-      component: AvatarPage,
+      component: () => import("../pages/components/AvatarPage.vue"),
       meta: { title: "Avatar - Torq Design System" },
     },
     {
       path: "/components/chip",
       name: "component-chip",
-      component: ChipPage,
+      component: () => import("../pages/components/ChipPage.vue"),
       meta: { title: "Chip - Torq Design System" },
     },
     {
       path: "/components/icon",
       name: "component-icon",
-      component: IconPage,
+      component: () => import("../pages/components/IconPage.vue"),
       meta: { title: "Icon - Torq Design System" },
     },
     {
       path: "/components/breadcrumb",
       name: "component-breadcrumb",
-      component: BreadcrumbPage,
+      component: () => import("../pages/components/BreadcrumbPage.vue"),
       meta: { title: "Breadcrumb - Torq Design System" },
     },
     {
       path: "/components/tabs",
       name: "component-tabs",
-      component: TabsPage,
+      component: () => import("../pages/components/TabsPage.vue"),
       meta: { title: "Tabs - Torq Design System" },
     },
     {
       path: "/components/datatable",
       name: "component-datatable",
-      component: DataTablePage,
+      component: () => import("../pages/components/DataTablePage.vue"),
       meta: { title: "DataTable - Torq Design System" },
     },
     {
       path: "/components/treeview",
       name: "component-treeview",
-      component: TreeViewPage,
+      component: () => import("../pages/components/TreeViewPage.vue"),
       meta: { title: "TreeView - Torq Design System" },
     },
     {
       path: "/components/contextmenu",
       name: "component-contextmenu",
-      component: ContextMenuPage,
+      component: () => import("../pages/components/ContextMenuPage.vue"),
       meta: { title: "ContextMenu - Torq Design System" },
     },
     {
       path: "/components/toolbar",
       name: "component-toolbar",
-      component: ToolbarPage,
+      component: () => import("../pages/components/ToolbarPage.vue"),
       meta: { title: "Toolbar - Torq Design System" },
     },
     {
       path: "/components/crudlist",
       name: "component-crudlist",
-      component: CrudListPage,
+      component: () => import("../pages/components/CrudListPage.vue"),
       meta: { title: "CrudList - Torq Design System" },
     },
     {
       path: "/components/stepper",
       name: "component-stepper",
-      component: StepperPage,
+      component: () => import("../pages/components/StepperPage.vue"),
       meta: { title: "Stepper - Torq Design System" },
     },
     {
       path: "/components/header",
       name: "component-header",
-      component: HeaderPage,
+      component: () => import("../pages/components/HeaderPage.vue"),
       meta: { title: "Header - Torq Design System" },
     },
     {
       path: "/components/splitterpanel",
       name: "component-splitterpanel",
-      component: SplitterPanelPage,
+      component: () => import("../pages/components/SplitterPanelPage.vue"),
       meta: { title: "SplitterPanel - Torq Design System" },
     },
     {
       path: "/components/timelineitem",
       name: "component-timelineitem",
-      component: TimelineItemPage,
+      component: () => import("../pages/components/TimelineItemPage.vue"),
       meta: { title: "TimelineItem - Torq Design System" },
     },
     {
       path: "/components/confirmdialog",
       name: "component-confirmdialog",
-      component: ConfirmDialogPage,
+      component: () => import("../pages/components/ConfirmDialogPage.vue"),
       meta: { title: "ConfirmDialog - Torq Design System" },
     },
     {
       path: "/components/contextbutton",
       name: "component-contextbutton",
-      component: ContextButtonPage,
+      component: () => import("../pages/components/ContextButtonPage.vue"),
       meta: { title: "ContextButton - Torq Design System" },
     },
     {
       path: "/components/notificationcontainer",
       name: "component-notificationcontainer",
-      component: NotificationContainerPage,
+      component: () => import("../pages/components/NotificationContainerPage.vue"),
       meta: { title: "NotificationContainer - Torq Design System" },
     },
     {
       path: "/components/errordashboard",
       name: "component-errordashboard",
-      component: ErrorDashboardPage,
+      component: () => import("../pages/components/ErrorDashboardPage.vue"),
       meta: { title: "ErrorDashboard - Torq Design System" },
     },
     {
       path: "/components/comparadorcontextobutton",
       name: "component-comparadorcontextobutton",
-      component: ComparadorContextoButtonPage,
+      component: () => import("../pages/components/ComparadorContextoButtonPage.vue"),
       meta: { title: "ComparadorContextoButton - Torq Design System" },
     },
     {
       path: "/components/productconfigurator",
       name: "component-productconfigurator",
-      component: ProductConfiguratorPage,
+      component: () => import("../pages/ProductConfiguratorPage.vue"),
       meta: { title: "ProductConfigurator - Torq Design System" },
     },
     {
       path: "/torq/docs",
       name: "torq-docs",
-      component: TorqDocsPage,
+      component: () => import("../pages/TorqDocsPage.vue"),
       meta: { title: "Guia Torq - Torq Playground" },
     },
     {
       path: "/torq/entidades",
       name: "torq-entidades",
-      component: EntidadeListPage,
+      component: () => import("../pages/torq/EntidadeListPage.vue"),
       meta: { title: "Entidades - Torq Playground" },
     },
     {
       path: "/torq/entidades/nova",
       name: "torq-entidade-nova",
-      component: EntidadeDetailPage,
+      component: () => import("../pages/torq/EntidadeDetailPage.vue"),
       meta: { title: "Nova Entidade - Torq Playground" },
     },
     {
       path: "/torq/entidades/:id",
       name: "torq-entidade-detalhe",
-      component: EntidadeDetailPage,
+      component: () => import("../pages/torq/EntidadeDetailPage.vue"),
       meta: { title: "Detalhe de Entidade - Torq Playground" },
     },
     {
       path: "/torq/opcionais",
       name: "torq-opcionais",
-      component: OpcionalListPage,
+      component: () => import("../pages/torq/OpcionalListPage.vue"),
       meta: { title: "Opcionais - Torq Playground" },
     },
     {
       path: "/torq/opcionais/novo",
       name: "torq-opcional-novo",
-      component: OpcionalDetailPage,
+      component: () => import("../pages/torq/OpcionalDetailPage.vue"),
       meta: { title: "Novo Opcional - Torq Playground" },
     },
     {
       path: "/torq/opcionais/:id",
       name: "torq-opcional-detalhe",
-      component: OpcionalDetailPage,
+      component: () => import("../pages/torq/OpcionalDetailPage.vue"),
       meta: { title: "Detalhe de Opcional - Torq Playground" },
     },
     {
       path: "/torq/servicos",
       name: "torq-servicos",
-      component: ServicoListPage,
+      component: () => import("../pages/torq/ServicoListPage.vue"),
       meta: { title: "Serviços - Torq Playground" },
     },
     {
       path: "/torq/servicos/novo",
       name: "torq-servico-novo",
-      component: ServicoDetailPage,
+      component: () => import("../pages/torq/ServicoDetailPage.vue"),
       meta: { title: "Novo Serviço - Torq Playground" },
     },
     {
       path: "/torq/servicos/:id",
       name: "torq-servico-detalhe",
-      component: ServicoDetailPage,
+      component: () => import("../pages/torq/ServicoDetailPage.vue"),
       meta: { title: "Detalhe de Serviço - Torq Playground" },
     },
     {
       path: "/torq/regras",
       name: "torq-regras",
-      component: RegraListPage,
+      component: () => import("../pages/torq/RegraListPage.vue"),
       meta: { title: "Regras - Torq Playground" },
     },
     {
       path: "/torq/regras/nova",
       name: "torq-regra-nova",
-      component: RegraDetailPage,
+      component: () => import("../pages/torq/RegraDetailPage.vue"),
       meta: { title: "Nova Regra - Torq Playground" },
     },
     {
       path: "/torq/regras/:codigo",
       name: "torq-regra-detalhe",
-      component: RegraDetailPage,
+      component: () => import("../pages/torq/RegraDetailPage.vue"),
       meta: { title: "Detalhe de Regra - Torq Playground" },
     },
     {
       path: "/torq/configs",
       name: "torq-configs",
-      component: ConfigsPreview,
+      component: () => import("../pages/ConfigsPreview.vue"),
       meta: { title: "Configurações de Produtos - Torq Playground" },
     },
     {
       path: "/product-configurator",
       name: "product-configurator",
-      component: ProductConfiguratorPage,
+      component: () => import("../pages/ProductConfiguratorPage.vue"),
       meta: { title: "Configurador de Produto - Torq Design System" },
     },
     {
       path: "/generic-configurator",
       name: "generic-configurator",
-      component: GenericConfiguratorPage,
+      component: () => import("../pages/GenericConfiguratorPage.vue"),
       meta: { title: "Configurador Genérico - Torq Design System" },
     },
     {
       path: "/opportunities",
       name: "opportunities",
-      component: OpportunitiesBoardPage,
+      component: () => import("../pages/opportunities/OpportunitiesBoardPage.vue"),
       meta: { title: "Oportunidades de Negócio - Torq Playground" },
     },
     {

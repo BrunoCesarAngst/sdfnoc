@@ -171,12 +171,12 @@ export const PlaygroundHeader: Story = {
           <p class="text-fg-secondary text-sm">
             Use os controles na aba "Controls" para explorar as variações do componente.
           </p>
-          <div class="mt-4 p-4 rounded-lg" style="background-color: var(--color-bg-subtle); border: 1px solid var(--color-border-subtle);">
-            <h3 class="font-semibold mb-2" style="color: var(--color-fg-strong);">Atalhos de Teclado:</h3>
-            <ul class="space-y-1 text-sm" style="color: var(--color-fg-muted);">
-              <li><kbd class="px-1.5 py-0.5 rounded" style="background-color: var(--color-bg-surface-elevated); border: 1px solid var(--color-border-subtle);">Ctrl</kbd> + <kbd class="px-1.5 py-0.5 rounded" style="background-color: var(--color-bg-surface-elevated); border: 1px solid var(--color-border-subtle);">K</kbd>: Focar busca</li>
-              <li><kbd class="px-1.5 py-0.5 rounded" style="background-color: var(--color-bg-surface-elevated); border: 1px solid var(--color-border-subtle);">Alt</kbd> + <kbd class="px-1.5 py-0.5 rounded" style="background-color: var(--color-bg-surface-elevated); border: 1px solid var(--color-border-subtle);">1-3</kbd>: Navegar entre itens</li>
-              <li><kbd class="px-1.5 py-0.5 rounded" style="background-color: var(--color-bg-surface-elevated); border: 1px solid var(--color-border-subtle);">Esc</kbd>: Fechar menu mobile</li>
+          <div class="mt-4 p-4 rounded-lg bg-bg-subtle border border-border-subtle">
+            <h3 class="font-semibold mb-2 text-fg-strong">Atalhos de Teclado:</h3>
+            <ul class="space-y-1 text-sm text-fg-muted">
+              <li><kbd class="px-1.5 py-0.5 rounded bg-bg-surface-elevated border border-border-subtle">Ctrl</kbd> + <kbd class="px-1.5 py-0.5 rounded bg-bg-surface-elevated border border-border-subtle">K</kbd>: Focar busca</li>
+              <li><kbd class="px-1.5 py-0.5 rounded bg-bg-surface-elevated border border-border-subtle">Alt</kbd> + <kbd class="px-1.5 py-0.5 rounded bg-bg-surface-elevated border border-border-subtle">1-3</kbd>: Navegar entre itens</li>
+              <li><kbd class="px-1.5 py-0.5 rounded bg-bg-surface-elevated border border-border-subtle">Esc</kbd>: Fechar menu mobile</li>
             </ul>
           </div>
         </div>

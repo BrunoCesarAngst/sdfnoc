@@ -1,0 +1,66 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "globalDependencies": ["turbo.json"],
+  "globalEnv": ["NODE_ENV"],
+  "tasks": {
+    "build": {
+      "dependsOn": ["^build"],
+      "outputs": ["dist/**", "*.tsbuildinfo"]
+    },
+    "dev": {
+      "cache": false,
+      "persistent": true
+    },
+    "safelist": {
+      "dependsOn": ["build"],
+      "outputs": ["**/safelist.ts", "**/safelist.temp.js", "apps/**/tailwind.safelist.js"]
+    },
+    "test": {
+      "dependsOn": ["build"],
+      "outputs": ["coverage/**"]
+    },
+    "test:snapshot": {
+      "dependsOn": ["build"],
+      "outputs": []
+    },
+    "lint": {
+      "outputs": []
+    },
+    "storybook": {
+      "cache": false,
+      "persistent": true
+    },
+    "storybook:watch": {
+      "cache": false,
+      "persistent": true
+    },
+    "storybook:docker": {
+      "cache": false,
+      "persistent": true
+    },
+    "build-storybook": {
+      "dependsOn": ["build"],
+      "outputs": ["storybook-static/**"]
+    },
+    "test-storybook": {
+      "dependsOn": ["build-storybook"],
+      "outputs": []
+    },
+    "test-storybook:ci": {
+      "dependsOn": ["build-storybook"],
+      "outputs": []
+    },
+    "chromatic": {
+      "dependsOn": ["build-storybook"],
+      "outputs": []
+    },
+    "chromatic:ci": {
+      "dependsOn": ["build-storybook"],
+      "outputs": []
+    },
+    "chromatic:accept": {
+      "dependsOn": ["build-storybook"],
+      "outputs": []
+    }
+  }
+}

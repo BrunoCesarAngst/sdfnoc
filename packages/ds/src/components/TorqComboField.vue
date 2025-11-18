@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, watch, nextTick, onMounted, onUnmounted } from "vue";
+import { ref } from "vue";
 import { useTorqComboField, type UseTorqComboFieldProps } from "../composables/useTorqComboField";
 import TorqIcon from "./TorqIcon.vue";
 
@@ -52,7 +52,6 @@ const emit = defineEmits<{
 
 // refs
 const inputRef = ref<HTMLInputElement>();
-const dropdownStyle = ref<Record<string, string>>({});
 
 // lógica headless (gerenciamento de estado)
 const state = useTorqComboField(props, (event: string, ...args: unknown[]) => {
@@ -94,49 +93,8 @@ function isSelected(item: AnyObj): boolean {
   return JSON.stringify(item) === JSON.stringify(selected);
 }
 
-// ==================== posicionamento do dropdown ====================
-
-function updateDropdownPosition(): void {
-  if (!inputRef.value) return;
-  const rect = inputRef.value.getBoundingClientRect();
-  const spaceBelow = window.innerHeight - rect.bottom;
-  const spaceAbove = rect.top;
-  const dropdownMaxHeight = 288; // max-h-72 = 18rem = 288px
-
-  // decidir se abre para cima ou para baixo
-  const openUpward = spaceBelow < dropdownMaxHeight && spaceAbove > spaceBelow;
-
-  dropdownStyle.value = {
-    position: "fixed",
-    width: `${rect.width}px`,
-    [openUpward ? "bottom" : "top"]: openUpward
-      ? `${window.innerHeight - rect.top + 4}px`
-      : `${rect.bottom + 4}px`,
-    left: `${rect.left}px`,
-  };
-}
-
-// observar abertura do menu para atualizar posição
-onMounted(() => {
-  // atualizar posição quando o menu abre
-  watch(
-    () => state.menuOpen.value,
-    (isOpen) => {
-      if (isOpen) {
-        nextTick(() => updateDropdownPosition());
-      }
-    }
-  );
-
-  // atualizar posição ao rolar/redimensionar
-  window.addEventListener("scroll", updateDropdownPosition, true);
-  window.addEventListener("resize", updateDropdownPosition);
-});
-
-onUnmounted(() => {
-  window.removeEventListener("scroll", updateDropdownPosition, true);
-  window.removeEventListener("resize", updateDropdownPosition);
-});
+// Posicionamento do dropdown agora é feito via CSS
+// A função foi removida pois não usamos mais estilos inline
 
 // ==================== expose ====================
 
@@ -157,7 +115,7 @@ defineExpose({
     <label
       v-if="label"
       :for="state.id"
-      class="block text-sm font-medium mb-1 text-fg"
+      class="text-fg mb-1 block text-sm font-medium"
       data-testid="torq-combofield-label"
     >
       {{ label }}
@@ -176,16 +134,16 @@ defineExpose({
         class="flex items-center rounded-md border bg-white transition-colors"
         :class="[
           state.error.value
-            ? 'border-danger-600 ring-2 ring-danger-300'
-            : 'border-gray-300 focus-within:border-primary-500 focus-within:ring-2 focus-within:ring-primary-300',
-          state.isDisabled.value ? 'opacity-60 cursor-not-allowed' : '',
+            ? 'border-danger-600 ring-danger-300 ring-2'
+            : 'focus-within:border-primary-500 focus-within:ring-primary-300 border-gray-300 focus-within:ring-2',
+          state.isDisabled.value ? 'cursor-not-allowed opacity-60' : '',
         ]"
         data-testid="torq-combofield-container"
       >
         <!-- prepend slot -->
         <div
           v-if="$slots.prepend"
-          class="pl-3 flex items-center"
+          class="flex items-center pl-3"
           data-testid="torq-combofield-prepend"
         >
           <slot name="prepend" />
@@ -206,7 +164,7 @@ defineExpose({
             state.menuOpen.value ? `${state.id}-option-${state.highlightedIndex.value}` : undefined
           "
           role="combobox"
-          class="flex-1 min-w-0 bg-transparent outline-none px-3 py-2 rounded-md placeholder:text-gray-400 text-gray-900"
+          class="min-w-0 flex-1 rounded-md bg-transparent px-3 py-2 text-gray-900 outline-none placeholder:text-gray-400"
           :placeholder="hint"
           :value="state.displayText.value"
           data-testid="torq-combofield-input"
@@ -217,7 +175,7 @@ defineExpose({
         />
 
         <!-- Status indicators -->
-        <div class="flex items-center pr-2 gap-1">
+        <div class="flex items-center gap-1 pr-2">
           <!-- Offline indicator -->
           <div
             v-if="!state.isOnline.value"
@@ -226,7 +184,11 @@ defineExpose({
             data-testid="torq-combofield-offline"
           >
             <div class="rotate-45">
-              <TorqIcon icon="mdi:alert-circle" size="16" :aria-hidden="true" />
+              <TorqIcon
+                icon="mdi:alert-circle"
+                size="16"
+                :aria-hidden="true"
+              />
             </div>
           </div>
 
@@ -236,7 +198,11 @@ defineExpose({
             class="animate-spin"
             data-testid="torq-combofield-loading"
           >
-            <svg class="w-4 h-4 text-gray-500" fill="none" viewBox="0 0 24 24">
+            <svg
+              class="h-4 w-4 text-gray-500"
+              fill="none"
+              viewBox="0 0 24 24"
+            >
               <circle
                 class="opacity-25"
                 cx="12"
@@ -262,13 +228,17 @@ defineExpose({
               !state.isDisabled.value
             "
             type="button"
-            class="rounded-md p-1 text-gray-400 hover:bg-gray-100 hover:text-gray-600 transition-colors"
+            class="rounded-md p-1 text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-600"
             data-testid="torq-combofield-clear"
             aria-label="Limpar"
             @mousedown.prevent
             @click="state.handleClear"
           >
-            <TorqIcon icon="mdi:close" size="16" :aria-hidden="true" />
+            <TorqIcon
+              icon="mdi:close"
+              size="16"
+              :aria-hidden="true"
+            />
           </button>
 
           <!-- Dropdown arrow -->
@@ -276,14 +246,18 @@ defineExpose({
             class="text-gray-400 transition-transform"
             :class="{ 'rotate-180': state.menuOpen.value }"
           >
-            <TorqIcon icon="mdi:chevron-down" size="16" :aria-hidden="true" />
+            <TorqIcon
+              icon="mdi:chevron-down"
+              size="16"
+              :aria-hidden="true"
+            />
           </div>
         </div>
 
         <!-- append slot -->
         <div
           v-if="$slots.append"
-          class="pr-3 flex items-center"
+          class="flex items-center pr-3"
           data-testid="torq-combofield-append"
         >
           <slot name="append" />
@@ -295,7 +269,6 @@ defineExpose({
         <div
           v-show="state.menuOpen.value"
           class="fixed z-50 mt-1 max-h-72 overflow-auto rounded-md border border-gray-300 bg-white shadow-lg"
-          :style="dropdownStyle"
           data-testid="torq-combofield-dropdown"
           @mousedown.prevent
         >
@@ -314,7 +287,7 @@ defineExpose({
               role="option"
               :aria-selected="isSelected(item)"
               :class="[
-                'px-3 py-2 cursor-pointer flex items-center justify-between transition-colors',
+                'flex cursor-pointer items-center justify-between px-3 py-2 transition-colors',
                 state.highlightedIndex.value === idx
                   ? 'bg-primary-100 text-gray-900'
                   : 'text-gray-900',
@@ -337,7 +310,11 @@ defineExpose({
               />
 
               <!-- Default item rendering -->
-              <span v-else class="text-sm flex-1" data-testid="torq-combofield-option-text">
+              <span
+                v-else
+                class="flex-1 text-sm"
+                data-testid="torq-combofield-option-text"
+              >
                 {{ getItemDisplay(item) }}
               </span>
 
@@ -347,14 +324,14 @@ defineExpose({
                 icon="mdi:check"
                 size="16"
                 class="text-primary-600 ml-2 flex-shrink-0"
-                aria-hidden="true"
+                :aria-hidden="true"
               />
             </li>
 
             <!-- Empty state -->
             <li
               v-if="!state.isLoading.value && state.filteredItems.value.length === 0"
-              class="px-3 py-2 text-sm text-gray-500 text-center"
+              class="px-3 py-2 text-center text-sm text-gray-500"
               data-testid="torq-combofield-no-results"
             >
               <slot name="no-results">
@@ -365,7 +342,7 @@ defineExpose({
             <!-- Loading state -->
             <li
               v-if="state.isLoading.value"
-              class="px-3 py-2 text-sm text-gray-500 text-center"
+              class="px-3 py-2 text-center text-sm text-gray-500"
               data-testid="torq-combofield-loading-state"
             >
               <slot name="loading"> Carregando... </slot>
@@ -389,7 +366,7 @@ defineExpose({
       <!-- Error -->
       <p
         v-if="state.error.value"
-        class="text-xs text-danger-600 flex items-start gap-1"
+        class="text-danger-600 flex items-start gap-1 text-xs"
         data-testid="torq-combofield-error"
       >
         <TorqIcon

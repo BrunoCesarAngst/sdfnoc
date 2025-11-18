@@ -1,11 +1,11 @@
-import { http, HttpResponse } from "msw";
+import { http, HttpResponse, passthrough } from "msw";
 
-import { OpcionalServiceMock } from "./opcionalService";
-import { ServicoServiceMock } from "./servicoService";
 import { EntidadeServiceMock } from "./entidadeService";
+import { OpcionalServiceMock } from "./opcionalService";
+import { generateProductConfig, generateProductConfigs } from "./product-config.mock";
 import { RegraServiceMock } from "./regraService";
-import type { Opcional, Servico, Entidade, Regra, ProductConfig } from "./types";
-import { generateProductConfigs, generateProductConfig } from "./product-config.mock";
+import { ServicoServiceMock } from "./servicoService";
+import type { Entidade, Opcional, ProductConfig, Regra, Servico } from "./types";
 import { validateConfig } from "./validate-config";
 
 const opcSvc = new OpcionalServiceMock();
@@ -23,6 +23,13 @@ const toNumber = (value: unknown): number | null => {
 };
 
 export const handlers = [
+  // Handlers para fazer bypass de APIs externas de ícones
+  // IMPORTANTE: Estes handlers devem estar ANTES dos outros handlers
+  // para garantir que sejam processados primeiro
+  http.get("https://api.iconify.design/*", () => passthrough()),
+  http.get("https://api.unisvg.com/*", () => passthrough()),
+  http.get("https://api.simplesvg.com/*", () => passthrough()),
+
   http.get("/api/opcionais", async () => {
     const data = await opcSvc.listar();
     return HttpResponse.json(data);
@@ -184,7 +191,12 @@ export const handlers = [
           versao: "1.0",
           alteracoes: [
             { tipo: "adicionado", campo: "regra.nova", valor: "Nova regra adicionada" },
-            { tipo: "modificado", campo: "entidade.existente", valorAntigo: "Valor antigo", valorNovo: "Valor novo" },
+            {
+              tipo: "modificado",
+              campo: "entidade.existente",
+              valorAntigo: "Valor antigo",
+              valorNovo: "Valor novo",
+            },
             { tipo: "removido", campo: "regra.antiga", valor: "Regra removida" },
           ],
         },
@@ -192,9 +204,7 @@ export const handlers = [
           id: `${id}-comparacao`,
           nome: `Contexto ${id} (Comparação)`,
           versao: "2.0",
-          alteracoes: [
-            { tipo: "adicionado", campo: "config.nova", valor: "Nova configuração" },
-          ],
+          alteracoes: [{ tipo: "adicionado", campo: "config.nova", valor: "Nova configuração" }],
         },
       ],
       diferencas: {

@@ -44,7 +44,7 @@ function setupErrorHandler(app: ReturnType<typeof createApp>): void {
       {
         info,
         instance,
-      }
+      },
     );
 
     // Extrair nome do componente se disponível
@@ -63,7 +63,7 @@ function setupErrorHandler(app: ReturnType<typeof createApp>): void {
           componentName,
           componentProps: (instance as { $?: { props?: unknown } })?.$?.props,
         },
-      }
+      },
     );
 
     // Mostrar notificação visual
@@ -79,7 +79,7 @@ function setupErrorHandler(app: ReturnType<typeof createApp>): void {
  */
 function displayInitError(error: unknown, appElement: HTMLElement): void {
   appElement.innerHTML = `
-    <div style="padding: 2rem; font-family: monospace; color: red;">
+    <div class="p-8 font-mono text-red-600">
       <h1>Erro ao carregar a aplicação</h1>
       <pre>${error instanceof Error ? error.message : String(error)}</pre>
       <p>Verifique o console do navegador para mais detalhes.</p>

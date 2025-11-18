@@ -1,7 +1,6 @@
 <script setup lang="ts">
-import { inject, computed, ref, watch, onMounted, nextTick } from "vue";
-import type { UseTorqSplitterReturn } from "../composables/useTorqSplitter";
-import type { UseTorqSplitterProps } from "../composables/useTorqSplitter";
+import { computed, inject, nextTick, onMounted, ref, watch } from "vue";
+import type { UseTorqSplitterProps, UseTorqSplitterReturn } from "../composables/useTorqSplitter";
 
 defineOptions({
   name: "TorqSplitterPanel",
@@ -48,20 +47,6 @@ const panelSize = computed(() => {
   return splitterState?.panelSizes.value.get(props.id) || 0;
 });
 
-const panelStyle = computed(() => {
-  const size = panelSize.value;
-  const sizeValue = size > 0 ? `${size}px` : "0px";
-
-  return {
-    [isHorizontal.value ? "width" : "height"]: sizeValue,
-    [isHorizontal.value ? "minWidth" : "minHeight"]: sizeValue,
-    [isHorizontal.value ? "maxWidth" : "maxHeight"]: sizeValue,
-    flexShrink: 0,
-    flexGrow: 0,
-    overflow: "auto",
-  };
-});
-
 const gutterClasses = computed(() => {
   const base = [
     "flex-shrink-0",
@@ -103,6 +88,15 @@ const handleGutterMouseDown = (event: MouseEvent | globalThis.TouchEvent): void 
   splitterState.startResize(props.id, event);
 };
 
+const handleGutterKeyDown = (event: KeyboardEvent): void => {
+  // Handler para eventos de teclado - não suporta redimensionamento por teclado ainda
+  // Enter e Space apenas focam o elemento para acessibilidade
+  if (event.key === "Enter" || event.key === " ") {
+    event.preventDefault();
+    // Redimensionamento por teclado requereria implementação adicional
+  }
+};
+
 // Registrar painel no splitter
 onMounted(() => {
   if (splitterProps?.panels && !splitterProps.panels.find((p) => p.id === props.id)) {
@@ -121,7 +115,7 @@ onMounted(() => {
                 : typeof props.size === "number"
                   ? props.size
                   : parseFloat(props.size)
-              : defaultSize
+              : defaultSize,
           );
         }
       }
@@ -133,7 +127,7 @@ watch(
   () => panelSize.value,
   (newSize) => {
     emit("resize", newSize);
-  }
+  },
 );
 </script>
 
@@ -142,8 +136,9 @@ watch(
   <div
     v-if="!collapsed || panelSize > 0"
     ref="panelRef"
-    :style="panelStyle"
-    class="overflow-auto bg-white dark:bg-gray-900"
+    class="torq-splitter-panel overflow-auto bg-white dark:bg-gray-900"
+    :class="isHorizontal ? 'torq-splitter-panel-horizontal' : 'torq-splitter-panel-vertical'"
+    :data-size="panelSize"
     data-testid="torq-splitter-panel"
     :data-panel-id="id"
   >
@@ -155,9 +150,8 @@ watch(
     v-if="resizable && !collapsed && $slots.default"
     ref="gutterRef"
     :class="gutterClasses"
-    :style="{
-      [isHorizontal ? 'width' : 'height']: `${splitterProps?.gutterSize || 8}px`,
-    }"
+    :data-gutter-size="splitterProps?.gutterSize || 8"
+    :data-orientation="isHorizontal ? 'horizontal' : 'vertical'"
     data-testid="torq-splitter-gutter"
     role="separator"
     :aria-orientation="isHorizontal ? 'vertical' : 'horizontal'"
@@ -165,8 +159,7 @@ watch(
     tabindex="0"
     @mousedown="handleGutterMouseDown"
     @touchstart="handleGutterMouseDown"
-    @keydown.enter.prevent="handleGutterMouseDown"
-    @keydown.space.prevent="handleGutterMouseDown"
+    @keydown="handleGutterKeyDown"
   >
     <div :class="gutterHandleClasses">
       <div
@@ -174,7 +167,7 @@ watch(
           'bg-gray-400',
           'dark:bg-gray-500',
           'rounded-full',
-          isHorizontal ? 'w-1 h-8' : 'h-1 w-8',
+          isHorizontal ? 'h-8 w-1' : 'h-1 w-8',
         ]"
       ></div>
     </div>
@@ -182,5 +175,29 @@ watch(
 </template>
 
 <style scoped>
-/* Estilos são aplicados via classes Tailwind */
+.torq-splitter-panel {
+  flex-shrink: 0;
+  flex-grow: 0;
+  overflow: auto;
+}
+
+.torq-splitter-panel-horizontal[data-size] {
+  width: attr(data-size px);
+  min-width: attr(data-size px);
+  max-width: attr(data-size px);
+}
+
+.torq-splitter-panel-vertical[data-size] {
+  height: attr(data-size px);
+  min-height: attr(data-size px);
+  max-height: attr(data-size px);
+}
+
+.torq-splitter-gutter[data-orientation="horizontal"][data-gutter-size] {
+  width: attr(data-gutter-size px);
+}
+
+.torq-splitter-gutter[data-orientation="vertical"][data-gutter-size] {
+  height: attr(data-gutter-size px);
+}
 </style>

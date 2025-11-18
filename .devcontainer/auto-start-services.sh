@@ -133,14 +133,14 @@ start_service() {
   fi
 }
 
-# Iniciar Playground
-start_service "playground" "pnpm --filter @torq/playground dev" "5173"
+# Iniciar Playground usando Turborepo
+start_service "playground" "pnpm turbo dev --filter=@torq/playground" "5173"
 
 # Aguardar um pouco antes de iniciar o Storybook
 sleep 2
 
-# Iniciar Storybook
-start_service "storybook" "pnpm --filter @torq/docs storybook" "6006"
+# Iniciar Storybook usando Turborepo
+start_service "storybook" "pnpm turbo storybook --filter=@torq/docs" "6006"
 
 echo ""
 separator

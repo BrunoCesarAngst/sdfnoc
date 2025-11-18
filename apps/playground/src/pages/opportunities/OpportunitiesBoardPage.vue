@@ -2,7 +2,7 @@
 import { ref, computed, onMounted } from "vue";
 import { useOpportunitiesBoard } from "../../composables/useOpportunitiesBoard";
 import type { Opportunity, OpportunityStageId, OpportunityStage } from "../../types/opportunities";
-import { TorqBtn, TorqDialog, TorqInput, TorqComboField, TorqIcon } from "@torq/ds";
+import { TorqBtn, TorqDialog, TorqInput, TorqComboField, TorqDateField, TorqIcon } from "@torq/ds";
 import OpportunityBoard from "../../components/opportunities/OpportunityBoard.vue";
 import OpportunityFilters from "../../components/opportunities/OpportunityFilters.vue";
 import OpportunityStatusLegend from "../../components/opportunities/OpportunityStatusLegend.vue";
@@ -112,6 +112,33 @@ const uniqueCities = computed(() => {
     if (opp.city) cities.add(opp.city);
   });
   return Array.from(cities).sort();
+});
+
+// Computed para converter stageId (string) em objeto para TorqComboField
+const newOpportunityStage = computed({
+  get: () => {
+    const stageId = newOpportunityForm.value.stageId;
+    const stage = stages.value.find((s: OpportunityStage) => s.id === stageId);
+    return stage ? { value: stage.id, label: stage.name } : null;
+  },
+  set: (value: { value: OpportunityStageId; label: string } | null) => {
+    if (value) {
+      newOpportunityForm.value.stageId = value.value;
+    }
+  },
+});
+
+const editOpportunityStage = computed({
+  get: () => {
+    const stageId = editOpportunityForm.value.stageId;
+    const stage = stages.value.find((s: OpportunityStage) => s.id === stageId);
+    return stage ? { value: stage.id, label: stage.name } : null;
+  },
+  set: (value: { value: OpportunityStageId; label: string } | null) => {
+    if (value) {
+      editOpportunityForm.value.stageId = value.value;
+    }
+  },
 });
 
 // Carregar dados ao montar
@@ -431,7 +458,7 @@ function handleUpdateOpportunityInline(opportunityId: string, updates: Partial<O
           placeholder="0"
         />
         <TorqComboField
-          v-model="newOpportunityForm.stageId"
+          v-model="newOpportunityStage"
           label="Etapa"
           :itens="
             stages.map((s: { id: OpportunityStageId; name: string }) => ({
@@ -499,7 +526,7 @@ function handleUpdateOpportunityInline(opportunityId: string, updates: Partial<O
           placeholder="0"
         />
         <TorqComboField
-          v-model="editOpportunityForm.stageId"
+          v-model="editOpportunityStage"
           label="Etapa"
           :itens="
             stages.map((s: { id: OpportunityStageId; name: string }) => ({

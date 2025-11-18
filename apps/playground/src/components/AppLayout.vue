@@ -1,18 +1,18 @@
 <script setup lang="ts">
-import { computed, ref } from "vue";
-import { useRoute, useRouter } from "vue-router";
 import {
-  TorqBtn,
-  TorqIcon,
-  TorqBreadcrumb,
   TorqAvatar,
-  TorqHeader,
-  useTorqDarkMode,
-  TorqNotificationContainer,
+  TorqBreadcrumb,
+  TorqBtn,
   TorqErrorDashboard,
+  TorqHeader,
+  TorqIcon,
+  TorqNotificationContainer,
   getGlobalNotifications,
+  useTorqDarkMode,
   type TorqHeaderNavigationItem,
 } from "@torq/ds";
+import { computed, ref } from "vue";
+import { useRoute, useRouter } from "vue-router";
 
 const route = useRoute();
 const router = useRouter();
@@ -107,10 +107,10 @@ if (typeof window !== "undefined") {
 </script>
 
 <template>
-  <div class="min-h-screen w-screen flex flex-col bg-bg">
+  <div class="bg-bg flex min-h-screen w-screen flex-col">
     <TorqHeader
-      class="shrink-0"
       v-model:search-term="searchTerm"
+      class="shrink-0"
       app-name="Torq Playground"
       app-subtitle="Design System em ação"
       :logo="{ src: '/logo.svg', alt: 'Torq' }"
@@ -133,15 +133,29 @@ if (typeof window !== "undefined") {
           title="Dashboard de Erros (Ctrl+Shift+E)"
           @click="toggleErrorDashboard"
         >
-          <TorqIcon icon="mdi:view-dashboard" size="20" />
+          <TorqIcon
+            icon="mdi:view-dashboard"
+            size="20"
+          />
         </TorqBtn>
-        <TorqBtn variant="ghost" size="sm" aria-label="Alternar tema" @click="toggleTheme">
-          <TorqIcon :icon="headerIsDark ? 'mdi:weather-sunny' : 'mdi:weather-night'" size="20" />
+        <TorqBtn
+          variant="ghost"
+          size="sm"
+          aria-label="Alternar tema"
+          @click="toggleTheme"
+        >
+          <TorqIcon
+            :icon="headerIsDark ? 'mdi:weather-sunny' : 'mdi:weather-night'"
+            size="20"
+          />
         </TorqBtn>
       </template>
 
       <template #avatar>
-        <TorqAvatar initials="BA" size="sm" />
+        <TorqAvatar
+          initials="BA"
+          size="sm"
+        />
       </template>
 
       <template #secondary-left>
@@ -149,14 +163,23 @@ if (typeof window !== "undefined") {
       </template>
 
       <template #mobile-extra>
-        <TorqBtn variant="ghost" size="md" class="justify-start" @click="toggleErrorDashboard">
-          <TorqIcon icon="mdi:view-dashboard" size="18" class="mr-2" />
+        <TorqBtn
+          variant="ghost"
+          size="md"
+          class="justify-start"
+          @click="toggleErrorDashboard"
+        >
+          <TorqIcon
+            icon="mdi:view-dashboard"
+            size="18"
+            class="mr-2"
+          />
           Dashboard de Erros
         </TorqBtn>
       </template>
     </TorqHeader>
 
-    <main class="flex-1 w-full overflow-auto px-4 md:px-6 py-6">
+    <main class="w-full flex-1 overflow-auto px-4 py-6 md:px-6">
       <slot />
     </main>
 

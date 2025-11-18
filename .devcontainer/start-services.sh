@@ -43,36 +43,15 @@ success "pnpm encontrado ($(pnpm --version))"
 # Verificar se os packages foram buildados
 step "Verificando packages..."
 if [ ! -d "packages/tokens/dist" ] || [ ! -d "packages/ds/dist" ]; then
-  warning "Packages não encontrados. Executando build..."
+  warning "Packages não encontrados. Executando build com Turborepo..."
   if ! pnpm build:packages 2>&1; then
     error "Falha ao buildar packages. Execute: pnpm build:packages"
   fi
 fi
 success "Packages verificados"
 
-# Verificar se concurrently está disponível
-step "Verificando npx..."
-if ! command -v npx &> /dev/null; then
-  error "npx não encontrado. Verifique a instalação do Node.js."
-fi
-success "npx encontrado"
-
-# Iniciar serviços em modo watch
-step "Iniciando serviços em modo watch..."
-echo ""
-echo -e "${GREEN}Serviços que serão iniciados:${NC}"
-echo "  • @torq/tokens (modo watch)"
-echo "  • @torq/ds (modo watch)"
-echo "  • @torq/playground (servidor de desenvolvimento)"
-echo ""
-echo -e "${YELLOW}Aguardando serviços iniciarem...${NC}"
-echo -e "${BLUE}As portas serão forwardadas automaticamente:${NC}"
-echo "  • Playground: http://localhost:5173"
-echo "  • Storybook: http://localhost:6006 (se iniciar)"
-echo ""
-
-# Iniciar serviços usando concurrently (incluindo Storybook)
-step "Iniciando todos os serviços em modo watch..."
+# Iniciar serviços em modo watch com Turborepo
+step "Iniciando todos os serviços em modo watch com Turborepo..."
 echo ""
 echo -e "${GREEN}Serviços que serão iniciados:${NC}"
 echo "  • @torq/tokens (modo watch)"
@@ -80,14 +59,17 @@ echo "  • @torq/ds (modo watch)"
 echo "  • @torq/playground (servidor de desenvolvimento)"
 echo "  • @torq/docs (Storybook)"
 echo ""
+echo -e "${YELLOW}Aguardando serviços iniciarem...${NC}"
+echo -e "${BLUE}As portas serão forwardadas automaticamente:${NC}"
+echo "  • Playground: http://localhost:5173"
+echo "  • Storybook: http://localhost:6006"
+echo ""
+echo -e "${BLUE}ℹ${NC} Turborepo gerencia automaticamente:"
+echo "  • Ordem de execução baseada em dependências"
+echo "  • Paralelização quando possível"
+echo "  • Hot reload preservado"
+echo ""
 
-# Iniciar serviços usando concurrently
-npx concurrently \
-  --kill-others-on-fail=false \
-  -c "blue,green,yellow,magenta" \
-  --names "tokens,ds,playground,storybook" \
-  "pnpm --filter @torq/tokens dev" \
-  "pnpm --filter @torq/ds dev" \
-  "pnpm --filter @torq/playground dev" \
-  "pnpm --filter @torq/docs storybook"
+# Iniciar serviços usando Turborepo (gerencia ordem e paralelização automaticamente)
+pnpm turbo dev
 

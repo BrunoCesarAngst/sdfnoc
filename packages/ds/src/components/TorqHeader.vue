@@ -98,61 +98,32 @@ const {
 const headerClasses = computed(() => {
   return [
     "sticky top-0 z-50 w-full transition-all duration-300 ease-in-out",
-    isScrolled.value ? "backdrop-blur-md" : "",
+    isScrolled.value ? "backdrop-blur-md torq-header-scrolled" : "",
   ];
-});
-
-// Computed para estilos inline do header (usando tokens)
-const headerStyles = computed(() => {
-  return {
-    backgroundColor: isScrolled.value
-      ? "var(--color-bg-surface-elevated)"
-      : "var(--color-bg-surface-elevated)",
-    boxShadow: isScrolled.value ? "var(--shadow-sm)" : "none",
-    borderBottom: `1px solid var(--color-border-subtle)`,
-    height: "var(--size-header-height)",
-  };
 });
 
 // Computed para classes do container principal
 const containerClasses = computed(() => {
   return ["max-w-7xl mx-auto", "flex items-center justify-between"];
 });
-
-// Computed para estilos do container (usando tokens)
-const containerStyles = computed(() => {
-  return {
-    paddingLeft: "var(--spacing-4)",
-    paddingRight: "var(--spacing-4)",
-    gap: "var(--spacing-4)",
-  };
-});
 </script>
 
 <template>
   <header
     :class="headerClasses"
-    :style="headerStyles"
+    class="torq-header-base"
     data-component="torq-header"
     role="banner"
     aria-label="Cabeçalho principal"
   >
     <div
       :class="containerClasses"
-      :style="containerStyles"
+      class="torq-header-container"
     >
       <!-- Zona Esquerda: Identidade + Contexto -->
-      <div
-        class="flex min-w-0 flex-shrink-0 items-center"
-        style="gap: var(--spacing-3)"
-      >
+      <div class="torq-header-left-zone flex min-w-0 flex-shrink-0 items-center">
         <button
           class="torq-header-brand-button flex touch-manipulation items-center text-left transition-colors focus-visible:outline-none"
-          style="
-            gap: var(--spacing-2_5);
-            border-radius: var(--radius-lg);
-            padding: var(--spacing-2) var(--spacing-2);
-          "
           :aria-label="appName"
           @click="handleLogoClick"
         >
@@ -161,33 +132,17 @@ const containerStyles = computed(() => {
               <img
                 :src="logo.src"
                 :alt="logo.alt || appName"
-                class="flex-shrink-0 object-contain"
-                style="
-                  height: var(--spacing-7);
-                  width: var(--spacing-7);
-                  border-radius: var(--radius-md);
-                "
+                class="torq-header-logo flex-shrink-0 object-contain"
               />
             </template>
             <template v-else>
-              <div
-                class="flex min-w-0 flex-col"
-                style="line-height: var(--line-height-tight)"
-              >
-                <span
-                  class="truncate"
-                  style="
-                    color: var(--color-fg-strong);
-                    font-size: var(--text-sm);
-                    font-weight: var(--font-weight-semibold);
-                  "
-                >
+              <div class="torq-header-app-name flex min-w-0 flex-col">
+                <span class="torq-header-app-name-text truncate">
                   {{ appName }}
                 </span>
                 <span
                   v-if="appSubtitle"
-                  class="hidden truncate sm:block"
-                  style="color: var(--color-fg-muted); font-size: var(--text-xs)"
+                  class="torq-header-app-subtitle hidden truncate sm:block"
                 >
                   {{ appSubtitle }}
                 </span>
@@ -200,14 +155,9 @@ const containerStyles = computed(() => {
       <!-- Zona Centro: Navegação Principal -->
       <nav
         v-if="hasNavigation || slots.navigation"
-        class="hidden flex-1 items-center justify-center lg:flex"
+        class="torq-header-navigation hidden flex-1 items-center justify-center lg:flex"
         role="navigation"
         aria-label="Navegação principal"
-        style="
-          gap: var(--spacing-1);
-          padding-left: var(--spacing-4);
-          padding-right: var(--spacing-4);
-        "
       >
         <slot
           name="navigation"
@@ -243,20 +193,16 @@ const containerStyles = computed(() => {
       </nav>
 
       <!-- Zona Direita: Ações Rápidas + Busca + Usuário -->
-      <div
-        class="flex flex-shrink-0 items-center"
-        style="gap: var(--spacing-2)"
-      >
+      <div class="torq-header-right-zone flex flex-shrink-0 items-center">
         <!-- Área de Ações Rápidas (Slot) -->
         <slot name="quick-actions" />
 
         <!-- Busca - Desktop -->
         <div
           v-if="showSearch"
-          class="hidden flex-shrink-0 items-center md:flex"
+          class="torq-header-search hidden flex-shrink-0 items-center md:flex"
           role="search"
           aria-label="Busca"
-          style="gap: var(--spacing-2)"
         >
           <slot
             name="search"
@@ -264,15 +210,12 @@ const containerStyles = computed(() => {
             :set-search-term="handleSearchInput"
             :submit="handleSearch"
           >
-            <div
-              class="relative flex items-center"
-              style="width: 14rem"
-            >
+            <div class="torq-header-search-input-wrapper relative flex items-center">
               <div class="pointer-events-none absolute top-1/2 left-3 z-10 -translate-y-1/2">
                 <TorqIcon
                   icon="mdi:magnify"
                   size="18"
-                  style="color: var(--color-fg-muted)"
+                  class="text-fg-muted"
                 />
               </div>
               <TorqInput
@@ -280,8 +223,7 @@ const containerStyles = computed(() => {
                 type="search"
                 :placeholder="searchPlaceholder"
                 size="sm"
-                class="w-full"
-                style="padding-left: var(--spacing-10)"
+                class="torq-header-search-input w-full"
                 data-header-search-input
                 :aria-label="`${searchPlaceholder} (Pressione Ctrl+K para focar)`"
                 @update:model-value="handleSearchInput"
@@ -290,28 +232,11 @@ const containerStyles = computed(() => {
               <!-- Dica de atalho de teclado (visível apenas quando não está focado) -->
               <span
                 v-if="!searchFocused && !searchQuery"
-                class="pointer-events-none absolute top-1/2 right-3 hidden -translate-y-1/2 text-xs md:block"
-                style="color: var(--color-fg-muted)"
+                class="text-fg-muted pointer-events-none absolute top-1/2 right-3 hidden -translate-y-1/2 text-xs md:block"
               >
-                <kbd
-                  class="rounded px-1.5 py-0.5"
-                  style="
-                    background-color: var(--color-bg-subtle);
-                    border: 1px solid var(--color-border-subtle);
-                  "
-                >
-                  Ctrl
-                </kbd>
+                <kbd class="torq-header-kbd rounded px-1.5 py-0.5"> Ctrl </kbd>
                 <span class="mx-1">+</span>
-                <kbd
-                  class="rounded px-1.5 py-0.5"
-                  style="
-                    background-color: var(--color-bg-subtle);
-                    border: 1px solid var(--color-border-subtle);
-                  "
-                >
-                  K
-                </kbd>
+                <kbd class="torq-header-kbd rounded px-1.5 py-0.5"> K </kbd>
               </span>
             </div>
           </slot>
@@ -335,7 +260,7 @@ const containerStyles = computed(() => {
             <TorqIcon
               :icon="themeIcon"
               size="20"
-              style="color: var(--color-fg-muted)"
+              class="text-fg-muted"
             />
           </TorqBtn>
         </slot>
@@ -374,21 +299,12 @@ const containerStyles = computed(() => {
       <div
         v-if="mobileMenuOpen"
         id="torq-header-mobile-menu"
-        class="lg:hidden"
+        class="torq-header-mobile-menu lg:hidden"
         data-testid="torq-header-mobile-menu"
         role="navigation"
         aria-label="Menu mobile"
-        style="background-color: var(--color-bg-surface-elevated); box-shadow: var(--shadow-xl)"
       >
-        <div
-          class="mx-auto max-w-7xl"
-          style="
-            padding: var(--spacing-4);
-            display: flex;
-            flex-direction: column;
-            gap: var(--spacing-2);
-          "
-        >
+        <div class="torq-header-mobile-menu-content mx-auto max-w-7xl">
           <!-- Mobile Search -->
           <div
             v-if="showSearch"
@@ -407,7 +323,7 @@ const containerStyles = computed(() => {
                   <TorqIcon
                     icon="mdi:magnify"
                     size="20"
-                    style="color: var(--color-fg-muted)"
+                    class="text-fg-muted"
                   />
                 </div>
                 <TorqInput
@@ -469,14 +385,10 @@ const containerStyles = computed(() => {
     <!-- Secondary Row (Breadcrumbs, etc) -->
     <div
       v-if="slots['secondary-left'] || slots['secondary-right'] || breadcrumbItems?.length"
-      style="
-        background-color: var(--color-bg-subtle);
-        border-top: 1px solid var(--color-border-subtle);
-      "
+      class="torq-header-secondary-row"
     >
       <div
-        class="mx-auto flex max-w-7xl items-center justify-between"
-        style="padding: var(--spacing-2_5) var(--spacing-4); gap: var(--spacing-4)"
+        class="torq-header-secondary-row-content mx-auto flex max-w-7xl items-center justify-between"
       >
         <div class="min-w-0 flex-1">
           <!-- Slot permite customização completa -->
@@ -488,10 +400,7 @@ const containerStyles = computed(() => {
             />
           </slot>
         </div>
-        <div
-          class="flex flex-shrink-0 items-center"
-          style="gap: var(--spacing-2)"
-        >
+        <div class="torq-header-secondary-right flex flex-shrink-0 items-center">
           <slot name="secondary-right" />
         </div>
       </div>
@@ -527,5 +436,111 @@ button:focus-visible {
   outline-offset: 2px;
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-focus-ring);
+}
+
+/* Header base styles */
+.torq-header-base {
+  background-color: var(--color-bg-surface-elevated);
+  border-bottom: 1px solid var(--color-border-subtle);
+  height: var(--size-header-height);
+}
+
+.torq-header-scrolled {
+  box-shadow: var(--shadow-sm);
+}
+
+.torq-header-container {
+  padding-left: var(--spacing-4);
+  padding-right: var(--spacing-4);
+  gap: var(--spacing-4);
+}
+
+/* Left zone */
+.torq-header-left-zone {
+  gap: var(--spacing-3);
+}
+
+.torq-header-brand-button {
+  gap: var(--spacing-2_5);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-2) var(--spacing-2);
+}
+
+.torq-header-logo {
+  height: var(--spacing-7);
+  width: var(--spacing-7);
+  border-radius: var(--radius-md);
+}
+
+.torq-header-app-name {
+  line-height: var(--line-height-tight);
+}
+
+.torq-header-app-name-text {
+  color: var(--color-fg-strong);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+.torq-header-app-subtitle {
+  color: var(--color-fg-muted);
+  font-size: var(--text-xs);
+}
+
+/* Navigation */
+.torq-header-navigation {
+  gap: var(--spacing-1);
+  padding-left: var(--spacing-4);
+  padding-right: var(--spacing-4);
+}
+
+/* Right zone */
+.torq-header-right-zone {
+  gap: var(--spacing-2);
+}
+
+.torq-header-search {
+  gap: var(--spacing-2);
+}
+
+.torq-header-search-input-wrapper {
+  width: 14rem;
+}
+
+.torq-header-search-input {
+  padding-left: var(--spacing-10);
+}
+
+.torq-header-kbd {
+  background-color: var(--color-bg-subtle);
+  border: 1px solid var(--color-border-subtle);
+}
+
+/* Mobile menu */
+.torq-header-mobile-menu {
+  background-color: var(--color-bg-surface-elevated);
+  box-shadow: var(--shadow-xl);
+}
+
+.torq-header-mobile-menu-content {
+  padding: var(--spacing-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+}
+
+/* Secondary row */
+.torq-header-secondary-row {
+  background-color: var(--color-bg-subtle);
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.torq-header-secondary-row-content {
+  padding: var(--spacing-2_5) var(--spacing-4);
+  gap: var(--spacing-4);
+}
+
+.torq-header-secondary-right {
+  gap: var(--spacing-2);
 }
 </style>

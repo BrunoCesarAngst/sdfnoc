@@ -24,6 +24,9 @@ storybook-static
 .vite
 .cache
 
+# Turborepo cache
+.turbo
+
 # Editor directories and files
 .vscode/*
 !.vscode/settings.json

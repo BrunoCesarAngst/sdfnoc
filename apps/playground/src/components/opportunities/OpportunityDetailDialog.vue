@@ -1,19 +1,19 @@
 <script setup lang="ts">
+import {
+  TorqBtn,
+  TorqComboField,
+  TorqDateField,
+  TorqDialog,
+  TorqIcon,
+  TorqInput,
+  TorqTabs,
+} from "@torq/ds";
 import { computed, ref, watch } from "vue";
 import type {
   Opportunity,
   OpportunityHistoryEvent,
   OpportunityStageId,
 } from "../../types/opportunities";
-import {
-  TorqDialog,
-  TorqIcon,
-  TorqBtn,
-  TorqInput,
-  TorqComboField,
-  TorqDateField,
-  TorqTabs,
-} from "@torq/ds";
 
 defineOptions({
   name: "OpportunityDetailDialog",
@@ -64,7 +64,7 @@ const editForm = ref({
 // Inicializar formulário quando a oportunidade mudar
 watch(
   () => props.opportunity,
-  (opportunity) => {
+  (opportunity: Opportunity | null) => {
     if (opportunity) {
       if (!isEditing.value) {
         editForm.value = {
@@ -336,7 +336,7 @@ function isLongText(text: string | undefined): boolean {
       <!-- Conteúdo Principal -->
       <div class="flex min-h-0 flex-1 gap-4 overflow-hidden">
         <!-- Coluna Esquerda (55%) - Informações Principais -->
-        <div class="min-w-0 flex-[11] overflow-y-auto pr-3">
+        <div class="min-w-0 flex-11 overflow-y-auto pr-3">
           <!-- Informações Principais -->
           <div class="space-y-4">
             <!-- Modo Leitura -->
@@ -444,7 +444,7 @@ function isLongText(text: string | undefined): boolean {
                             'bg-warning-600': opportunity.score >= 30 && opportunity.score < 70,
                             'bg-success-600': opportunity.score >= 70,
                           }"
-                          :style="{ width: `${opportunity.score}%` }"
+                          :data-width="opportunity.score"
                         />
                       </div>
                     </div>
@@ -1308,5 +1308,71 @@ textarea::-webkit-scrollbar-thumb:hover {
 
 .dark .max-h-96::-webkit-scrollbar-thumb:hover {
   background: #64748b;
+}
+
+/* Score bar width based on data-width attribute */
+div[data-width] {
+  width: calc(var(--score-width, 0) * 1%);
+}
+
+div[data-width="0"] {
+  width: 0%;
+}
+div[data-width="1"] {
+  width: 1%;
+}
+div[data-width="2"] {
+  width: 2%;
+}
+div[data-width="3"] {
+  width: 3%;
+}
+div[data-width="4"] {
+  width: 4%;
+}
+div[data-width="5"] {
+  width: 5%;
+}
+div[data-width="6"] {
+  width: 6%;
+}
+div[data-width="7"] {
+  width: 7%;
+}
+div[data-width="8"] {
+  width: 8%;
+}
+div[data-width="9"] {
+  width: 9%;
+}
+div[data-width="10"] {
+  width: 10%;
+}
+div[data-width="20"] {
+  width: 20%;
+}
+div[data-width="30"] {
+  width: 30%;
+}
+div[data-width="40"] {
+  width: 40%;
+}
+div[data-width="50"] {
+  width: 50%;
+}
+div[data-width="60"] {
+  width: 60%;
+}
+div[data-width="70"] {
+  width: 70%;
+}
+div[data-width="80"] {
+  width: 80%;
+}
+div[data-width="90"] {
+  width: 90%;
+}
+div[data-width="100"] {
+  width: 100%;
 }
 </style>

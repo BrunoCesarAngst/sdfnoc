@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed } from "vue";
-import type { StepSection } from "../types/product-configurator";
 import type { ProductConfig } from "../types/product-config";
-import TorqSection from "./TorqSection.vue";
+import type { StepSection } from "../types/product-configurator";
 import TorqConfiguratorField from "./TorqConfiguratorField.vue";
+import TorqSection from "./TorqSection.vue";
 
 defineOptions({
   name: "TorqConfiguratorSection",
@@ -57,24 +57,22 @@ const layoutClass = computed(() => {
   }
   return "space-y-4";
 });
-
-// Estilo dinâmico para grid com número de colunas customizado (> 6)
-const gridStyle = computed(() => {
-  if (props.section.layout === "grid" && props.section.columns) {
-    const columns = Math.max(1, props.section.columns); // Garantir valor mínimo de 1
-    if (columns > 6) {
-      return {
-        gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`,
-      };
-    }
-  }
-  return {};
-});
 </script>
 
 <template>
-  <TorqSection :title="section.title" :description="section.description">
-    <div :class="layoutClass" :style="gridStyle">
+  <TorqSection
+    :title="section.title"
+    :description="section.description"
+  >
+    <div
+      :class="layoutClass"
+      :data-columns="
+        props.section.layout === 'grid' && props.section.columns && props.section.columns > 6
+          ? props.section.columns
+          : undefined
+      "
+      class="torq-configurator-grid"
+    >
       <TorqConfiguratorField
         v-for="field in section.fields"
         :key="field.id"
@@ -88,3 +86,9 @@ const gridStyle = computed(() => {
     </div>
   </TorqSection>
 </template>
+
+<style scoped>
+.torq-configurator-grid[data-columns] {
+  grid-template-columns: repeat(attr(data-columns number), minmax(0, 1fr));
+}
+</style>

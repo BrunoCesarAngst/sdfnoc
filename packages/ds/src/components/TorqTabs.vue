@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { ref, computed, watch, onMounted, onUnmounted, nextTick } from "vue";
-import TorqIcon from "./TorqIcon.vue";
+import { computed, nextTick, onMounted, onUnmounted, ref, watch } from "vue";
 import { type TabItem } from "../composables/useTorqTabs";
+import TorqIcon from "./TorqIcon.vue";
 
 defineOptions({
   name: "TorqTabs",
@@ -61,7 +61,6 @@ const tabsContainerRef = ref<HTMLElement>();
 const overflowButtonRef = ref<HTMLElement>();
 const overflowMenuRef = ref<HTMLElement>();
 const overflowMenuOpen = ref(false);
-const dropdownStyle = ref<Record<string, string>>({});
 const canScrollLeft = ref(false);
 const canScrollRight = ref(false);
 
@@ -177,20 +176,6 @@ const scrollRight = (): void => {
 // menu de overflow
 const toggleOverflowMenu = (): void => {
   overflowMenuOpen.value = !overflowMenuOpen.value;
-  if (overflowMenuOpen.value) {
-    nextTick(() => updateDropdownPosition());
-  }
-};
-
-const updateDropdownPosition = (): void => {
-  if (!overflowButtonRef.value) return;
-  const rect = overflowButtonRef.value.getBoundingClientRect();
-  dropdownStyle.value = {
-    position: "fixed",
-    top: `${rect.bottom + 4}px`,
-    right: `${window.innerWidth - rect.right}px`,
-    zIndex: "1000",
-  };
 };
 
 const handleDropdownItemClick = (tab: TabItem, index: number): void => {
@@ -315,9 +300,7 @@ watch(
           <!-- Tab Label -->
           <span
             class="overflow-hidden text-ellipsis"
-            :style="{
-              maxWidth: dense ? 'min(150px, max(120px, 25vw))' : 'min(200px, max(150px, 30vw))',
-            }"
+            :class="dense ? 'torq-tab-label-dense' : 'torq-tab-label'"
           >
             {{ getTabLabel(tab) }}
           </span>
@@ -410,8 +393,7 @@ watch(
       <div
         v-if="overflowMenuOpen"
         ref="overflowMenuRef"
-        class="bg-bg border-border max-h-[400px] max-w-[300px] min-w-[200px] overflow-y-auto rounded-lg border p-1 shadow-lg"
-        :style="dropdownStyle"
+        class="bg-bg border-border torq-tabs-dropdown max-h-[400px] max-w-[300px] min-w-[200px] overflow-y-auto rounded-lg border p-1 shadow-lg"
         data-testid="torq-tabs-dropdown"
       >
         <div
@@ -445,3 +427,18 @@ watch(
     </Teleport>
   </div>
 </template>
+
+<style scoped>
+.torq-tab-label {
+  max-width: min(200px, max(150px, 30vw));
+}
+
+.torq-tab-label-dense {
+  max-width: min(150px, max(120px, 25vw));
+}
+
+.torq-tabs-dropdown {
+  position: fixed;
+  z-index: 1000;
+}
+</style>

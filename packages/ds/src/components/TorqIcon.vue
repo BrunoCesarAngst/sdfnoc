@@ -35,8 +35,8 @@
 -->
 
 <script setup lang="ts">
-import { computed } from "vue";
 import { Icon } from "@iconify/vue";
+import { computed } from "vue";
 
 import { iconRegistry } from "../utils/icon-registry";
 
@@ -72,8 +72,8 @@ export interface Props {
   /** Aria-label para acessibilidade */
   ariaLabel?: string;
 
-  /** Se true, esconde do leitor de tela */
-  ariaHidden?: boolean;
+  /** Se true, esconde do leitor de tela (aceita boolean ou string "true"/"false") */
+  ariaHidden?: boolean | string;
 
   /** Classes CSS adicionais */
   class?: string;
@@ -169,53 +169,16 @@ const computedClass = computed((): string => {
   return classes.join(" ");
 });
 
-// computed: estilo inline com transformações
-
-const computedStyle = computed(() => {
-  const transforms: string[] = [];
-
-  // rotação
-
-  if (props.rotate && props.rotate !== 0) {
-    transforms.push(`rotate(${props.rotate}deg)`);
+// computed: garante que ariaHidden seja sempre um booleano
+// (alguns componentes podem passar string "true"/"false")
+const computedAriaHidden = computed((): boolean => {
+  if (typeof props.ariaHidden === "boolean") {
+    return props.ariaHidden;
   }
-
-  // flip horizontal
-
-  if (props.flipH) {
-    transforms.push("scaleX(-1)");
+  if (typeof props.ariaHidden === "string") {
+    return props.ariaHidden === "true";
   }
-
-  // flip vertical
-
-  if (props.flipV) {
-    transforms.push("scaleY(-1)");
-  }
-
-  const style: Record<string, string> = {};
-
-  if (transforms.length > 0) {
-    style.transform = transforms.join(" ");
-  }
-
-  // garantir que seja um inline-block para transformações
-
-  if (transforms.length > 0) {
-    style.display = "inline-block";
-  }
-
-  return style;
-});
-
-// computed: estilo para iconify (combinando transformações e cor)
-const iconifyStyle = computed(() => {
-  const style = { ...computedStyle.value };
-
-  if (props.color) {
-    style.color = props.color;
-  }
-
-  return style;
+  return false;
 });
 </script>
 
@@ -227,11 +190,14 @@ const iconifyStyle = computed(() => {
     :width="computedSize"
     :height="computedSize"
     :class="[
-      'inline-block align-middle flex-shrink-0 transition-transform duration-200',
+      'torq-icon-transform inline-block flex-shrink-0 align-middle transition-transform duration-200',
       computedClass,
     ]"
-    :style="iconifyStyle"
-    :aria-hidden="props.ariaHidden"
+    :data-rotate="props.rotate && props.rotate !== 0 ? props.rotate : undefined"
+    :data-flip-h="props.flipH ? 'true' : undefined"
+    :data-flip-v="props.flipV ? 'true' : undefined"
+    :data-color="props.color || undefined"
+    :aria-hidden="computedAriaHidden"
     :aria-label="props.ariaLabel"
     :role="props.ariaLabel ? 'img' : undefined"
     :data-testid="`torq-icon-${props.icon || 'custom'}`"
@@ -241,22 +207,123 @@ const iconifyStyle = computed(() => {
   <svg
     v-else-if="iconType === 'path' || iconType === 'registry'"
     :class="[
-      'inline-block align-middle flex-shrink-0 transition-transform duration-200',
+      'torq-icon-transform inline-block flex-shrink-0 align-middle transition-transform duration-200',
       computedClass,
     ]"
-    :style="computedStyle"
+    :data-rotate="props.rotate && props.rotate !== 0 ? props.rotate : undefined"
+    :data-flip-h="props.flipH ? 'true' : undefined"
+    :data-flip-v="props.flipV ? 'true' : undefined"
     :width="computedSize"
     :height="computedSize"
     :viewBox="props.viewBox"
-    :aria-hidden="props.ariaHidden"
+    :aria-hidden="computedAriaHidden"
     :aria-label="props.ariaLabel"
     :role="props.ariaLabel ? 'img' : undefined"
     :data-testid="`torq-icon-${props.icon || 'custom'}`"
     xmlns="http://www.w3.org/2000/svg"
   >
-    <path v-if="computedPath" :d="computedPath" :fill="computedFill" />
+    <path
+      v-if="computedPath"
+      :d="computedPath"
+      :fill="computedFill"
+    />
   </svg>
 
   <!-- Slot para conteúdo customizado -->
   <slot v-else />
 </template>
+
+<style scoped>
+.torq-icon-transform[data-rotate="0"] {
+  transform: rotate(0deg);
+}
+
+.torq-icon-transform[data-rotate="45"] {
+  transform: rotate(45deg);
+}
+
+.torq-icon-transform[data-rotate="90"] {
+  transform: rotate(90deg);
+}
+
+.torq-icon-transform[data-rotate="135"] {
+  transform: rotate(135deg);
+}
+
+.torq-icon-transform[data-rotate="180"] {
+  transform: rotate(180deg);
+}
+
+.torq-icon-transform[data-rotate="225"] {
+  transform: rotate(225deg);
+}
+
+.torq-icon-transform[data-rotate="270"] {
+  transform: rotate(270deg);
+}
+
+.torq-icon-transform[data-rotate="315"] {
+  transform: rotate(315deg);
+}
+
+.torq-icon-transform[data-flip-h="true"] {
+  transform: scaleX(-1);
+}
+
+.torq-icon-transform[data-flip-v="true"] {
+  transform: scaleY(-1);
+}
+
+.torq-icon-transform[data-flip-h="true"][data-flip-v="true"] {
+  transform: scaleX(-1) scaleY(-1);
+}
+
+/* Combinar rotação com flip - apenas valores comuns */
+.torq-icon-transform[data-rotate="0"][data-flip-h="true"] {
+  transform: rotate(0deg) scaleX(-1);
+}
+
+.torq-icon-transform[data-rotate="90"][data-flip-h="true"] {
+  transform: rotate(90deg) scaleX(-1);
+}
+
+.torq-icon-transform[data-rotate="180"][data-flip-h="true"] {
+  transform: rotate(180deg) scaleX(-1);
+}
+
+.torq-icon-transform[data-rotate="270"][data-flip-h="true"] {
+  transform: rotate(270deg) scaleX(-1);
+}
+
+.torq-icon-transform[data-rotate="0"][data-flip-v="true"] {
+  transform: rotate(0deg) scaleY(-1);
+}
+
+.torq-icon-transform[data-rotate="90"][data-flip-v="true"] {
+  transform: rotate(90deg) scaleY(-1);
+}
+
+.torq-icon-transform[data-rotate="180"][data-flip-v="true"] {
+  transform: rotate(180deg) scaleY(-1);
+}
+
+.torq-icon-transform[data-rotate="270"][data-flip-v="true"] {
+  transform: rotate(270deg) scaleY(-1);
+}
+
+.torq-icon-transform[data-rotate="0"][data-flip-h="true"][data-flip-v="true"] {
+  transform: rotate(0deg) scaleX(-1) scaleY(-1);
+}
+
+.torq-icon-transform[data-rotate="90"][data-flip-h="true"][data-flip-v="true"] {
+  transform: rotate(90deg) scaleX(-1) scaleY(-1);
+}
+
+.torq-icon-transform[data-rotate="180"][data-flip-h="true"][data-flip-v="true"] {
+  transform: rotate(180deg) scaleX(-1) scaleY(-1);
+}
+
+.torq-icon-transform[data-rotate="270"][data-flip-h="true"][data-flip-v="true"] {
+  transform: rotate(270deg) scaleX(-1) scaleY(-1);
+}
+</style>

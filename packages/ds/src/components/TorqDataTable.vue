@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from "vue";
-import { useTorqDataTable, type UseTorqDataTableProps, type DataTableColumn } from "../composables/useTorqDataTable";
+import { useTorqDataTable, type DataTableColumn, type UseTorqDataTableProps } from "../composables/useTorqDataTable";
 
 defineOptions({ name: "TorqDataTable" });
 
@@ -333,8 +333,8 @@ function handleDelete(row: unknown) {
 
     <div
       :ref="(el) => (state.containerRef.value = el as HTMLElement)"
-      class="relative overflow-x-auto border-x border-border bg-bg transition-colors focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2"
-      :style="{ height: `${height}px`, minHeight: '300px' }"
+      class="relative overflow-x-auto border-x border-border bg-bg transition-colors focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 torq-datatable-container"
+      :data-height="height"
       data-testid="torq-datatable-container"
       role="grid"
       :tabindex="0"
@@ -367,7 +367,7 @@ function handleDelete(row: unknown) {
             <th
               v-for="col in columnsWithActions"
               :key="col.key"
-              :style="{ width: col.width, minWidth: col.width }"
+              :data-width="col.width"
               :class="[
                 dense ? 'px-2 py-1.5 text-xs' : 'px-2 sm:px-4 py-2 sm:py-3',
                 'text-left font-semibold text-fg-secondary uppercase tracking-wider transition-colors whitespace-nowrap',
@@ -442,13 +442,8 @@ function handleDelete(row: unknown) {
           <tr v-if="state.offsetBefore.value > 0" class="pointer-events-none" aria-hidden="true">
             <td
               :colspan="columnsWithActions.length + (selectable ? 1 : 0) + (showExpand ? 1 : 0)"
-              :style="{
-                height: `${state.offsetBefore.value}px`,
-                padding: 0,
-                margin: 0,
-                lineHeight: 0,
-              }"
-              class="p-0 m-0"
+              :data-height="state.offsetBefore.value"
+              class="p-0 m-0 torq-datatable-spacer"
             ></td>
           </tr>
 
@@ -473,7 +468,6 @@ function handleDelete(row: unknown) {
                 : '',
               state.getItemClass(row),
             ]"
-            :style="state.getItemStyle(row)"
             v-bind="state.keyboardState.getRowAttrs(rowIndex)"
             :data-testid="`torq-datatable-row-${state.startIndex.value + rowIndex}`"
             @dblclick="$emit('row-dblclick', row)"
@@ -526,7 +520,6 @@ function handleDelete(row: unknown) {
                   : '',
                 col.key === '__actions__' ? '' : state.getCellClass(col, row, (row as Record<string, unknown>)[col.key]),
               ]"
-              :style="col.key === '__actions__' ? {} : state.getCellStyle(col, row, (row as Record<string, unknown>)[col.key])"
               :data-testid="`torq-datatable-cell-${state.startIndex.value + rowIndex}-${col.key}`"
               @dblclick="
                 col.editable && col.key !== '__actions__'
@@ -562,13 +555,15 @@ function handleDelete(row: unknown) {
                   </button>
                 </div>
               </slot>
-              <template v-else>
+              <template
+                v-if="
+                  col.key !== '__actions__' &&
+                  state.editingCell.value?.rowKey ===
+                    state.getRowKey(row, state.startIndex.value + rowIndex) &&
+                  state.editingCell.value?.colKey === col.key
+                "
+              >
                 <input
-                  v-if="
-                    state.editingCell.value?.rowKey ===
-                      state.getRowKey(row, state.startIndex.value + rowIndex) &&
-                    state.editingCell.value?.colKey === col.key
-                  "
                   :value="state.editValue.value"
                   class="w-full px-2 py-1 border border-primary-500 rounded focus:outline-none focus:ring-2 focus:ring-primary-500 bg-bg text-fg transition-colors"
                   data-testid="torq-datatable-edit-input"
@@ -577,14 +572,28 @@ function handleDelete(row: unknown) {
                   @keydown.enter="state.saveEdit"
                   @keydown.esc="state.cancelEdit"
                 />
+              </template>
+              <template
+                v-if="
+                  col.key !== '__actions__' &&
+                  !(
+                    state.editingCell.value?.rowKey ===
+                      state.getRowKey(row, state.startIndex.value + rowIndex) &&
+                    state.editingCell.value?.colKey === col.key
+                  )
+                "
+              >
                 <slot
-                  v-else
                   :name="`cell-${col.key}`"
                   :row="row"
                   :value="(row as Record<string, unknown>)[col.key]"
                   :column="col"
                 >
-                  {{ col.format ? col.format((row as Record<string, unknown>)[col.key]) : (row as Record<string, unknown>)[col.key] }}
+                  {{
+                    col.format
+                      ? col.format((row as Record<string, unknown>)[col.key])
+                      : (row as Record<string, unknown>)[col.key]
+                  }}
                 </slot>
               </template>
             </td>
@@ -609,13 +618,8 @@ function handleDelete(row: unknown) {
           <tr v-if="state.offsetAfter.value > 0" class="pointer-events-none" aria-hidden="true">
             <td
               :colspan="columnsWithActions.length + (selectable ? 1 : 0) + (showExpand ? 1 : 0)"
-              :style="{
-                height: `${state.offsetAfter.value}px`,
-                padding: 0,
-                margin: 0,
-                lineHeight: 0,
-              }"
-              class="p-0 m-0"
+              :data-height="state.offsetAfter.value"
+              class="p-0 m-0 torq-datatable-spacer"
             ></td>
           </tr>
 
@@ -789,3 +793,22 @@ function handleDelete(row: unknown) {
     </div>
   </div>
 </template>
+
+<style scoped>
+.torq-datatable-container[data-height] {
+  height: attr(data-height px);
+  min-height: 300px;
+}
+
+.torq-datatable-container th[data-width] {
+  width: attr(data-width);
+  min-width: attr(data-width);
+}
+
+.torq-datatable-spacer[data-height] {
+  height: attr(data-height px);
+  padding: 0;
+  margin: 0;
+  line-height: 0;
+}
+</style>

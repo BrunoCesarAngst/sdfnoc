@@ -1,0 +1,194 @@
+# ============================================
+# .cursorignore - Proteção de Dados Sensíveis
+# ============================================
+# Este arquivo controla quais arquivos e pastas o Cursor NÃO deve
+# incluir ao analisar o código. Isso protege informações sensíveis
+# como senhas, tokens, chaves de API, etc.
+#
+# IMPORTANTE: Arquivos listados aqui NÃO serão enviados para o AI
+# ============================================
+
+# ============================================
+# 1. VARIÁVEIS DE AMBIENTE E CONFIGURAÇÕES
+# ============================================
+# Arquivos que podem conter senhas, tokens, chaves de API
+.env
+.env.*
+.env.local
+.env.development
+.env.production
+.env.test
+.env.staging
+*.env
+*.env.local
+*.env.*.local
+
+# ============================================
+# 2. CHAVES SSH E CERTIFICADOS
+# ============================================
+# Chaves de acesso que NUNCA devem ser expostas
+*.pem
+*.key
+*.crt
+*.cert
+*.p12
+*.pfx
+id_*
+*_rsa
+*_ed25519
+*_ecdsa
+*.pub
+.ssh/
+ssh_config
+known_hosts
+*.keystore
+*.jks
+
+# ============================================
+# 3. LOGS E ARQUIVOS TEMPORÁRIOS
+# ============================================
+# Logs podem conter informações sensíveis como tokens, URLs, dados de usuários
+*.log
+*.log.*
+logs/
+.log/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+*.log.*
+.devcontainer/logs/
+build-storybook.log
+
+# ============================================
+# 4. DEPENDÊNCIAS E CACHE
+# ============================================
+# node_modules pode conter código de terceiros e não precisa ser analisado
+node_modules/
+.pnpm-store/
+.pnpm-debug.log*
+node-compile-cache/
+.npm/
+.yarn/
+.pnp.*
+.eslintcache
+
+# ============================================
+# 5. ARQUIVOS DE BUILD E DISTRIBUIÇÃO
+# ============================================
+# Arquivos compilados não precisam ser analisados
+dist/
+build/
+out/
+.next/
+.nuxt/
+.output/
+*.tsbuildinfo
+*.local
+*.min.js
+*.min.css
+*.bundle.js
+
+# ============================================
+# 6. STORYBOOK E DOCUMENTAÇÃO GERADA
+# ============================================
+.storybook-out/
+storybook-static/
+.chromatic/
+coverage/
+.nyc_output/
+
+# ============================================
+# 7. CACHE DE FERRAMENTAS
+# ============================================
+.vite/
+.cache/
+.turbo/
+.parcel-cache/
+.swc/
+.vercel/
+.netlify/
+
+# ============================================
+# 8. ARQUIVOS DE BACKUP
+# ============================================
+# Backups podem conter versões antigas com dados sensíveis
+*.backup
+*.bak
+*.old
+*.orig
+*.tmp
+*.temp
+*~
+
+# ============================================
+# 9. CONFIGURAÇÕES DO EDITOR
+# ============================================
+# Configurações podem conter paths, tokens, preferências pessoais
+.cursor/
+.cursorrules
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.DS_Store
+Thumbs.db
+
+# ============================================
+# 10. BANCOS DE DADOS E DADOS PERSISTENTES
+# ============================================
+# Bancos de dados podem conter informações sensíveis
+*.db
+*.sqlite
+*.sqlite3
+*.db-shm
+*.db-wal
+*.mdb
+*.accdb
+
+# ============================================
+# 11. ARQUIVOS DE CONFIGURAÇÃO SENSÍVEIS
+# ============================================
+# Arquivos que podem conter credenciais ou configurações internas
+config.local.*
+secrets.*
+credentials.*
+*.secret
+*.password
+docker-compose.override.yml
+docker-compose.local.yml
+
+# ============================================
+# 12. ASSETS TEMPORÁRIOS
+# ============================================
+# Pasta de imagens temporárias (pode conter dados sensíveis)
+imgs/
+
+# ============================================
+# 13. ARQUIVOS DE LOCK E METADADOS
+# ============================================
+# Arquivos de lock podem conter informações sobre dependências
+# (geralmente não sensíveis, mas não precisam ser analisados)
+pnpm-lock.yaml
+package-lock.json
+yarn.lock
+
+# ============================================
+# 14. SCRIPTS E ARQUIVOS DE SETUP
+# ============================================
+# Scripts podem conter tokens hardcoded (verificar antes de incluir)
+# Se houver scripts com dados sensíveis, adicione aqui:
+# scripts/setup-secrets.sh
+# scripts/deploy.sh (se contiver credenciais)
+
+# ============================================
+# 15. DOCUMENTAÇÃO COM DADOS SENSÍVEIS
+# ============================================
+# Se houver documentação com exemplos de tokens ou senhas:
+# docs/secrets.md
+# docs/credentials.md
+

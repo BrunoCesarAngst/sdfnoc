@@ -25,7 +25,7 @@ withDefaults(
   {
     actions: () => [],
     groups: () => [],
-  }
+  },
 );
 
 const emit = defineEmits<{
@@ -41,20 +41,36 @@ function handleSelect(item: RuleMenuAction) {
 
 <template>
   <Teleport to="body">
-    <div v-if="visible" class="fixed inset-0 z-40" @click="emit('close')" />
+    <div
+      v-if="visible"
+      class="fixed inset-0 z-40"
+      @click="emit('close')"
+    />
 
-    <div v-if="visible" class="fixed z-50" :style="{ top: `${y}px`, left: `${x}px` }">
-      <TorqCard class="w-64 space-y-3 border border-border bg-surface shadow-xl">
-        <div v-if="actions.length" class="space-y-1">
+    <div
+      v-if="visible"
+      class="torq-rule-context-menu fixed z-50"
+      :data-x="x"
+      :data-y="y"
+    >
+      <TorqCard class="border-border bg-surface w-64 space-y-3 border shadow-xl">
+        <div
+          v-if="actions.length"
+          class="space-y-1"
+        >
           <button
             v-for="item in actions"
             :key="item.title"
             type="button"
             :disabled="item.disabled"
-            class="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm transition hover:bg-surface-hover disabled:cursor-not-allowed disabled:text-fg-disabled"
+            class="hover:bg-surface-hover disabled:text-fg-disabled flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm transition disabled:cursor-not-allowed"
             @click="handleSelect(item)"
           >
-            <TorqIcon :name="item.icon" size="sm" class="text-fg-secondary" />
+            <TorqIcon
+              :name="item.icon"
+              size="sm"
+              class="text-fg-secondary"
+            />
             <span>{{ item.title }}</span>
           </button>
         </div>
@@ -62,9 +78,9 @@ function handleSelect(item: RuleMenuAction) {
         <div
           v-for="group in groups"
           :key="group.title"
-          class="space-y-1 border-t border-border pt-2"
+          class="border-border space-y-1 border-t pt-2"
         >
-          <p class="px-3 text-xs font-semibold uppercase tracking-wide text-fg-muted">
+          <p class="text-fg-muted px-3 text-xs font-semibold tracking-wide uppercase">
             {{ group.title }}
           </p>
           <button
@@ -72,10 +88,14 @@ function handleSelect(item: RuleMenuAction) {
             :key="item.title"
             type="button"
             :disabled="item.disabled"
-            class="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm transition hover:bg-surface-hover disabled:cursor-not-allowed disabled:text-fg-disabled"
+            class="hover:bg-surface-hover disabled:text-fg-disabled flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm transition disabled:cursor-not-allowed"
             @click="handleSelect(item)"
           >
-            <TorqIcon :name="item.icon" size="sm" class="text-primary-500" />
+            <TorqIcon
+              :name="item.icon"
+              size="sm"
+              class="text-primary-500"
+            />
             <span class="capitalize">{{ item.title }}</span>
           </button>
         </div>
@@ -83,3 +103,13 @@ function handleSelect(item: RuleMenuAction) {
     </div>
   </Teleport>
 </template>
+
+<style scoped>
+.torq-rule-context-menu[data-x] {
+  left: attr(data-x px);
+}
+
+.torq-rule-context-menu[data-y] {
+  top: attr(data-y px);
+}
+</style>

@@ -30,6 +30,17 @@ export async function startWorker() {
       onUnhandledRequest: (request, print) => {
         // Ignorar recursos estáticos, extensões do navegador e APIs externas
         const url = new URL(request.url);
+
+        // Fazer bypass de APIs externas para evitar problemas de CORS
+        // Retornar 'bypass' faz com que o MSW não intercepte essas requisições
+        if (
+          url.origin.includes("api.iconify.design") ||
+          url.origin.includes("api.unisvg.com") ||
+          url.origin.includes("api.simplesvg.com")
+        ) {
+          return "bypass";
+        }
+
         const isStaticAsset =
           url.pathname.includes(".svg") ||
           url.pathname.includes(".png") ||
@@ -46,7 +57,6 @@ export async function startWorker() {
           url.pathname.startsWith("/@") ||
           url.origin.includes("chrome-extension://") ||
           url.origin.includes("moz-extension://") ||
-          url.origin.includes("api.iconify.design") ||
           url.origin.includes("fonts.googleapis.com") ||
           url.origin.includes("fonts.gstatic.com");
 

@@ -17,9 +17,10 @@ cache:
   key:
     files:
       - pnpm-lock.yaml
-      - packages/tokens/tailwind.preset.js
+      - turbo.json
   paths:
     - .pnpm-store
+    - .turbo
 
 stages:
   - pages
@@ -113,13 +114,13 @@ guard:safelist:
   script:
     - |
       echo "🔍 Verificando se safelist está atualizada..."
-      # Gerar safelist
-      pnpm --filter @torq/ds safelist
+      # Gerar safelist com Turborepo
+      pnpm turbo safelist --filter=@torq/ds --output-logs=hash-only
       # Verificar se há mudanças não commitadas
       if git diff --quiet packages/ds/src/safelist.ts; then
         echo "✅ OK - Safelist está atualizada"
       else
-        echo "❌ ERRO: Safelist desatualizada! Execute 'pnpm --filter @torq/ds safelist' e commite as mudanças."
+        echo "❌ ERRO: Safelist desatualizada! Execute 'pnpm turbo safelist' e commite as mudanças."
         git diff packages/ds/src/safelist.ts
         exit 1
       fi
@@ -162,8 +163,8 @@ test:unit:
   stage: test
   <<: *install-deps
   script:
-    - pnpm build:packages
-    - pnpm --filter @torq/docs test:coverage
+    - pnpm turbo build --filter=@torq/tokens --filter=@torq/ds --filter=@torq/preset-vite --output-logs=hash-only && pnpm turbo safelist --output-logs=hash-only
+    - pnpm turbo test --filter=@torq/docs --output-logs=hash-only -- --coverage
   coverage: '/Lines\s*:\s*(\d+\.\d+)%/'
   artifacts:
     reports:
@@ -182,8 +183,8 @@ test:snapshot:
   stage: test
   <<: *install-deps
   script:
-    - pnpm build:packages
-    - pnpm test:snapshot
+    - pnpm turbo build --filter=@torq/tokens --filter=@torq/ds --filter=@torq/preset-vite --output-logs=hash-only && pnpm turbo safelist --output-logs=hash-only
+    - pnpm turbo test:snapshot --output-logs=hash-only
   only:
     - merge_requests
     - develop
@@ -197,9 +198,8 @@ build:packages:
   stage: build
   <<: *install-deps
   script:
-    # Garantir que safelist está atualizada antes do build
-    - pnpm --filter @torq/ds safelist
-    - pnpm build:packages
+    # Turborepo gerencia build com dependências e safelist automaticamente
+    - pnpm turbo build --filter=@torq/tokens --filter=@torq/ds --filter=@torq/preset-vite --output-logs=hash-only && pnpm turbo safelist --output-logs=hash-only
   artifacts:
     name: "torq-packages-$CI_COMMIT_SHORT_SHA"
     paths:
@@ -240,13 +240,10 @@ pages:
   stage: pages
   <<: *install-deps
   script:
-    - echo "🏗️  Buildando packages necessários para o playground..."
-    - pnpm --filter @torq/ds safelist
-    - pnpm build:packages
-    - echo "🏗️  Buildando @torq/preset-vite..."
-    - pnpm --filter @torq/preset-vite build
-    - echo "🏗️  Buildando playground para produção..."
-    - pnpm --filter @torq/playground build
+    - echo "🏗️  Buildando packages necessários para o playground com Turborepo..."
+    - pnpm turbo build --filter=@torq/tokens --filter=@torq/ds --filter=@torq/preset-vite --output-logs=hash-only && pnpm turbo safelist --output-logs=hash-only
+    - echo "🏗️  Buildando playground para produção com Turborepo..."
+    - pnpm turbo build --filter=@torq/playground --output-logs=hash-only
     - echo "📦 Copiando arquivos para public/ (requerido pelo GitLab Pages)..."
     - mkdir -p public
     - cp -r apps/playground/dist/* public/

@@ -2,8 +2,8 @@
 import { computed } from "vue";
 import {
   useTorqContextMenu,
-  type UseTorqContextMenuProps,
   type TorqMenuItem,
+  type UseTorqContextMenuProps,
 } from "../composables/useTorqContextMenu";
 import TorqIcon from "./TorqIcon.vue";
 
@@ -94,12 +94,17 @@ const itemClasses = computed(() => {
 </script>
 
 <template>
-  <Teleport :to="teleportTo || 'body'" :disabled="teleportTo === null || teleportTo === undefined">
+  <Teleport
+    :to="teleportTo || 'body'"
+    :disabled="teleportTo === null || teleportTo === undefined"
+  >
     <div
       v-if="modelValue"
       :ref="(el) => (state.panel.value = el as HTMLElement)"
-      class="fixed z-[9999] bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl shadow-2xl outline-none overflow-hidden backdrop-blur-sm"
-      :style="{ width: menuWidth, left: `${props.x}px`, top: `${props.y}px` }"
+      class="torq-context-menu fixed z-[9999] overflow-hidden rounded-xl border border-gray-200 bg-white shadow-2xl backdrop-blur-sm outline-none dark:border-gray-700 dark:bg-gray-900"
+      :data-width="menuWidth"
+      :data-x="props.x"
+      :data-y="props.y"
       data-testid="torq-context-menu"
       tabindex="-1"
       role="menu"
@@ -110,11 +115,14 @@ const itemClasses = computed(() => {
         class="max-h-80 overflow-y-auto"
         data-testid="torq-context-menu-items"
       >
-        <template v-for="(item, i) in items" :key="i">
+        <template
+          v-for="(item, i) in items"
+          :key="i"
+        >
           <!-- Divider -->
           <div
             v-if="item.divider"
-            class="h-px my-2 border-t border-gray-200 dark:border-gray-700 opacity-50"
+            class="my-2 h-px border-t border-gray-200 opacity-50 dark:border-gray-700"
             data-testid="torq-context-menu-divider"
             role="separator"
           />
@@ -142,20 +150,20 @@ const itemClasses = computed(() => {
             <component
               :is="item.icon"
               v-else-if="item.icon && typeof item.icon !== 'string'"
-              class="w-[18px] h-[18px] flex-shrink-0"
+              class="h-[18px] w-[18px] flex-shrink-0"
               data-testid="torq-context-menu-icon"
             />
 
             <!-- Label -->
             <span
-              class="flex-1 whitespace-nowrap overflow-hidden text-ellipsis font-medium"
+              class="flex-1 overflow-hidden font-medium text-ellipsis whitespace-nowrap"
               data-testid="torq-context-menu-label"
               >{{ item.label }}</span>
 
             <!-- Shortcut -->
             <span
               v-if="item.shortcut"
-              class="text-xs text-gray-400 dark:text-gray-500 font-mono opacity-70"
+              class="font-mono text-xs text-gray-400 opacity-70 dark:text-gray-500"
               data-testid="torq-context-menu-shortcut"
             >
               {{ item.shortcut }}
@@ -166,3 +174,17 @@ const itemClasses = computed(() => {
     </div>
   </Teleport>
 </template>
+
+<style scoped>
+.torq-context-menu[data-width] {
+  width: attr(data-width);
+}
+
+.torq-context-menu[data-x] {
+  left: attr(data-x px);
+}
+
+.torq-context-menu[data-y] {
+  top: attr(data-y px);
+}
+</style>

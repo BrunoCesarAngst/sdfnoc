@@ -93,7 +93,9 @@ stop_service() {
   # Parar usando pkill (fallback)
   case "$service_name" in
     playground)
-      if pkill -f "pnpm.*playground" 2>/dev/null; then
+      if pkill -f "turbo.*playground" 2>/dev/null; then
+        success "$service_name parado usando pkill (turbo)"
+      elif pkill -f "pnpm.*playground" 2>/dev/null; then
         success "$service_name parado usando pkill"
       elif pkill -f "vite.*5173" 2>/dev/null; then
         success "$service_name parado usando pkill (vite)"
@@ -102,7 +104,9 @@ stop_service() {
       fi
       ;;
     storybook)
-      if pkill -f "storybook" 2>/dev/null; then
+      if pkill -f "turbo.*storybook" 2>/dev/null; then
+        success "$service_name parado usando pkill (turbo)"
+      elif pkill -f "storybook" 2>/dev/null; then
         success "$service_name parado usando pkill"
       else
         warning "$service_name não estava rodando"
@@ -124,9 +128,12 @@ stop_service() {
     warning "$service_name ainda está rodando na porta $port. Tentando forçar parada..."
     case "$service_name" in
       playground)
+        pkill -9 -f "turbo.*playground" 2>/dev/null || true
         pkill -9 -f "pnpm.*playground" 2>/dev/null || true
+        pkill -9 -f "vite.*5173" 2>/dev/null || true
         ;;
       storybook)
+        pkill -9 -f "turbo.*storybook" 2>/dev/null || true
         pkill -9 -f "storybook" 2>/dev/null || true
         ;;
     esac

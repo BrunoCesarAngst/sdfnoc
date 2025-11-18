@@ -45,14 +45,11 @@ pnpm install
 success "Dependências instaladas"
 
 # 3. Buildar packages obrigatórios
-step "Buildando packages (@torq/tokens e @torq/ds)..."
-pnpm build:packages
+step "Buildando packages (@torq/tokens e @torq/ds) com Turborepo..."
+pnpm turbo build --filter=@torq/tokens --filter=@torq/ds --filter=@torq/preset-vite --output-logs=new-only && pnpm turbo safelist --output-logs=new-only
 success "Packages buildados"
 
-# 4. Gerar safelist do Tailwind
-step "Gerando safelist do Tailwind..."
-pnpm --filter @torq/ds safelist 2>/dev/null || echo "Safelist já existe"
-success "Safelist atualizada"
+# Safelist já foi gerada no passo anterior pelo Turborepo
 
 # 5. Verificar Docker
 step "Verificando Docker..."

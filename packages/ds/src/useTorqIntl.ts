@@ -4,8 +4,30 @@
  */
 import { computed } from "vue";
 import { useI18n } from "./i18n";
-import type { NumberFormatOptions, DateFormatOptions, CurrencyFormatOptions } from "./types";
+import type { CurrencyFormatOptions, DateFormatOptions, NumberFormatOptions } from "./types";
 import { errorHandler } from "./utils/error-handler";
+
+// Interface estendida para incluir formatRange (ES2023+)
+interface DateTimeFormatWithRange extends Intl.DateTimeFormat {
+  formatRange(startDate: Date | number, endDate: Date | number): string;
+}
+
+// Tipo para opções do ListFormat (não está disponível nas definições de tipo padrão)
+type ListFormatOptions = {
+  locale?: string;
+  type?: "conjunction" | "disjunction" | "unit";
+  style?: "long" | "short" | "narrow";
+};
+
+// Interface para ListFormat (não está disponível nas definições de tipo padrão)
+interface ListFormat {
+  format(items: string[]): string;
+}
+
+interface ListFormatConstructor {
+  new (locale?: string, options?: ListFormatOptions): ListFormat;
+  (locale?: string, options?: ListFormatOptions): ListFormat;
+}
 
 export function useTorqIntl() {
   const { locale } = useI18n();
@@ -77,7 +99,7 @@ export function useTorqIntl() {
 
   const formatRelativeTime = (
     value: Date | string | number,
-    options?: Intl.RelativeTimeFormatOptions & { locale?: string }
+    options?: Intl.RelativeTimeFormatOptions & { locale?: string },
   ): string => {
     const localeToUse = (options?.locale as string) || intlLocale.value;
     const date = value instanceof Date ? value : new Date(value);
@@ -111,13 +133,19 @@ export function useTorqIntl() {
   const formatDateRange = (
     startDate: Date | string | number,
     endDate: Date | string | number,
-    options?: DateFormatOptions
+    options?: DateFormatOptions,
   ): string => {
     const localeToUse = options?.locale || intlLocale.value;
     const start = startDate instanceof Date ? startDate : new Date(startDate);
     const end = endDate instanceof Date ? endDate : new Date(endDate);
     try {
-      return new Intl.DateTimeFormat(localeToUse, options).formatRange(start, end);
+      const formatter = new Intl.DateTimeFormat(localeToUse, options) as DateTimeFormatWithRange;
+      // formatRange está disponível em ES2023+, mas pode não estar nas definições de tipo
+      if (typeof formatter.formatRange === "function") {
+        return formatter.formatRange(start, end);
+      }
+      // Fallback se formatRange não estiver disponível
+      return `${formatDate(start, options)} - ${formatDate(end, options)}`;
     } catch (error) {
       errorHandler.handleFormatError(
         error,
@@ -127,7 +155,7 @@ export function useTorqIntl() {
           source: "useTorqIntl",
           action: "formatDateRange",
           metadata: { locale: localeToUse, options },
-        }
+        },
       );
       return `${formatDate(start, options)} - ${formatDate(end, options)}`;
     }
@@ -150,13 +178,18 @@ export function useTorqIntl() {
     }
   };
 
-  const formatList = (
-    items: string[],
-    options?: Intl.ListFormatOptions & { locale?: string }
-  ): string => {
-    const localeToUse = (options?.locale as string) || intlLocale.value;
+  const formatList = (items: string[], options?: ListFormatOptions): string => {
+    const localeToUse = options?.locale || intlLocale.value;
     try {
-      return new Intl.ListFormat(localeToUse, options).format(items);
+      // ListFormat pode não estar disponível em todos os ambientes
+      const ListFormatConstructor = (Intl as unknown as { ListFormat?: ListFormatConstructor })
+        .ListFormat;
+      if (ListFormatConstructor) {
+        const formatter = new ListFormatConstructor(localeToUse, options);
+        return formatter.format(items);
+      }
+      // Fallback se ListFormat não estiver disponível
+      return items.join(", ");
     } catch (error) {
       errorHandler.handleFormatError(error, "list", items, {
         source: "useTorqIntl",

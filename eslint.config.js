@@ -2,6 +2,39 @@ import js from "@eslint/js";
 import vue from "eslint-plugin-vue";
 import ts from "typescript-eslint";
 
+// Plugin customizado para proibir estilos inline
+const noInlineStylesPlugin = {
+  rules: {
+    "no-inline-style-binding": {
+      meta: {
+        type: "problem",
+        docs: {
+          description: "Proíbe o uso de estilos inline (:style ou style=) em templates Vue",
+        },
+        messages: {
+          noInlineStyle:
+            "Estilos inline não são permitidos. Use classes CSS ou atributos data-* com CSS scoped.",
+        },
+      },
+      create(context) {
+        return {
+          VAttribute(node) {
+            if (node.key) {
+              const keyName = node.key.name || node.key.rawName || "";
+              if (keyName === "style" || keyName === ":style") {
+                context.report({
+                  node,
+                  messageId: "noInlineStyle",
+                });
+              }
+            }
+          },
+        };
+      },
+    },
+  },
+};
+
 export default [
   {
     ignores: [
@@ -56,6 +89,8 @@ export default [
         HTMLFormElement: "readonly",
         HTMLSelectElement: "readonly",
         HTMLTextAreaElement: "readonly",
+        performance: "readonly",
+        navigator: "readonly",
       },
     },
     rules: {
@@ -104,6 +139,18 @@ export default [
       "vue/no-v-model-argument": "off",
       "vue/no-unused-refs": "error",
       "vue/no-setup-props-destructure": "off",
+      // Proibir estilos inline estáticos (style="...")
+      "vue/no-static-inline-styles": "error",
+    },
+  },
+  {
+    files: ["**/*.vue"],
+    plugins: {
+      "no-inline-styles": noInlineStylesPlugin,
+    },
+    rules: {
+      // Proibir :style (bindings dinâmicos) usando plugin customizado
+      "no-inline-styles/no-inline-style-binding": "error",
     },
   },
   {
@@ -134,6 +181,8 @@ export default [
         alert: "readonly",
         confirm: "readonly",
         prompt: "readonly",
+        performance: "readonly",
+        navigator: "readonly",
       },
     },
   },

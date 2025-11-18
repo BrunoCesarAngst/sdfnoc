@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from "vue";
+import { ref } from "vue";
 import { useTorqDialog, type UseTorqDialogProps } from "../composables/useTorqDialog";
 import { useI18n } from "../i18n";
 
@@ -58,36 +58,6 @@ const state = useTorqDialog(props, (event: string, ...args: unknown[]) => {
 const dialogEl = ref<globalThis.HTMLDivElement | null>(null);
 const titleId = `torq-dialog-title-${Math.random().toString(36).slice(2)}`;
 
-const dialogStyle = computed(() => {
-  const h =
-    props.height != null
-      ? typeof props.height === "number"
-        ? `${props.height}px`
-        : props.height
-      : undefined;
-
-  // Usar largura fluida com clamp() se for o padrão, caso contrário usar o valor fornecido
-  const defaultWidth = "500px";
-  const isDefaultWidth = props.width === defaultWidth;
-  const width = isDefaultWidth
-    ? "min(500px, 90vw, calc(100vw - 2rem))"
-    : props.width;
-
-  return {
-    width,
-    maxWidth: isDefaultWidth ? "none" : "95vw",
-    minWidth: "280px", // Suporte para telas muito pequenas
-    overflowX: "hidden",
-    ...(h
-      ? {
-          height: h,
-          maxHeight: "90dvh", // Usar dvh para mobile (fallback para 90vh)
-          overflowY: "auto"
-        }
-      : {}),
-  } as Record<string, string>;
-});
-
 function handleSim(): void {
   emit("click:sim", true);
   state.close();
@@ -109,31 +79,36 @@ function handleOk(): void {
     <div
       v-show="props.modelValue"
       data-testid="torq-dialog-overlay"
-      class="fixed inset-0 z-40 bg-black"
-      :style="{ opacity: props.overlayOpacity || 0.46 }"
+      class="torq-dialog-overlay fixed inset-0 z-40 bg-black"
+      :data-opacity="props.overlayOpacity || 0.46"
       @click="state.handleOverlayClick"
     ></div>
 
     <div
       v-show="props.modelValue"
       data-testid="torq-dialog-container"
-      class="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-3 sm:p-4 md:p-6 overflow-y-auto"
+      class="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto p-3 sm:items-center sm:p-4 md:p-6"
     >
       <div
         ref="dialogEl"
         data-testid="torq-dialog"
-        class="w-full bg-white dark:bg-gray-900 rounded-2xl shadow-2xl border border-gray-200 dark:border-gray-800 outline-none my-4 sm:my-8 animate-in fade-in zoom-in-95 duration-200"
-        :style="dialogStyle"
+        class="animate-in fade-in zoom-in-95 torq-dialog my-4 w-full rounded-2xl border border-gray-200 bg-white shadow-2xl duration-200 outline-none sm:my-8 dark:border-gray-800 dark:bg-gray-900"
+        :class="{
+          'torq-dialog-default-width': props.width === '500px',
+          'torq-dialog-custom-width': props.width !== '500px',
+        }"
+        :data-width="props.width"
+        :data-height="props.height"
         role="dialog"
         :aria-modal="true"
         :aria-labelledby="titleId"
         tabindex="-1"
       >
         <div
-          class="flex items-center gap-3 sm:gap-4 px-4 sm:px-6 py-3 sm:py-4 bg-gray-50 dark:bg-gray-800 rounded-t-2xl w-full border-b border-gray-200 dark:border-gray-700"
+          class="flex w-full items-center gap-3 rounded-t-2xl border-b border-gray-200 bg-gray-50 px-4 py-3 sm:gap-4 sm:px-6 sm:py-4 dark:border-gray-700 dark:bg-gray-800"
         >
           <svg
-            class="h-6 w-6 text-primary-600 dark:text-primary-400 flex-shrink-0"
+            class="text-primary-600 dark:text-primary-400 h-6 w-6 flex-shrink-0"
             xmlns="http://www.w3.org/2000/svg"
             fill="none"
             viewBox="0 0 24 24"
@@ -150,7 +125,7 @@ function handleOk(): void {
           <h2
             :id="titleId"
             data-testid="torq-dialog-title"
-            class="text-fluid-lg sm:text-fluid-xl font-semibold text-gray-900 dark:text-gray-100 flex-1"
+            class="text-fluid-lg sm:text-fluid-xl flex-1 font-semibold text-gray-900 dark:text-gray-100"
           >
             {{ props.titulo }}
           </h2>
@@ -158,28 +133,27 @@ function handleOk(): void {
 
         <div
           v-if="props.html"
-          class="px-4 sm:px-6 py-4 sm:py-5 bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-300"
+          class="bg-white px-4 py-4 text-gray-700 sm:px-6 sm:py-5 dark:bg-gray-900 dark:text-gray-300"
           v-html="props.html"
         ></div>
 
         <div
           data-testid="torq-dialog-content"
-          class="px-4 sm:px-6 py-4 sm:py-5 bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-300 overflow-y-auto"
-          style="max-height: 60dvh;"
+          class="torq-dialog-content overflow-y-auto bg-white px-4 py-4 text-gray-700 sm:px-6 sm:py-5 dark:bg-gray-900 dark:text-gray-300"
         >
           <slot />
         </div>
 
         <div
           v-if="props.showActions && !$slots.footer"
-          class="flex flex-col-reverse sm:flex-row items-stretch sm:items-center gap-3 px-4 sm:px-6 py-3 sm:py-4 bg-gray-50 dark:bg-gray-800 rounded-b-2xl w-full border-t border-gray-200 dark:border-gray-700"
+          class="flex w-full flex-col-reverse items-stretch gap-3 rounded-b-2xl border-t border-gray-200 bg-gray-50 px-4 py-3 sm:flex-row sm:items-center sm:px-6 sm:py-4 dark:border-gray-700 dark:bg-gray-800"
         >
           <div class="flex-grow"></div>
 
           <button
             v-if="props.botaoExtra"
             data-testid="torq-dialog-btn-extra"
-            class="px-5 py-3 text-sm font-medium text-gray-900 dark:text-gray-100 rounded-lg border-2 border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700 hover:border-gray-400 dark:hover:border-gray-500 disabled:opacity-60 disabled:cursor-not-allowed transition-all duration-200 min-h-[44px]"
+            class="min-h-[44px] rounded-lg border-2 border-gray-300 bg-white px-5 py-3 text-sm font-medium text-gray-900 transition-all duration-200 hover:border-gray-400 hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-60 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100 dark:hover:border-gray-500 dark:hover:bg-gray-700"
             :disabled="props.disableButtons"
             @click="emit('click:extra')"
           >
@@ -189,7 +163,7 @@ function handleOk(): void {
           <template v-if="props.simNao">
             <button
               data-testid="torq-dialog-btn-nao"
-              class="px-5 py-3 text-sm font-medium text-gray-900 dark:text-gray-100 rounded-lg border-2 border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700 hover:border-gray-400 dark:hover:border-gray-500 disabled:opacity-60 disabled:cursor-not-allowed transition-all duration-200 min-h-[44px]"
+              class="min-h-[44px] rounded-lg border-2 border-gray-300 bg-white px-5 py-3 text-sm font-medium text-gray-900 transition-all duration-200 hover:border-gray-400 hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-60 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100 dark:hover:border-gray-500 dark:hover:bg-gray-700"
               :disabled="props.disableButtons"
               @click="handleNao"
             >
@@ -197,7 +171,7 @@ function handleOk(): void {
             </button>
             <button
               data-testid="torq-dialog-btn-sim"
-              class="px-5 py-3 text-sm font-medium rounded-lg bg-primary-600 dark:bg-primary-500 text-white hover:bg-primary-700 dark:hover:bg-primary-600 hover:shadow-lg disabled:opacity-60 disabled:cursor-not-allowed transition-all duration-200 min-h-[44px]"
+              class="bg-primary-600 dark:bg-primary-500 hover:bg-primary-700 dark:hover:bg-primary-600 min-h-[44px] rounded-lg px-5 py-3 text-sm font-medium text-white transition-all duration-200 hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-60"
               :disabled="props.disableButtons"
               @click="handleSim"
             >
@@ -209,7 +183,7 @@ function handleOk(): void {
             <button
               v-if="!props.somenteOk"
               data-testid="torq-dialog-btn-cancelar"
-              class="px-5 py-3 text-sm font-medium text-gray-900 dark:text-gray-100 rounded-lg border-2 border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700 hover:border-gray-400 dark:hover:border-gray-500 disabled:opacity-60 disabled:cursor-not-allowed transition-all duration-200 min-h-[44px] w-full sm:w-auto"
+              class="min-h-[44px] w-full rounded-lg border-2 border-gray-300 bg-white px-5 py-3 text-sm font-medium text-gray-900 transition-all duration-200 hover:border-gray-400 hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100 dark:hover:border-gray-500 dark:hover:bg-gray-700"
               :disabled="props.disableButtons"
               @click="state.close"
             >
@@ -219,7 +193,7 @@ function handleOk(): void {
             <button
               v-if="!props.somenteCancelar"
               data-testid="torq-dialog-btn-ok"
-              class="px-5 py-3 text-sm font-medium rounded-lg bg-primary-600 dark:bg-primary-500 text-white hover:bg-primary-700 dark:hover:bg-primary-600 hover:shadow-lg disabled:opacity-60 disabled:cursor-not-allowed transition-all duration-200 min-h-[44px] w-full sm:w-auto"
+              class="bg-primary-600 dark:bg-primary-500 hover:bg-primary-700 dark:hover:bg-primary-600 min-h-[44px] w-full rounded-lg px-5 py-3 text-sm font-medium text-white transition-all duration-200 hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
               :disabled="props.disableButtons"
               @click="handleOk"
             >
@@ -230,7 +204,7 @@ function handleOk(): void {
 
         <div
           v-if="$slots.footer"
-          class="px-4 sm:px-6 py-3 sm:py-4 bg-gray-50 dark:bg-gray-800 rounded-b-2xl w-full border-t border-gray-200 dark:border-gray-700"
+          class="w-full rounded-b-2xl border-t border-gray-200 bg-gray-50 px-4 py-3 sm:px-6 sm:py-4 dark:border-gray-700 dark:bg-gray-800"
         >
           <slot name="footer" />
         </div>
@@ -238,3 +212,41 @@ function handleOk(): void {
     </div>
   </Teleport>
 </template>
+
+<style scoped>
+.torq-dialog-overlay {
+  opacity: 0.46;
+}
+
+.torq-dialog-overlay[data-opacity] {
+  opacity: var(--dialog-opacity, 0.46);
+}
+
+.torq-dialog {
+  min-width: 280px;
+  overflow-x: hidden;
+}
+
+.torq-dialog-default-width {
+  width: min(500px, 90vw, calc(100vw - 2rem));
+  max-width: none;
+}
+
+.torq-dialog-custom-width {
+  max-width: 95vw;
+}
+
+.torq-dialog[data-width] {
+  width: var(--dialog-width);
+}
+
+.torq-dialog[data-height] {
+  height: var(--dialog-height);
+  max-height: 90dvh;
+  overflow-y: auto;
+}
+
+.torq-dialog-content {
+  max-height: 60dvh;
+}
+</style>

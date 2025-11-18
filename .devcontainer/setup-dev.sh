@@ -72,17 +72,12 @@ rm -rf apps/playground/node_modules/.vite 2>/dev/null || true
 rm -rf apps/docs/node_modules/.vite 2>/dev/null || true
 success "Cache do Vite limpo"
 
-# 6. Buildar packages obrigatórios
-step "Buildando packages (@torq/tokens e @torq/ds)..."
+# 6. Buildar packages obrigatórios com Turborepo
+step "Buildando packages (@torq/tokens e @torq/ds) com Turborepo..."
 if ! pnpm build:packages 2>&1; then
   error "Falha ao buildar packages. Verifique os logs acima."
 fi
-success "Packages buildados"
-
-# 7. Gerar safelist do Tailwind
-step "Gerando safelist do Tailwind..."
-pnpm --filter @torq/ds safelist 2>/dev/null || warning "Não foi possível gerar safelist (pode não ser crítico)"
-success "Safelist atualizada"
+success "Packages buildados (Turborepo otimizou a execução)"
 
 echo ""
 success "✅ Ambiente Dev Container configurado com sucesso!"

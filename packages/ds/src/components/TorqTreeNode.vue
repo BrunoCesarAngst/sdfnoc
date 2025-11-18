@@ -6,8 +6,8 @@ defineOptions({
 });
 
 import { computed } from "vue";
-import TorqIcon from "./TorqIcon.vue";
 import { iconRegistry } from "../utils/icon-registry";
+import TorqIcon from "./TorqIcon.vue";
 
 export interface TorqTreeItem {
   readonly [key: string]: unknown;
@@ -57,6 +57,12 @@ const emit = defineEmits<{
   (e: "contextmenu", event: MouseEvent, item: TorqTreeItem): void;
 }>();
 
+defineSlots<{
+  prepend(props: TorqTreeNodeSlotProps): unknown;
+  label(props: TorqTreeNodeSlotProps): unknown;
+  append(props: TorqTreeNodeSlotProps): unknown;
+}>();
+
 // computado
 const children = computed((): readonly TorqTreeItem[] | undefined => {
   const value = props.item[props.itemChildren];
@@ -64,7 +70,7 @@ const children = computed((): readonly TorqTreeItem[] | undefined => {
 });
 
 const hasChildren = computed(
-  (): boolean => children.value !== undefined && children.value.length > 0
+  (): boolean => children.value !== undefined && children.value.length > 0,
 );
 
 const isOpen = computed((): boolean => props.openItems.has(getItemKey(props.item)));
@@ -151,31 +157,39 @@ function handleClick(): void {
     emit("activate", props.item);
   }
 }
+
+// Helper para tipar props de slot recursivo (evita inferência circular)
+function getTypedSlotProps(props: unknown): TorqTreeNodeSlotProps {
+  return props as TorqTreeNodeSlotProps;
+}
 </script>
 
 <template>
-  <div class="torq-tree-node" :data-testid="`torq-tree-node-${getItemKey(item)}`">
+  <div
+    class="torq-tree-node"
+    :data-testid="`torq-tree-node-${getItemKey(item)}`"
+  >
     <!-- Node content -->
     <div
       :class="[
-        'flex items-center gap-1 px-2 rounded cursor-pointer transition-colors',
+        'flex cursor-pointer items-center gap-1 rounded px-2 transition-colors',
         dense ? 'py-0.5 text-sm' : 'py-1.5',
         isActive ? activeColorClass : 'hover:bg-elevated',
         { 'opacity-60': currentType?.muted },
+        `torq-treenode-level-${level}`,
       ]"
-      :style="{ paddingLeft: `${level * 16 + 8}px` }"
       @click="handleClick"
       @contextmenu.prevent="$emit('contextmenu', $event, item)"
     >
       <!-- Toggle icon -->
       <div
         v-if="hasChildren"
-        class="w-4 h-4 flex items-center justify-center flex-shrink-0 text-low hover:text-high"
+        class="text-low hover:text-high flex h-4 w-4 flex-shrink-0 items-center justify-center"
         data-testid="torq-tree-toggle"
         @click.stop="$emit('toggle', item)"
       >
         <svg
-          :class="['w-3 h-3 transition-transform', { 'rotate-90': isOpen }]"
+          :class="['h-3 w-3 transition-transform', { 'rotate-90': isOpen }]"
           fill="currentColor"
           viewBox="0 0 20 20"
         >
@@ -186,11 +200,21 @@ function handleClick(): void {
           />
         </svg>
       </div>
-      <div v-else class="w-4" />
+      <div
+        v-else
+        class="w-4"
+      />
 
       <!-- Prepend slot (icon) -->
-      <div class="flex-shrink-0" data-testid="torq-tree-prepend">
-        <slot name="prepend" :item="item" :type="currentType">
+      <div
+        class="flex-shrink-0"
+        data-testid="torq-tree-prepend"
+      >
+        <slot
+          name="prepend"
+          :item="item"
+          :type="currentType"
+        >
           <!-- MDI Icon (se registrado no iconRegistry) -->
           <TorqIcon
             v-if="currentType?.icon && isRegisteredIcon"
@@ -214,20 +238,24 @@ function handleClick(): void {
 
       <!-- Label slot -->
       <div
-        class="flex-1 flex items-center gap-2 min-w-0"
+        class="flex min-w-0 flex-1 items-center gap-2"
         :class="
           typeof currentType?.class === 'function' ? currentType.class(item) : currentType?.class
         "
         data-testid="torq-tree-label"
       >
-        <slot name="label" :item="item" :type="currentType">
-          <span class="truncate text-high">{{ defaultText }}</span>
+        <slot
+          name="label"
+          :item="item"
+          :type="currentType"
+        >
+          <span class="text-high truncate">{{ defaultText }}</span>
         </slot>
 
         <!-- Badge -->
         <span
           v-if="badgeValue"
-          class="ml-auto text-[11px] px-1.5 py-0.5 rounded bg-elevated text-medium flex-shrink-0"
+          class="bg-elevated text-medium ml-auto flex-shrink-0 rounded px-1.5 py-0.5 text-[11px]"
           data-testid="torq-tree-badge"
         >
           {{ badgeValue }}
@@ -235,13 +263,25 @@ function handleClick(): void {
       </div>
 
       <!-- Append slot -->
-      <div v-if="$slots.append" class="flex-shrink-0" data-testid="torq-tree-append">
-        <slot name="append" :item="item" :type="currentType" />
+      <div
+        v-if="$slots.append"
+        class="flex-shrink-0"
+        data-testid="torq-tree-append"
+      >
+        <slot
+          name="append"
+          :item="item"
+          :type="currentType"
+        />
       </div>
     </div>
 
     <!-- Children (recursive) -->
-    <div v-if="hasChildren && isOpen" class="torq-tree-children" data-testid="torq-tree-children">
+    <div
+      v-if="hasChildren && isOpen"
+      class="torq-tree-children"
+      data-testid="torq-tree-children"
+    >
       <TorqTreeNode
         v-for="(child, index) in children"
         :key="getItemKey(child, index)"
@@ -261,16 +301,80 @@ function handleClick(): void {
         @contextmenu="(event, item) => $emit('contextmenu', event, item)"
       >
         <!-- Pass through slots recursively -->
-        <template v-if="$slots.prepend" #prepend="childSlotProps: TorqTreeNodeSlotProps">
-          <slot name="prepend" v-bind="childSlotProps" />
+        <template
+          v-if="$slots.prepend"
+          #prepend="slotProps"
+        >
+          <slot
+            name="prepend"
+            v-bind="getTypedSlotProps(slotProps)"
+          />
         </template>
-        <template v-if="$slots.label" #label="childSlotProps: TorqTreeNodeSlotProps">
-          <slot name="label" v-bind="childSlotProps" />
+        <template
+          v-if="$slots.label"
+          #label="slotProps"
+        >
+          <slot
+            name="label"
+            v-bind="getTypedSlotProps(slotProps)"
+          />
         </template>
-        <template v-if="$slots.append" #append="childSlotProps: TorqTreeNodeSlotProps">
-          <slot name="append" v-bind="childSlotProps" />
+        <template
+          v-if="$slots.append"
+          #append="slotProps"
+        >
+          <slot
+            name="append"
+            v-bind="getTypedSlotProps(slotProps)"
+          />
         </template>
       </TorqTreeNode>
     </div>
   </div>
 </template>
+
+<style scoped>
+.torq-treenode-level-0 {
+  padding-left: 8px;
+}
+
+.torq-treenode-level-1 {
+  padding-left: 24px;
+}
+
+.torq-treenode-level-2 {
+  padding-left: 40px;
+}
+
+.torq-treenode-level-3 {
+  padding-left: 56px;
+}
+
+.torq-treenode-level-4 {
+  padding-left: 72px;
+}
+
+.torq-treenode-level-5 {
+  padding-left: 88px;
+}
+
+.torq-treenode-level-6 {
+  padding-left: 104px;
+}
+
+.torq-treenode-level-7 {
+  padding-left: 120px;
+}
+
+.torq-treenode-level-8 {
+  padding-left: 136px;
+}
+
+.torq-treenode-level-9 {
+  padding-left: 152px;
+}
+
+.torq-treenode-level-10 {
+  padding-left: 168px;
+}
+</style>

@@ -1,15 +1,15 @@
 <script setup lang="ts">
 import { computed } from "vue";
-import TorqCard from "./TorqCard.vue";
-import TorqToolbar from "./TorqToolbar.vue";
-import TorqBtn from "./TorqBtn.vue";
-import TorqIcon from "./TorqIcon.vue";
-import TorqChip from "./TorqChip.vue";
 import {
   useTorqJsonEditor,
-  type UseTorqJsonEditorProps,
   type UseTorqJsonEditorEmits,
+  type UseTorqJsonEditorProps,
 } from "../composables/useTorqJsonEditor";
+import TorqBtn from "./TorqBtn.vue";
+import TorqCard from "./TorqCard.vue";
+import TorqChip from "./TorqChip.vue";
+import TorqIcon from "./TorqIcon.vue";
+import TorqToolbar from "./TorqToolbar.vue";
 
 defineOptions({
   name: "TorqJsonEditor",
@@ -197,26 +197,61 @@ defineExpose({
 
 <template>
   <TorqCard class="p-0">
-    <TorqToolbar :title="label || 'JSON'" :dense="true" variant="flat" :bordered="false">
+    <TorqToolbar
+      :title="label || 'JSON'"
+      :dense="true"
+      variant="flat"
+      :bordered="false"
+    >
       <template #title>
         <div class="flex flex-col">
-          <span class="text-sm font-semibold text-fg">{{ label || "JSON" }}</span>
-          <span v-if="hint" class="text-xs text-fg-secondary">{{ hint }}</span>
+          <span class="text-fg text-sm font-semibold">{{ label || "JSON" }}</span>
+          <span
+            v-if="hint"
+            class="text-fg-secondary text-xs"
+            >{{ hint }}</span>
         </div>
       </template>
 
       <template #actions>
         <div class="flex items-center gap-2">
-          <TorqBtn size="sm" variant="ghost" :disabled="!canFormat" @click="handleFormat">
-            <TorqIcon icon="mdi:code-json" size="16" class="mr-1" />
+          <TorqBtn
+            size="sm"
+            variant="ghost"
+            :disabled="!canFormat"
+            @click="handleFormat"
+          >
+            <TorqIcon
+              icon="mdi:code-json"
+              size="16"
+              class="mr-1"
+            />
             Formatar
           </TorqBtn>
-          <TorqBtn size="sm" variant="ghost" :disabled="!canCopy" @click="handleCopy">
-            <TorqIcon icon="mdi:content-copy" size="16" class="mr-1" />
+          <TorqBtn
+            size="sm"
+            variant="ghost"
+            :disabled="!canCopy"
+            @click="handleCopy"
+          >
+            <TorqIcon
+              icon="mdi:content-copy"
+              size="16"
+              class="mr-1"
+            />
             Copiar
           </TorqBtn>
-          <TorqBtn size="sm" variant="ghost" :disabled="!canReset" @click="handleReset">
-            <TorqIcon icon="mdi:history" size="16" class="mr-1" />
+          <TorqBtn
+            size="sm"
+            variant="ghost"
+            :disabled="!canReset"
+            @click="handleReset"
+          >
+            <TorqIcon
+              icon="mdi:history"
+              size="16"
+              class="mr-1"
+            />
             Resetar
           </TorqBtn>
           <slot name="actions" />
@@ -224,7 +259,7 @@ defineExpose({
       </template>
     </TorqToolbar>
 
-    <div class="p-4 space-y-3">
+    <div class="space-y-3 p-4">
       <div
         :class="editorWrapperClasses"
         :aria-invalid="state.status.value === 'invalid'"
@@ -233,18 +268,22 @@ defineExpose({
         <div
           v-if="props.lineNumbers"
           :class="lineNumberClasses"
-          :style="{ height: editorHeight }"
+          :data-height="editorHeight"
+          class="torq-json-editor-linenumbers"
           data-testid="torq-json-editor-linenumbers"
         >
-          <span v-for="(_, index) in lines" :key="index">{{ index + 1 }}</span>
+          <span
+            v-for="(_, index) in lines"
+            :key="index"
+            >{{ index + 1 }}</span>
         </div>
 
         <textarea
           :id="state.id"
           v-model="model"
-          class="p-3 md:p-4 flex-1 min-h-[160px]"
+          class="torq-json-editor-textarea min-h-[160px] flex-1 p-3 md:p-4"
           :class="textareaClasses"
-          :style="{ height: editorHeight }"
+          :data-height="editorHeight"
           :placeholder="placeholder"
           :readonly="state.isReadonly.value"
           :disabled="state.isDisabled.value"
@@ -256,12 +295,19 @@ defineExpose({
       </div>
 
       <div class="flex flex-wrap items-center justify-between gap-3">
-        <TorqChip :variant="statusConfig.variant" :label="statusConfig.label" size="sm">
-          <TorqIcon :icon="statusConfig.icon" size="14" />
+        <TorqChip
+          :variant="statusConfig.variant"
+          :label="statusConfig.label"
+          size="sm"
+        >
+          <TorqIcon
+            :icon="statusConfig.icon"
+            size="14"
+          />
           <span class="ml-1 text-xs">{{ statusConfig.label }}</span>
         </TorqChip>
 
-        <div class="flex items-center gap-2 text-xs text-fg-secondary">
+        <div class="text-fg-secondary flex items-center gap-2 text-xs">
           <span>{{ infoLabel }}</span>
           <slot name="info" />
         </div>
@@ -269,7 +315,7 @@ defineExpose({
 
       <div
         v-if="state.error.value"
-        class="text-xs text-danger-600"
+        class="text-danger-600 text-xs"
         data-testid="torq-json-editor-error"
       >
         {{ state.error.value }}
@@ -279,3 +325,13 @@ defineExpose({
     </div>
   </TorqCard>
 </template>
+
+<style scoped>
+.torq-json-editor-linenumbers[data-height] {
+  height: attr(data-height);
+}
+
+.torq-json-editor-textarea[data-height] {
+  height: attr(data-height);
+}
+</style>

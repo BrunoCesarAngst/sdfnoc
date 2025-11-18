@@ -1,11 +1,11 @@
-import { defineConfig } from "vite";
-import vue from "@vitejs/plugin-vue";
 import { torqPreset } from "@torq/preset-vite";
-import { visualizer } from "rollup-plugin-visualizer";
-import { resolve, dirname } from "path";
-import { fileURLToPath } from "url";
+import vue from "@vitejs/plugin-vue";
 import { existsSync } from "fs";
+import { dirname, resolve } from "path";
+import { visualizer } from "rollup-plugin-visualizer";
+import { fileURLToPath } from "url";
 import type { Plugin } from "vite";
+import { defineConfig } from "vite";
 
 // resolve __dirname para es modules
 const __filename = fileURLToPath(import.meta.url);
@@ -93,7 +93,9 @@ function watchDSPackages(): Plugin {
           }
 
           // força re-otimização das dependências
-          const dsModule = server.moduleGraph.urlToModuleMap.get("node_modules/@torq/ds/dist/index.js");
+          const dsModule = server.moduleGraph.urlToModuleMap.get(
+            "node_modules/@torq/ds/dist/index.js",
+          );
           if (dsModule) {
             await server.reloadModule(dsModule);
           }
