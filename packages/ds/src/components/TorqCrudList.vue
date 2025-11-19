@@ -111,7 +111,7 @@ async function handleSave() {
   if (!validateForm()) {
     await confirmDialog.abrirOkDialog(
       "Por favor, preencha todos os campos obrigatórios.",
-      "Validação"
+      "Validação",
     );
     return;
   }
@@ -134,7 +134,7 @@ async function handleDelete(item: unknown) {
 
   const resposta = await confirmDialog.abrirGeneralDialog(
     `Tem certeza que deseja excluir ${itemName}?`,
-    "Confirmar exclusão"
+    "Confirmar exclusão",
   );
 
   if (resposta === true) {
@@ -175,29 +175,36 @@ watch(
   () => crud.filtro.value,
   () => {
     // A busca já é feita automaticamente pelo composable
-  }
+  },
 );
 </script>
 
 <template>
   <div class="torq-crud-list w-full">
     <!-- Toolbar com busca -->
-    <TorqCard class="p-0 overflow-hidden">
-      <TorqToolbar :title="props.title" variant="elevated">
+    <TorqCard class="overflow-hidden p-0">
+      <TorqToolbar
+        :title="props.title"
+        variant="elevated"
+      >
         <template #title>
           <div class="flex items-center gap-3">
             <div
               v-if="props.icon"
-              class="flex items-center justify-center h-10 w-10 rounded-full bg-torq-primary-50 text-torq-primary-600"
+              class="bg-torq-primary-50 text-torq-primary-600 flex h-10 w-10 items-center justify-center rounded-full"
             >
-              <TorqIcon :icon="props.icon" size="lg" />
+              <TorqIcon
+                :icon="props.icon"
+                size="lg"
+              />
             </div>
 
             <div class="flex flex-col">
-              <span class="text-lg font-semibold text-torq-neutral-900">{{ props.title }}</span>
-              <span v-if="props.subtitle" class="text-sm text-torq-neutral-500">{{
-                props.subtitle
-              }}</span>
+              <span class="text-torq-neutral-900 text-lg font-semibold">{{ props.title }}</span>
+              <span
+                v-if="props.subtitle"
+                class="text-torq-neutral-500 text-sm"
+                >{{ props.subtitle }}</span>
             </div>
           </div>
         </template>
@@ -213,15 +220,25 @@ watch(
         </template>
 
         <template #actions="{ dense: isDense }">
-          <div class="flex items-center" :class="isDense ? 'gap-2' : 'gap-3'">
-            <slot name="toolbar-actions" :dense="isDense" :crud="crud">
+          <div
+            class="flex items-center"
+            :class="isDense ? 'gap-2' : 'gap-3'"
+          >
+            <slot
+              name="toolbar-actions"
+              :dense="isDense"
+              :crud="crud"
+            >
               <TorqBtn
                 v-if="props.showNewButton && props.novoAcao"
                 :size="isDense ? 'sm' : 'md'"
                 variant="primary"
                 @click="crud.novoItem"
               >
-                <TorqIcon icon="mdi:plus" class="mr-2" />
+                <TorqIcon
+                  icon="mdi:plus"
+                  class="mr-2"
+                />
                 {{ props.newButtonText }}
               </TorqBtn>
             </slot>
@@ -241,35 +258,45 @@ watch(
         :server-side="true"
         hide-toolbar
         hide-search
-        class="border-x border-b border-border rounded-b-xl overflow-hidden"
+        class="border-border overflow-hidden rounded-b-xl border-x border-b"
         @update:page="(p: number) => (crud.page.value = p)"
         @update:items-per-page="(ipp: number) => (crud.itemsPerPage.value = ipp)"
         @row-dblclick="handleEdit"
       >
         <!-- Coluna de ações (slot passado para TorqDataTable) -->
         <template #cell-__actions__="{ row }">
-          <div class="flex items-center justify-end gap-1 min-w-[100px]">
-            <slot name="row-actions" :row="row" :crud="crud">
+          <div class="flex min-w-[100px] items-center justify-end gap-1">
+            <slot
+              name="row-actions"
+              :row="row"
+              :crud="crud"
+            >
               <TorqBtn
                 v-if="props.editarAcao"
                 size="sm"
                 variant="ghost"
-                class="min-w-[32px] h-8"
+                class="h-8 min-w-[32px]"
                 :aria-label="`Editar ${(row as Record<string, unknown>)[props.itemKey]}`"
                 @click.stop="handleEdit(row)"
               >
-                <TorqIcon icon="mdi:pencil" size="18" />
+                <TorqIcon
+                  icon="mdi:pencil"
+                  size="18"
+                />
               </TorqBtn>
               <TorqBtn
                 v-if="props.excluirAcao"
                 size="sm"
                 variant="ghost"
                 color="danger"
-                class="min-w-[32px] h-8"
+                class="h-8 min-w-[32px]"
                 :aria-label="`Excluir ${(row as Record<string, unknown>)[props.itemKey]}`"
                 @click.stop="handleDelete(row)"
               >
-                <TorqIcon icon="mdi:trash-can" size="18" />
+                <TorqIcon
+                  icon="mdi:trash-can"
+                  size="18"
+                />
               </TorqBtn>
             </slot>
           </div>
@@ -279,7 +306,7 @@ watch(
       <!-- Estado vazio -->
       <div
         v-if="!crud.registros.value.length && !crud.loading.value"
-        class="py-10 text-center text-sm text-torq-neutral-500 border-x border-b border-border rounded-b-xl"
+        class="text-torq-neutral-500 border-border rounded-b-xl border-x border-b py-10 text-center text-sm"
         data-testid="torq-crud-list-empty"
       >
         <slot name="empty">Nenhum registro encontrado.</slot>
@@ -289,7 +316,7 @@ watch(
     <!-- Diálogo de criação/edição -->
     <TorqDialog
       v-model="crud.dialog.value"
-      :titulo="
+      :title="
         crud.item.value[props.itemKey] ? `Editar ${props.placeholder}` : `Novo ${props.placeholder}`
       "
       :width="props.dialogWidth"
@@ -298,9 +325,16 @@ watch(
       @click:cancelar="crud.dialog.value = false"
     >
       <div class="space-y-4">
-        <slot name="form" :item="crud.item" :fields="props.campos">
+        <slot
+          name="form"
+          :item="crud.item"
+          :fields="props.campos"
+        >
           <!-- Campo decimal -->
-          <template v-for="field in props.campos" :key="field.id">
+          <template
+            v-for="field in props.campos"
+            :key="field.id"
+          >
             <TorqMoneyField
               v-if="field.tipo === 'decimal'"
               :id="`field-${field.id}`"
@@ -375,9 +409,9 @@ watch(
     <!-- Diálogo de confirmação de exclusão -->
     <TorqConfirmDialog
       v-model="confirmDialog.dialogOpen.value"
-      :mensagem="confirmDialog.dialogMessage.value"
-      :titulo="confirmDialog.dialogTitle.value"
-      :tipo="confirmDialog.dialogType.value"
+      :message="confirmDialog.dialogMessage.value"
+      :title="confirmDialog.dialogTitle.value"
+      :type="confirmDialog.dialogType.value"
       :width="confirmDialog.dialogWidth.value"
       @sim="confirmDialog.responderSim"
       @nao="confirmDialog.responderNao"

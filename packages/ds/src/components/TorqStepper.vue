@@ -10,6 +10,7 @@ import TorqBtn from "./TorqBtn.vue";
 import TorqIcon from "./TorqIcon.vue";
 import TorqDivider from "./TorqDivider.vue";
 import TorqCard from "./TorqCard.vue";
+import { createEventMapper } from "../utils/event-mapper";
 
 defineOptions({
   name: "TorqStepper",
@@ -35,10 +36,7 @@ const emit = defineEmits<{
 const { t } = useI18n();
 
 // Lógica do stepper
-const state = useTorqStepper(props, (event: string, ...args: unknown[]) => {
-  if (event === "update:modelValue") emit("update:modelValue", args[0] as number);
-  if (event === "proximoPasso") emit("proximoPasso", args[0] as MouseEvent);
-});
+const state = useTorqStepper(props, createEventMapper(emit));
 
 // Classes para o passo
 const getStepClasses = (index: number) => {
@@ -83,9 +81,16 @@ const handleStepClick = (step: StepperStep, index: number): void => {
 </script>
 
 <template>
-  <TorqCard class="torq-stepper overflow-hidden" variant="outlined" padding="none">
-    <div class="torq-stepper-header flex items-center h-12 px-4 gap-2 overflow-x-auto">
-      <template v-for="(passo, index) in passos" :key="passo.id">
+  <TorqCard
+    class="torq-stepper overflow-hidden"
+    variant="outlined"
+    padding="none"
+  >
+    <div class="torq-stepper-header flex h-12 items-center gap-2 overflow-x-auto px-4">
+      <template
+        v-for="(passo, index) in passos"
+        :key="passo.id"
+      >
         <!-- Passo -->
         <button
           :class="getStepClasses(index)"
@@ -97,7 +102,7 @@ const handleStepClick = (step: StepperStep, index: number): void => {
         >
           <!-- Ícone do passo -->
           <div
-            class="torq-stepper-step-icon flex items-center justify-center w-8 h-8 rounded-full transition-all"
+            class="torq-stepper-step-icon flex h-8 w-8 items-center justify-center rounded-full transition-all"
             :class="[
               state.isStepActive(index)
                 ? 'bg-secondary-100 dark:bg-secondary-900'
@@ -107,7 +112,11 @@ const handleStepClick = (step: StepperStep, index: number): void => {
               getStepColor(index),
             ]"
           >
-            <TorqIcon :icon="getStepIcon(passo, index)" :size="20" :class="getStepColor(index)" />
+            <TorqIcon
+              :icon="getStepIcon(passo, index)"
+              :size="20"
+              :class="getStepColor(index)"
+            />
           </div>
 
           <!-- Nome do passo -->
@@ -124,12 +133,15 @@ const handleStepClick = (step: StepperStep, index: number): void => {
         <TorqDivider
           v-if="index < passos.length - 1"
           :key="`divider-${index}`"
-          class="flex-1 min-w-[40px] mx-2"
+          class="mx-2 min-w-[40px] flex-1"
         />
       </template>
 
       <!-- Botão Próximo -->
-      <div v-if="state.showNextButton" class="torq-stepper-actions flex items-center ml-auto">
+      <div
+        v-if="state.showNextButton"
+        class="torq-stepper-actions ml-auto flex items-center"
+      >
         <TorqBtn
           variant="secondary"
           size="sm"
@@ -137,7 +149,11 @@ const handleStepClick = (step: StepperStep, index: number): void => {
           data-testid="torq-stepper-next"
           @click="state.proximoPasso"
         >
-          <TorqIcon icon="mdi:chevron-right" size="16" class="sm:hidden" />
+          <TorqIcon
+            icon="mdi:chevron-right"
+            size="16"
+            class="sm:hidden"
+          />
           <span class="hidden sm:inline">{{ t("common.next") }}</span>
         </TorqBtn>
       </div>

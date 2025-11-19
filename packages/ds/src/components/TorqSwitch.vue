@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import { useTorqSwitch, type UseTorqSwitchProps } from "../composables/useTorqSwitch";
+import { createEventMapper } from "../utils/event-mapper";
 
 defineOptions({
   name: "TorqSwitch",
@@ -70,10 +71,7 @@ const emit = defineEmits<{
   (e: "change", value: boolean): void;
 }>();
 
-const state = useTorqSwitch(props, (event: string, ...args: unknown[]) => {
-  if (event === "update:modelValue") emit("update:modelValue", args[0] as boolean);
-  if (event === "change") emit("change", args[0] as boolean);
-});
+const state = useTorqSwitch(props, createEventMapper(emit));
 
 // computed para label inteligente
 const displayLabel = computed(() => {
@@ -156,7 +154,7 @@ defineExpose({
         :class="[
           // estilos base
           'relative inline-flex items-center rounded-full transition-all duration-300 ease-in-out',
-          'focus:outline-none focus:ring-2 focus:ring-offset-2',
+          'focus:ring-2 focus:ring-offset-2 focus:outline-none',
           state.sizeClasses.value.container,
 
           // estados
@@ -182,7 +180,7 @@ defineExpose({
             'focus:ring-danger-300': !!state.error.value,
 
             // erro
-            'ring-2 ring-danger-300 ring-offset-2': !!state.error.value,
+            'ring-danger-300 ring-2 ring-offset-2': !!state.error.value,
           },
         ]"
         @click="state.toggle"
@@ -193,7 +191,7 @@ defineExpose({
         <!-- Thumb -->
         <span
           :class="[
-            'inline-block rounded-full shadow-xl transform transition-all duration-300 ease-in-out',
+            'inline-block transform rounded-full shadow-xl transition-all duration-300 ease-in-out',
             state.sizeClasses.value.thumb,
 
             {
@@ -205,9 +203,12 @@ defineExpose({
           aria-hidden="true"
         >
           <!-- Loading spinner -->
-          <span v-if="loading" class="absolute inset-0 flex items-center justify-center">
+          <span
+            v-if="loading"
+            class="absolute inset-0 flex items-center justify-center"
+          >
             <svg
-              class="animate-spin h-3 w-3"
+              class="h-3 w-3 animate-spin"
               :class="state.checked.value ? 'text-primary-600' : 'text-gray-400'"
               xmlns="http://www.w3.org/2000/svg"
               fill="none"
@@ -236,11 +237,11 @@ defineExpose({
         v-if="displayLabel || label || $slots.default"
         :for="state.id"
         :class="[
-          'text-base font-medium select-none transition-all duration-200',
+          'text-base font-medium transition-all duration-200 select-none',
           {
             'text-fg': !state.isDisabled.value,
             'text-gray-500': state.isDisabled.value,
-            'cursor-pointer hover:text-primary-600': state.isInteractive.value,
+            'hover:text-primary-600 cursor-pointer': state.isInteractive.value,
             'cursor-not-allowed': state.isDisabled.value,
             'cursor-default': state.isReadonly.value,
           },
@@ -248,8 +249,14 @@ defineExpose({
         @click="state.toggle"
       >
         <slot>{{ displayLabel }}</slot>
-        <span v-if="required" class="text-danger-600 ml-1 text-lg">*</span>
-        <span v-if="state.isDirty.value" class="text-xs text-gray-400 ml-2 font-normal">(modificado)</span>
+        <span
+          v-if="required"
+          class="text-danger-600 ml-1 text-lg"
+          >*</span>
+        <span
+          v-if="state.isDirty.value"
+          class="ml-2 text-xs font-normal text-gray-400"
+          >(modificado)</span>
       </label>
     </div>
 
@@ -257,7 +264,7 @@ defineExpose({
     <p
       v-if="displayDescription || description"
       :id="`${state.id}-description`"
-      class="text-sm text-gray-600 ml-16 transition-colors duration-200 leading-relaxed"
+      class="ml-16 text-sm leading-relaxed text-gray-600 transition-colors duration-200"
     >
       {{ displayDescription }}
     </p>
@@ -265,10 +272,14 @@ defineExpose({
     <!-- Error message -->
     <p
       v-if="state.error.value"
-      class="text-sm text-danger-600 ml-16 font-medium flex items-center gap-1.5"
+      class="text-danger-600 ml-16 flex items-center gap-1.5 text-sm font-medium"
       data-testid="torq-switch-error"
     >
-      <svg class="w-4 h-4 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+      <svg
+        class="h-4 w-4 flex-shrink-0"
+        fill="currentColor"
+        viewBox="0 0 20 20"
+      >
         <path
           fill-rule="evenodd"
           d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z"

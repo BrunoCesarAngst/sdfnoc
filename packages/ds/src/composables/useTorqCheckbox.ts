@@ -1,5 +1,6 @@
 import { ref, watch, onMounted, computed } from "vue";
 import { z, type ZodSchema } from "zod";
+import { generateId } from "../utils/id-generator";
 
 export interface UseTorqCheckboxProps {
   modelValue?: boolean | null;
@@ -21,10 +22,10 @@ export interface UseTorqCheckboxEmits {
 
 export function useTorqCheckbox(
   props: UseTorqCheckboxProps,
-  emit: (event: string, ...args: unknown[]) => void
+  emit: (event: string, ...args: unknown[]) => void,
 ) {
   // estado
-  const id = `torq-checkbox-${Math.random().toString(36).slice(2)}`;
+  const id = generateId("torq-checkbox");
   const checked = ref<boolean | null>(props.modelValue ?? false);
   const initialValue = ref<boolean | null>(props.modelValue ?? false);
   const isIndeterminate = ref(props.indeterminate ?? false);
@@ -159,7 +160,7 @@ export function useTorqCheckbox(
       if (newValue !== undefined && newValue !== checked.value) {
         checked.value = newValue;
       }
-    }
+    },
   );
 
   watch(
@@ -171,7 +172,7 @@ export function useTorqCheckbox(
           checked.value = null;
         }
       }
-    }
+    },
   );
 
   // ciclo de vida

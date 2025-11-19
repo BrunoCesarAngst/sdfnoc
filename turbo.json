@@ -13,7 +13,7 @@
     },
     "safelist": {
       "dependsOn": ["build"],
-      "outputs": ["**/safelist.ts", "**/safelist.temp.js", "apps/**/tailwind.safelist.js"]
+      "outputs": ["**/safelist.ts", "**/safelist.temp.js"]
     },
     "test": {
       "dependsOn": ["build"],

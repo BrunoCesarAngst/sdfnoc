@@ -2,6 +2,7 @@
 import { ref } from "vue";
 import { useTorqComboField, type UseTorqComboFieldProps } from "../composables/useTorqComboField";
 import TorqIcon from "./TorqIcon.vue";
+import { createEventMapper } from "../utils/event-mapper";
 
 defineOptions({
   name: "TorqComboField",
@@ -54,15 +55,7 @@ const emit = defineEmits<{
 const inputRef = ref<HTMLInputElement>();
 
 // lógica headless (gerenciamento de estado)
-const state = useTorqComboField(props, (event: string, ...args: unknown[]) => {
-  if (event === "update:modelValue") emit("update:modelValue", args[0] as AnyObj | null);
-  if (event === "change") emit("change", args[0] as AnyObj | null);
-  if (event === "input") emit("input", args[0] as AnyObj | null);
-  if (event === "alterouCampoRegras") emit("alterouCampoRegras", args[0] as AnyObj | null, args[1]);
-  if (event === "click") emit("click", args[0] as MouseEvent | undefined);
-  if (event === "remote-error") emit("remote-error", args[0] as Error);
-  if (event === "remote-success") emit("remote-success", args[0] as AnyObj[]);
-});
+const state = useTorqComboField(props, createEventMapper(emit));
 
 // ==================== helpers ====================
 

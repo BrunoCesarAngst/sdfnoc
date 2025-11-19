@@ -106,7 +106,6 @@ const features = [
             <p class="text-fg-secondary mb-3 text-sm">{{ feature.description }}</p>
             <TorqBtn
               variant="primary"
-              size="sm"
               @click.stop="router.push(feature.path)"
             >
               Explorar

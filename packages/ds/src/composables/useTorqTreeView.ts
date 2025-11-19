@@ -1,5 +1,5 @@
 import { ref, computed, watch } from "vue";
-import { errorHandler } from "../utils/error-handler";
+import { errorHandler } from "../utils/error";
 
 export interface TorqTreeItem {
   [key: string]: unknown;
@@ -45,7 +45,7 @@ export interface UseTorqTreeViewEmits {
 
 export function useTorqTreeView(
   props: UseTorqTreeViewProps,
-  emit: (event: string, ...args: unknown[]) => void
+  emit: (event: string, ...args: unknown[]) => void,
 ) {
   // estado
   const openItemsSet = ref<Set<string | number>>(new Set(props.open));
@@ -99,7 +99,7 @@ export function useTorqTreeView(
     (newOpen) => {
       openItemsSet.value = new Set(newOpen);
     },
-    { deep: true }
+    { deep: true },
   );
 
   watch(
@@ -107,7 +107,7 @@ export function useTorqTreeView(
     (newActive) => {
       activeItemsSet.value = new Set(newActive);
     },
-    { deep: true }
+    { deep: true },
   );
 
   // Debounce search
@@ -128,7 +128,7 @@ export function useTorqTreeView(
           searchDebounceTimer = null;
         }, debounceTime);
       }
-    }
+    },
   );
 
   // Se openAll está ativo, abre todos os itens
@@ -156,7 +156,7 @@ export function useTorqTreeView(
         emit("update:open", Array.from(allKeys));
       }
     },
-    { immediate: true }
+    { immediate: true },
   );
 
   // Filtra itens com base na busca (com debounce)
@@ -228,7 +228,7 @@ export function useTorqTreeView(
               source: "useTorqTreeView",
               action: "loadChildren",
               metadata: { itemKey: key },
-            }
+            },
           );
           emit("load-error", error, item);
         } finally {

@@ -4,9 +4,9 @@
  * Facilita o uso do sistema centralizado de erros em componentes
  */
 
-import { errorHandler, type HandledError, type ErrorContext } from "../utils/error-handler";
+import { errorHandler, type HandledError, type ErrorContext } from "../utils/error";
 import { ref, type Ref } from "vue";
-import { getGlobalNotifications } from "../utils/notifications-global";
+import { getGlobalNotifications } from "../utils/notifications";
 
 export interface UseTorqErrorHandlerOptions {
   /** Nome do componente (para contexto) */
@@ -37,7 +37,7 @@ export interface UseTorqErrorHandlerReturn {
 }
 
 export function useTorqErrorHandler(
-  options: UseTorqErrorHandlerOptions = {}
+  options: UseTorqErrorHandlerOptions = {},
 ): UseTorqErrorHandlerReturn {
   const { componentName, showNotifications = true } = options;
 
@@ -62,13 +62,13 @@ export function useTorqErrorHandler(
   const handleFormatError = (
     error: Error | unknown,
     formatType: string,
-    value: unknown
+    value: unknown,
   ): HandledError => {
     const handled = errorHandler.handleFormatError(
       error,
       formatType,
       value,
-      createContext(`format_${formatType}`)
+      createContext(`format_${formatType}`),
     );
     currentError.value = handled;
     errors.value = errorHandler.getErrors();
@@ -84,13 +84,13 @@ export function useTorqErrorHandler(
   const handleValidationError = (
     error: Error | unknown,
     field: string,
-    value: unknown
+    value: unknown,
   ): HandledError => {
     const handled = errorHandler.handleValidationError(
       error,
       field,
       value,
-      createContext("validation", { field })
+      createContext("validation", { field }),
     );
     currentError.value = handled;
     errors.value = errorHandler.getErrors();
@@ -108,7 +108,7 @@ export function useTorqErrorHandler(
       error,
       componentName || "Unknown",
       action,
-      createContext(action)
+      createContext(action),
     );
     currentError.value = handled;
     errors.value = errorHandler.getErrors();
@@ -125,7 +125,7 @@ export function useTorqErrorHandler(
     const handled = errorHandler.handleNetworkError(
       error,
       url,
-      createContext("network_request", { url })
+      createContext("network_request", { url }),
     );
     currentError.value = handled;
     errors.value = errorHandler.getErrors();

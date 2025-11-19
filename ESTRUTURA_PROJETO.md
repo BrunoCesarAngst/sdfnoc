@@ -234,8 +234,7 @@ packages/ds/
 │
 ├── 🔧 Scripts
 │   └── scripts/
-│       ├── generate-safelist.js             # Gera safelist Tailwind (legado)
-│       └── generate-tailwind-safelist.js    # Gera safelist Tailwind (atual)
+│       └── generate-tailwind-safelist.js    # Gera safelist Tailwind
 │
 └── 📦 Builds
     └── dist/

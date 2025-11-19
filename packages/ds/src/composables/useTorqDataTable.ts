@@ -1,73 +1,30 @@
 import { ref, computed, watch, nextTick, onMounted, onUnmounted } from "vue";
-import { errorHandler } from "../utils/error-handler";
+import { errorHandler } from "../utils/error";
 import { useTorqDataTableKeyboard, type DataTableKeyboardRow } from "./useTorqDataTableKeyboard";
+import type {
+  DataTableColumn,
+  FetchDataParams,
+  FetchDataResponse,
+  FetchDataFunction,
+  CacheOptions,
+  PollingOptions,
+  RetryOptions,
+  ErrorState,
+  LoadingState,
+} from "./useTorqDataTable/types";
 
-export interface DataTableColumn {
-  readonly key: string;
-  readonly label: string;
-  readonly width?: string;
-  readonly sortable?: boolean;
-  readonly editable?: boolean;
-  readonly fixed?: "left" | "right" | false;
-  readonly format?: (value: unknown) => string;
-  readonly hidden?: boolean;
-  readonly headerTooltip?: string;
-  readonly filterable?: boolean;
-  readonly cellClass?: string | ((row: unknown, value: unknown) => string);
-  readonly cellStyle?: string | Record<string, string> | ((row: unknown, value: unknown) => Record<string, string>);
-  readonly footer?: string | ((items: readonly unknown[]) => string);
-}
-
-export interface FetchDataParams {
-  page: number;
-  itemsPerPage: number;
-  sortBy?: string | string[];
-  sortOrder?: "asc" | "desc" | ("asc" | "desc")[];
-  searchQuery?: string;
-  columnFilters?: Record<string, unknown>;
-}
-
-export interface FetchDataResponse<T> {
-  data: T[];
-  total: number;
-}
-
-export type FetchDataFunction<T> = (
-  params: FetchDataParams,
-  signal?: AbortSignal
-) => Promise<FetchDataResponse<T>>;
-
-export interface CacheOptions {
-  enabled?: boolean;
-  ttl?: number; // Time to live em ms
-  staleWhileRevalidate?: boolean;
-}
-
-export interface PollingOptions {
-  enabled?: boolean;
-  interval?: number; // ms
-  pauseOnFocus?: boolean; // Pausar quando aba não está ativa
-}
-
-export interface RetryOptions {
-  retries?: number;
-  retryDelay?: number;
-  retryOn?: (error: Error) => boolean;
-}
-
-export interface ErrorState {
-  type: "network" | "server" | "timeout" | "unauthorized" | "unknown";
-  message: string;
-  retryable: boolean;
-  error?: Error;
-}
-
-export interface LoadingState {
-  fetching: boolean;
-  sorting: boolean;
-  filtering: boolean;
-  paginating: boolean;
-}
+// Re-exportar tipos para compatibilidade
+export type {
+  DataTableColumn,
+  FetchDataParams,
+  FetchDataResponse,
+  FetchDataFunction,
+  CacheOptions,
+  PollingOptions,
+  RetryOptions,
+  ErrorState,
+  LoadingState,
+};
 
 export interface UseTorqDataTableProps<T = Record<string, unknown>> {
   data: readonly T[];
@@ -223,7 +180,7 @@ export interface UseTorqDataTableEmits {
 
 export function useTorqDataTable<T = Record<string, unknown>>(
   props: UseTorqDataTableProps<T>,
-  emit: (event: string, ...args: unknown[]) => void
+  emit: (event: string, ...args: unknown[]) => void,
 ) {
   const containerRef = ref<HTMLElement | null>(null);
   const searchQuery = ref("");
@@ -256,7 +213,7 @@ export function useTorqDataTable<T = Record<string, unknown>>(
   let pollingInterval: number | null = null;
 
   const visibleColumns = computed(() =>
-    props.columns.filter((col) => !col.hidden && !hiddenColumns.value.has(col.key))
+    props.columns.filter((col) => !col.hidden && !hiddenColumns.value.has(col.key)),
   );
 
   const columnCount = computed(() => visibleColumns.value.length + (props.selectable ? 1 : 0));
@@ -280,7 +237,7 @@ export function useTorqDataTable<T = Record<string, unknown>>(
         }, debounceTime);
       }
     },
-    { immediate: true }
+    { immediate: true },
   );
 
   // Aplica filtros por coluna
@@ -294,7 +251,7 @@ export function useTorqDataTable<T = Record<string, unknown>>(
         visibleColumns.value.some((col) => {
           const value = getCellValue(row, col.key);
           return String(value).toLowerCase().includes(query);
-        })
+        }),
       );
     }
 
@@ -322,9 +279,7 @@ export function useTorqDataTable<T = Record<string, unknown>>(
     const groupKeys = Array.isArray(props.groupBy) ? props.groupBy : [props.groupBy];
 
     filteredByColumns.value.forEach((row) => {
-      const groupKey = groupKeys
-        .map((key) => String(getCellValue(row, key) ?? ""))
-        .join("|");
+      const groupKey = groupKeys.map((key) => String(getCellValue(row, key) ?? "")).join("|");
 
       if (!groups.has(groupKey)) {
         groups.set(groupKey, []);
@@ -351,7 +306,9 @@ export function useTorqDataTable<T = Record<string, unknown>>(
         result.sort((a, b) => {
           for (let i = 0; i < sortBy.value.length; i++) {
             const key = (sortBy.value as string[])[i];
-            const order = Array.isArray(sortOrder.value) ? (sortOrder.value as ("asc" | "desc")[])[i] : "asc";
+            const order = Array.isArray(sortOrder.value)
+              ? (sortOrder.value as ("asc" | "desc")[])[i]
+              : "asc";
             const aVal = getCellValue(a, key);
             const bVal = getCellValue(b, key);
 
@@ -383,11 +340,11 @@ export function useTorqDataTable<T = Record<string, unknown>>(
   });
 
   const totalItemsComputed = computed(() =>
-    props.serverSide ? props.totalItems || 0 : filteredAndSortedData.value.length
+    props.serverSide ? props.totalItems || 0 : filteredAndSortedData.value.length,
   );
 
   const totalPages = computed(() =>
-    Math.ceil(totalItemsComputed.value / currentItemsPerPage.value)
+    Math.ceil(totalItemsComputed.value / currentItemsPerPage.value),
   );
 
   const paginatedData = computed(() => {
@@ -472,7 +429,7 @@ export function useTorqDataTable<T = Record<string, unknown>>(
     selectable: props.selectable,
     editable: visibleColumns.value.some((col) => col.editable),
     editableColumns: computed(() =>
-      visibleColumns.value.map((col) => ({ key: col.key, editable: col.editable }))
+      visibleColumns.value.map((col) => ({ key: col.key, editable: col.editable })),
     ),
   });
 
@@ -488,7 +445,7 @@ export function useTorqDataTable<T = Record<string, unknown>>(
   });
 
   const isAllSelected = computed(
-    () => filteredData.value.length > 0 && filteredData.value.every((row) => isRowSelected(row))
+    () => filteredData.value.length > 0 && filteredData.value.every((row) => isRowSelected(row)),
   );
 
   const paginationInfo = computed(() => {
@@ -562,7 +519,7 @@ export function useTorqDataTable<T = Record<string, unknown>>(
   // Retry logic com backoff exponencial
   async function fetchWithRetry(
     fetchFn: () => Promise<FetchDataResponse<T>>,
-    options: RetryOptions = {}
+    options: RetryOptions = {},
   ): Promise<FetchDataResponse<T>> {
     const { retries = 3, retryDelay = 1000, retryOn } = options;
     const finalRetries = props.retryOptions?.retries ?? retries;
@@ -633,12 +590,7 @@ export function useTorqDataTable<T = Record<string, unknown>>(
   // Auto-normalização de formatos comuns (agnóstico ao backend)
   function autoNormalizeResponse(response: unknown): FetchDataResponse<T> {
     // Se já está no formato esperado
-    if (
-      response &&
-      typeof response === "object" &&
-      "data" in response &&
-      "total" in response
-    ) {
+    if (response && typeof response === "object" && "data" in response && "total" in response) {
       const resp = response as { data: unknown; total: unknown };
       return {
         data: (Array.isArray(resp.data) ? resp.data : []) as T[],
@@ -692,7 +644,7 @@ export function useTorqDataTable<T = Record<string, unknown>>(
     throw new Error(
       `Formato de resposta não reconhecido. O backend retornou: ${JSON.stringify(response).substring(0, 200)}. ` +
         `Use a prop 'normalizeResponse' para adaptar o formato do seu backend. ` +
-        `Formatos suportados automaticamente: { data, total }, { content, totalElements }, { items, total }, { results, count }, { records, totalRecords }, ou array direto.`
+        `Formatos suportados automaticamente: { data, total }, { content, totalElements }, { items, total }, { results, count }, { records, totalRecords }, ou array direto.`,
     );
   }
 
@@ -832,14 +784,9 @@ export function useTorqDataTable<T = Record<string, unknown>>(
       else selectedRows.value.add(key);
       emitSelection();
     } catch (error) {
-      errorHandler.handleComponentError(
-        error,
-        "TorqDataTable",
-        "select",
-        {
-          source: "toggleRow",
-        }
-      );
+      errorHandler.handleComponentError(error, "TorqDataTable", "select", {
+        source: "toggleRow",
+      });
     }
   }
 
@@ -871,15 +818,10 @@ export function useTorqDataTable<T = Record<string, unknown>>(
       }
       emitSelection();
     } catch (error) {
-      errorHandler.handleComponentError(
-        error,
-        "TorqDataTable",
-        "select_all",
-        {
-          source: "toggleSelectAll",
-          metadata: { selectAllMode: props.selectAllMode },
-        }
-      );
+      errorHandler.handleComponentError(error, "TorqDataTable", "select_all", {
+        source: "toggleSelectAll",
+        metadata: { selectAllMode: props.selectAllMode },
+      });
     }
   }
 
@@ -908,52 +850,47 @@ export function useTorqDataTable<T = Record<string, unknown>>(
             sortBy.value = [...sortKeys];
             sortOrder.value = [...sortOrders];
             emit("sort", sortKeys, sortOrders);
+          } else {
+            // Remover da ordenação
+            sortKeys.splice(existingIndex, 1);
+            sortOrders.splice(existingIndex, 1);
+            sortBy.value = sortKeys.length > 0 ? sortKeys : [];
+            sortOrder.value = sortOrders.length > 0 ? sortOrders : [];
+            emit("sort", sortKeys, sortOrders);
+          }
         } else {
-          // Remover da ordenação
-          sortKeys.splice(existingIndex, 1);
-          sortOrders.splice(existingIndex, 1);
-          sortBy.value = sortKeys.length > 0 ? sortKeys : [];
-          sortOrder.value = sortOrders.length > 0 ? sortOrders : [];
+          // Adicionar nova coluna à ordenação
+          sortKeys.push(key);
+          sortOrders.push("asc");
+          sortBy.value = sortKeys;
+          sortOrder.value = sortOrders;
           emit("sort", sortKeys, sortOrders);
         }
       } else {
-        // Adicionar nova coluna à ordenação
-        sortKeys.push(key);
-        sortOrders.push("asc");
-        sortBy.value = sortKeys;
-        sortOrder.value = sortOrders;
-        emit("sort", sortKeys, sortOrders);
-      }
-    } else {
-      // Ordenação única
-      if (sortBy.value === key) {
-        sortOrder.value = sortOrder.value === "asc" ? "desc" : "asc";
-      } else {
-        sortBy.value = key;
-        sortOrder.value = "asc";
-      }
-      emit("sort", key, sortOrder.value as "asc" | "desc");
-
-      // Emitir evento server-side
-      if (props.serverSide) {
-        emit("server-sort", key, sortOrder.value as "asc" | "desc");
-      }
-    }
-
-    // Se server-side, fazer refresh
-    if (props.serverSide && props.fetchData) {
-      refresh();
-    }
-    } catch (error) {
-      errorHandler.handleComponentError(
-        error,
-        "TorqDataTable",
-        "sort",
-        {
-          source: "handleSort",
-          metadata: { column: key, multiSort: props.multiSort },
+        // Ordenação única
+        if (sortBy.value === key) {
+          sortOrder.value = sortOrder.value === "asc" ? "desc" : "asc";
+        } else {
+          sortBy.value = key;
+          sortOrder.value = "asc";
         }
-      );
+        emit("sort", key, sortOrder.value as "asc" | "desc");
+
+        // Emitir evento server-side
+        if (props.serverSide) {
+          emit("server-sort", key, sortOrder.value as "asc" | "desc");
+        }
+      }
+
+      // Se server-side, fazer refresh
+      if (props.serverSide && props.fetchData) {
+        refresh();
+      }
+    } catch (error) {
+      errorHandler.handleComponentError(error, "TorqDataTable", "sort", {
+        source: "handleSort",
+        metadata: { column: key, multiSort: props.multiSort },
+      });
     } finally {
       loadingState.value.sorting = false;
     }
@@ -1026,7 +963,11 @@ export function useTorqDataTable<T = Record<string, unknown>>(
     return col.cellClass;
   }
 
-  function getCellStyle(col: DataTableColumn, row: unknown, value: unknown): Record<string, string> {
+  function getCellStyle(
+    col: DataTableColumn,
+    row: unknown,
+    value: unknown,
+  ): Record<string, string> {
     if (!col.cellStyle) return {};
     if (typeof col.cellStyle === "function") {
       return col.cellStyle(row, value);
@@ -1071,20 +1012,15 @@ export function useTorqDataTable<T = Record<string, unknown>>(
       keyboardState.isEditing.value = true;
       nextTick(() => {
         const input = document.querySelector(
-          '[data-testid="torq-datatable-edit-input"]'
+          '[data-testid="torq-datatable-edit-input"]',
         ) as HTMLInputElement;
         input?.focus();
       });
     } catch (error) {
-      errorHandler.handleComponentError(
-        error,
-        "TorqDataTable",
-        "edit_start",
-        {
-          source: "startEdit",
-          metadata: { column: colKey },
-        }
-      );
+      errorHandler.handleComponentError(error, "TorqDataTable", "edit_start", {
+        source: "startEdit",
+        metadata: { column: colKey },
+      });
     }
   }
 
@@ -1092,7 +1028,7 @@ export function useTorqDataTable<T = Record<string, unknown>>(
     try {
       if (editingCell.value) {
         const row = filteredData.value.find(
-          (r, idx) => getRowKey(r, idx) === editingCell.value?.rowKey
+          (r, idx) => getRowKey(r, idx) === editingCell.value?.rowKey,
         );
         const colKey = editingCell.value.colKey;
         if (row) {
@@ -1102,12 +1038,12 @@ export function useTorqDataTable<T = Record<string, unknown>>(
           if (props.onEdit) {
             // Atualizar localmente imediatamente
             const index = filteredData.value.findIndex(
-              (r, idx) => getRowKey(r, idx) === editingCell.value?.rowKey
+              (r, idx) => getRowKey(r, idx) === editingCell.value?.rowKey,
             );
             if (index !== -1 && Array.isArray(props.data)) {
               const dataArray = props.data as T[];
               const dataIndex = dataArray.findIndex(
-                (r) => getRowKey(r, 0) === editingCell.value?.rowKey
+                (r) => getRowKey(r, 0) === editingCell.value?.rowKey,
               );
               if (dataIndex !== -1) {
                 (dataArray[dataIndex] as Record<string, unknown>)[colKey] = editValue.value;
@@ -1121,7 +1057,7 @@ export function useTorqDataTable<T = Record<string, unknown>>(
               if (index !== -1 && Array.isArray(props.data)) {
                 const dataArray = props.data as T[];
                 const dataIndex = dataArray.findIndex(
-                  (r) => getRowKey(r, 0) === editingCell.value?.rowKey
+                  (r) => getRowKey(r, 0) === editingCell.value?.rowKey,
                 );
                 if (dataIndex !== -1) {
                   (dataArray[dataIndex] as Record<string, unknown>)[colKey] = oldValue;
@@ -1141,14 +1077,9 @@ export function useTorqDataTable<T = Record<string, unknown>>(
       keyboardState.isEditing.value = false;
       cancelEdit();
     } catch (error) {
-      errorHandler.handleComponentError(
-        error,
-        "TorqDataTable",
-        "edit_save",
-        {
-          source: "saveEdit",
-        }
-      );
+      errorHandler.handleComponentError(error, "TorqDataTable", "edit_save", {
+        source: "saveEdit",
+      });
     }
   }
 
@@ -1220,7 +1151,7 @@ export function useTorqDataTable<T = Record<string, unknown>>(
         emit("server-search", newQuery);
         refresh();
       }
-    }
+    },
   );
 
   watch(
@@ -1229,7 +1160,7 @@ export function useTorqDataTable<T = Record<string, unknown>>(
       if (props.serverSide && props.fetchData) {
         refresh();
       }
-    }
+    },
   );
 
   watch(
@@ -1238,7 +1169,7 @@ export function useTorqDataTable<T = Record<string, unknown>>(
       if (props.serverSide && props.fetchData) {
         refresh();
       }
-    }
+    },
   );
 
   // Carregar dados iniciais se server-side

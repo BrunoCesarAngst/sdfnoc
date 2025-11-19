@@ -109,7 +109,7 @@ const fecharDialogo = (): void => {
 
     <TorqDialog
       v-model="ativar"
-      :titulo="buttonText"
+      :title="buttonText"
       :width="dialogWidth"
       :persistent="true"
       :show-actions="false"
@@ -120,33 +120,49 @@ const fecharDialogo = (): void => {
           <TorqIcon
             icon="mdi:magnify"
             size="20"
-            class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none z-10"
+            class="pointer-events-none absolute top-1/2 left-3 z-10 -translate-y-1/2 text-gray-400"
           />
           <TorqTextField
             v-model="filtroContexto"
             label="Filtro"
             placeholder="Buscar..."
             clearable
-            class="pl-10 bg-gray-50"
+            class="bg-gray-50 pl-10"
           />
         </div>
       </div>
 
       <!-- Comparador de contexto (slot para componente customizado) -->
       <div class="px-6 pb-6">
-        <slot name="comparador" :contexto="comparadorContexto" :filtro="filtroContexto">
+        <slot
+          name="comparador"
+          :contexto="comparadorContexto"
+          :filtro="filtroContexto"
+        >
           <!-- Componente padrão se não fornecido -->
-          <div v-if="comparadorContexto" class="p-4 border rounded-lg">
-            <pre class="text-sm overflow-auto max-h-[600px]">{{
+          <div
+            v-if="comparadorContexto"
+            class="rounded-lg border p-4"
+          >
+            <pre class="max-h-[600px] overflow-auto text-sm">{{
               JSON.stringify(comparadorContexto, null, 2)
             }}</pre>
           </div>
-          <div v-else class="text-center text-gray-500 py-8">Nenhum contexto carregado</div>
+          <div
+            v-else
+            class="py-8 text-center text-gray-500"
+          >
+            Nenhum contexto carregado
+          </div>
         </slot>
       </div>
 
       <template #footer>
-        <TorqBtn variant="ghost" size="lg" @click="fecharDialogo">
+        <TorqBtn
+          variant="ghost"
+          size="lg"
+          @click="fecharDialogo"
+        >
           {{ t("common.close") }}
         </TorqBtn>
       </template>

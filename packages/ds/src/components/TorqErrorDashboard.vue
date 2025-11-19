@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /* eslint-disable vue/no-deprecated-filter */
 import { computed, onUnmounted, ref } from "vue";
-import { errorHandler, type ErrorCategory, type HandledError } from "../utils/error-handler";
+import { errorHandler, type ErrorCategory, type HandledError } from "../utils/error";
 import TorqBtn from "./TorqBtn.vue";
 import TorqCard from "./TorqCard.vue";
 import TorqChip from "./TorqChip.vue";

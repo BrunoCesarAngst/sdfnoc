@@ -2,6 +2,7 @@
 import { computed } from "vue";
 import { useTorqChip, type UseTorqChipProps } from "../composables/useTorqChip";
 import { useI18n } from "../i18n";
+import { createEventMapper } from "../utils/event-mapper";
 
 defineOptions({
   name: "TorqChip",
@@ -24,10 +25,7 @@ const emit = defineEmits<{
 }>();
 
 // lógica headless (gerenciamento de estado)
-const state = useTorqChip(props, (event: string) => {
-  if (event === "click") emit("click");
-  if (event === "close") emit("close");
-});
+const state = useTorqChip(props, createEventMapper(emit));
 
 // i18n
 const { t } = useI18n();
@@ -188,7 +186,11 @@ const iconSizeClasses = computed(() => {
   >
     <!-- Leading icon slot -->
     <slot name="icon">
-      <component :is="icon" v-if="icon" :class="iconSizeClasses" />
+      <component
+        :is="icon"
+        v-if="icon"
+        :class="iconSizeClasses"
+      />
     </slot>
 
     <!-- Label slot -->
@@ -197,23 +199,29 @@ const iconSizeClasses = computed(() => {
     </slot>
 
     <!-- Badge slot -->
-    <slot v-if="badge" name="badge">
-      <span class="px-1.5 py-0.5 text-xs rounded-full bg-white bg-opacity-30">
+    <slot
+      v-if="badge"
+      name="badge"
+    >
+      <span class="bg-opacity-30 rounded-full bg-white px-1.5 py-0.5 text-xs">
         {{ badge }}
       </span>
     </slot>
 
     <!-- Close button -->
-    <slot v-if="closable" name="close">
+    <slot
+      v-if="closable"
+      name="close"
+    >
       <button
-        class="ml-1 -mr-1 hover:bg-black hover:bg-opacity-10 rounded-full p-0.5 transition-colors"
+        class="hover:bg-opacity-10 -mr-1 ml-1 rounded-full p-0.5 transition-colors hover:bg-black"
         :data-testid="`torq-chip-close-${safeLabel.toLowerCase().replace(/\s+/g, '-')}`"
         :aria-label="closeButtonLabel"
         type="button"
         @click.stop="handleClose"
       >
         <svg
-          class="w-3 h-3"
+          class="h-3 w-3"
           fill="none"
           viewBox="0 0 24 24"
           stroke="currentColor"

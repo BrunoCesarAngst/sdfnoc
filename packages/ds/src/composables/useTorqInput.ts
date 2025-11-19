@@ -6,6 +6,7 @@
  */
 import { ref, computed, watch, type Ref, type ComputedRef } from "vue";
 import { z, type ZodSchema } from "zod";
+import { generateId } from "../utils/id-generator";
 
 // ==================== types ====================
 
@@ -113,10 +114,10 @@ export interface UseTorqInputState {
 
 export function useTorqInput(
   props: UseTorqInputProps,
-  emit: (event: string, ...args: unknown[]) => void
+  emit: (event: string, ...args: unknown[]) => void,
 ): UseTorqInputState {
   // ===== estado =====
-  const id = props.id || `torq-input-${Math.random().toString(36).substr(2, 9)}`;
+  const id = props.id || generateId("torq-input");
   const internalValue = ref<string | number | null>(props.modelValue ?? null);
   const initialValue = ref<string | number | null>(props.modelValue ?? null);
   const error = ref<string | null>(null);
@@ -307,7 +308,7 @@ export function useTorqInput(
       if (newValue !== internalValue.value) {
         internalValue.value = newValue ?? null;
       }
-    }
+    },
   );
 
   // ===== retorno =====

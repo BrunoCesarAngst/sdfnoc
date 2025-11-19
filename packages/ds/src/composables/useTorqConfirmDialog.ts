@@ -24,11 +24,11 @@ export interface UseTorqConfirmDialogReturn {
   /** Resolver promise atual */
   resolvePromise: Ref<((value: boolean | null) => void) | null>;
   /** Abrir diálogo Sim/Não */
-  abrirGeneralDialog: (mensagem: string, titulo?: string) => Promise<boolean | null>;
+  abrirGeneralDialog: (message: string, title?: string) => Promise<boolean | null>;
   /** Abrir diálogo somente OK */
-  abrirOkDialog: (mensagem: string, titulo?: string) => Promise<boolean | null>;
+  abrirOkDialog: (message: string, title?: string) => Promise<boolean | null>;
   /** Abrir diálogo OK/Cancelar */
-  abrirOkCancelarDialog: (mensagem: string, titulo?: string) => Promise<boolean | null>;
+  abrirOkCancelarDialog: (message: string, title?: string) => Promise<boolean | null>;
   /** Responder Sim */
   responderSim: () => void;
   /** Responder Não */
@@ -70,7 +70,7 @@ export interface UseTorqConfirmDialogReturn {
  * ```
  */
 export function useTorqConfirmDialog(
-  options: UseTorqConfirmDialogOptions = {}
+  options: UseTorqConfirmDialogOptions = {},
 ): UseTorqConfirmDialogReturn {
   const { defaultTitle = "", defaultWidth = "500px" } = options;
   const { t } = useI18n();
@@ -83,10 +83,10 @@ export function useTorqConfirmDialog(
   const resolvePromise = ref<((value: boolean | null) => void) | null>(null);
 
   // Abrir diálogo Sim/Não
-  const abrirGeneralDialog = (mensagem: string, titulo?: string): Promise<boolean | null> => {
+  const abrirGeneralDialog = (message: string, title?: string): Promise<boolean | null> => {
     dialogType.value = "simNao";
-    dialogMessage.value = mensagem;
-    dialogTitle.value = titulo || defaultTitle || t("dialog.confirm");
+    dialogMessage.value = message;
+    dialogTitle.value = title || defaultTitle || t("dialog.confirm");
     dialogWidth.value = defaultWidth;
 
     return new Promise<boolean | null>((resolve) => {
@@ -96,10 +96,10 @@ export function useTorqConfirmDialog(
   };
 
   // Abrir diálogo somente OK
-  const abrirOkDialog = (mensagem: string, titulo?: string): Promise<boolean | null> => {
+  const abrirOkDialog = (message: string, title?: string): Promise<boolean | null> => {
     dialogType.value = "somenteOk";
-    dialogMessage.value = mensagem;
-    dialogTitle.value = titulo || defaultTitle || t("dialog.alert");
+    dialogMessage.value = message;
+    dialogTitle.value = title || defaultTitle || t("dialog.alert");
     dialogWidth.value = defaultWidth;
 
     return new Promise<boolean | null>((resolve) => {
@@ -109,10 +109,10 @@ export function useTorqConfirmDialog(
   };
 
   // Abrir diálogo OK/Cancelar
-  const abrirOkCancelarDialog = (mensagem: string, titulo?: string): Promise<boolean | null> => {
+  const abrirOkCancelarDialog = (message: string, title?: string): Promise<boolean | null> => {
     dialogType.value = "okCancelar";
-    dialogMessage.value = mensagem;
-    dialogTitle.value = titulo || defaultTitle || t("dialog.confirm");
+    dialogMessage.value = message;
+    dialogTitle.value = title || defaultTitle || t("dialog.confirm");
     dialogWidth.value = defaultWidth;
 
     return new Promise<boolean | null>((resolve) => {

@@ -5,7 +5,7 @@
 import { computed } from "vue";
 import { useI18n } from "./i18n";
 import type { CurrencyFormatOptions, DateFormatOptions, NumberFormatOptions } from "./types";
-import { errorHandler } from "./utils/error-handler";
+import { errorHandler } from "./utils/error";
 
 // Interface estendida para incluir formatRange (ES2023+)
 interface DateTimeFormatWithRange extends Intl.DateTimeFormat {

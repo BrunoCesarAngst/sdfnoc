@@ -1,6 +1,7 @@
 import { ref, computed, watch, onMounted, type Ref, type ComputedRef } from "vue";
 import { useTorqFieldPermissions } from "./useTorqFieldPermissions";
 import { z, type ZodSchema } from "zod";
+import { generateId } from "../utils/id-generator";
 
 // ==================== types ====================
 
@@ -89,7 +90,7 @@ export interface UseTorqTextFieldState {
 
 export function useTorqTextField(
   props: UseTorqTextFieldProps,
-  emit: (event: string, ...args: unknown[]) => void
+  emit: (event: string, ...args: unknown[]) => void,
 ): UseTorqTextFieldState {
   // estado
   const internalValue = ref<string | number | null>(props.modelValue ?? props.value ?? "");
@@ -100,7 +101,7 @@ export function useTorqTextField(
   const visible = ref(true);
   const editable = ref(false);
   const touched = ref(false);
-  const id = `torq-textfield-${Math.random().toString(36).slice(2)}`;
+  const id = generateId("torq-textfield");
 
   // ==================== computed ====================
 
@@ -156,7 +157,7 @@ export function useTorqTextField(
 
   const { visible: permVisible, editable: permEditable } = useTorqFieldPermissions(
     props.visualizar as string | undefined,
-    props.editar as string | undefined
+    props.editar as string | undefined,
   );
 
   // ==================== validação ====================
@@ -341,7 +342,7 @@ export function useTorqTextField(
       if (newVal !== undefined && newVal !== internalValue.value) {
         internalValue.value = newVal;
       }
-    }
+    },
   );
 
   watch(
@@ -353,7 +354,7 @@ export function useTorqTextField(
         visible.value = permVisible.value;
         editable.value = permEditable.value;
       }
-    }
+    },
   );
 
   // ==================== lifecycle ====================

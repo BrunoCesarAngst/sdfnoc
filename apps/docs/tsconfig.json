@@ -10,9 +10,13 @@
     "noUnusedLocals": false,
     "noUnusedParameters": false,
     "skipLibCheck": false,
-    "types": ["vite/client", "vue", "@testing-library/jest-dom"]
+    "types": ["vite/client", "vue", "@testing-library/jest-dom"],
+    "jsxImportSource": "vue"
   },
-
   "include": ["src/**/*", "src/env.d.ts"],
-  "exclude": ["node_modules", "dist"]
+  "exclude": ["node_modules", "dist"],
+  "vueCompilerOptions": {
+    "target": 3,
+    "experimentalCompatMode": 2
+  }
 }

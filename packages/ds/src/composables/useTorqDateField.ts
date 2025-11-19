@@ -1,6 +1,7 @@
 import { ref, watch, onMounted, computed } from "vue";
 import { useTorqFieldPermissions } from "./useTorqFieldPermissions";
 import { z, type ZodSchema } from "zod";
+import { generateId } from "../utils/id-generator";
 
 export interface UseTorqDateFieldProps {
   modelValue?: string;
@@ -32,10 +33,10 @@ export interface UseTorqDateFieldEmits {
 
 export function useTorqDateField(
   props: UseTorqDateFieldProps,
-  emit: (event: string, ...args: unknown[]) => void
+  emit: (event: string, ...args: unknown[]) => void,
 ) {
   // estado
-  const id = `torq-date-${Math.random().toString(36).slice(2)}`;
+  const id = generateId("torq-date");
   const menu = ref(false);
   const date = ref(props.modelValue || props.value || "");
   const valorData = ref("");
@@ -66,7 +67,7 @@ export function useTorqDateField(
   // Controla visibilidade do campo
   const { visible: permVisible, editable: permEditable } = useTorqFieldPermissions(
     props.visualizar as string | undefined,
-    props.editar as string | undefined
+    props.editar as string | undefined,
   );
 
   function visualizarCampo(): void {
@@ -121,7 +122,7 @@ export function useTorqDateField(
 
   // Atalhos de data
   function applyShortcut(
-    type: "today" | "tomorrow" | "yesterday" | "next-week" | "next-month"
+    type: "today" | "tomorrow" | "yesterday" | "next-week" | "next-month",
   ): void {
     const now = new Date();
     let targetDate = new Date();
@@ -225,7 +226,7 @@ export function useTorqDateField(
         visualizarCampo();
         editarCampo();
       }
-    }
+    },
   );
 
   watch(
@@ -235,7 +236,7 @@ export function useTorqDateField(
         date.value = v;
         formatDate();
       }
-    }
+    },
   );
 
   // ciclo de vida

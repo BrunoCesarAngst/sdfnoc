@@ -128,7 +128,11 @@ coverage/
 # Configurações podem conter paths, tokens, preferências pessoais
 .cursor/
 .cursorrules
-.vscode/
+# .vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
 .idea/
 *.suo
 *.ntvs*

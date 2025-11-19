@@ -1,6 +1,6 @@
 import { torqPreset } from "@torq/preset-vite";
 import vue from "@vitejs/plugin-vue";
-import { existsSync } from "fs";
+import { existsSync, readdirSync, unlinkSync } from "fs";
 import { dirname, resolve } from "path";
 import { visualizer } from "rollup-plugin-visualizer";
 import { fileURLToPath } from "url";
@@ -10,6 +10,40 @@ import { defineConfig } from "vite";
 // resolve __dirname para es modules
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
+
+// Função para limpar cache problemático do Vite
+function cleanProblematicCache() {
+  const cacheDirs = [
+    resolve(__dirname, "./node_modules/.vite/deps"),
+    resolve(__dirname, "../../node_modules/.vite/deps"),
+  ];
+
+  cacheDirs.forEach((depsDir) => {
+    if (existsSync(depsDir)) {
+      try {
+        const files = readdirSync(depsDir);
+        let cleaned = false;
+        files.forEach((file) => {
+          // Remove arquivos com nome incorreto (@torq_ds em vez de @torq/ds)
+          if (file.includes("@torq_ds") || (file.includes("@torq") && file.includes("_ds"))) {
+            const filePath = resolve(depsDir, file);
+            console.log(`🧹 Removendo cache problemático: ${file}`);
+            unlinkSync(filePath);
+            cleaned = true;
+          }
+        });
+        if (cleaned) {
+          console.log("✅ Cache problemático limpo com sucesso!");
+        }
+      } catch (error) {
+        // Ignora erros de leitura (diretório pode não existir)
+      }
+    }
+  });
+}
+
+// Limpa cache problemático antes de iniciar
+cleanProblematicCache();
 
 // plugin para assistir mudanças em arquivos css dos packages
 function watchPackagesCSS(): Plugin {
@@ -50,6 +84,31 @@ function watchDSPackages(): Plugin {
       const dsDistIndexPath = resolve(__dirname, "../../packages/ds/dist/index.js");
       const dsDistIndexDtsPath = resolve(__dirname, "../../packages/ds/dist/index.d.ts");
 
+      // Função auxiliar para limpar cache problemático
+      async function cleanProblematicDepsCache() {
+        const cacheDirs = [
+          resolve(__dirname, "./node_modules/.vite/deps"),
+          resolve(__dirname, "../../node_modules/.vite/deps"),
+        ];
+
+        for (const depsDir of cacheDirs) {
+          if (existsSync(depsDir)) {
+            try {
+              const files = readdirSync(depsDir);
+              for (const file of files) {
+                if (file.includes("@torq_ds") || (file.includes("@torq") && file.includes("_ds"))) {
+                  const filePath = resolve(depsDir, file);
+                  console.log(`🧹 Limpando cache problemático: ${file}`);
+                  unlinkSync(filePath);
+                }
+              }
+            } catch (error) {
+              // Ignora erros
+            }
+          }
+        }
+      }
+
       // assiste a pasta de componentes e composables
       server.watcher.add(dsComponentsPath);
       server.watcher.add(dsComposablesPath);
@@ -76,34 +135,52 @@ function watchDSPackages(): Plugin {
         ) {
           console.log("🔄 Mudança detectada no DS:", normalizedFile);
 
+          // Limpa cache problemático antes de invalidar módulos
+          await cleanProblematicDepsCache();
+
           // invalida todos os módulos que importam @torq/ds
           const modules = Array.from(server.moduleGraph.urlToModuleMap.values());
           for (const module of modules) {
-            if (module.id && module.id.includes("@torq/ds")) {
+            if (
+              module.id &&
+              (module.id.includes("@torq/ds") || module.id.includes("packages/ds/src"))
+            ) {
               server.moduleGraph.invalidateModule(module);
             }
             // também invalida módulos que dependem de @torq/ds
             if (module.importers && module.importers.size > 0) {
               for (const importer of module.importers) {
-                if (importer.id && importer.id.includes("@torq/ds")) {
+                if (
+                  importer.id &&
+                  (importer.id.includes("@torq/ds") || importer.id.includes("packages/ds/src"))
+                ) {
                   server.moduleGraph.invalidateModule(importer);
                 }
               }
             }
           }
 
-          // força re-otimização das dependências
-          const dsModule = server.moduleGraph.urlToModuleMap.get(
-            "node_modules/@torq/ds/dist/index.js",
-          );
+          // invalida o módulo principal do DS (agora usando o arquivo fonte)
+          const dsModuleId = resolve(__dirname, "../../packages/ds/src/index.ts");
+          const dsModule =
+            server.moduleGraph.urlToModuleMap.get(dsModuleId) ||
+            server.moduleGraph.urlToModuleMap.get("packages/ds/src/index.ts");
+
           if (dsModule) {
             await server.reloadModule(dsModule);
           }
 
-          // envia evento HMR para o cliente forçar reload completo
-          server.ws.send({
-            type: "full-reload",
-          });
+          // Não força full-reload se o HMR nativo puder lidar com isso
+          // O Vite detecta mudanças em arquivos .vue automaticamente e faz HMR
+          // Apenas força reload completo se necessário (mudanças em tipos/estrutura)
+          if (
+            normalizedFile.includes("packages/ds/src/index.ts") ||
+            normalizedFile.includes("packages/ds/dist")
+          ) {
+            server.ws.send({
+              type: "full-reload",
+            });
+          }
         }
       });
 
@@ -251,10 +328,17 @@ export default defineConfig({
       "@torq/tokens/theme.css": resolve(__dirname, "../../packages/tokens/src/tokens.css"),
       // usa o arquivo fonte do style.css do ds para desenvolvimento
       "@torq/ds/style.css": resolve(__dirname, "../../packages/ds/src/style.css"),
+      // IMPORTANTE: usa arquivos fonte diretamente em desenvolvimento para hot reload nativo
+      // Isso permite que o Vite faça HMR (Hot Module Replacement) nos componentes Vue do DS
+      "@torq/ds": resolve(__dirname, "../../packages/ds/src/index.ts"),
     },
+    // resolve workspace packages corretamente
+    dedupe: ["@torq/ds"],
   },
   optimizeDeps: {
-    include: ["@torq/ds"],
+    // exclui @torq/ds da otimização automática para evitar problemas com workspace packages
+    // o Vite vai usar o package.json do pacote para resolver corretamente
+    exclude: ["@torq/ds"],
     // força re-otimização ao detectar mudanças
     force: process.env.VITE_FORCE_OPTIMIZE === "1",
   },

@@ -6,7 +6,7 @@ defineOptions({
 });
 
 import { computed } from "vue";
-import { iconRegistry } from "../utils/icon-registry";
+import { iconRegistry } from "../utils/icons";
 import TorqIcon from "./TorqIcon.vue";
 
 export interface TorqTreeItem {

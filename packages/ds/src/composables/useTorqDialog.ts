@@ -2,7 +2,7 @@ import { watch, onMounted, onUnmounted } from "vue";
 
 export interface UseTorqDialogProps {
   modelValue: boolean;
-  titulo?: string;
+  title?: string;
   maxWidth?: string;
   persistent?: boolean;
   teleportTo?: string;
@@ -15,7 +15,7 @@ export interface UseTorqDialogEmits {
 
 export function useTorqDialog(
   props: UseTorqDialogProps,
-  emit: (event: string, ...args: unknown[]) => void
+  emit: (event: string, ...args: unknown[]) => void,
 ) {
   function close(): void {
     if (props.persistent) return;
@@ -43,7 +43,7 @@ export function useTorqDialog(
       } else {
         document.body.style.overflow = "";
       }
-    }
+    },
   );
 
   onMounted(() => {

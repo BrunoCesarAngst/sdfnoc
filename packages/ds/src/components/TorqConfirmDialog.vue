@@ -12,17 +12,17 @@ export interface TorqConfirmDialogProps {
   /** Se o diálogo está aberto */
   modelValue: boolean;
   /** Mensagem do diálogo */
-  mensagem: string;
+  message: string;
   /** Título do diálogo */
-  titulo?: string;
+  title?: string;
   /** Tipo do diálogo */
-  tipo: DialogType;
+  type: DialogType;
   /** Largura do diálogo */
   width?: string;
 }
 
 const props = withDefaults(defineProps<TorqConfirmDialogProps>(), {
-  titulo: "",
+  title: "",
   width: "500px",
 });
 
@@ -41,36 +41,36 @@ const dialogOpen = computed({
   set: (value: boolean) => emit("update:modelValue", value),
 });
 
-const computedTitulo = computed(() => {
-  return props.titulo || t("dialog.confirm");
+const computedTitle = computed(() => {
+  return props.title || t("dialog.confirm");
 });
 
 // Configuração do diálogo baseado no tipo
 const dialogConfig = computed(() => {
-  switch (props.tipo) {
+  switch (props.type) {
     case "simNao":
       return {
-        simNao: true,
-        somenteOk: false,
-        somenteCancelar: false,
+        yesNo: true,
+        onlyOk: false,
+        onlyCancel: false,
       };
     case "okCancelar":
       return {
-        simNao: false,
-        somenteOk: false,
-        somenteCancelar: false,
+        yesNo: false,
+        onlyOk: false,
+        onlyCancel: false,
       };
     case "somenteOk":
       return {
-        simNao: false,
-        somenteOk: true,
-        somenteCancelar: false,
+        yesNo: false,
+        onlyOk: true,
+        onlyCancel: false,
       };
     default:
       return {
-        simNao: false,
-        somenteOk: false,
-        somenteCancelar: false,
+        yesNo: false,
+        onlyOk: false,
+        onlyCancel: false,
       };
   }
 });
@@ -99,12 +99,12 @@ function handleCancelar(): void {
 <template>
   <TorqDialog
     v-model="dialogOpen"
-    :titulo="computedTitulo"
-    :html="mensagem"
+    :title="computedTitle"
+    :html="message"
     :width="width"
-    :sim-nao="dialogConfig.simNao"
-    :somente-ok="dialogConfig.somenteOk"
-    :somente-cancelar="dialogConfig.somenteCancelar"
+    :yes-no="dialogConfig.yesNo"
+    :only-ok="dialogConfig.onlyOk"
+    :only-cancel="dialogConfig.onlyCancel"
     @click:sim="handleSim"
     @click:nao="handleNao"
     @click:ok="handleOk"

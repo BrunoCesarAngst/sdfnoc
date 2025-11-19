@@ -52,27 +52,29 @@ const navigationItems: TorqHeaderNavigationItem[] = [
   },
 ];
 
-const breadcrumbItems = computed(() => {
-  const items = route.matched
-    .filter((match) => match.meta?.title)
-    .map((match) => {
-      const rawTitle = (match.meta.title as string) || "";
-      const label = rawTitle.split(" - ")[0];
-      return {
-        label,
-        to: match.path ? { path: match.path } : undefined,
-      };
-    });
+const breadcrumbItems = computed<Array<{ label: string; to?: { path: string } | undefined }>>(
+  () => {
+    const items = route.matched
+      .filter((match) => match.meta?.title)
+      .map((match) => {
+        const rawTitle = (match.meta.title as string) || "";
+        const label = rawTitle.split(" - ")[0];
+        return {
+          label,
+          to: match.path ? { path: match.path } : undefined,
+        };
+      });
 
-  if (!items.length || items[0].label !== "Home") {
-    items.unshift({ label: "Home", to: { path: "/" } });
-  }
+    if (!items.length || items[0].label !== "Home") {
+      items.unshift({ label: "Home", to: { path: "/" } });
+    }
 
-  return items.map((item, index) => ({
-    ...item,
-    to: index === items.length - 1 ? undefined : item.to,
-  }));
-});
+    return items.map((item, index) => ({
+      ...item,
+      to: index === items.length - 1 ? undefined : item.to,
+    }));
+  },
+);
 
 function handleNavigation(item: TorqHeaderNavigationItem) {
   const targetPath = item.to ?? "/";
@@ -154,7 +156,7 @@ if (typeof window !== "undefined") {
       <template #avatar>
         <TorqAvatar
           initials="BA"
-          size="sm"
+          size="md"
         />
       </template>
 

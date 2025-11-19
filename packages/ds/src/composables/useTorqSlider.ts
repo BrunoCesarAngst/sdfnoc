@@ -1,6 +1,7 @@
 import { ref, watch, onMounted, computed } from "vue";
 import type { Ref, ComputedRef } from "vue";
 import { z, type ZodSchema } from "zod";
+import { generateId } from "../utils/id-generator";
 
 export interface SliderMark {
   value: number;
@@ -57,12 +58,12 @@ export interface UseTorqSliderReturn {
 
 export function useTorqSlider(
   props: UseTorqSliderProps,
-  emit: (event: string, ...args: unknown[]) => void
+  emit: (event: string, ...args: unknown[]) => void,
 ): UseTorqSliderReturn {
   // estado
-  const id = `torq-slider-${Math.random().toString(36).slice(2)}`;
+  const id = generateId("torq-slider");
   const value = ref<number | [number, number]>(
-    props.modelValue ?? (props.range ? [props.min ?? 0, props.max ?? 100] : (props.min ?? 0))
+    props.modelValue ?? (props.range ? [props.min ?? 0, props.max ?? 100] : (props.min ?? 0)),
   );
   const initialValue = ref<number | [number, number]>(value.value);
   const error = ref("");
@@ -194,7 +195,7 @@ export function useTorqSlider(
       if (newValue !== undefined) {
         value.value = newValue;
       }
-    }
+    },
   );
 
   // ciclo de vida

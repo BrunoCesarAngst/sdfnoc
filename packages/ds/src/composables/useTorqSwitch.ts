@@ -1,5 +1,6 @@
 import { ref, watch, onMounted, computed } from "vue";
 import { z, type ZodSchema } from "zod";
+import { generateId } from "../utils/id-generator";
 
 export interface UseTorqSwitchProps {
   modelValue?: boolean;
@@ -20,10 +21,10 @@ export interface UseTorqSwitchEmits {
 
 export function useTorqSwitch(
   props: UseTorqSwitchProps,
-  emit: (event: string, ...args: unknown[]) => void
+  emit: (event: string, ...args: unknown[]) => void,
 ) {
   // estado
-  const id = `torq-switch-${Math.random().toString(36).slice(2)}`;
+  const id = generateId("torq-switch");
   const checked = ref(props.modelValue ?? false);
   const initialValue = ref(props.modelValue ?? false);
   const error = ref("");
@@ -147,7 +148,7 @@ export function useTorqSwitch(
       if (newValue !== undefined && newValue !== checked.value) {
         checked.value = newValue;
       }
-    }
+    },
   );
 
   // ciclo de vida

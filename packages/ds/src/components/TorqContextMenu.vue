@@ -6,6 +6,7 @@ import {
   type UseTorqContextMenuProps,
 } from "../composables/useTorqContextMenu";
 import TorqIcon from "./TorqIcon.vue";
+import { createEventMapper } from "../utils/event-mapper";
 
 defineOptions({
   name: "TorqContextMenu",
@@ -29,12 +30,7 @@ const emit = defineEmits<{
 }>();
 
 // lógica headless (gerenciamento de estado)
-const state = useTorqContextMenu(props, (event: string, ...args: unknown[]) => {
-  if (event === "update:modelValue") emit("update:modelValue", args[0] as boolean);
-  if (event === "select") emit("select", args[0] as TorqMenuItem);
-  if (event === "open") emit("open");
-  if (event === "close") emit("close");
-});
+const state = useTorqContextMenu(props, createEventMapper(emit));
 
 // computado para largura do menu
 const menuWidth = computed(() => `${Math.min(props.maxWidth ?? 280, 320)}px`);

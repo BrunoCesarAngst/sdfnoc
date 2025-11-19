@@ -1,4 +1,5 @@
 import { ref, computed, watch, onMounted } from "vue";
+import { generateId } from "../utils/id-generator";
 
 export interface UseTorqMoneyFieldProps {
   modelValue?: number | string | null;
@@ -34,9 +35,9 @@ export interface UseTorqMoneyFieldEmits {
 
 export function useTorqMoneyField(
   props: UseTorqMoneyFieldProps,
-  emit: (event: string, ...args: unknown[]) => void
+  emit: (event: string, ...args: unknown[]) => void,
 ) {
-  const id = `torq-money-${Math.random().toString(36).slice(2)}`;
+  const id = generateId("torq-money");
   const internalNumber = ref<number | null>(normalizeToNumber(props.modelValue ?? props.value));
   const display = ref<string>("");
   const error = ref<string>("");
@@ -148,7 +149,7 @@ export function useTorqMoneyField(
     // remove tudo exceto dígitos, separadores, sinal
     let s = text.replace(
       new RegExp(`[^0-9\\${decimalSep.value}\\${thousandSep.value}+-]`, "g"),
-      ""
+      "",
     );
     // substitui múltiplos separadores decimais por um
     const firstDec = s.indexOf(decimalSep.value);
@@ -215,7 +216,7 @@ export function useTorqMoneyField(
         internalNumber.value = nv;
         display.value = formatNumberToDisplay(nv);
       }
-    }
+    },
   );
 
   watch(
@@ -227,7 +228,7 @@ export function useTorqMoneyField(
         checkPermissions("view");
         checkPermissions("edit");
       }
-    }
+    },
   );
 
   onMounted(() => {

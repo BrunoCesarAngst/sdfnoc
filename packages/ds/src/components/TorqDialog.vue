@@ -2,6 +2,8 @@
 import { ref } from "vue";
 import { useTorqDialog, type UseTorqDialogProps } from "../composables/useTorqDialog";
 import { useI18n } from "../i18n";
+import { generateId } from "../utils/id-generator";
+import { createEventMapper } from "../utils/event-mapper";
 
 defineOptions({
   name: "TorqDialog",
@@ -9,11 +11,11 @@ defineOptions({
 
 interface Props extends UseTorqDialogProps {
   height?: string | number;
-  botaoExtra?: string | null;
-  textoOk?: string;
-  simNao?: boolean;
-  somenteOk?: boolean;
-  somenteCancelar?: boolean;
+  extraButton?: string | null;
+  okText?: string;
+  yesNo?: boolean;
+  onlyOk?: boolean;
+  onlyCancel?: boolean;
   disableButtons?: boolean;
   width?: string;
   html?: string;
@@ -22,14 +24,14 @@ interface Props extends UseTorqDialogProps {
 }
 
 const props = withDefaults(defineProps<Props>(), {
-  titulo: "",
+  title: "",
   persistent: false,
   height: undefined,
-  botaoExtra: null,
-  textoOk: "OK",
-  simNao: false,
-  somenteOk: false,
-  somenteCancelar: false,
+  extraButton: null,
+  okText: "OK",
+  yesNo: false,
+  onlyOk: false,
+  onlyCancel: false,
   disableButtons: false,
   width: "500px",
   html: "",
@@ -50,13 +52,10 @@ const emit = defineEmits<{
 
 const { t } = useI18n();
 
-const state = useTorqDialog(props, (event: string, ...args: unknown[]) => {
-  if (event === "update:modelValue") emit("update:modelValue", args[0] as boolean);
-  if (event === "close") emit("close");
-});
+const state = useTorqDialog(props, createEventMapper(emit));
 
 const dialogEl = ref<globalThis.HTMLDivElement | null>(null);
-const titleId = `torq-dialog-title-${Math.random().toString(36).slice(2)}`;
+const titleId = generateId("torq-dialog-title");
 
 function handleSim(): void {
   emit("click:sim", true);
@@ -127,7 +126,7 @@ function handleOk(): void {
             data-testid="torq-dialog-title"
             class="text-fluid-lg sm:text-fluid-xl flex-1 font-semibold text-gray-900 dark:text-gray-100"
           >
-            {{ props.titulo }}
+            {{ props.title }}
           </h2>
         </div>
 
@@ -151,16 +150,16 @@ function handleOk(): void {
           <div class="flex-grow"></div>
 
           <button
-            v-if="props.botaoExtra"
+            v-if="props.extraButton"
             data-testid="torq-dialog-btn-extra"
             class="min-h-[44px] rounded-lg border-2 border-gray-300 bg-white px-5 py-3 text-sm font-medium text-gray-900 transition-all duration-200 hover:border-gray-400 hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-60 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100 dark:hover:border-gray-500 dark:hover:bg-gray-700"
             :disabled="props.disableButtons"
             @click="emit('click:extra')"
           >
-            {{ props.botaoExtra }}
+            {{ props.extraButton }}
           </button>
 
-          <template v-if="props.simNao">
+          <template v-if="props.yesNo">
             <button
               data-testid="torq-dialog-btn-nao"
               class="min-h-[44px] rounded-lg border-2 border-gray-300 bg-white px-5 py-3 text-sm font-medium text-gray-900 transition-all duration-200 hover:border-gray-400 hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-60 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100 dark:hover:border-gray-500 dark:hover:bg-gray-700"
@@ -181,7 +180,7 @@ function handleOk(): void {
 
           <template v-else>
             <button
-              v-if="!props.somenteOk"
+              v-if="!props.onlyOk"
               data-testid="torq-dialog-btn-cancelar"
               class="min-h-[44px] w-full rounded-lg border-2 border-gray-300 bg-white px-5 py-3 text-sm font-medium text-gray-900 transition-all duration-200 hover:border-gray-400 hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100 dark:hover:border-gray-500 dark:hover:bg-gray-700"
               :disabled="props.disableButtons"
@@ -191,13 +190,13 @@ function handleOk(): void {
             </button>
 
             <button
-              v-if="!props.somenteCancelar"
+              v-if="!props.onlyCancel"
               data-testid="torq-dialog-btn-ok"
               class="bg-primary-600 dark:bg-primary-500 hover:bg-primary-700 dark:hover:bg-primary-600 min-h-[44px] w-full rounded-lg px-5 py-3 text-sm font-medium text-white transition-all duration-200 hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
               :disabled="props.disableButtons"
               @click="handleOk"
             >
-              {{ props.textoOk || t("common.ok") }}
+              {{ props.okText || t("common.ok") }}
             </button>
           </template>
         </div>

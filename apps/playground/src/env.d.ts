@@ -14,7 +14,6 @@ declare global {
     }
   }
 
-  // Suprimir erros de tipo conhecidos em templates Vue
   namespace NodeJS {
     interface ProcessEnv {
       readonly VITE_APP_TITLE: string;
@@ -22,9 +21,14 @@ declare global {
   }
 }
 
-// Suprimir avisos de tipos não encontrados em templates
+// Melhorar suporte para script setup e templates Vue
 declare module "@vue/runtime-core" {
   export interface ComponentCustomProperties {
     // Propriedades customizadas podem ser adicionadas aqui
+  }
+
+  // Garantir que o TypeScript reconheça variáveis do script setup
+  export interface SetupContext {
+    // Contexto do setup para melhor inferência de tipos
   }
 }

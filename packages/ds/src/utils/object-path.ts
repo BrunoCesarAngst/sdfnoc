@@ -1,6 +1,17 @@
 /**
- * Obtém um valor de um objeto usando um caminho de propriedades aninhadas
- * Exemplo: getValueByPath(obj, "modulos.mecanicos[0].nome")
+ * Obtém um valor de um objeto usando um caminho de propriedades aninhadas.
+ * Suporta acesso a propriedades aninhadas e arrays usando notação de ponto e colchetes.
+ *
+ * @param obj - Objeto do qual extrair o valor
+ * @param path - Caminho da propriedade (ex: "modulos.mecanicos[0].nome")
+ * @returns O valor encontrado ou `undefined` se o caminho não existir
+ *
+ * @example
+ * ```ts
+ * const obj = { modulos: { mecanicos: [{ nome: "Motor" }] } };
+ * getValueByPath(obj, "modulos.mecanicos[0].nome"); // "Motor"
+ * getValueByPath(obj, "modulos.eletricos"); // undefined
+ * ```
  */
 export function getValueByPath(obj: unknown, path: string): unknown {
   const keys = path.split(".");
@@ -25,8 +36,20 @@ export function getValueByPath(obj: unknown, path: string): unknown {
 }
 
 /**
- * Define um valor em um objeto usando um caminho de propriedades aninhadas
- * Exemplo: setValueByPath(obj, "modulos.mecanicos[0].nome", "Novo Nome")
+ * Define um valor em um objeto usando um caminho de propriedades aninhadas.
+ * Cria automaticamente objetos e arrays intermediários se não existirem.
+ * Suporta acesso a propriedades aninhadas e arrays usando notação de ponto e colchetes.
+ *
+ * @param obj - Objeto no qual definir o valor
+ * @param path - Caminho da propriedade (ex: "modulos.mecanicos[0].nome")
+ * @param value - Valor a ser definido
+ *
+ * @example
+ * ```ts
+ * const obj = {};
+ * setValueByPath(obj, "modulos.mecanicos[0].nome", "Motor");
+ * // obj = { modulos: { mecanicos: [{ nome: "Motor" }] } }
+ * ```
  */
 export function setValueByPath(obj: Record<string, unknown>, path: string, value: unknown): void {
   const keys = path.split(".");

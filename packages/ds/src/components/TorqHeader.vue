@@ -98,7 +98,7 @@ const {
 const headerClasses = computed(() => {
   return [
     "sticky top-0 z-50 w-full transition-all duration-300 ease-in-out",
-    isScrolled.value ? "backdrop-blur-md torq-header-scrolled" : "",
+    isScrolled.value ? "torq-header-scrolled" : "",
   ];
 });
 
@@ -443,6 +443,8 @@ button:focus-visible {
   background-color: var(--color-bg-surface-elevated);
   border-bottom: 1px solid var(--color-border-subtle);
   height: var(--size-header-height);
+  /* Garantir opacidade total - não permite transparência */
+  opacity: 1;
 }
 
 .torq-header-scrolled {

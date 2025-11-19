@@ -38,7 +38,7 @@
 import { Icon } from "@iconify/vue";
 import { computed } from "vue";
 
-import { iconRegistry } from "../utils/icon-registry";
+import { iconRegistry } from "../utils/icons";
 
 export interface Props {
   /**

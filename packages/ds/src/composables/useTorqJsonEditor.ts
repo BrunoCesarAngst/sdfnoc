@@ -1,4 +1,5 @@
 import { computed, ref, watch, type ComputedRef, type Ref } from "vue";
+import { generateId } from "../utils/id-generator";
 
 export type JsonEditorStatus = "empty" | "valid" | "invalid";
 
@@ -46,14 +47,14 @@ export interface UseTorqJsonEditorState {
 
 export function useTorqJsonEditor(
   props: UseTorqJsonEditorProps,
-  emit: UseTorqJsonEditorEmits
+  emit: UseTorqJsonEditorEmits,
 ): UseTorqJsonEditorState {
   const initialValue = ref(props.modelValue ?? props.value ?? "");
   const internalValue = ref(initialValue.value);
   const error = ref<string | null>(null);
   const debounceTimer = ref<ReturnType<typeof setTimeout> | null>(null);
 
-  const id = `torq-json-editor-${Math.random().toString(36).slice(2)}`;
+  const id = generateId("torq-json-editor");
 
   const isReadonly = computed(() => !!props.readonly);
   const isDisabled = computed(() => !!props.disabled);
@@ -210,7 +211,7 @@ export function useTorqJsonEditor(
         internalValue.value = value;
         scheduleValidation();
       }
-    }
+    },
   );
 
   return {

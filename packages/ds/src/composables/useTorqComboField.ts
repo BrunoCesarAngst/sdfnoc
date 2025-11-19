@@ -1,4 +1,5 @@
 import { ref, computed, watch, onMounted, type Ref, type ComputedRef } from "vue";
+import { generateId } from "../utils/id-generator";
 
 // ==================== types ====================
 
@@ -117,7 +118,7 @@ const cacheManager = new ComboFieldCacheManager();
 
 export function useTorqComboField<T = Record<string, unknown>>(
   props: UseTorqComboFieldProps<T>,
-  emit: (event: string, ...args: unknown[]) => void
+  emit: (event: string, ...args: unknown[]) => void,
 ): UseTorqComboFieldState<T> {
   // estado
   const searchQuery = ref("");
@@ -132,7 +133,7 @@ export function useTorqComboField<T = Record<string, unknown>>(
   const remoteItems = ref<T[]>([]);
   const searchTimeoutId = ref<ReturnType<typeof setTimeout> | null>(null);
 
-  const id = `torq-combo-${Math.random().toString(36).slice(2)}`;
+  const id = generateId("torq-combo");
 
   // detecção de online/offline
   onMounted(() => {
@@ -372,7 +373,7 @@ export function useTorqComboField<T = Record<string, unknown>>(
         event.preventDefault();
         highlightedIndex.value = Math.min(
           highlightedIndex.value + 1,
-          filteredItems.value.length - 1
+          filteredItems.value.length - 1,
         );
         break;
       case "ArrowUp":
@@ -439,7 +440,7 @@ export function useTorqComboField<T = Record<string, unknown>>(
         checkPermissions("view");
         checkPermissions("edit");
       }
-    }
+    },
   );
 
   // buscar dados remotos inicialmente
@@ -450,7 +451,7 @@ export function useTorqComboField<T = Record<string, unknown>>(
         fetchRemoteData();
       }
     },
-    { immediate: true }
+    { immediate: true },
   );
 
   // ==================== lifecycle ====================

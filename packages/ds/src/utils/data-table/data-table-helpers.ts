@@ -6,7 +6,7 @@
  * Use estes helpers apenas se quiser facilitar a integração com backends específicos.
  */
 
-import type { FetchDataParams, FetchDataResponse } from "../composables/useTorqDataTable";
+import type { FetchDataParams, FetchDataResponse } from "../../composables/useTorqDataTable";
 
 /**
  * Normaliza resposta do formato Quarkus/Panache para o formato esperado.
@@ -25,9 +25,7 @@ import type { FetchDataParams, FetchDataResponse } from "../composables/useTorqD
  * @param response - Resposta do Quarkus/Panache
  * @returns Resposta normalizada
  */
-export function normalizeQuarkusResponse<T>(
-  response: unknown
-): FetchDataResponse<T> {
+export function normalizeQuarkusResponse<T>(response: unknown): FetchDataResponse<T> {
   const data = response as {
     content?: T[];
     totalElements?: number;
@@ -59,9 +57,7 @@ export function normalizeQuarkusResponse<T>(
  * @param response - Resposta do Spring Data
  * @returns Resposta normalizada
  */
-export function normalizeSpringResponse<T>(
-  response: unknown
-): FetchDataResponse<T> {
+export function normalizeSpringResponse<T>(response: unknown): FetchDataResponse<T> {
   const data = response as {
     content?: T[];
     totalElements?: number;
@@ -92,9 +88,7 @@ export function normalizeSpringResponse<T>(
  * @param response - Resposta do Django REST Framework
  * @returns Resposta normalizada
  */
-export function normalizeDjangoResponse<T>(
-  response: unknown
-): FetchDataResponse<T> {
+export function normalizeDjangoResponse<T>(response: unknown): FetchDataResponse<T> {
   const data = response as {
     results?: T[];
     count?: number;
@@ -124,9 +118,7 @@ export function normalizeDjangoResponse<T>(
  * @param response - Resposta da API Node.js/Express
  * @returns Resposta normalizada
  */
-export function normalizeNodeResponse<T>(
-  response: unknown
-): FetchDataResponse<T> {
+export function normalizeNodeResponse<T>(response: unknown): FetchDataResponse<T> {
   const data = response as {
     items?: T[];
     data?: T[];
@@ -153,9 +145,7 @@ export function normalizeNodeResponse<T>(
  * @param params - Parâmetros do TorqDataTable
  * @returns URLSearchParams formatado para Quarkus
  */
-export function buildQuarkusQueryParams(
-  params: FetchDataParams
-): URLSearchParams {
+export function buildQuarkusQueryParams(params: FetchDataParams): URLSearchParams {
   const searchParams = new URLSearchParams();
 
   // Paginação (Quarkus usa 0-based, componente usa 1-based)
@@ -203,9 +193,7 @@ export function buildQuarkusQueryParams(
  * @param params - Parâmetros do TorqDataTable
  * @returns URLSearchParams formatado para Spring Data
  */
-export function buildSpringQueryParams(
-  params: FetchDataParams
-): URLSearchParams {
+export function buildSpringQueryParams(params: FetchDataParams): URLSearchParams {
   const searchParams = new URLSearchParams();
 
   // Paginação (Spring usa 0-based, componente usa 1-based)
@@ -253,9 +241,7 @@ export function buildSpringQueryParams(
  * @param params - Parâmetros do TorqDataTable
  * @returns URLSearchParams formatado para Django REST Framework
  */
-export function buildDjangoQueryParams(
-  params: FetchDataParams
-): URLSearchParams {
+export function buildDjangoQueryParams(params: FetchDataParams): URLSearchParams {
   const searchParams = new URLSearchParams();
 
   // Paginação (Django usa 1-based, igual ao componente)
@@ -307,9 +293,7 @@ export function buildDjangoQueryParams(
  * @param params - Parâmetros do TorqDataTable
  * @returns URLSearchParams formatado para Node.js/Express
  */
-export function buildNodeQueryParams(
-  params: FetchDataParams
-): URLSearchParams {
+export function buildNodeQueryParams(params: FetchDataParams): URLSearchParams {
   const searchParams = new URLSearchParams();
 
   // Paginação (Node.js geralmente usa 1-based)
@@ -349,4 +333,3 @@ export function buildNodeQueryParams(
 
   return searchParams;
 }
-
