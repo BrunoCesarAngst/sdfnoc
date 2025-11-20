@@ -45,6 +45,54 @@ function cleanProblematicCache() {
 // Limpa cache problemático antes de iniciar
 cleanProblematicCache();
 
+// plugin de debug para verificar se o watch está funcionando
+function watchDebug(): Plugin {
+  return {
+    name: "watch-debug",
+    configureServer(server) {
+      const playgroundSrcPath = resolve(__dirname, "./src");
+
+      // Garante que a pasta src do playground está sendo assistida
+      server.watcher.add(playgroundSrcPath);
+
+      // Log quando detecta qualquer mudança (para debug)
+      server.watcher.on("change", (file) => {
+        const normalizedFile = file.replace(/\\/g, "/");
+        // Log apenas arquivos do playground (não do DS para não poluir)
+        if (normalizedFile.includes("/apps/playground/src/")) {
+          console.log("📝 Mudança detectada no Playground:", normalizedFile);
+        }
+      });
+
+      // Log quando arquivo é adicionado
+      server.watcher.on("add", (file) => {
+        const normalizedFile = file.replace(/\\/g, "/");
+        if (normalizedFile.includes("/apps/playground/src/")) {
+          console.log("➕ Arquivo adicionado no Playground:", normalizedFile);
+        }
+      });
+
+      // Log quando arquivo é removido
+      server.watcher.on("unlink", (file) => {
+        const normalizedFile = file.replace(/\\/g, "/");
+        if (normalizedFile.includes("/apps/playground/src/")) {
+          console.log("➖ Arquivo removido no Playground:", normalizedFile);
+        }
+      });
+
+      console.log("🔍 Watch Debug: Assistindo pasta do Playground:", playgroundSrcPath);
+
+      // Verifica se o watcher está configurado corretamente
+      const watcherOptions = server.watcher.options;
+      console.log("🔍 Watch Config:", {
+        usePolling: watcherOptions?.usePolling,
+        interval: watcherOptions?.interval,
+        ignored: watcherOptions?.ignored,
+      });
+    },
+  };
+}
+
 // plugin para assistir mudanças em arquivos css dos packages
 function watchPackagesCSS(): Plugin {
   return {
@@ -109,16 +157,15 @@ function watchDSPackages(): Plugin {
         }
       }
 
-      // assiste a pasta de componentes e composables
-      server.watcher.add(dsComponentsPath);
-      server.watcher.add(dsComposablesPath);
-      server.watcher.add(dsIndexPath);
+      // assiste a pasta de componentes e composables (recursivo)
+      server.watcher.add([dsComponentsPath, dsComposablesPath, dsIndexPath]);
 
       // assiste os arquivos buildados (quando o watch mode do DS rebuilda)
-      if (dsDistIndexPath) {
+      // verifica se os arquivos existem antes de assistir
+      if (existsSync(dsDistIndexPath)) {
         server.watcher.add(dsDistIndexPath);
       }
-      if (dsDistIndexDtsPath) {
+      if (existsSync(dsDistIndexDtsPath)) {
         server.watcher.add(dsDistIndexDtsPath);
       }
 
@@ -140,43 +187,54 @@ function watchDSPackages(): Plugin {
 
           // invalida todos os módulos que importam @torq/ds
           const modules = Array.from(server.moduleGraph.urlToModuleMap.values());
+          const modulesToInvalidate = new Set();
+
           for (const module of modules) {
             if (
               module.id &&
-              (module.id.includes("@torq/ds") || module.id.includes("packages/ds/src"))
+              (module.id.includes("@torq/ds") ||
+                module.id.includes("packages/ds/src") ||
+                module.id.includes("packages/ds/dist"))
             ) {
-              server.moduleGraph.invalidateModule(module);
-            }
-            // também invalida módulos que dependem de @torq/ds
-            if (module.importers && module.importers.size > 0) {
-              for (const importer of module.importers) {
-                if (
-                  importer.id &&
-                  (importer.id.includes("@torq/ds") || importer.id.includes("packages/ds/src"))
-                ) {
-                  server.moduleGraph.invalidateModule(importer);
+              modulesToInvalidate.add(module);
+              // também invalida módulos que dependem de @torq/ds
+              if (module.importers && module.importers.size > 0) {
+                for (const importer of module.importers) {
+                  if (importer.id) {
+                    modulesToInvalidate.add(importer);
+                  }
                 }
               }
             }
+          }
+
+          // invalida todos os módulos de uma vez (mais eficiente)
+          for (const module of modulesToInvalidate) {
+            server.moduleGraph.invalidateModule(module);
           }
 
           // invalida o módulo principal do DS (agora usando o arquivo fonte)
           const dsModuleId = resolve(__dirname, "../../packages/ds/src/index.ts");
           const dsModule =
             server.moduleGraph.urlToModuleMap.get(dsModuleId) ||
-            server.moduleGraph.urlToModuleMap.get("packages/ds/src/index.ts");
+            server.moduleGraph.urlToModuleMap.get("packages/ds/src/index.ts") ||
+            server.moduleGraph.urlToModuleMap.get("../../packages/ds/src/index.ts");
 
           if (dsModule) {
             await server.reloadModule(dsModule);
           }
 
-          // Não força full-reload se o HMR nativo puder lidar com isso
-          // O Vite detecta mudanças em arquivos .vue automaticamente e faz HMR
-          // Apenas força reload completo se necessário (mudanças em tipos/estrutura)
-          if (
+          // Para arquivos .vue, o HMR nativo do Vite deve funcionar
+          // Para arquivos .ts/.js, pode precisar de reload mais agressivo
+          const isVueFile = normalizedFile.endsWith(".vue");
+          const isIndexFile =
             normalizedFile.includes("packages/ds/src/index.ts") ||
-            normalizedFile.includes("packages/ds/dist")
-          ) {
+            normalizedFile.includes("packages/ds/dist");
+
+          // Apenas força full-reload se necessário (mudanças em tipos/estrutura ou arquivos buildados)
+          if (!isVueFile || isIndexFile) {
+            // pequeno delay para garantir que o arquivo foi escrito completamente
+            await new Promise((resolve) => setTimeout(resolve, 50));
             server.ws.send({
               type: "full-reload",
             });
@@ -291,6 +349,7 @@ export default defineConfig({
       },
     }),
     torqPreset(),
+    watchDebug(), // plugin de debug - remove depois se não precisar
     watchPackagesCSS(),
     watchDSPackages(),
     watchSafelist(),
@@ -306,16 +365,69 @@ export default defineConfig({
   server: {
     port: 5173,
     host: "0.0.0.0",
+    strictPort: false, // permite usar outra porta se 5173 estiver ocupada
     watch: {
       // polling para docker (resolve problemas de watch em volumes montados)
       usePolling: process.env.CHOKIDAR_USEPOLLING === "1",
       interval: process.env.CHOKIDAR_INTERVAL ? parseInt(process.env.CHOKIDAR_INTERVAL) : undefined,
+      // ignora arquivos desnecessários para melhor performance
+      // IMPORTANTE: não ignorar arquivos do src do playground!
+      ignored: [
+        "**/node_modules/**",
+        "**/.git/**",
+        "**/dist/**",
+        "**/.turbo/**",
+        "**/coverage/**",
+        // Ignora mudanças no próprio vite.config.ts para evitar loops de reinicialização
+        // O Vite já monitora isso internamente, não precisamos assistir explicitamente
+        "**/vite.config.ts",
+        "**/vite.config.js",
+        // NÃO ignorar src do playground - necessário para hot reload
+        "!**/apps/playground/src/**",
+        "!**/packages/ds/src/**",
+        "!**/packages/tokens/src/**",
+      ],
+      // Força o watch mesmo em sistemas que podem ter problemas
+      persistent: true,
+      // Ignora inicialização (evita muitos logs no início)
+      ignoreInitial: false,
+      // Aguarda um pouco antes de processar mudanças (evita múltiplas reinicializações)
+      awaitWriteFinish: {
+        stabilityThreshold: 100,
+        pollInterval: 50,
+      },
     },
-    // hmr (hot module replacement) para docker
+    // hmr (hot module replacement) - configuração otimizada para devcontainer e Docker
+    // Em devcontainer: VS Code faz port forwarding, então o cliente usa localhost
+    // Em Docker direto: cliente e servidor usam o mesmo host
     hmr: {
-      protocol: "ws",
-      host: "localhost",
-      clientPort: 5173,
+      // Para devcontainer, o VS Code faz port forwarding
+      // O servidor escuta em 0.0.0.0, mas o cliente (navegador) acessa via localhost
+      // Se VITE_HMR_CLIENT_HOST estiver definido, usa ele, senão tenta detectar automaticamente
+      host: process.env.VITE_HMR_HOST || undefined, // undefined = auto-detect (melhor)
+      port: 5173,
+      // protocolo automático (ws ou wss baseado na conexão)
+      protocol: undefined,
+      // clientPort permite especificar porta diferente para o cliente (útil em proxies/port forwarding)
+      clientPort: process.env.VITE_HMR_CLIENT_PORT
+        ? parseInt(process.env.VITE_HMR_CLIENT_PORT)
+        : undefined,
+      // clientHost: se definido, usa; senão, Vite detecta automaticamente baseado na URL do navegador
+      // Em devcontainer com port forwarding, o navegador acessa localhost, então Vite detecta automaticamente
+      clientHost: process.env.VITE_HMR_CLIENT_HOST || undefined,
+      // Timeout para conexões HMR (evita erros 504)
+      timeout: 30000, // 30 segundos
+    },
+    // middleware para melhorar hot reload
+    middlewareMode: false,
+    // fs serve - permite servir arquivos fora da raiz do projeto (útil para monorepo)
+    fs: {
+      // permite servir arquivos dos packages do monorepo
+      allow: [
+        "..", // permite acessar packages/ e apps/ do monorepo
+      ],
+      // denega arquivos sensíveis
+      deny: [".env", ".env.*"],
     },
   },
   // resolve aliases para usar arquivos fonte diretamente em desenvolvimento
@@ -339,8 +451,14 @@ export default defineConfig({
     // exclui @torq/ds da otimização automática para evitar problemas com workspace packages
     // o Vite vai usar o package.json do pacote para resolver corretamente
     exclude: ["@torq/ds"],
+    // inclui dependências que podem precisar de pré-bundle
+    include: ["vue", "vue-router", "pinia"],
     // força re-otimização ao detectar mudanças
     force: process.env.VITE_FORCE_OPTIMIZE === "1",
+    // esbuild options para melhor performance
+    esbuildOptions: {
+      target: "esnext",
+    },
   },
   // cache do vite - ajustado para docker
   cacheDir: "node_modules/.vite",

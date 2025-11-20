@@ -66,16 +66,24 @@ const simulateAsyncError = async () => {
   } catch (error) {
     errorHandler.handleNetworkError(
       error instanceof Error ? error : new Error(String(error)),
-      "https://api.example.com/data"
+      "https://api.example.com/data",
     );
   }
+};
+
+const clearCurrentError = () => {
+  errorHandler.clearError();
+};
+
+const clearAllErrors = () => {
+  errorHandler.clearAllErrors();
 };
 </script>
 
 <template>
   <div class="space-y-6">
     <TorqSection>
-      <h1 class="text-3xl font-bold mb-2">Error Handler</h1>
+      <h1 class="mb-2 text-3xl font-bold">Error Handler</h1>
       <p class="text-fg-secondary">
         Sistema de tratamento de erros com notificações automáticas. Cada erro gera uma notificação
         toast automaticamente.
@@ -83,31 +91,61 @@ const simulateAsyncError = async () => {
     </TorqSection>
 
     <TorqCard>
-      <h2 class="text-xl font-semibold mb-4">Tipos de Erro</h2>
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
-        <TorqBtn variant="primary" size="sm" class="w-full" @click="triggerFormatError">
+      <h2 class="mb-4 text-xl font-semibold">Tipos de Erro</h2>
+      <div class="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
+        <TorqBtn
+          variant="primary"
+          size="sm"
+          class="w-full"
+          @click="triggerFormatError"
+        >
           Erro de Formatação
         </TorqBtn>
-        <TorqBtn variant="primary" size="sm" class="w-full" @click="triggerValidationError">
+        <TorqBtn
+          variant="primary"
+          size="sm"
+          class="w-full"
+          @click="triggerValidationError"
+        >
           Erro de Validação
         </TorqBtn>
-        <TorqBtn variant="primary" size="sm" class="w-full" @click="triggerComponentError">
+        <TorqBtn
+          variant="primary"
+          size="sm"
+          class="w-full"
+          @click="triggerComponentError"
+        >
           Erro de Componente
         </TorqBtn>
-        <TorqBtn variant="primary" size="sm" class="w-full" @click="triggerNetworkError">
+        <TorqBtn
+          variant="primary"
+          size="sm"
+          class="w-full"
+          @click="triggerNetworkError"
+        >
           Erro de Rede
         </TorqBtn>
-        <TorqBtn variant="primary" size="sm" class="w-full" @click="triggerUnknownError">
+        <TorqBtn
+          variant="primary"
+          size="sm"
+          class="w-full"
+          @click="triggerUnknownError"
+        >
           Erro Desconhecido
         </TorqBtn>
-        <TorqBtn variant="primary" size="sm" class="w-full" @click="simulateAsyncError">
+        <TorqBtn
+          variant="primary"
+          size="sm"
+          class="w-full"
+          @click="simulateAsyncError"
+        >
           Erro Assíncrono
         </TorqBtn>
       </div>
     </TorqCard>
 
     <TorqCard v-if="errorHandler.currentError.value">
-      <h2 class="text-xl font-semibold mb-4">Erro Atual</h2>
+      <h2 class="mb-4 text-xl font-semibold">Erro Atual</h2>
       <TorqAlert
         :variant="errorHandler.currentError.value.category === 'network' ? 'warning' : 'error'"
         :title="errorHandler.currentError.value.category"
@@ -118,7 +156,7 @@ const simulateAsyncError = async () => {
 
           <details class="mt-2">
             <summary class="cursor-pointer text-sm font-semibold">Detalhes técnicos</summary>
-            <div class="mt-2 text-sm space-y-1">
+            <div class="mt-2 space-y-1 text-sm">
               <p><strong>Categoria:</strong> {{ errorHandler.currentError.value.category }}</p>
               <p>
                 <strong>Mensagem técnica:</strong>
@@ -140,35 +178,43 @@ const simulateAsyncError = async () => {
         </div>
       </TorqAlert>
 
-      <div class="flex gap-2 mt-4">
-        <TorqBtn variant="secondary" size="sm" @click="errorHandler.clearError">
+      <div class="mt-4 flex gap-2">
+        <TorqBtn
+          variant="secondary"
+          size="sm"
+          @click="clearCurrentError"
+        >
           Limpar Erro Atual
         </TorqBtn>
-        <TorqBtn variant="secondary" size="sm" @click="errorHandler.clearAllErrors">
+        <TorqBtn
+          variant="secondary"
+          size="sm"
+          @click="clearAllErrors"
+        >
           Limpar Todos
         </TorqBtn>
       </div>
     </TorqCard>
 
     <TorqCard v-else>
-      <p class="text-fg-tertiary text-center py-4">
+      <p class="text-fg-tertiary py-4 text-center">
         Nenhum erro no momento. Clique em um dos botões acima para simular um erro.
       </p>
     </TorqCard>
 
     <TorqCard v-if="errorHandler.errors.value.length > 0">
-      <h2 class="text-xl font-semibold mb-4">
+      <h2 class="mb-4 text-xl font-semibold">
         Histórico de Erros ({{ errorHandler.errors.value.length }})
       </h2>
-      <div class="space-y-2 max-h-64 overflow-y-auto">
+      <div class="max-h-64 space-y-2 overflow-y-auto">
         <div
           v-for="(error, index) in errorHandler.errors.value.slice(-10)"
           :key="index"
-          class="p-3 bg-gray-50 rounded text-sm"
+          class="rounded bg-gray-50 p-3 text-sm"
         >
-          <div class="flex items-center justify-between mb-1">
+          <div class="mb-1 flex items-center justify-between">
             <span class="font-semibold">{{ error.category }}</span>
-            <span class="text-xs text-fg-tertiary">
+            <span class="text-fg-tertiary text-xs">
               {{ error.timestamp.toLocaleTimeString() }}
             </span>
           </div>

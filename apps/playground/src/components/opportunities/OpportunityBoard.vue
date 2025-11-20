@@ -82,7 +82,7 @@ function handleStagesDragEnd() {
 </script>
 
 <template>
-  <div class="bg-bg flex-1 overflow-x-auto overflow-y-auto">
+  <div class="bg-bg show-horizontal-scroll flex-1 overflow-x-auto overflow-y-auto">
     <div class="flex min-w-max items-start gap-4 p-4">
       <draggable
         v-model="localStages"

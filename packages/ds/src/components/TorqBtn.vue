@@ -86,33 +86,38 @@ const buttonClasses = computed(() => {
 
   // cores seguindo wcag aa (≥ 4.5:1 contraste)
   const variantClasses: Record<NonNullable<UseTorqBtnProps["variant"]>, string[]> = {
-    // primário: ação principal, alta visibilidade (azul 600)
+    // primário: ação principal, alta visibilidade (azul adaptativo)
     primary: [
       "bg-primary-600",
+      "dark:bg-primary-500",
       "text-white",
       "shadow-md",
-      "hover:bg-primary-700", // escurece ~10%
+      "hover:bg-primary-700", // escurece no modo claro
+      "dark:hover:bg-primary-600", // escurece no modo escuro
       "hover:shadow-lg",
       "hover:-translate-y-0.5",
       "active:translate-y-0",
-      "active:bg-primary-800",
+      "active:bg-primary-800", // mais escuro no modo claro
+      "dark:active:bg-primary-700", // mais escuro no modo escuro
       "active:shadow-md",
       "focus-visible:ring-primary-300",
+      "dark:focus-visible:ring-primary-400",
       "border-0",
     ],
-    // secundário: borda/fundo neutro (cinza)
+    // secundário: borda/fundo neutro (cinza adaptativo)
     secondary: [
-      "bg-gray-200",
-      "text-gray-800",
+      "bg-bg-secondary",
+      "text-fg",
       "shadow-sm",
-      "hover:bg-gray-300", // escurece ~10%
+      "hover:bg-bg-tertiary", // escurece ~10%
       "hover:shadow-md",
       "hover:-translate-y-0.5",
       "active:translate-y-0",
-      "active:bg-gray-400",
-      "focus-visible:ring-gray-400",
+      "active:bg-bg-tertiary",
+      "focus-visible:ring-primary-300",
+      "dark:focus-visible:ring-primary-400",
       "border-2",
-      "border-gray-300",
+      "border-border",
     ],
     // fantasma: somente texto/borda, neutro
     ghost: [
@@ -123,62 +128,81 @@ const buttonClasses = computed(() => {
       "hover:shadow-sm",
       "active:bg-bg-tertiary",
       "focus-visible:ring-primary-300",
+      "dark:focus-visible:ring-primary-400",
       "border-0",
     ],
-    // perigo: ações destrutivas (vermelho 700 para contraste wcag aa)
+    // perigo: ações destrutivas (vermelho adaptativo para tema claro/escuro)
+    // Usando error-500 (oklch 0.55) no claro e error-400 (oklch 0.52) no escuro para melhor visibilidade
     danger: [
-      "bg-danger-700",
+      "bg-error-500",
+      "dark:bg-error-400",
       "text-white",
       "shadow-md",
-      "hover:bg-danger-800", // escurece ~10%
+      "hover:bg-error-600", // escurece no modo claro
+      "dark:hover:bg-error-500", // escurece no modo escuro
       "hover:shadow-lg",
       "hover:-translate-y-0.5",
       "active:translate-y-0",
-      "active:bg-danger-900",
+      "active:bg-error-700", // mais escuro no modo claro
+      "dark:active:bg-error-600", // mais escuro no modo escuro
       "active:shadow-md",
-      "focus-visible:ring-danger-300",
+      "focus-visible:ring-error-300",
+      "dark:focus-visible:ring-error-400",
       "border-0",
     ],
-    // sucesso: confirmação (verde 600)
+    // sucesso: confirmação (verde adaptativo)
     success: [
       "bg-success-600",
+      "dark:bg-success-500",
       "text-white",
       "shadow-md",
-      "hover:bg-success-700", // escurece ~10%
+      "hover:bg-success-700", // escurece no modo claro
+      "dark:hover:bg-success-600", // escurece no modo escuro
       "hover:shadow-lg",
       "hover:-translate-y-0.5",
       "active:translate-y-0",
-      "active:bg-success-800",
+      "active:bg-success-800", // mais escuro no modo claro
+      "dark:active:bg-success-700", // mais escuro no modo escuro
       "active:shadow-md",
       "focus-visible:ring-success-300",
+      "dark:focus-visible:ring-success-400",
       "border-0",
     ],
-    // aviso: risco mas não destrutivo (amarelo 500 com texto escuro)
+    // aviso: risco mas não destrutivo (amarelo adaptativo)
     warning: [
       "bg-warning-500",
-      "text-gray-900", // texto escuro para contraste
+      "dark:bg-warning-600",
+      "text-gray-900", // texto escuro para contraste no modo claro
+      "dark:text-gray-50", // texto claro no modo escuro
       "shadow-md",
-      "hover:bg-warning-600", // escurece ~10%
+      "hover:bg-warning-600", // escurece no modo claro
+      "dark:hover:bg-warning-700", // escurece no modo escuro
       "hover:shadow-lg",
       "hover:-translate-y-0.5",
       "active:translate-y-0",
-      "active:bg-warning-700",
+      "active:bg-warning-700", // mais escuro no modo claro
+      "dark:active:bg-warning-800", // mais escuro no modo escuro
       "active:shadow-md",
       "focus-visible:ring-warning-300",
+      "dark:focus-visible:ring-warning-400",
       "border-0",
     ],
-    // info: informativo (azul info)
+    // info: informativo (azul info adaptativo)
     info: [
       "bg-info-600",
+      "dark:bg-info-500",
       "text-white",
       "shadow-md",
-      "hover:bg-info-700", // escurece ~10%
+      "hover:bg-info-700", // escurece no modo claro
+      "dark:hover:bg-info-600", // escurece no modo escuro
       "hover:shadow-lg",
       "hover:-translate-y-0.5",
       "active:translate-y-0",
-      "active:bg-info-800",
+      "active:bg-info-800", // mais escuro no modo claro
+      "dark:active:bg-info-700", // mais escuro no modo escuro
       "active:shadow-md",
       "focus-visible:ring-info-300",
+      "dark:focus-visible:ring-info-400",
       "border-0",
     ],
   };
@@ -247,7 +271,12 @@ const buttonClasses = computed(() => {
       aria-live="polite"
     >
       <slot name="loading">
-        <svg class="animate-spin h-4 w-4" fill="none" viewBox="0 0 24 24" aria-hidden="true">
+        <svg
+          class="h-4 w-4 animate-spin"
+          fill="none"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+        >
           <circle
             class="opacity-25"
             cx="12"

@@ -88,6 +88,73 @@ body {
   box-sizing: border-box;
 }
 
+/* ============================================
+   ESTILOS GLOBAIS DE SCROLLBAR
+   ============================================
+   Esconde o visual de todos os scrollbars verticais e horizontais,
+   mas mantém a funcionalidade de scroll intacta.
+   Componentes que precisam de scroll horizontal visível devem usar
+   a classe .show-horizontal-scroll ou ter suas próprias regras específicas.
+*/
+
+/* Esconde scrollbars em todos os elementos */
+* {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE/Edge */
+}
+
+*::-webkit-scrollbar {
+  display: none !important; /* Chrome/Safari/Edge - !important garante prioridade */
+}
+
+/* Permite scroll horizontal visível para elementos específicos */
+.show-horizontal-scroll,
+.torq-datatable-container,
+.torq-stepper-header {
+  scrollbar-width: thin !important; /* Firefox - mostra scrollbar fino */
+  -ms-overflow-style: auto !important; /* IE/Edge - mostra scrollbar */
+}
+
+.show-horizontal-scroll::-webkit-scrollbar,
+.torq-datatable-container::-webkit-scrollbar,
+.torq-stepper-header::-webkit-scrollbar {
+  display: block !important; /* Chrome/Safari - mostra scrollbar */
+  height: 8px; /* Altura do scrollbar horizontal */
+}
+
+.show-horizontal-scroll::-webkit-scrollbar-track,
+.torq-datatable-container::-webkit-scrollbar-track,
+.torq-stepper-header::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 4px;
+}
+
+.show-horizontal-scroll::-webkit-scrollbar-thumb,
+.torq-datatable-container::-webkit-scrollbar-thumb,
+.torq-stepper-header::-webkit-scrollbar-thumb {
+  background: var(--color-gray-400);
+  border-radius: 4px;
+}
+
+.show-horizontal-scroll::-webkit-scrollbar-thumb:hover,
+.torq-datatable-container::-webkit-scrollbar-thumb:hover,
+.torq-stepper-header::-webkit-scrollbar-thumb:hover {
+  background: var(--color-gray-500);
+}
+
+/* Modo escuro para scrollbars horizontais */
+.dark .show-horizontal-scroll::-webkit-scrollbar-thumb,
+.dark .torq-datatable-container::-webkit-scrollbar-thumb,
+.dark .torq-stepper-header::-webkit-scrollbar-thumb {
+  background: var(--color-gray-600);
+}
+
+.dark .show-horizontal-scroll::-webkit-scrollbar-thumb:hover,
+.dark .torq-datatable-container::-webkit-scrollbar-thumb:hover,
+.dark .torq-stepper-header::-webkit-scrollbar-thumb:hover {
+  background: var(--color-gray-500);
+}
+
 /* Focus styles globais */
 :focus-visible {
   outline: 2px solid var(--color-primary);

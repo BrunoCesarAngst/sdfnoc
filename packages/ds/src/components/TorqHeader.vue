@@ -97,7 +97,7 @@ const {
 // Computed para classes do header baseado no scroll
 const headerClasses = computed(() => {
   return [
-    "sticky top-0 z-50 w-full transition-all duration-300 ease-in-out",
+    "fixed top-0 z-[9999] w-full transition-all duration-300 ease-in-out",
     isScrolled.value ? "torq-header-scrolled" : "",
   ];
 });

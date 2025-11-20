@@ -43,6 +43,12 @@ export { useTorqBreadcrumb } from "../composables/useTorqBreadcrumb";
 // Composables de interface
 export { useTorqDialog } from "../composables/useTorqDialog";
 export type { UseTorqDialogProps } from "../composables/useTorqDialog";
+export { useTorqHeader } from "../composables/useTorqHeader";
+export type {
+  UseTorqHeaderProps,
+  TorqHeaderLogo,
+  TorqHeaderNavigationItem,
+} from "../composables/useTorqHeader";
 export { useTorqContextMenu } from "../composables/useTorqContextMenu";
 export { useTorqTabs } from "../composables/useTorqTabs";
 export type { TabItem } from "../composables/useTorqTabs";

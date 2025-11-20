@@ -145,6 +145,13 @@ export default [
     rules: commonVueRules,
   },
   {
+    files: ["**/__tests__/**/*.ts", "**/*.spec.ts", "**/*.test.ts"],
+    rules: {
+      ...commonVueRules,
+      "vue/component-definition-name-casing": "off",
+    },
+  },
+  {
     files: ["**/*.vue"],
     plugins: {
       "no-inline-styles": noInlineStylesPlugin,

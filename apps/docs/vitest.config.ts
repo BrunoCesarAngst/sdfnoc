@@ -43,6 +43,8 @@ export default defineConfig({
         "../../packages/ds/src/composables/useTorqDataTable.ts",
         "../../packages/ds/src/components/TorqTreeView.vue",
         "../../packages/ds/src/composables/useTorqTreeView.ts",
+        "../../packages/ds/src/components/TorqHeader.vue",
+        "../../packages/ds/src/composables/useTorqHeader.ts",
       ],
       // Watermarks personalizadas (thresholds visuais)
       // Valores: [baixo, alto] - cores diferentes para diferentes níveis
@@ -130,6 +132,18 @@ export default defineConfig({
           lines: 50,
         },
         "../../packages/ds/src/composables/useTorqTreeView.ts": {
+          statements: 50,
+          branches: 50,
+          functions: 50,
+          lines: 50,
+        },
+        "../../packages/ds/src/components/TorqHeader.vue": {
+          statements: 50,
+          branches: 50,
+          functions: 50,
+          lines: 50,
+        },
+        "../../packages/ds/src/composables/useTorqHeader.ts": {
           statements: 50,
           branches: 50,
           functions: 50,

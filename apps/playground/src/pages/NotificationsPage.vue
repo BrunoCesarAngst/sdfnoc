@@ -180,7 +180,7 @@ watch(
     if (problemas.length > 0 && configuracao.value.modelo && configuracao.value.placaVideo) {
       notifications.warning(problemas[0], "Aviso de Compatibilidade", 6000);
     }
-  }
+  },
 );
 
 watch(
@@ -193,7 +193,7 @@ watch(
         notifications.warning(problema, "Recomendação de Hardware", 5000);
       }
     }
-  }
+  },
 );
 
 // ============================================
@@ -210,7 +210,7 @@ const selecionarModelo = (modelo: string) => {
     notifications.info(
       "Modelo básico selecionado. Placa de vídeo ajustada para integrada.",
       "Configuração Ajustada",
-      4000
+      4000,
     );
   } else if (modelo === "gamer") {
     if (configuracao.value.placaVideo === "integrada") {
@@ -218,7 +218,7 @@ const selecionarModelo = (modelo: string) => {
       notifications.warning(
         "Placa de vídeo ajustada para GTX 1650 (mínimo para modelo gamer)",
         "Ajuste Automático",
-        5000
+        5000,
       );
     }
   }
@@ -226,7 +226,7 @@ const selecionarModelo = (modelo: string) => {
   notifications.success(
     `Modelo ${modelos.find((m) => m.value === modelo)?.label} selecionado!`,
     "Modelo Selecionado",
-    3000
+    3000,
   );
 };
 
@@ -236,7 +236,7 @@ const calcularPreco = () => {
     notifications.error(
       "Por favor, selecione um modelo primeiro.",
       "Configuração Incompleta",
-      4000
+      4000,
     );
     return;
   }
@@ -246,13 +246,13 @@ const calcularPreco = () => {
     notifications.warning(
       `Atenção: ${problemas.length} problema(s) de compatibilidade detectado(s).`,
       "Verifique a Configuração",
-      6000
+      6000,
     );
   } else {
     notifications.success(
       `Preço calculado: R$ ${precoTotal.value.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}`,
       "Cálculo Realizado",
-      4000
+      4000,
     );
   }
 };
@@ -265,7 +265,7 @@ const toggleAcessorio = (acessorio: Acessorio): void => {
     notifications.success(
       `${acessorio.nome} adicionado à configuração`,
       "Acessório Adicionado",
-      3000
+      3000,
     );
   } else {
     notifications.info(`${acessorio.nome} removido da configuração`, "Acessório Removido", 2000);
@@ -304,7 +304,7 @@ const validarConfiguracao = (): boolean => {
     notifications.warning(
       `Existem ${problemas.length} problema(s) de compatibilidade. Deseja continuar mesmo assim?`,
       "Aviso de Compatibilidade",
-      0 // Persistente
+      0, // Persistente
     );
     return false;
   }
@@ -322,7 +322,7 @@ const salvarConfiguracao = async () => {
   const notifId = notifications.info(
     "Salvando sua configuração...",
     "Salvando",
-    0 // Persistente durante o processo
+    0, // Persistente durante o processo
   );
 
   try {
@@ -336,7 +336,7 @@ const salvarConfiguracao = async () => {
     notifications.success(
       "Configuração salva com sucesso! Você receberá um email com os detalhes.",
       "Configuração Salva",
-      6000
+      6000,
     );
 
     // Limpa formulário após sucesso
@@ -357,7 +357,7 @@ const salvarConfiguracao = async () => {
     notifications.error(
       "Erro ao salvar configuração. Tente novamente ou entre em contato com o suporte.",
       "Erro ao Salvar",
-      6000
+      6000,
     );
   } finally {
     salvando.value = false;
@@ -380,7 +380,7 @@ const limparConfiguracao = () => {
   notifications.info(
     "Configuração limpa. Você pode começar uma nova configuração.",
     "Configuração Limpa",
-    3000
+    3000,
   );
 };
 
@@ -410,17 +410,24 @@ const exportarConfiguracao = (): void => {
     <TorqSection>
       <div class="flex items-center justify-between">
         <div>
-          <h1 class="text-4xl font-bold mb-2 text-fg">Sistema de Notificações</h1>
-          <p class="text-lg text-fg-secondary">
+          <h1 class="text-fg mb-2 text-4xl font-bold">Sistema de Notificações</h1>
+          <p class="text-fg-secondary text-lg">
             Demonstração prática: Configurador de Notebook com notificações em tempo real
           </p>
         </div>
-        <TorqBtn variant="primary" size="sm" @click="testarNotificacao">
-          <TorqIcon icon="mdi:bell" class="mr-2" />
+        <TorqBtn
+          variant="primary"
+          size="sm"
+          @click="testarNotificacao"
+        >
+          <TorqIcon
+            icon="mdi:bell"
+            class="mr-2"
+          />
           Testar Notificação
         </TorqBtn>
       </div>
-      <div class="mt-4 p-3 bg-bg-secondary rounded-lg text-sm">
+      <div class="bg-bg-secondary mt-4 rounded-lg p-3 text-sm">
         <strong class="text-fg">Debug:</strong>
         <span class="text-fg-secondary ml-2">
           Notificações ativas: {{ notifications.notifications.value.length }}
@@ -430,27 +437,27 @@ const exportarConfiguracao = (): void => {
 
     <!-- Configurador de Produto -->
     <TorqCard>
-      <div class="flex items-center justify-between mb-6">
+      <div class="mb-6 flex items-center justify-between">
         <div>
-          <h2 class="text-2xl font-semibold text-fg">Configurador de Notebook</h2>
-          <p class="text-sm text-fg-secondary mt-1">
+          <h2 class="text-fg text-2xl font-semibold">Configurador de Notebook</h2>
+          <p class="text-fg-secondary mt-1 text-sm">
             Configure seu notebook e veja as notificações em ação durante o processo
           </p>
         </div>
         <div class="text-right">
-          <div class="text-2xl font-bold text-primary">
+          <div class="text-primary text-2xl font-bold">
             R$ {{ precoTotal.toLocaleString("pt-BR", { minimumFractionDigits: 2 }) }}
           </div>
-          <div class="text-xs text-fg-secondary">Preço Total</div>
+          <div class="text-fg-secondary text-xs">Preço Total</div>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <!-- Coluna Esquerda: Configurações -->
         <div class="space-y-6">
           <!-- Modelo -->
           <div>
-            <label class="block text-sm font-medium text-fg mb-2">
+            <label class="text-fg mb-2 block text-sm font-medium">
               Modelo do Notebook <span class="text-danger-600">*</span>
             </label>
             <div class="grid grid-cols-1 gap-2">
@@ -474,15 +481,19 @@ const exportarConfiguracao = (): void => {
 
           <!-- Processador -->
           <div>
-            <label class="block text-sm font-medium text-fg mb-2">
+            <label class="text-fg mb-2 block text-sm font-medium">
               Processador <span class="text-danger-600">*</span>
             </label>
             <select
               v-model="configuracao.processador"
-              class="w-full px-4 py-2 border border-border rounded-md bg-bg text-fg focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
+              class="border-border bg-bg text-fg focus:ring-primary-500 focus:border-primary-500 w-full rounded-md border px-4 py-2 focus:ring-2"
             >
               <option value="">Selecione...</option>
-              <option v-for="proc in processadores" :key="proc.value" :value="proc.value">
+              <option
+                v-for="proc in processadores"
+                :key="proc.value"
+                :value="proc.value"
+              >
                 {{ proc.label }} {{ proc.preco > 0 ? `(+R$ ${proc.preco})` : "" }}
               </option>
             </select>
@@ -490,15 +501,19 @@ const exportarConfiguracao = (): void => {
 
           <!-- Memória RAM -->
           <div>
-            <label class="block text-sm font-medium text-fg mb-2">
+            <label class="text-fg mb-2 block text-sm font-medium">
               Memória RAM <span class="text-danger-600">*</span>
             </label>
             <select
               v-model="configuracao.memoria"
-              class="w-full px-4 py-2 border border-border rounded-md bg-bg text-fg focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
+              class="border-border bg-bg text-fg focus:ring-primary-500 focus:border-primary-500 w-full rounded-md border px-4 py-2 focus:ring-2"
             >
               <option value="">Selecione...</option>
-              <option v-for="mem in memorias" :key="mem.value" :value="mem.value">
+              <option
+                v-for="mem in memorias"
+                :key="mem.value"
+                :value="mem.value"
+              >
                 {{ mem.label }} {{ mem.preco > 0 ? `(+R$ ${mem.preco})` : "" }}
               </option>
             </select>
@@ -506,15 +521,19 @@ const exportarConfiguracao = (): void => {
 
           <!-- Armazenamento -->
           <div>
-            <label class="block text-sm font-medium text-fg mb-2">
+            <label class="text-fg mb-2 block text-sm font-medium">
               Armazenamento <span class="text-danger-600">*</span>
             </label>
             <select
               v-model="configuracao.armazenamento"
-              class="w-full px-4 py-2 border border-border rounded-md bg-bg text-fg focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
+              class="border-border bg-bg text-fg focus:ring-primary-500 focus:border-primary-500 w-full rounded-md border px-4 py-2 focus:ring-2"
             >
               <option value="">Selecione...</option>
-              <option v-for="arm in armazenamentos" :key="arm.value" :value="arm.value">
+              <option
+                v-for="arm in armazenamentos"
+                :key="arm.value"
+                :value="arm.value"
+              >
                 {{ arm.label }} {{ arm.preco > 0 ? `(+R$ ${arm.preco})` : "" }}
               </option>
             </select>
@@ -522,15 +541,19 @@ const exportarConfiguracao = (): void => {
 
           <!-- Placa de Vídeo -->
           <div>
-            <label class="block text-sm font-medium text-fg mb-2">
+            <label class="text-fg mb-2 block text-sm font-medium">
               Placa de Vídeo <span class="text-danger-600">*</span>
             </label>
             <select
               v-model="configuracao.placaVideo"
-              class="w-full px-4 py-2 border border-border rounded-md bg-bg text-fg focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
+              class="border-border bg-bg text-fg focus:ring-primary-500 focus:border-primary-500 w-full rounded-md border px-4 py-2 focus:ring-2"
             >
               <option value="">Selecione...</option>
-              <option v-for="gpu in placasVideo" :key="gpu.value" :value="gpu.value">
+              <option
+                v-for="gpu in placasVideo"
+                :key="gpu.value"
+                :value="gpu.value"
+              >
                 {{ gpu.label }} {{ gpu.preco > 0 ? `(+R$ ${gpu.preco})` : "" }}
               </option>
             </select>
@@ -538,7 +561,7 @@ const exportarConfiguracao = (): void => {
 
           <!-- Garantia -->
           <div>
-            <label class="block text-sm font-medium text-fg mb-2"> Garantia Estendida </label>
+            <label class="text-fg mb-2 block text-sm font-medium"> Garantia Estendida </label>
             <div class="flex items-center gap-4">
               <TorqInput
                 v-model.number="configuracao.garantia"
@@ -547,8 +570,11 @@ const exportarConfiguracao = (): void => {
                 max="36"
                 class="w-24"
               />
-              <span class="text-sm text-fg-secondary">meses</span>
-              <span v-if="configuracao.garantia > 12" class="text-sm text-primary">
+              <span class="text-fg-secondary text-sm">meses</span>
+              <span
+                v-if="configuracao.garantia > 12"
+                class="text-primary text-sm"
+              >
                 +R$ {{ ((configuracao.garantia - 12) * 150).toLocaleString("pt-BR") }}
               </span>
             </div>
@@ -559,12 +585,12 @@ const exportarConfiguracao = (): void => {
         <div class="space-y-6">
           <!-- Acessórios -->
           <div>
-            <label class="block text-sm font-medium text-fg mb-3"> Acessórios Opcionais </label>
+            <label class="text-fg mb-3 block text-sm font-medium"> Acessórios Opcionais </label>
             <div class="space-y-2">
               <div
                 v-for="acessorio in acessoriosDisponiveis"
                 :key="acessorio.id"
-                class="flex items-center justify-between p-3 border border-border rounded-lg hover:bg-bg-secondary transition-colors cursor-pointer"
+                class="border-border hover:bg-bg-secondary flex cursor-pointer items-center justify-between rounded-lg border p-3 transition-colors"
                 @click="() => toggleAcessorio(acessorio)"
               >
                 <div class="flex items-center gap-3">
@@ -573,8 +599,8 @@ const exportarConfiguracao = (): void => {
                     @update:model-value="toggleAcessorio(acessorio)"
                   />
                   <div>
-                    <div class="font-medium text-fg">{{ acessorio.nome }}</div>
-                    <div class="text-xs text-fg-secondary">
+                    <div class="text-fg font-medium">{{ acessorio.nome }}</div>
+                    <div class="text-fg-secondary text-xs">
                       R$ {{ acessorio.preco.toLocaleString("pt-BR") }}
                     </div>
                   </div>
@@ -589,55 +615,70 @@ const exportarConfiguracao = (): void => {
           </div>
 
           <!-- Resumo -->
-          <div class="border border-border rounded-lg p-4 bg-bg-secondary">
-            <h3 class="font-semibold text-fg mb-3">Resumo da Configuração</h3>
+          <div class="border-border bg-bg-secondary rounded-lg border p-4">
+            <h3 class="text-fg mb-3 font-semibold">Resumo da Configuração</h3>
             <div class="space-y-2 text-sm">
-              <div v-if="configuracao.modelo" class="flex justify-between">
+              <div
+                v-if="configuracao.modelo"
+                class="flex justify-between"
+              >
                 <span class="text-fg-secondary">Modelo:</span>
                 <span class="text-fg font-medium">{{
                   modelos.find((m: (typeof modelos)[0]) => m.value === configuracao.modelo)?.label
                 }}</span>
               </div>
-              <div v-if="configuracao.processador" class="flex justify-between">
+              <div
+                v-if="configuracao.processador"
+                class="flex justify-between"
+              >
                 <span class="text-fg-secondary">Processador:</span>
                 <span class="text-fg font-medium">{{
                   processadores.find(
-                    (p: (typeof processadores)[0]) => p.value === configuracao.processador
+                    (p: (typeof processadores)[0]) => p.value === configuracao.processador,
                   )?.label
                 }}</span>
               </div>
-              <div v-if="configuracao.memoria" class="flex justify-between">
+              <div
+                v-if="configuracao.memoria"
+                class="flex justify-between"
+              >
                 <span class="text-fg-secondary">Memória:</span>
                 <span class="text-fg font-medium">{{
                   memorias.find((m: (typeof memorias)[0]) => m.value === configuracao.memoria)
                     ?.label
                 }}</span>
               </div>
-              <div v-if="configuracao.armazenamento" class="flex justify-between">
+              <div
+                v-if="configuracao.armazenamento"
+                class="flex justify-between"
+              >
                 <span class="text-fg-secondary">Armazenamento:</span>
                 <span class="text-fg font-medium">{{
                   armazenamentos.find(
-                    (a: (typeof armazenamentos)[0]) => a.value === configuracao.armazenamento
+                    (a: (typeof armazenamentos)[0]) => a.value === configuracao.armazenamento,
                   )?.label
                 }}</span>
               </div>
-              <div v-if="configuracao.placaVideo" class="flex justify-between">
+              <div
+                v-if="configuracao.placaVideo"
+                class="flex justify-between"
+              >
                 <span class="text-fg-secondary">Placa de Vídeo:</span>
                 <span class="text-fg font-medium">{{
                   placasVideo.find(
-                    (p: (typeof placasVideo)[0]) => p.value === configuracao.placaVideo
+                    (p: (typeof placasVideo)[0]) => p.value === configuracao.placaVideo,
                   )?.label
                 }}</span>
               </div>
               <div
                 v-if="acessoriosDisponiveis.filter((a: Acessorio) => a.selecionado).length > 0"
-                class="pt-2 border-t border-border"
+                class="border-border border-t pt-2"
               >
                 <div class="text-fg-secondary mb-1">Acessórios:</div>
                 <div
                   v-for="acessorio in acessoriosDisponiveis.filter((a: Acessorio) => a.selecionado)"
                   :key="acessorio.id"
-                  class="text-xs text-fg ml-2"
+                  class="text-fg ml-2 text-xs"
                 >
                   • {{ acessorio.nome }}
                 </div>
@@ -653,7 +694,10 @@ const exportarConfiguracao = (): void => {
               class="w-full"
               @click="calcularPreco"
             >
-              <TorqIcon icon="mdi:calculator" class="mr-2" />
+              <TorqIcon
+                icon="mdi:calculator"
+                class="mr-2"
+              />
               Calcular Preço
             </TorqBtn>
             <TorqBtn
@@ -663,15 +707,33 @@ const exportarConfiguracao = (): void => {
               class="w-full"
               @click="salvarConfiguracao"
             >
-              <TorqIcon icon="mdi:content-save" class="mr-2" />
+              <TorqIcon
+                icon="mdi:content-save"
+                class="mr-2"
+              />
               Salvar Configuração
             </TorqBtn>
-            <TorqBtn variant="secondary" class="w-full" @click="exportarConfiguracao">
-              <TorqIcon icon="mdi:download" class="mr-2" />
+            <TorqBtn
+              variant="secondary"
+              class="w-full"
+              @click="exportarConfiguracao"
+            >
+              <TorqIcon
+                icon="mdi:download"
+                class="mr-2"
+              />
               Exportar Configuração
             </TorqBtn>
-            <TorqBtn variant="danger" size="sm" class="w-full" @click="limparConfiguracao">
-              <TorqIcon icon="mdi:delete-outline" class="mr-2" />
+            <TorqBtn
+              variant="danger"
+              size="sm"
+              class="w-full"
+              @click="limparConfiguracao"
+            >
+              <TorqIcon
+                icon="mdi:delete-outline"
+                class="mr-2"
+              />
               Limpar Tudo
             </TorqBtn>
           </div>
@@ -681,8 +743,8 @@ const exportarConfiguracao = (): void => {
 
     <!-- Explicação das Notificações -->
     <TorqCard>
-      <h2 class="text-2xl font-semibold mb-4 text-fg">📱 Como as Notificações Funcionam</h2>
-      <div class="space-y-4 text-sm text-fg-secondary">
+      <h2 class="text-fg mb-4 text-2xl font-semibold">📱 Como as Notificações Funcionam</h2>
+      <div class="text-fg-secondary space-y-4 text-sm">
         <div>
           <strong class="text-fg">✅ Success (Verde):</strong> Ações bem-sucedidas como selecionar
           modelo, adicionar acessório, salvar configuração.
@@ -699,7 +761,7 @@ const exportarConfiguracao = (): void => {
           <strong class="text-fg">ℹ️ Info (Azul):</strong> Informações gerais, ajustes automáticos,
           confirmações de ações.
         </div>
-        <div class="pt-4 border-t border-border">
+        <div class="border-border border-t pt-4">
           <strong class="text-fg">💡 Dica:</strong> Experimente selecionar diferentes combinações de
           hardware para ver as notificações de compatibilidade em tempo real!
         </div>

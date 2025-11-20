@@ -78,7 +78,7 @@ function handleOk(): void {
     <div
       v-show="props.modelValue"
       data-testid="torq-dialog-overlay"
-      class="torq-dialog-overlay fixed inset-0 z-40 bg-black"
+      class="torq-dialog-overlay fixed z-[9998] bg-black"
       :data-opacity="props.overlayOpacity || 0.46"
       @click="state.handleOverlayClick"
     ></div>
@@ -86,7 +86,7 @@ function handleOk(): void {
     <div
       v-show="props.modelValue"
       data-testid="torq-dialog-container"
-      class="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto p-3 sm:items-center sm:p-4 md:p-6"
+      class="torq-dialog-container fixed z-[9998] flex items-start justify-center overflow-y-auto p-3 sm:items-center sm:p-4 md:p-6"
     >
       <div
         ref="dialogEl"
@@ -213,12 +213,27 @@ function handleOk(): void {
 </template>
 
 <style scoped>
+/* Overlay deve começar abaixo do header com espaçamento adicional */
 .torq-dialog-overlay {
+  top: calc(var(--size-header-height, 4rem) + 3rem);
+  right: 0;
+  bottom: 0;
+  left: 0;
   opacity: 0.46;
+  /* z-index: 9998 - abaixo do header (9999) */
 }
 
 .torq-dialog-overlay[data-opacity] {
   opacity: var(--dialog-opacity, 0.46);
+}
+
+/* Container do diálogo deve começar abaixo do header com espaçamento adicional */
+.torq-dialog-container {
+  top: calc(var(--size-header-height, 4rem) + 3rem);
+  right: 0;
+  bottom: 0;
+  left: 0;
+  /* z-index: 9998 - abaixo do header (9999) */
 }
 
 .torq-dialog {
@@ -241,11 +256,11 @@ function handleOk(): void {
 
 .torq-dialog[data-height] {
   height: var(--dialog-height);
-  max-height: 90dvh;
+  max-height: calc(100dvh - var(--size-header-height, 4rem) - 3rem);
   overflow-y: auto;
 }
 
 .torq-dialog-content {
-  max-height: 60dvh;
+  max-height: calc(60dvh - var(--size-header-height, 4rem) - 1rem);
 }
 </style>

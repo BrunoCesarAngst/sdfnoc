@@ -297,7 +297,7 @@ const componentsByCategory = components.reduce(
     acc[comp.category].push(comp);
     return acc;
   },
-  {} as Record<string, typeof components>
+  {} as Record<string, typeof components>,
 );
 
 // Função para obter classes de cor baseadas nos tokens
@@ -326,10 +326,10 @@ function getIconColorClasses(color: string) {
 </script>
 
 <template>
-  <div class="space-y-8">
+  <div class="relative z-0 space-y-8">
     <TorqSection>
-      <h1 class="text-4xl font-bold mb-3 text-fg">Componentes do Design System</h1>
-      <p class="text-lg text-fg-secondary">
+      <h1 class="text-fg mb-3 text-4xl font-bold">Componentes do Design System</h1>
+      <p class="text-fg-secondary text-lg">
         Explore todos os componentes disponíveis no Torq Design System. Cada componente possui
         exemplos práticos e documentação de uso.
       </p>
@@ -341,39 +341,46 @@ function getIconColorClasses(color: string) {
       :key="category"
       class="space-y-4"
     >
-      <div class="flex items-center gap-3 mb-4">
-        <div class="h-px flex-1 bg-border"></div>
-        <h2 class="text-2xl font-semibold text-fg px-4">{{ category }}</h2>
-        <div class="h-px flex-1 bg-border"></div>
+      <div class="mb-4 flex items-center gap-3">
+        <div class="bg-border h-px flex-1"></div>
+        <h2 class="text-fg px-4 text-2xl font-semibold">{{ category }}</h2>
+        <div class="bg-border h-px flex-1"></div>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div class="relative z-0 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
         <TorqCard
           v-for="comp in categoryComponents"
           :key="comp.id"
-          class="cursor-pointer transition-all duration-200 hover:shadow-lg border-2"
+          class="relative z-0 cursor-pointer border-2 transition-all duration-200 hover:shadow-lg"
           :class="getColorClasses(comp.color)"
           @click="router.push(`/components/${comp.id}`)"
         >
           <div class="flex items-start gap-4">
-            <div class="shrink-0">
+            <div class="relative z-0 shrink-0">
               <div
-                class="p-3 rounded-lg bg-bg-secondary dark:bg-gray-800 backdrop-blur-sm"
+                class="bg-bg-secondary relative z-0 rounded-lg p-3 dark:bg-gray-800"
                 :class="getIconColorClasses(comp.color)"
               >
-                <TorqIcon :icon="comp.icon" size="32" />
+                <TorqIcon
+                  :icon="comp.icon"
+                  size="32"
+                />
               </div>
             </div>
-            <div class="flex-1 min-w-0">
-              <h3 class="text-lg font-semibold mb-1">{{ comp.name }}</h3>
-              <p class="text-sm opacity-80 mb-3 line-clamp-2">{{ comp.description }}</p>
+            <div class="min-w-0 flex-1">
+              <h3 class="mb-1 text-lg font-semibold">{{ comp.name }}</h3>
+              <p class="mb-3 line-clamp-2 text-sm opacity-80">{{ comp.description }}</p>
               <TorqBtn
                 variant="primary"
                 size="sm"
                 @click.stop="router.push(`/components/${comp.id}`)"
               >
                 Ver demonstração
-                <TorqIcon icon="mdi:arrow-right" size="16" class="ml-1" />
+                <TorqIcon
+                  icon="mdi:arrow-right"
+                  size="16"
+                  class="ml-1"
+                />
               </TorqBtn>
             </div>
           </div>
@@ -383,30 +390,45 @@ function getIconColorClasses(color: string) {
 
     <!-- Estatísticas -->
     <TorqCard
-      class="bg-gradient-to-r from-primary-50 to-info-50 dark:from-primary-950 dark:to-info-950 border-primary-200 dark:border-primary-800"
+      class="from-primary-50 to-info-50 dark:from-primary-950 dark:to-info-950 border-primary-200 dark:border-primary-800 relative z-0 bg-gradient-to-r"
     >
-      <div class="grid grid-cols-1 md:grid-cols-4 gap-6 text-center">
+      <div class="grid grid-cols-1 gap-6 text-center md:grid-cols-4">
         <div>
-          <div class="text-3xl font-bold text-primary-600 dark:text-primary-400 mb-1">
+          <div class="text-primary-600 dark:text-primary-400 mb-1 text-3xl font-bold">
             {{ components.length }}
           </div>
-          <div class="text-sm text-fg-secondary">Componentes</div>
+          <div class="text-fg-secondary text-sm">Componentes</div>
         </div>
         <div>
-          <div class="text-3xl font-bold text-success-600 dark:text-success-400 mb-1">
+          <div class="text-success-600 dark:text-success-400 mb-1 text-3xl font-bold">
             {{ Object.keys(componentsByCategory).length }}
           </div>
-          <div class="text-sm text-fg-secondary">Categorias</div>
+          <div class="text-fg-secondary text-sm">Categorias</div>
         </div>
         <div>
-          <div class="text-3xl font-bold text-info-600 dark:text-info-400 mb-1">100%</div>
-          <div class="text-sm text-fg-secondary">Acessível</div>
+          <div class="text-info-600 dark:text-info-400 mb-1 text-3xl font-bold">100%</div>
+          <div class="text-fg-secondary text-sm">Acessível</div>
         </div>
         <div>
-          <div class="text-3xl font-bold text-warning-600 dark:text-warning-400 mb-1">WCAG</div>
-          <div class="text-sm text-fg-secondary">AA Compliant</div>
+          <div class="text-warning-600 dark:text-warning-400 mb-1 text-3xl font-bold">WCAG</div>
+          <div class="text-fg-secondary text-sm">AA Compliant</div>
         </div>
       </div>
     </TorqCard>
   </div>
 </template>
+
+<style scoped>
+/* Garantir que todos os elementos da página fiquem abaixo do header (z-index: 9999) */
+.space-y-8 > * {
+  position: relative;
+  z-index: 0;
+}
+
+/* Garantir que cards e ícones não ultrapassem o header */
+.torq-card,
+[class*="grid"] {
+  position: relative;
+  z-index: 0;
+}
+</style>

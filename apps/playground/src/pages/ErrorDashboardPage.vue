@@ -24,7 +24,7 @@ const generateErrors = () => {
   setTimeout(() => {
     errorHandler.handleNetworkError(
       new Error("Connection timeout"),
-      "https://api.example.com/data"
+      "https://api.example.com/data",
     );
   }, 1500);
 
@@ -62,16 +62,20 @@ const generateDuplicateErrors = () => {
       () => {
         errorHandler.handleValidationError(new Error("Email inválido"), "email", "test@");
       },
-      1500 + i * 200
+      1500 + i * 200,
     );
   }
+};
+
+const clearAllErrors = () => {
+  errorHandler.clearErrors();
 };
 </script>
 
 <template>
-  <div class="space-y-6">
+  <div class="w-full max-w-full space-y-6 overflow-x-hidden">
     <TorqSection>
-      <h1 class="text-3xl font-bold mb-2">Dashboard de Erros</h1>
+      <h1 class="text-fg mb-2 text-3xl font-bold">Dashboard de Erros</h1>
       <p class="text-fg-secondary mb-4">
         Visualize, filtre e analise todos os erros capturados pelo sistema. O dashboard atualiza
         automaticamente.
@@ -79,10 +83,18 @@ const generateDuplicateErrors = () => {
     </TorqSection>
 
     <TorqCard>
-      <h2 class="text-xl font-semibold mb-4">Controles</h2>
+      <h2 class="text-fg mb-4 text-xl font-semibold">Controles</h2>
       <div class="flex flex-wrap gap-2">
-        <TorqBtn variant="primary" @click="generateErrors"> Gerar Erros de Exemplo </TorqBtn>
-        <TorqBtn variant="warning" @click="generateDuplicateErrors">
+        <TorqBtn
+          variant="primary"
+          @click="generateErrors"
+        >
+          Gerar Erros de Exemplo
+        </TorqBtn>
+        <TorqBtn
+          variant="warning"
+          @click="generateDuplicateErrors"
+        >
           Gerar Erros Duplicados (Teste)
         </TorqBtn>
         <TorqBtn
@@ -91,28 +103,79 @@ const generateDuplicateErrors = () => {
         >
           {{ showDashboard ? "Fechar" : "Abrir" }} Dashboard
         </TorqBtn>
-        <TorqBtn variant="secondary" @click="errorHandler.clearErrors">
+        <TorqBtn
+          variant="secondary"
+          @click="clearAllErrors"
+        >
           Limpar Todos os Erros
         </TorqBtn>
       </div>
     </TorqCard>
 
-    <TorqCard>
-      <h2 class="text-xl font-semibold mb-4">Informações</h2>
-      <div class="space-y-2 text-sm">
-        <p><strong>Total de erros:</strong> {{ errorHandler.getErrors().length }}</p>
-        <p><strong>Dashboard:</strong> {{ showDashboard ? "Aberto" : "Fechado" }}</p>
-        <p class="text-fg-secondary mt-2">
-          💡 <strong>Dica:</strong> Use Ctrl+Shift+E para abrir/fechar o dashboard de qualquer
-          lugar.
+    <TorqCard class="max-h-[calc(100vh-12rem)] max-w-full overflow-y-auto">
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+        <!-- Estatísticas -->
+        <div class="flex flex-wrap gap-3 sm:gap-4">
+          <div class="flex min-w-0 flex-col">
+            <span class="text-fg-tertiary text-xs font-medium tracking-wide uppercase">
+              Total de Erros
+            </span>
+            <span class="text-primary-600 dark:text-primary-500 text-2xl font-bold">
+              {{ errorHandler.getErrors().length }}
+            </span>
+          </div>
+          <div class="flex min-w-0 flex-col">
+            <span class="text-fg-tertiary text-xs font-medium tracking-wide uppercase">
+              Status
+            </span>
+            <span
+              class="text-lg font-semibold"
+              :class="
+                showDashboard ? 'text-success-600 dark:text-success-500' : 'text-fg-secondary'
+              "
+            >
+              {{ showDashboard ? "Aberto" : "Fechado" }}
+            </span>
+          </div>
+        </div>
+
+        <!-- Recursos -->
+        <div class="flex-1 sm:max-w-xs">
+          <p class="text-fg-secondary mb-1.5 text-xs font-semibold tracking-wide uppercase">
+            Recursos Disponíveis
+          </p>
+          <div class="text-fg-secondary grid grid-cols-1 gap-1.5 text-xs sm:grid-cols-2">
+            <div class="flex items-center gap-1.5">
+              <span class="text-success-600 dark:text-success-500">✓</span>
+              <span class="truncate">Filtrar por categoria</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="text-success-600 dark:text-success-500">✓</span>
+              <span class="truncate">Buscar erros</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="text-success-600 dark:text-success-500">✓</span>
+              <span class="truncate">Detalhes completos</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="text-success-600 dark:text-success-500">✓</span>
+              <span class="truncate">Estatísticas em tempo real</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dica -->
+      <div class="bg-info-50 dark:bg-info-950/30 border-border mt-3 rounded-lg border p-2.5">
+        <p class="text-fg-secondary text-xs leading-relaxed">
+          <span class="text-fg font-semibold">💡 Dica:</span> Use
+          <kbd
+            class="bg-bg-secondary border-border text-fg rounded border px-1.5 py-0.5 font-mono text-xs shadow-sm"
+          >
+            Ctrl+Shift+E
+          </kbd>
+          para abrir/fechar o dashboard de qualquer lugar.
         </p>
-        <p class="text-fg-secondary">O dashboard permite:</p>
-        <ul class="list-disc list-inside space-y-1 text-fg-secondary ml-4">
-          <li>Filtrar erros por categoria</li>
-          <li>Buscar erros por texto</li>
-          <li>Ver detalhes completos de cada erro</li>
-          <li>Visualizar estatísticas em tempo real</li>
-        </ul>
       </div>
     </TorqCard>
 

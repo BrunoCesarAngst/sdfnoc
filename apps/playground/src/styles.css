@@ -14,3 +14,47 @@
 
 /* Tailwind CSS - necessário para processar classes Tailwind usadas no app */
 @import "tailwindcss";
+
+/* ============================================
+ * REGRAS CRÍTICAS PARA GARANTIR QUE O HEADER
+ * SEMPRE FIQUE ACIMA DE TODOS OS COMPONENTES
+ * ============================================ */
+
+/* Garantir que o header sempre tenha o z-index mais alto */
+header[data-component="torq-header"],
+.torq-header-base,
+header.torq-header-base {
+  z-index: 9999 !important;
+  position: fixed !important;
+  top: 0 !important;
+}
+
+/* Garantir que todo conteúdo dentro de main.app-layout-main
+   fique abaixo do header */
+main.app-layout-main,
+main.app-layout-main > * {
+  position: relative;
+  z-index: 0 !important;
+}
+
+/* Forçar que elementos com position fixed/sticky dentro do main
+   fiquem abaixo do header (max z-index: 9998) */
+main.app-layout-main [class*="sticky"],
+main.app-layout-main [class*="fixed"]:not([class*="z-50"]):not([class*="z-40"]) {
+  z-index: 10 !important;
+}
+
+/* Garantir que dropdowns, menus e popovers fiquem abaixo do header */
+main.app-layout-main .torq-tabs-dropdown,
+main.app-layout-main .torq-breadcrumb-dropdown,
+main.app-layout-main [class*="dropdown"],
+main.app-layout-main [class*="menu"],
+main.app-layout-main [class*="popover"],
+main.app-layout-main [class*="context-menu"] {
+  z-index: 100 !important; /* Menor que o header (9999) */
+}
+
+/* Garantir que toolbars sticky fiquem abaixo do header */
+main.app-layout-main .torq-toolbar[class*="sticky"] {
+  z-index: 100 !important; /* Menor que o header (9999) */
+}

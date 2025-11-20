@@ -4,11 +4,13 @@ import {
   TorqBreadcrumb,
   TorqBtn,
   TorqErrorDashboard,
+  TorqFooter,
   TorqHeader,
   TorqIcon,
   TorqNotificationContainer,
-  getGlobalNotifications,
   useTorqDarkMode,
+  type TorqFooterLink,
+  type TorqFooterSection,
   type TorqHeaderNavigationItem,
 } from "@torq/ds";
 import { computed, ref } from "vue";
@@ -17,9 +19,81 @@ import { useRoute, useRouter } from "vue-router";
 const route = useRoute();
 const router = useRouter();
 const { toggle, isDark } = useTorqDarkMode();
-const notifications = getGlobalNotifications();
 const showErrorDashboard = ref(false);
 const searchTerm = ref("");
+
+const footerSections: TorqFooterSection[] = [
+  {
+    id: "documentation",
+    title: "Documentação",
+    links: [
+      { id: "docs", label: "Guia Torq", to: "/torq/docs", icon: "mdi:book-open-page-variant" },
+      { id: "components", label: "Componentes", to: "/components", icon: "mdi:view-grid" },
+      {
+        id: "storybook",
+        label: "Storybook",
+        href: "http://localhost:6006",
+        icon: "mdi:book-open-variant",
+        external: true,
+      },
+    ],
+  },
+  {
+    id: "resources",
+    title: "Recursos",
+    links: [
+      {
+        id: "notifications",
+        label: "Notificações",
+        to: "/notifications",
+        icon: "mdi:bell-outline",
+      },
+      {
+        id: "error-handler",
+        label: "Error Handler",
+        to: "/error-handler",
+        icon: "mdi:alert-circle-outline",
+      },
+      { id: "logger", label: "Logger", to: "/logger", icon: "mdi:code-tags" },
+    ],
+  },
+  {
+    id: "about",
+    title: "Sobre",
+    links: [
+      {
+        id: "support",
+        label: "Suporte",
+        href: "mailto:support@example.com",
+        icon: "mdi:email-outline",
+        external: true,
+      },
+    ],
+  },
+];
+
+const socialLinks: TorqFooterLink[] = [
+  {
+    id: "twitter",
+    label: "Twitter",
+    href: "https://twitter.com",
+    icon: "mdi:twitter",
+    external: true,
+  },
+  {
+    id: "linkedin",
+    label: "LinkedIn",
+    href: "https://linkedin.com",
+    icon: "mdi:linkedin",
+    external: true,
+  },
+];
+
+function handleFooterLinkClick(link: TorqFooterLink) {
+  if (link.to && !link.external) {
+    router.push(link.to);
+  }
+}
 
 const navigationItems: TorqHeaderNavigationItem[] = [
   { id: "home", label: "Home", to: "/", icon: "mdi:home" },
@@ -181,15 +255,21 @@ if (typeof window !== "undefined") {
       </template>
     </TorqHeader>
 
-    <main class="w-full flex-1 overflow-auto px-4 py-6 md:px-6">
+    <main class="app-layout-main relative z-0 w-full flex-1 overflow-auto px-4 py-6 md:px-6">
       <slot />
     </main>
 
-    <TorqNotificationContainer
-      :notifications="notifications.notifications"
-      position="top-right"
-      @close="notifications.remove"
+    <TorqFooter
+      app-name="Torq Playground"
+      :sections="footerSections"
+      :show-social-links="true"
+      :social-links="socialLinks"
+      :show-back-to-top="true"
+      @link-click="handleFooterLinkClick"
     />
+
+    <!-- Container de notificações - usa instância global internamente -->
+    <TorqNotificationContainer position="top-right" />
 
     <TorqErrorDashboard
       :visible="showErrorDashboard"
@@ -199,3 +279,78 @@ if (typeof window !== "undefined") {
     />
   </div>
 </template>
+
+<style scoped>
+.app-layout-main {
+  padding-top: calc(var(--size-header-height) + 1.5rem);
+  /* Garantir que todo o conteúdo fique abaixo do header (z-index: 9999) */
+  position: relative;
+  z-index: 0;
+}
+</style>
+
+<style>
+/* REGRA CRÍTICA: Garantir que o header sempre fique acima de tudo */
+header[data-component="torq-header"],
+.torq-header-base {
+  z-index: 9999 !important;
+  position: fixed !important;
+}
+
+/* REGRA GLOBAL: Todo conteúdo dentro do main deve ficar abaixo do header */
+main.app-layout-main {
+  position: relative;
+  z-index: 0 !important;
+}
+
+/* Override específico para elementos com z-index alto que podem ultrapassar o header */
+/* TorqTabs dropdown: z-1000 -> forçar abaixo do header */
+/* TorqBreadcrumb dropdown: z-1000 -> forçar abaixo do header */
+/* TorqToolbar sticky: z-100 -> forçar abaixo do header */
+main.app-layout-main [class*="z-1000"],
+main.app-layout-main [class*="z-[1000]"],
+main.app-layout-main [class*="z-100"],
+main.app-layout-main [class*="z-[100]"],
+main.app-layout-main [class*="z-50"],
+main.app-layout-main [class*="z-[50]"],
+main.app-layout-main [class*="z-40"],
+main.app-layout-main [class*="z-[40]"] {
+  z-index: 10 !important; /* Forçar abaixo do header (9999) */
+}
+
+/* Permitir que elementos específicos com position fixed/sticky dentro do main
+   fiquem abaixo do header, mas não acima */
+main.app-layout-main [class*="sticky"],
+main.app-layout-main
+  [class*="fixed"]:not([class*="z-5"]):not([class*="z-4"]):not([class*="z-3"]):not(
+    [class*="z-2"]
+  ):not([class*="z-1"]) {
+  z-index: 10 !important; /* Menor que o header (9999) */
+}
+
+/* Garantir que dropdowns, menus e popovers dentro do main não ultrapassem o header */
+/* TorqTabs dropdown: z-1000 -> deve ficar abaixo do header */
+/* TorqBreadcrumb dropdown: z-1000 -> deve ficar abaixo do header */
+/* TorqToolbar sticky: z-100 -> deve ficar abaixo do header */
+main.app-layout-main .torq-tabs-dropdown,
+main.app-layout-main .torq-breadcrumb-dropdown,
+main.app-layout-main [class*="dropdown"],
+main.app-layout-main [class*="menu"],
+main.app-layout-main [class*="popover"] {
+  z-index: 10 !important; /* Menor que o header (9999) */
+}
+
+/* Garantir que elementos com backdrop-blur não ultrapassem o header */
+main.app-layout-main [class*="backdrop-blur"] {
+  position: relative;
+  z-index: 0 !important;
+}
+
+/* Garantir que cards, ícones e outros componentes normais não ultrapassem o header */
+main.app-layout-main .torq-card,
+main.app-layout-main .torq-icon,
+main.app-layout-main [class*="torq-"]:not(header):not([data-component="torq-header"]) {
+  position: relative;
+  z-index: 0 !important;
+}
+</style>

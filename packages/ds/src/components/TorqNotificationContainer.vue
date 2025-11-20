@@ -1,12 +1,13 @@
 <script setup lang="ts">
-import { computed, unref } from "vue";
+import { computed, ref, watchEffect } from "vue";
 import TorqAlert from "./TorqAlert.vue";
 import TorqIcon from "./TorqIcon.vue";
 import type { Notification, NotificationVariant } from "../composables/useTorqNotifications";
-import type { Ref } from "vue";
+import { getGlobalNotifications } from "../utils/notifications";
 
 export interface TorqNotificationContainerProps {
-  notifications: Notification[] | Ref<Notification[]>;
+  /** Prop opcional - se não fornecida, usa a instância global */
+  notifications?: Notification[];
   position?:
     | "top-right"
     | "top-left"
@@ -17,25 +18,13 @@ export interface TorqNotificationContainerProps {
 }
 
 const props = withDefaults(defineProps<TorqNotificationContainerProps>(), {
+  notifications: undefined,
   position: "top-right",
 });
 
 const emit = defineEmits<{
   close: [id: string];
 }>();
-
-const positionClasses = computed(() => {
-  // Padding responsivo: menor em mobile, maior em desktop
-  const classes: Record<string, string> = {
-    "top-right": "top-2 right-2 sm:top-4 sm:right-4",
-    "top-left": "top-2 left-2 sm:top-4 sm:left-4",
-    "bottom-right": "bottom-2 right-2 sm:bottom-4 sm:right-4",
-    "bottom-left": "bottom-2 left-2 sm:bottom-4 sm:left-4",
-    "top-center": "top-2 left-1/2 -translate-x-1/2 sm:top-4",
-    "bottom-center": "bottom-2 left-1/2 -translate-x-1/2 sm:bottom-4",
-  };
-  return classes[props.position] || classes["top-right"];
-});
 
 const variantMap: Record<NotificationVariant, "info" | "success" | "warning" | "error"> = {
   info: "info",
@@ -44,12 +33,56 @@ const variantMap: Record<NotificationVariant, "info" | "success" | "warning" | "
   error: "error",
 };
 
-// Garantir que notifications seja reativo
-const notificationsList = computed(() => {
-  return unref(props.notifications);
+// Acessar diretamente a instância global de notificações
+// Isso evita problemas de reatividade com props
+const globalNotifications = getGlobalNotifications();
+
+// Ref local para armazenar as notificações
+const localNotifications = ref<Notification[]>([]);
+
+// watchEffect rastreia automaticamente mudanças no Ref global
+watchEffect(() => {
+  const notifications = globalNotifications.notifications.value || [];
+  localNotifications.value = notifications;
+});
+
+// Computed que retorna o ref local (já atualizado pelo watchEffect)
+const notificationsList = computed(() => localNotifications.value);
+
+// Computed para calcular estilos de posicionamento usando tokens do DS
+const containerStyle = computed(() => {
+  const spacing = "var(--spacing-2)"; // 0.5rem (8px) - token do DS
+
+  const baseStyle: Record<string, string> = {
+    position: "fixed",
+    zIndex: "var(--z-index-notification, 9999)", // Token do DS ou fallback
+    display: "block",
+    visibility: "visible",
+    opacity: "1",
+  };
+
+  // Posicionamento baseado na prop
+  if (props.position.includes("top")) {
+    baseStyle.top = spacing;
+    // Em telas maiores, usar spacing maior (via media query no CSS)
+  } else if (props.position.includes("bottom")) {
+    baseStyle.bottom = spacing;
+  }
+
+  if (props.position.includes("left")) {
+    baseStyle.left = spacing;
+  } else if (props.position.includes("right")) {
+    baseStyle.right = spacing;
+  } else if (props.position.includes("center")) {
+    baseStyle.left = "50%";
+    baseStyle.transform = "translateX(-50%)";
+  }
+
+  return baseStyle;
 });
 
 function handleClose(id: string) {
+  globalNotifications.remove(id);
   emit("close", id);
 }
 </script>
@@ -57,20 +90,23 @@ function handleClose(id: string) {
 <template>
   <Teleport to="body">
     <div
-      :class="['fixed z-[9999] pointer-events-none', positionClasses]"
+      class="pointer-events-none fixed"
+      :style="containerStyle"
       role="region"
       aria-live="polite"
       aria-label="Notificações"
+      :data-position="props.position"
     >
       <TransitionGroup
         name="notification"
         tag="div"
-        class="flex flex-col gap-2 w-[calc(100vw-1rem)] min-w-[280px] max-w-[calc(100vw-1rem)] sm:min-w-[320px] sm:max-w-[420px]"
+        class="flex w-[calc(100vw-var(--spacing-4))] max-w-[calc(100vw-var(--spacing-4))] min-w-[280px] flex-col gap-2 sm:max-w-[420px] sm:min-w-[320px]"
       >
         <div
           v-for="notification in notificationsList"
           :key="notification.id"
           class="pointer-events-auto"
+          :data-notification-id="notification.id"
         >
           <TorqAlert
             :variant="variantMap[notification.variant]"
@@ -89,10 +125,13 @@ function handleClose(id: string) {
                         : 'mdi:information'
                 "
                 :size="20"
-                class="flex-shrink-0 mt-0.5"
+                class="mt-0.5 flex-shrink-0"
               />
-              <div class="flex-1 min-w-0">
-                <div v-if="notification.title" class="font-semibold mb-1">
+              <div class="min-w-0 flex-1">
+                <div
+                  v-if="notification.title"
+                  class="mb-1 font-semibold"
+                >
                   {{ notification.title }}
                 </div>
                 <div class="text-sm">{{ notification.message }}</div>
@@ -106,6 +145,7 @@ function handleClose(id: string) {
 </template>
 
 <style scoped>
+/* Transições usando tokens do DS */
 .notification-enter-active,
 .notification-leave-active {
   transition: all 0.3s ease;
@@ -138,5 +178,22 @@ function handleClose(id: string) {
 [data-position="bottom-center"] .notification-enter-from,
 [data-position="bottom-center"] .notification-leave-to {
   transform: translateY(-100%);
+}
+
+/* Responsividade usando tokens do DS */
+@media (min-width: 640px) {
+  [data-position*="top"] {
+    top: var(--spacing-4) !important;
+  }
+
+  [data-position*="bottom"] {
+    bottom: var(--spacing-4) !important;
+  }
+
+  [data-position*="left"],
+  [data-position*="right"] {
+    left: var(--spacing-4) !important;
+    right: var(--spacing-4) !important;
+  }
 }
 </style>

@@ -59,7 +59,7 @@ function generateNotificationId(): string {
 }
 
 export function useTorqNotifications(
-  options: UseTorqNotificationsOptions = {}
+  options: UseTorqNotificationsOptions = {},
 ): UseTorqNotificationsReturn {
   const { defaultDuration = 5000, maxNotifications = 5 } = options;
 
@@ -69,10 +69,11 @@ export function useTorqNotifications(
 
   const add = (notification: Omit<Notification, "id" | "timestamp">): string => {
     const id = generateNotificationId();
+    const finalDuration = notification.duration ?? defaultDuration;
     const newNotification: Notification = {
       ...notification,
       id,
-      duration: notification.duration ?? defaultDuration,
+      duration: finalDuration,
       timestamp: new Date(),
     };
 
@@ -84,10 +85,10 @@ export function useTorqNotifications(
     }
 
     // Auto-remover se tiver duração
-    if (newNotification.duration && newNotification.duration > 0) {
+    if (finalDuration && finalDuration > 0) {
       setTimeout(() => {
         remove(id);
-      }, newNotification.duration);
+      }, finalDuration);
     }
 
     return id;
