@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import TorqInput from "./TorqInput.vue";
 import { useTorqMoneyField, type UseTorqMoneyFieldProps } from "../composables/useTorqMoneyField";
-import { createEventMapper } from "../utils/event-mapper";
+import { createEventMapper, type EmitFn } from "../utils/event-mapper";
 
 interface Props extends UseTorqMoneyFieldProps {
   dense?: boolean;
@@ -46,7 +46,7 @@ const emit = defineEmits<{
   (e: "focus", focused: boolean): void;
 }>();
 
-const state = useTorqMoneyField(props, createEventMapper(emit));
+const state = useTorqMoneyField(props, createEventMapper(emit as EmitFn));
 
 defineOptions({ name: "TorqMoneyField" });
 </script>

@@ -112,18 +112,7 @@ guard:safelist:
   stage: validate
   <<: *install-deps
   script:
-    - |
-      echo "🔍 Verificando se safelist está atualizada..."
-      # Gerar safelist com Turborepo
-      pnpm turbo safelist --filter=@torq/ds --output-logs=hash-only
-      # Verificar se há mudanças não commitadas
-      if git diff --quiet packages/ds/src/safelist.ts; then
-        echo "✅ OK - Safelist está atualizada"
-      else
-        echo "❌ ERRO: Safelist desatualizada! Execute 'pnpm turbo safelist' e commite as mudanças."
-        git diff packages/ds/src/safelist.ts
-        exit 1
-      fi
+    - pnpm safelist:check
   only:
     - merge_requests
     - develop

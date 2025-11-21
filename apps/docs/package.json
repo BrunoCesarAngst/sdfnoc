@@ -4,10 +4,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "storybook": "storybook dev -p 6006 --host 0.0.0.0",
+    "storybook": "storybook dev -p 6006 --host 0.0.0.0 --no-open",
     "storybook:docker": "storybook dev -p 6006 --host 0.0.0.0 --no-open",
     "storybook:local": "storybook dev -p 6006 --open",
-    "storybook:watch": "concurrently -c 'blue,green' --names 'tokens,storybook' 'pnpm --filter @torq/tokens dev' 'storybook dev -p 6006 --host 0.0.0.0'",
+    "storybook:watch": "concurrently -c 'blue,green' --names 'tokens,storybook' 'pnpm --filter @torq/tokens dev' 'storybook dev -p 6006 --host 0.0.0.0 --no-open'",
     "build-storybook": "storybook build",
     "test-storybook": "test-storybook",
     "test-storybook:ci": "test-storybook --ci",

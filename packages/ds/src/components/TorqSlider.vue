@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import { useTorqSlider, type UseTorqSliderProps } from "../composables/useTorqSlider";
-import { createEventMapper } from "../utils/event-mapper";
+import { createEventMapper, type EmitFn } from "../utils/event-mapper";
 
 defineOptions({
   name: "TorqSlider",
@@ -27,7 +27,7 @@ const emit = defineEmits<{
   (e: "change", value: number | [number, number]): void;
 }>();
 
-const state = useTorqSlider(props, createEventMapper(emit));
+const state = useTorqSlider(props, createEventMapper(emit as EmitFn));
 
 function handleInput(e: Event): void {
   const target = e.target as HTMLInputElement;

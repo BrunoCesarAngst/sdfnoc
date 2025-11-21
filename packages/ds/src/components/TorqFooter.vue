@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from "vue";
+import { computed, useSlots } from "vue";
 import TorqIcon from "./TorqIcon.vue";
 
 defineOptions({
@@ -46,6 +46,8 @@ const emit = defineEmits<{
   (event: "back-to-top"): void;
 }>();
 
+const slots = useSlots();
+
 const currentYear = computed(() => props.year || new Date().getFullYear());
 
 const copyrightText = computed(() => {
@@ -75,7 +77,7 @@ function handleBackToTop() {
       <div class="torq-footer-content">
         <!-- Seções de Links -->
         <div
-          v-if="sections.length > 0 || $slots.sections"
+          v-if="sections.length > 0 || slots.sections"
           class="torq-footer-sections"
         >
           <slot name="sections">
@@ -129,7 +131,7 @@ function handleBackToTop() {
 
         <!-- Slot para conteúdo customizado -->
         <div
-          v-if="$slots.default"
+          v-if="slots.default"
           class="torq-footer-custom"
         >
           <slot />

@@ -10,7 +10,7 @@ import TorqBtn from "./TorqBtn.vue";
 import TorqIcon from "./TorqIcon.vue";
 import TorqDivider from "./TorqDivider.vue";
 import TorqCard from "./TorqCard.vue";
-import { createEventMapper } from "../utils/event-mapper";
+import { createEventMapper, type EmitFn } from "../utils/event-mapper";
 
 defineOptions({
   name: "TorqStepper",
@@ -36,7 +36,7 @@ const emit = defineEmits<{
 const { t } = useI18n();
 
 // Lógica do stepper
-const state = useTorqStepper(props, createEventMapper(emit));
+const state = useTorqStepper(props, createEventMapper(emit as EmitFn));
 
 // Classes para o passo
 const getStepClasses = (index: number) => {

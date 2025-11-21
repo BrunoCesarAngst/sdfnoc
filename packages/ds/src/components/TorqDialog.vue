@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { ref } from "vue";
+import { ref, useSlots } from "vue";
 import { useTorqDialog, type UseTorqDialogProps } from "../composables/useTorqDialog";
 import { useI18n } from "../i18n";
 import { generateId } from "../utils/id-generator";
-import { createEventMapper } from "../utils/event-mapper";
+import { createEventMapper, type EmitFn } from "../utils/event-mapper";
 
 defineOptions({
   name: "TorqDialog",
@@ -52,7 +52,9 @@ const emit = defineEmits<{
 
 const { t } = useI18n();
 
-const state = useTorqDialog(props, createEventMapper(emit));
+const state = useTorqDialog(props, createEventMapper(emit as EmitFn));
+
+const slots = useSlots();
 
 const dialogEl = ref<globalThis.HTMLDivElement | null>(null);
 const titleId = generateId("torq-dialog-title");
@@ -144,7 +146,7 @@ function handleOk(): void {
         </div>
 
         <div
-          v-if="props.showActions && !$slots.footer"
+          v-if="props.showActions && !slots.footer"
           class="flex w-full flex-col-reverse items-stretch gap-3 rounded-b-2xl border-t border-gray-200 bg-gray-50 px-4 py-3 sm:flex-row sm:items-center sm:px-6 sm:py-4 dark:border-gray-700 dark:bg-gray-800"
         >
           <div class="flex-grow"></div>
@@ -202,7 +204,7 @@ function handleOk(): void {
         </div>
 
         <div
-          v-if="$slots.footer"
+          v-if="slots.footer"
           class="w-full rounded-b-2xl border-t border-gray-200 bg-gray-50 px-4 py-3 sm:px-6 sm:py-4 dark:border-gray-700 dark:bg-gray-800"
         >
           <slot name="footer" />

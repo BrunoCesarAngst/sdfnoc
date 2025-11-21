@@ -1,19 +1,25 @@
 {
   "$schema": "https://turbo.build/schema.json",
-  "globalDependencies": ["turbo.json"],
-  "globalEnv": ["NODE_ENV"],
+  "globalDependencies": ["turbo.json", "pnpm-lock.yaml", "tsconfig.base.json"],
+  "globalEnv": ["NODE_ENV", "CI"],
+  "remoteCache": {
+    "enabled": true
+  },
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
-      "outputs": ["dist/**", "*.tsbuildinfo"]
+      "outputs": ["dist/**", "*.tsbuildinfo"],
+      "cache": true
     },
     "dev": {
       "cache": false,
       "persistent": true
     },
     "safelist": {
-      "dependsOn": ["build"],
-      "outputs": ["**/safelist.ts", "**/safelist.temp.js"]
+      "dependsOn": ["^build"],
+      "outputs": ["**/safelist.ts"],
+      "cache": false,
+      "inputs": ["packages/ds/src/components/**/*.vue", "packages/ds/src/**/*.ts"]
     },
     "test": {
       "dependsOn": ["build"],

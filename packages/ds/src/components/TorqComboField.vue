@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { ref } from "vue";
+import { ref, useSlots } from "vue";
 import { useTorqComboField, type UseTorqComboFieldProps } from "../composables/useTorqComboField";
 import TorqIcon from "./TorqIcon.vue";
-import { createEventMapper } from "../utils/event-mapper";
+import { createEventMapper, type EmitFn } from "../utils/event-mapper";
 
 defineOptions({
   name: "TorqComboField",
@@ -54,8 +54,10 @@ const emit = defineEmits<{
 // refs
 const inputRef = ref<HTMLInputElement>();
 
+const slots = useSlots();
+
 // lógica headless (gerenciamento de estado)
-const state = useTorqComboField(props, createEventMapper(emit));
+const state = useTorqComboField(props, createEventMapper(emit as EmitFn));
 
 // ==================== helpers ====================
 
@@ -135,7 +137,7 @@ defineExpose({
       >
         <!-- prepend slot -->
         <div
-          v-if="$slots.prepend"
+          v-if="slots.prepend"
           class="flex items-center pl-3"
           data-testid="torq-combofield-prepend"
         >
@@ -249,7 +251,7 @@ defineExpose({
 
         <!-- append slot -->
         <div
-          v-if="$slots.append"
+          v-if="slots.append"
           class="flex items-center pr-3"
           data-testid="torq-combofield-append"
         >
@@ -294,7 +296,7 @@ defineExpose({
             >
               <!-- Custom item slot -->
               <slot
-                v-if="$slots.item"
+                v-if="slots.item"
                 name="item"
                 :item="item"
                 :index="idx"

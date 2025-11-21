@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from "vue";
+import { computed, useSlots } from "vue";
 
 defineOptions({
   name: "TorqToolbar",
@@ -73,6 +73,8 @@ const toggleDensity = (): void => {
   emit("update:dense", !props.dense);
 };
 
+const slots = useSlots();
+
 // expor
 defineExpose({
   toggleDensity,
@@ -89,12 +91,12 @@ defineExpose({
   >
     <!-- Left Section -->
     <div
-      v-if="$slots.left || $slots.title"
+      v-if="slots.left || slots.title"
       class="flex min-w-0 flex-[0_1_auto] items-center gap-3"
     >
       <!-- Title/Left Content -->
       <div
-        v-if="$slots.title || props.title"
+        v-if="slots.title || props.title"
         class="flex items-center gap-2"
       >
         <slot name="title">
@@ -108,12 +110,12 @@ defineExpose({
 
     <!-- Center Section -->
     <div
-      v-if="$slots.center || $slots.search"
+      v-if="slots.center || slots.search"
       class="flex max-w-[600px] min-w-0 flex-[1_1_auto] items-center justify-center"
     >
       <!-- Search Slot -->
       <div
-        v-if="$slots.search"
+        v-if="slots.search"
         class="max-w-full flex-1"
       >
         <slot
@@ -126,12 +128,12 @@ defineExpose({
 
     <!-- Right Section -->
     <div
-      v-if="$slots.right || $slots.actions || $slots.density || $slots.menu"
+      v-if="slots.right || slots.actions || slots.density || slots.menu"
       class="flex flex-[0_1_auto] items-center gap-3"
     >
       <!-- Actions Slot -->
       <div
-        v-if="$slots.actions"
+        v-if="slots.actions"
         class="flex items-center"
         :class="props.dense ? 'gap-1.5' : 'gap-2'"
       >
@@ -143,7 +145,7 @@ defineExpose({
 
       <!-- Density Slot -->
       <div
-        v-if="$slots.density"
+        v-if="slots.density"
         class="flex items-center"
       >
         <slot
@@ -155,7 +157,7 @@ defineExpose({
 
       <!-- More Menu Slot -->
       <div
-        v-if="$slots.menu"
+        v-if="slots.menu"
         class="flex items-center"
       >
         <slot name="menu" />

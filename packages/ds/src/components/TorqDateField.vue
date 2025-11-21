@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useTorqDateField, type UseTorqDateFieldProps } from "../composables/useTorqDateField";
 import { useI18n } from "../i18n";
-import { createEventMapper } from "../utils/event-mapper";
+import { createEventMapper, type EmitFn } from "../utils/event-mapper";
 
 interface Props extends UseTorqDateFieldProps {
   locale?: string;
@@ -32,7 +32,7 @@ const emit = defineEmits<{
 const { t } = useI18n();
 
 // lógica headless (gerenciamento de estado)
-const state = useTorqDateField(props, createEventMapper(emit));
+const state = useTorqDateField(props, createEventMapper(emit as EmitFn));
 </script>
 
 <template>

@@ -236,3 +236,193 @@ describe("TorqBtn - Snapshot Tests com Portable Stories", () => {
     }
   });
 });
+
+describe("TorqBtn - Testes de Proporções de Padding por Tamanho", () => {
+  beforeEach(() => {
+    document.body.innerHTML = "";
+  });
+
+  afterEach(() => {
+    document.body.innerHTML = "";
+  });
+
+  // Teste específico para verificar padding de cada tamanho
+  test("deve aplicar padding correto para size sm (px-4 = 16px)", () => {
+    const wrapper = mount(TorqBtn, {
+      props: { size: "sm", variant: "primary" },
+      slots: { default: "Small" },
+    });
+
+    const button = wrapper.find("button");
+    const classes = button.classes();
+
+    // Verificar que px-4 está presente
+    expect(classes).toContain("px-4");
+    expect(classes).toContain("py-2.5");
+    expect(classes).toContain("text-sm");
+    expect(classes).toContain("min-h-[44px]");
+
+    // Verificar que NÃO tem padding maior
+    expect(classes).not.toContain("px-6");
+    expect(classes).not.toContain("px-8");
+    expect(classes).not.toContain("px-10");
+
+    // Verificar data-size
+    expect(button.attributes("data-size")).toBe("sm");
+
+    wrapper.unmount();
+  });
+
+  test("deve aplicar padding correto para size md (px-6 = 24px)", () => {
+    const wrapper = mount(TorqBtn, {
+      props: { size: "md", variant: "primary" },
+      slots: { default: "Medium" },
+    });
+
+    const button = wrapper.find("button");
+    const classes = button.classes();
+
+    // Verificar que px-6 está presente
+    expect(classes).toContain("px-6");
+    expect(classes).toContain("py-3");
+    expect(classes).toContain("text-base");
+    expect(classes).toContain("min-h-[48px]");
+
+    // Verificar que NÃO tem padding de outros tamanhos
+    expect(classes).not.toContain("px-4");
+    expect(classes).not.toContain("px-8");
+    expect(classes).not.toContain("px-10");
+
+    // Verificar data-size
+    expect(button.attributes("data-size")).toBe("md");
+
+    wrapper.unmount();
+  });
+
+  test("deve aplicar padding correto para size lg (px-10 = 40px) com proporções adequadas", () => {
+    const wrapper = mount(TorqBtn, {
+      props: { size: "lg", variant: "primary" },
+      slots: { default: "Large" },
+    });
+
+    const button = wrapper.find("button");
+    const classes = button.classes();
+
+    // Verificar que px-10 está presente (40px - aumentado para melhor visibilidade)
+    expect(classes).toContain("px-10");
+    expect(classes).toContain("py-4");
+    expect(classes).toContain("text-lg");
+    expect(classes).toContain("min-h-[56px]");
+
+    // Verificar que NÃO tem padding de outros tamanhos
+    expect(classes).not.toContain("px-4");
+    expect(classes).not.toContain("px-6");
+    expect(classes).not.toContain("px-8");
+
+    // Verificar data-size
+    expect(button.attributes("data-size")).toBe("lg");
+
+    wrapper.unmount();
+  });
+
+  // Teste para verificar proporções entre tamanhos
+  test("deve manter proporções corretas entre os tamanhos", () => {
+    const smWrapper = mount(TorqBtn, {
+      props: { size: "sm", variant: "primary" },
+      slots: { default: "Small" },
+    });
+
+    const mdWrapper = mount(TorqBtn, {
+      props: { size: "md", variant: "primary" },
+      slots: { default: "Medium" },
+    });
+
+    const lgWrapper = mount(TorqBtn, {
+      props: { size: "lg", variant: "primary" },
+      slots: { default: "Large" },
+    });
+
+    const smClasses = smWrapper.find("button").classes();
+    const mdClasses = mdWrapper.find("button").classes();
+    const lgClasses = lgWrapper.find("button").classes();
+
+    // Verificar que cada tamanho tem seu padding específico
+    expect(smClasses).toContain("px-4"); // 16px
+    expect(mdClasses).toContain("px-6"); // 24px
+    expect(lgClasses).toContain("px-10"); // 40px
+
+    // Verificar que lg tem o maior padding (proporção crescente)
+    expect(lgClasses).toContain("px-10");
+    expect(mdClasses).toContain("px-6");
+    expect(smClasses).toContain("px-4");
+
+    // Verificar que não há padding duplo (span interno não deve ter padding)
+    const smSpan = smWrapper.find("span");
+    const mdSpan = mdWrapper.find("span");
+    const lgSpan = lgWrapper.find("span");
+
+    if (smSpan.exists()) {
+      const smSpanClasses = smSpan.classes();
+      // O span interno NÃO deve ter classes de padding (px-*)
+      expect(smSpanClasses.filter((c) => c.startsWith("px-"))).toHaveLength(0);
+    }
+
+    if (mdSpan.exists()) {
+      const mdSpanClasses = mdSpan.classes();
+      expect(mdSpanClasses.filter((c) => c.startsWith("px-"))).toHaveLength(0);
+    }
+
+    if (lgSpan.exists()) {
+      const lgSpanClasses = lgSpan.classes();
+      expect(lgSpanClasses.filter((c) => c.startsWith("px-"))).toHaveLength(0);
+    }
+
+    smWrapper.unmount();
+    mdWrapper.unmount();
+    lgWrapper.unmount();
+  });
+
+  // Teste para verificar que o fallback funciona corretamente
+  test("deve usar md como fallback quando size não é especificado", () => {
+    const wrapper = mount(TorqBtn, {
+      props: { variant: "primary" },
+      slots: { default: "Default" },
+    });
+
+    const button = wrapper.find("button");
+    const classes = button.classes();
+
+    // Deve ter px-6 (md) como padrão
+    expect(classes).toContain("px-6");
+    expect(button.attributes("data-size")).toBe("md");
+
+    wrapper.unmount();
+  });
+
+  // Teste para verificar que props.size é usado diretamente
+  test("deve aplicar classes corretas baseado em props.size diretamente", () => {
+    const lgWrapper = mount(TorqBtn, {
+      props: { size: "lg", variant: "primary" },
+      slots: { default: "Large Button" },
+    });
+
+    const button = lgWrapper.find("button");
+    const classes = button.classes();
+
+    // Verificar que px-10 está presente e é o único padding horizontal
+    expect(classes).toContain("px-10");
+    expect(classes).not.toContain("px-4");
+    expect(classes).not.toContain("px-6");
+    expect(classes).not.toContain("px-8");
+
+    // Verificar que o span interno NÃO tem padding
+    const span = lgWrapper.find("span");
+    if (span.exists()) {
+      const spanClasses = span.classes();
+      const paddingClasses = spanClasses.filter((c) => c.startsWith("px-"));
+      expect(paddingClasses).toHaveLength(0);
+    }
+
+    lgWrapper.unmount();
+  });
+});

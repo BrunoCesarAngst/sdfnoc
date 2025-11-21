@@ -1,6 +1,7 @@
 <script setup lang="ts">
+import { useSlots } from "vue";
 import { useTorqCheckbox, type UseTorqCheckboxProps } from "../composables/useTorqCheckbox";
-import { createEventMapper } from "../utils/event-mapper";
+import { createEventMapper, type EmitFn } from "../utils/event-mapper";
 
 defineOptions({
   name: "TorqCheckbox",
@@ -23,7 +24,9 @@ const emit = defineEmits<{
   (e: "update:indeterminate", value: boolean): void;
 }>();
 
-const state = useTorqCheckbox(props, createEventMapper(emit));
+const state = useTorqCheckbox(props, createEventMapper(emit as EmitFn));
+
+const slots = useSlots();
 </script>
 
 <template>
@@ -124,7 +127,7 @@ const state = useTorqCheckbox(props, createEventMapper(emit));
 
       <!-- Label -->
       <div
-        v-if="label || $slots.default"
+        v-if="label || slots.default"
         class="flex-1"
       >
         <label

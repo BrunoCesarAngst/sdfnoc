@@ -1,0 +1,2 @@
+#!/usr/bin/env sh
+pnpm turbo build --filter=@torq/tokens --filter=@torq/ds --output-logs=hash-only

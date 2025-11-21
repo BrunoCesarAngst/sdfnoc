@@ -2,7 +2,7 @@
 import { computed } from "vue";
 import { useTorqChip, type UseTorqChipProps } from "../composables/useTorqChip";
 import { useI18n } from "../i18n";
-import { createEventMapper } from "../utils/event-mapper";
+import { createEventMapper, type EmitFn } from "../utils/event-mapper";
 
 defineOptions({
   name: "TorqChip",
@@ -25,7 +25,7 @@ const emit = defineEmits<{
 }>();
 
 // lógica headless (gerenciamento de estado)
-const state = useTorqChip(props, createEventMapper(emit));
+const state = useTorqChip(props, createEventMapper(emit as EmitFn));
 
 // i18n
 const { t } = useI18n();

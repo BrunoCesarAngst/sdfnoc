@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, inject } from "vue";
+import { computed, inject, useSlots } from "vue";
 import {
   useTorqTimelineItem,
   type UseTorqTimelineItemProps,
@@ -54,6 +54,8 @@ const state = useTorqTimelineItem({
   ...props,
   position: computedPosition.value as "left" | "right",
 });
+
+const slots = useSlots();
 </script>
 
 <template>
@@ -90,7 +92,7 @@ const state = useTorqTimelineItem({
     >
       <!-- Título -->
       <div
-        v-if="title || $slots.title"
+        v-if="title || slots.title"
         class="mb-1 font-semibold text-gray-900 dark:text-gray-100"
         data-testid="torq-timeline-item-title"
       >
@@ -101,7 +103,7 @@ const state = useTorqTimelineItem({
 
       <!-- Descrição -->
       <div
-        v-if="description || $slots.description"
+        v-if="description || slots.description"
         class="mb-2 text-sm text-gray-600 dark:text-gray-400"
         data-testid="torq-timeline-item-description"
       >
@@ -112,7 +114,7 @@ const state = useTorqTimelineItem({
 
       <!-- Data -->
       <div
-        v-if="date || $slots.date"
+        v-if="date || slots.date"
         class="text-xs text-gray-500 dark:text-gray-500"
         data-testid="torq-timeline-item-date"
       >
@@ -123,7 +125,7 @@ const state = useTorqTimelineItem({
 
       <!-- Conteúdo customizado -->
       <div
-        v-if="$slots.default"
+        v-if="slots.default"
         class="mt-2"
       >
         <slot />

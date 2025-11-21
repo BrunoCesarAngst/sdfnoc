@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, inject, nextTick, onMounted, ref, watch } from "vue";
+import { computed, inject, nextTick, onMounted, ref, useSlots, watch } from "vue";
 import type { UseTorqSplitterProps, UseTorqSplitterReturn } from "../composables/useTorqSplitter";
 
 defineOptions({
@@ -39,6 +39,8 @@ const splitterProps = inject<UseTorqSplitterProps | undefined>("splitterProps");
 
 const panelRef = ref<HTMLElement | null>(null);
 const gutterRef = ref<HTMLElement | null>(null);
+
+const slots = useSlots();
 
 const isHorizontal = computed(() => splitterProps?.orientation === "horizontal");
 
@@ -147,7 +149,7 @@ watch(
 
   <!-- Gutter (barra divisória) - aparece após o painel se não for o último -->
   <div
-    v-if="resizable && !collapsed && $slots.default"
+    v-if="resizable && !collapsed && slots.default"
     ref="gutterRef"
     :class="gutterClasses"
     :data-gutter-size="splitterProps?.gutterSize || 8"

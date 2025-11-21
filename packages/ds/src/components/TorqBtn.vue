@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from "vue";
+import { computed, useSlots } from "vue";
 import { useTorqBtn, type UseTorqBtnProps } from "../composables/useTorqBtn";
 
 defineOptions({
@@ -30,6 +30,8 @@ const {
   if (event === "click") emit("click", args[0] as MouseEvent);
 });
 
+const slots = useSlots();
+
 // wrapper para aceitar tanto MouseEvent quanto KeyboardEvent
 const handleButtonClick = (event: MouseEvent | KeyboardEvent): void => {
   if (isDisabled.value) {
@@ -50,18 +52,6 @@ const handleButtonClick = (event: MouseEvent | KeyboardEvent): void => {
 };
 
 // apresentação visual - 100% tailwind css com wcag aa compliance
-const contentPaddingClasses = computed(() => {
-  const paddingBySize: Record<NonNullable<UseTorqBtnProps["size"]>, string> = {
-    sm: "px-3",
-    md: "px-4",
-    lg: "px-5",
-  };
-
-  const size = btnState.value.size as NonNullable<UseTorqBtnProps["size"]>;
-
-  return paddingBySize[size] ?? paddingBySize.md;
-});
-
 const buttonClasses = computed(() => {
   const baseClasses = [
     "inline-flex",
@@ -207,11 +197,13 @@ const buttonClasses = computed(() => {
     ],
   };
 
+  // Espaçamento lateral do botão (da borda até o conteúdo) - aplicado APENAS no <button>
+  // O padding horizontal é definido SOMENTE aqui para evitar padding duplo
   // tamanhos com mínimo de 44x44px (wcag - requisito 5)
   const sizeClasses: Record<NonNullable<UseTorqBtnProps["size"]>, string[]> = {
-    sm: ["px-4", "py-2.5", "text-sm", "min-h-[44px]"], // 44px mínimo
-    md: ["px-6", "py-3", "text-base", "min-h-[48px]"], // 48px confortável
-    lg: ["px-8", "py-4", "text-lg", "min-h-[56px]"], // 56px para CTAs
+    sm: ["px-4", "py-2.5", "text-sm", "min-h-[44px]"], // pequeno: 16px de espaço lateral esquerdo e direito
+    md: ["px-6", "py-3", "text-base", "min-h-[48px]"], // médio: 24px de espaço lateral esquerdo e direito
+    lg: ["px-10", "py-4", "text-lg", "min-h-[56px]"], // grande: 40px de espaço lateral esquerdo e direito (aumentado para melhor visibilidade)
   };
 
   const disabledClasses = isDisabled.value
@@ -230,10 +222,15 @@ const buttonClasses = computed(() => {
     ? ["relative", "cursor-wait"] // cursor de espera no loading
     : [];
 
+  // Garantir que as classes de tamanho sejam sempre aplicadas com fallback seguro
+  // Usar props.size diretamente para garantir que o valor correto seja usado
+  const currentSize = (props.size || "md") as NonNullable<UseTorqBtnProps["size"]>;
+  const sizeClassArray = sizeClasses[currentSize] || sizeClasses.md;
+
   return [
     ...baseClasses,
     ...variantClasses[btnState.value.variant as NonNullable<UseTorqBtnProps["variant"]>],
-    ...sizeClasses[btnState.value.size as NonNullable<UseTorqBtnProps["size"]>],
+    ...sizeClassArray,
     ...disabledClasses,
     ...blockClasses,
     ...loadingClasses,
@@ -260,14 +257,14 @@ const buttonClasses = computed(() => {
   >
     <slot name="prepend" />
     <span
-      v-if="!loading || $slots.default"
-      :class="['inline-flex items-center gap-2 text-inherit', contentPaddingClasses]"
+      v-if="!loading || slots.default"
+      class="inline-flex items-center gap-2 text-inherit"
     >
       <slot />
     </span>
     <span
       v-if="loading"
-      :class="['inline-flex items-center gap-2 text-inherit', contentPaddingClasses]"
+      class="inline-flex items-center gap-2 text-inherit"
       aria-live="polite"
     >
       <slot name="loading">

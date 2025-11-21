@@ -5,7 +5,7 @@ defineOptions({
   name: "TorqTreeNode",
 });
 
-import { computed } from "vue";
+import { computed, useSlots } from "vue";
 import { iconRegistry } from "../utils/icons";
 import TorqIcon from "./TorqIcon.vue";
 
@@ -62,6 +62,8 @@ defineSlots<{
   label(props: TorqTreeNodeSlotProps): unknown;
   append(props: TorqTreeNodeSlotProps): unknown;
 }>();
+
+const slots = useSlots();
 
 // computado
 const children = computed((): readonly TorqTreeItem[] | undefined => {
@@ -264,7 +266,7 @@ function getTypedSlotProps(props: unknown): TorqTreeNodeSlotProps {
 
       <!-- Append slot -->
       <div
-        v-if="$slots.append"
+        v-if="slots.append"
         class="flex-shrink-0"
         data-testid="torq-tree-append"
       >
@@ -302,7 +304,7 @@ function getTypedSlotProps(props: unknown): TorqTreeNodeSlotProps {
       >
         <!-- Pass through slots recursively -->
         <template
-          v-if="$slots.prepend"
+          v-if="slots.prepend"
           #prepend="slotProps"
         >
           <slot
@@ -311,7 +313,7 @@ function getTypedSlotProps(props: unknown): TorqTreeNodeSlotProps {
           />
         </template>
         <template
-          v-if="$slots.label"
+          v-if="slots.label"
           #label="slotProps"
         >
           <slot
@@ -320,7 +322,7 @@ function getTypedSlotProps(props: unknown): TorqTreeNodeSlotProps {
           />
         </template>
         <template
-          v-if="$slots.append"
+          v-if="slots.append"
           #append="slotProps"
         >
           <slot

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from "vue";
+import { computed, useSlots } from "vue";
 
 defineOptions({
   name: "TorqCard",
@@ -24,7 +24,7 @@ const props = withDefaults(
     padding: "sm",
     variant: "default",
     clickable: false,
-  }
+  },
 );
 
 const emit = defineEmits<{
@@ -85,6 +85,8 @@ function handleClick(event: MouseEvent) {
     emit("click", event);
   }
 }
+
+const slots = useSlots();
 </script>
 
 <template>
@@ -99,28 +101,43 @@ function handleClick(event: MouseEvent) {
     @keydown="handleKeydown"
   >
     <!-- Media slot (imagens/mídia no topo) -->
-    <div v-if="$slots.media" class="mb-4 -mx-4 -mt-4 first:rounded-t-lg overflow-hidden">
+    <div
+      v-if="slots.media"
+      class="-mx-4 -mt-4 mb-4 overflow-hidden first:rounded-t-lg"
+    >
       <slot name="media" />
     </div>
 
     <!-- Header opcional -->
     <header
-      v-if="title || subtitle || $slots.header || $slots.actions"
+      v-if="title || subtitle || slots.header || slots.actions"
       class="flex items-start justify-between gap-4"
     >
       <div class="flex-1">
-        <div v-if="title || subtitle" class="mb-4">
-          <h3 v-if="title" class="ds-text-h4 text-fg font-semibold">
+        <div
+          v-if="title || subtitle"
+          class="mb-4"
+        >
+          <h3
+            v-if="title"
+            class="ds-text-h4 text-fg font-semibold"
+          >
             {{ title }}
           </h3>
-          <p v-if="subtitle" class="ds-text-body-sm text-fg-secondary mt-1">
+          <p
+            v-if="subtitle"
+            class="ds-text-body-sm text-fg-secondary mt-1"
+          >
             {{ subtitle }}
           </p>
         </div>
         <slot name="header" />
       </div>
       <!-- Actions slot (botões/menus no header) -->
-      <div v-if="$slots.actions" class="flex-shrink-0 flex items-center gap-2">
+      <div
+        v-if="slots.actions"
+        class="flex flex-shrink-0 items-center gap-2"
+      >
         <slot name="actions" />
       </div>
     </header>
@@ -131,7 +148,10 @@ function handleClick(event: MouseEvent) {
     </div>
 
     <!-- Footer opcional -->
-    <footer v-if="$slots.footer" class="border-t border-gray-200 dark:border-gray-700 pt-4 mt-4">
+    <footer
+      v-if="slots.footer"
+      class="mt-4 border-t border-gray-200 pt-4 dark:border-gray-700"
+    >
       <slot name="footer" />
     </footer>
   </div>

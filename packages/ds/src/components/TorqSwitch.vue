@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { computed } from "vue";
+import { computed, useSlots } from "vue";
 import { useTorqSwitch, type UseTorqSwitchProps } from "../composables/useTorqSwitch";
-import { createEventMapper } from "../utils/event-mapper";
+import { createEventMapper, type EmitFn } from "../utils/event-mapper";
 
 defineOptions({
   name: "TorqSwitch",
@@ -71,7 +71,9 @@ const emit = defineEmits<{
   (e: "change", value: boolean): void;
 }>();
 
-const state = useTorqSwitch(props, createEventMapper(emit));
+const state = useTorqSwitch(props, createEventMapper(emit as EmitFn));
+
+const slots = useSlots();
 
 // computed para label inteligente
 const displayLabel = computed(() => {
@@ -234,7 +236,7 @@ defineExpose({
 
       <!-- Label -->
       <label
-        v-if="displayLabel || label || $slots.default"
+        v-if="displayLabel || label || slots.default"
         :for="state.id"
         :class="[
           'text-base font-medium transition-all duration-200 select-none',

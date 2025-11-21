@@ -77,6 +77,15 @@ Botão padronizado do Design System Torq com variações de estilo e estados.
         defaultValue: { summary: "false" },
       },
     },
+    type: {
+      control: { type: "select" },
+      options: ["button", "submit", "reset"],
+      description: "Tipo do botão HTML (button, submit, reset)",
+      table: {
+        type: { summary: "string" },
+        defaultValue: { summary: "button" },
+      },
+    },
     onClick: {
       action: "clicked",
       description: "Evento disparado quando o botão é clicado",
@@ -660,6 +669,36 @@ export const DifferentSizes: Story = {
         <TorqBtn variant="primary" size="md">Médio</TorqBtn>
         <TorqBtn variant="primary" size="lg">Grande</TorqBtn>
       </div>
+    `,
+  }),
+};
+
+// Diferentes tipos de botão (button, submit, reset)
+export const ButtonTypes: Story = {
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const canvas = within(canvasElement);
+    const buttons = canvas.getAllByTestId("torq-btn");
+    await expect(buttons).toHaveLength(3);
+
+    // Verificar tipos HTML
+    await expect(buttons[0]).toHaveAttribute("type", "button");
+    await expect(buttons[1]).toHaveAttribute("type", "submit");
+    await expect(buttons[2]).toHaveAttribute("type", "reset");
+  },
+  render: () => ({
+    components: { TorqBtn },
+    template: `
+      <form class="flex flex-col gap-4 p-6 border border-gray-200 rounded-lg max-w-md">
+        <h3 class="text-lg font-semibold mb-2">Tipos de Botão HTML</h3>
+        <div class="flex gap-3">
+          <TorqBtn type="button" variant="primary">Button</TorqBtn>
+          <TorqBtn type="submit" variant="success">Submit</TorqBtn>
+          <TorqBtn type="reset" variant="secondary">Reset</TorqBtn>
+        </div>
+        <p class="text-sm text-gray-600">
+          💡 Use <code>type="submit"</code> para enviar formulários e <code>type="reset"</code> para limpar campos
+        </p>
+      </form>
     `,
   }),
 };
