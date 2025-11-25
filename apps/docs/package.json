@@ -25,7 +25,7 @@
     "test:e2e:ui": "playwright test --ui",
     "test:e2e:headed": "playwright test --headed",
     "type-check": "vue-tsc --noEmit --skipLibCheck -p tsconfig.typecheck.json",
-    "type-check:ci": "node scripts/type-check-ci.js"
+    "type-check:ci": "node ../../scripts/type-check-ci.js"
   },
   "dependencies": {
     "@faker-js/faker": "^9.1.0",

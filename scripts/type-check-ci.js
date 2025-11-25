@@ -2,10 +2,14 @@
 /**
  * Script de type-check para CI/CD que ignora erros conhecidos do vue-tsc
  * Esses erros são falsos positivos e não afetam o funcionamento do código
+ *
+ * Uso:
+ *   node scripts/type-check-ci.js [diretório]
+ *
+ * Se nenhum diretório for fornecido, usa o diretório de trabalho atual.
  */
 
 import { execSync } from "child_process";
-import { existsSync } from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 
@@ -52,13 +56,18 @@ function filterErrors(output) {
 }
 
 function main() {
-  console.log("🔍 Executando verificação de tipos...\n");
+  // Obtém o diretório de trabalho: argumento fornecido ou diretório atual
+  const targetDir = process.argv[2] ? path.resolve(process.argv[2]) : process.cwd();
+
+  console.log(
+    `🔍 Executando verificação de tipos em: ${path.relative(process.cwd(), targetDir) || "."}\n`,
+  );
 
   try {
     const output = execSync("pnpm vue-tsc --noEmit --skipLibCheck -p tsconfig.typecheck.json", {
       encoding: "utf-8",
       stdio: "pipe",
-      cwd: path.resolve(__dirname, ".."),
+      cwd: targetDir,
     });
 
     // Se não há saída, não há erros

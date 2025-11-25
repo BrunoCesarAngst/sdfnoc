@@ -1,22 +1,9 @@
 {
-  "extends": "../../tsconfig.base.json",
+  "extends": "../../tsconfig.app.json",
   "compilerOptions": {
-    "moduleResolution": "bundler",
-    "allowImportingTsExtensions": true,
-    "resolveJsonModule": true,
-    "isolatedModules": true,
-    "noEmit": true,
-    "jsx": "preserve",
-    "noUnusedLocals": false,
-    "noUnusedParameters": false,
     "skipLibCheck": false,
-    "types": ["vite/client", "vue", "@testing-library/jest-dom"],
-    "jsxImportSource": "vue"
+    "types": ["vite/client", "vue", "@testing-library/jest-dom"]
   },
   "include": ["src/**/*", "src/env.d.ts"],
-  "exclude": ["node_modules", "dist"],
-  "vueCompilerOptions": {
-    "target": 3,
-    "experimentalCompatMode": 2
-  }
+  "exclude": ["node_modules", "dist"]
 }

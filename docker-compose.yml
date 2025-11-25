@@ -12,17 +12,10 @@ services:
       - tokens_node_modules:/workspace/packages/tokens/node_modules
       - playground_node_modules:/workspace/apps/playground/node_modules
       - docs_node_modules:/workspace/apps/docs/node_modules
-    environment:
-      # Hot reload estável em volume montado
-      CHOKIDAR_USEPOLLING: "1"
-      CHOKIDAR_INTERVAL: "100"
-      # Evita avisos ENOENT durante install
-      PNPM_IGNORE_SYMLINKS: "1"
-      NODE_ENV: "development"
-      # Vite config
-      VITE_HOST: "0.0.0.0"
-      # Força re-otimização do Vite ao iniciar (resolve problemas de cache)
-      VITE_FORCE_OPTIMIZE: "1"
+    # Carrega variáveis de ambiente do arquivo centralizado
+    # Veja .env.docker e .env.example para mais detalhes
+    env_file:
+      - .env.docker
     # healthcheck para garantir que o servidor está pronto
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:5173"]
@@ -37,10 +30,12 @@ services:
       echo '🧹 Limpando cache do Vite (se existir)...' &&
       rm -rf apps/playground/node_modules/.vite || true &&
       echo '🔨 Buildando packages inicialmente com Turborepo...' &&
-      pnpm turbo build --filter=@torq/tokens --filter=@torq/ds --filter=@torq/preset-vite --output-logs=new-only &&
-      pnpm turbo safelist --output-logs=new-only &&
+      TURBO_FILTERS=$(node scripts/turbo-filters.js) &&
+      pnpm turbo build $TURBO_FILTERS &&
+      pnpm turbo safelist &&
       echo '🚀 Iniciando modo watch para packages e servidor de desenvolvimento com Turborepo...' &&
-      pnpm turbo dev --filter=@torq/tokens --filter=@torq/ds --filter=@torq/playground"
+      TURBO_DEV_FILTERS=$(node scripts/turbo-filters-dev.js) &&
+      pnpm turbo dev $TURBO_DEV_FILTERS --filter=@torq/playground"
     ports:
       - "5173:5173"
     restart: unless-stopped
@@ -58,13 +53,10 @@ services:
       - tokens_node_modules:/workspace/packages/tokens/node_modules
       - playground_node_modules:/workspace/apps/playground/node_modules
       - docs_node_modules:/workspace/apps/docs/node_modules
-    environment:
-      # Hot reload estável em volume montado
-      CHOKIDAR_USEPOLLING: "1"
-      CHOKIDAR_INTERVAL: "100"
-      # Evita avisos ENOENT durante install
-      PNPM_IGNORE_SYMLINKS: "1"
-      NODE_ENV: "development"
+    # Carrega variáveis de ambiente do arquivo centralizado
+    # Veja .env.docker e .env.example para mais detalhes
+    env_file:
+      - .env.docker
     # healthcheck para garantir que o servidor está pronto
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:6006"]
@@ -77,10 +69,12 @@ services:
       echo '📦 Instalando dependências...' &&
       pnpm install --frozen-lockfile --prefer-frozen-lockfile || pnpm install --no-frozen-lockfile &&
       echo '🔨 Buildando packages inicialmente com Turborepo...' &&
-      pnpm turbo build --filter=@torq/tokens --filter=@torq/ds --filter=@torq/preset-vite --output-logs=new-only &&
-      pnpm turbo safelist --output-logs=new-only &&
+      TURBO_FILTERS=$(node scripts/turbo-filters.js) &&
+      pnpm turbo build $TURBO_FILTERS &&
+      pnpm turbo safelist &&
       echo '📚 Iniciando modo watch para packages e Storybook com Turborepo...' &&
-      pnpm turbo dev --filter=@torq/tokens --filter=@torq/ds & pnpm turbo storybook:docker --filter=@torq/docs"
+      TURBO_DEV_FILTERS=$(node scripts/turbo-filters-dev.js) &&
+      pnpm turbo dev $TURBO_DEV_FILTERS & pnpm turbo storybook:docker --filter=@torq/docs"
     ports:
       - "6006:6006"
     restart: unless-stopped

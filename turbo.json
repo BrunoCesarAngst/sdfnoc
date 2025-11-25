@@ -9,9 +9,11 @@
     "build": {
       "dependsOn": ["^build"],
       "outputs": ["dist/**", "*.tsbuildinfo"],
-      "cache": true
+      "cache": true,
+      "outputLogs": "new-only"
     },
     "dev": {
+      "dependsOn": ["^build"],
       "cache": false,
       "persistent": true
     },
@@ -19,26 +21,42 @@
       "dependsOn": ["^build"],
       "outputs": ["**/safelist.ts"],
       "cache": false,
-      "inputs": ["packages/ds/src/components/**/*.vue", "packages/ds/src/**/*.ts"]
+      "inputs": ["packages/ds/src/components/**/*.vue", "packages/ds/src/**/*.ts"],
+      "outputLogs": "new-only"
     },
     "test": {
       "dependsOn": ["build"],
-      "outputs": ["coverage/**"]
+      "outputs": ["coverage/**"],
+      "outputLogs": "new-only"
     },
     "test:snapshot": {
       "dependsOn": ["build"],
-      "outputs": []
+      "outputs": [],
+      "outputLogs": "new-only"
     },
     "lint": {
-      "outputs": []
+      "outputs": [],
+      "outputLogs": "new-only"
+    },
+    "type-check": {
+      "outputs": [],
+      "outputLogs": "new-only"
+    },
+    "type-check:ci": {
+      "outputs": [],
+      "outputLogs": "new-only"
     },
     "storybook": {
+      "dependsOn": ["^build"],
       "cache": false,
-      "persistent": true
+      "persistent": true,
+      "outputLogs": "new-only"
     },
     "storybook:watch": {
+      "dependsOn": ["^build"],
       "cache": false,
-      "persistent": true
+      "persistent": true,
+      "outputLogs": "new-only"
     },
     "storybook:docker": {
       "cache": false,
@@ -46,11 +64,13 @@
     },
     "build-storybook": {
       "dependsOn": ["build"],
-      "outputs": ["storybook-static/**"]
+      "outputs": ["storybook-static/**"],
+      "outputLogs": "new-only"
     },
     "test-storybook": {
       "dependsOn": ["build-storybook"],
-      "outputs": []
+      "outputs": [],
+      "outputLogs": "new-only"
     },
     "test-storybook:ci": {
       "dependsOn": ["build-storybook"],

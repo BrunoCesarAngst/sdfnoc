@@ -55,6 +55,7 @@ O projeto usa:
 - `tsconfig.typecheck.json` - Para type-check em linha de comando (com `moduleResolution: "node"`)
   - Usado pelo `vue-tsc`
   - Necessário devido a limitações do `vue-tsc`
+  - **Centralizado na raiz** para evitar duplicação entre apps
 
 ## Exemplo de Uso em CI/CD
 

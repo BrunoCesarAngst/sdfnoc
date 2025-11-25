@@ -143,9 +143,17 @@ import { TorqBtn, TorqInput, useTorqDarkMode } from "@torq/ds";
 </script>
 
 <template>
-  <TorqBtn variant="primary" @click="handleClick"> Clique aqui </TorqBtn>
+  <TorqBtn
+    variant="primary"
+    @click="handleClick"
+  >
+    Clique aqui
+  </TorqBtn>
 
-  <TorqInput v-model="text" placeholder="Digite algo..." />
+  <TorqInput
+    v-model="text"
+    placeholder="Digite algo..."
+  />
 </template>
 ```
 
@@ -183,15 +191,34 @@ const aceito = ref(false);
 
 <template>
   <form>
-    <TorqTextField v-model="nome" label="Nome" placeholder="Seu nome" />
+    <TorqTextField
+      v-model="nome"
+      label="Nome"
+      placeholder="Seu nome"
+    />
 
-    <TorqDateField v-model="data" label="Data" />
+    <TorqDateField
+      v-model="data"
+      label="Data"
+    />
 
-    <TorqMoneyField v-model="valor" label="Valor" currency="BRL" />
+    <TorqMoneyField
+      v-model="valor"
+      label="Valor"
+      currency="BRL"
+    />
 
-    <TorqCheckbox v-model="aceito" label="Aceito os termos" />
+    <TorqCheckbox
+      v-model="aceito"
+      label="Aceito os termos"
+    />
 
-    <TorqBtn variant="primary" type="submit"> Enviar </TorqBtn>
+    <TorqBtn
+      variant="primary"
+      type="submit"
+    >
+      Enviar
+    </TorqBtn>
   </form>
 </template>
 ```
@@ -381,6 +408,12 @@ describe("TorqMeuComponent", () => {
 
 5. **Hard refresh no navegador**: `Ctrl+Shift+R` (Windows/Linux) ou `Cmd+Shift+R` (Mac)
 
+### Hot Reload não funciona
+
+Para problemas detalhados com Hot Reload, consulte o guia completo:
+
+- **[Guia Completo de Hot Reload](./docs/HOT_RELOAD.md)** - Documentação completa sobre HMR e troubleshooting
+
 ### Erro de tipos TypeScript
 
 ```bash
@@ -424,7 +457,7 @@ pnpm dev:setup
    - O lint-staged já gera automaticamente quando você modifica componentes
    - O CI/CD valida que a safelist está atualizada
 
-3. **Hot reload funciona** para mudanças em componentes quando em modo watch ou Docker.
+3. **Hot reload funciona** para mudanças em componentes quando em modo watch ou Docker. Veja [Guia de Hot Reload](./docs/HOT_RELOAD.md) para detalhes.
 
 4. **Storybook é seu amigo**: Crie stories para testar componentes isoladamente.
 
@@ -490,4 +523,6 @@ console.error("Erro:", error);
 - [Guia de Versionamento](./VERSIONAMENTO.md) - Como versionar o projeto
 - [Changelog](./CHANGELOG.md) - Histórico de mudanças
 - [Scripts README](./scripts/README.md) - Documentação dos scripts
+- [Guia de Hot Reload](./docs/HOT_RELOAD.md) - Documentação completa sobre HMR
+- [Configuração GitLab](./docs/CONFIGURACAO_GITLAB.md) - Configuração de CI/CD
 - [Storybook](http://localhost:6006) - Documentação interativa dos componentes

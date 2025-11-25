@@ -1,10 +1,10 @@
-# 🔥 Configuração de Hot Reload - Torq Design System
+# 🔥 Hot Reload - Guia Completo
 
-Este documento explica todas as configurações relacionadas ao **Hot Module Replacement (HMR)** e **Hot Reload** no projeto Torq Design System.
+Este documento explica tudo sobre **Hot Module Replacement (HMR)** e **Hot Reload** no projeto Torq Design System.
 
 ## 📋 O que é Hot Reload?
 
-**Hot Reload** (recarregamento quente) é uma funcionalidade que permite que você veja as mudanças no código **instantaneamente** no navegador, sem precisar recarregar a página manualmente. Quando você salva um arquivo, o sistema detecta a mudança e atualiza apenas a parte que mudou, mantendo o estado da aplicação.
+**Hot Reload** (recarregamento quente) permite ver mudanças no código **instantaneamente** no navegador, sem recarregar a página manualmente. Quando você salva um arquivo, o sistema detecta a mudança e atualiza apenas a parte alterada, mantendo o estado da aplicação.
 
 **HMR (Hot Module Replacement)** é uma técnica mais avançada que substitui apenas os módulos que mudaram, preservando o estado da aplicação (variáveis, formulários preenchidos, etc.).
 
@@ -124,56 +124,7 @@ optimizeDeps: {
 - **Include**: Pré-empacota dependências grandes para melhorar o tempo de inicialização.
 - **Force**: Força re-otimização quando necessário (resolve problemas de cache).
 
-### 4. Plugins Customizados de Watch
-
-O projeto tem 3 plugins customizados que monitoram mudanças específicas:
-
-#### a) `watchPackagesCSS()` - Monitora CSS dos Packages
-
-Monitora mudanças em arquivos CSS dos packages (`tokens.css`, `style.css`) e força reload quando mudam.
-
-**Por que é necessário?**: O Vite não detecta automaticamente mudanças em CSS importados de packages externos.
-
-#### b) `watchDSPackages()` - Monitora Componentes do DS
-
-Monitora mudanças em:
-
-- Componentes Vue (`packages/ds/src/components/**/*.vue`)
-- Composables (`packages/ds/src/composables/**/*.ts`)
-- Arquivo principal (`packages/ds/src/index.ts`)
-- Arquivos buildados (`packages/ds/dist/**`)
-
-**O que faz quando detecta mudança?**:
-
-1. Limpa cache problemático do Vite
-2. Invalida todos os módulos que importam `@torq/ds`
-3. Recarrega o módulo principal
-4. Para arquivos `.vue`: usa HMR nativo
-5. Para arquivos `.ts` ou `index.ts`: força reload completo
-
-#### c) `watchSafelist()` - Monitora Safelist do Tailwind
-
-Monitora mudanças no safelist do Tailwind e força reload completo para regenerar o CSS.
-
-**Por que é necessário?**: O Tailwind precisa regenerar o CSS quando classes são adicionadas ao safelist.
-
-### 5. Configuração do Turborepo (`turbo.json`)
-
-```json
-{
-  "dev": {
-    "cache": false, // não cacheia (sempre executa)
-    "persistent": true // processo continua rodando
-  }
-}
-```
-
-**Explicação**:
-
-- **cache: false**: Não cacheia resultados do modo dev (garante que mudanças sejam detectadas).
-- **persistent: true**: Indica que é um processo que fica rodando (servidor de desenvolvimento).
-
-### 6. Configuração do Docker (`docker-compose.yml`)
+### 4. Configuração do Docker (`docker-compose.yml`)
 
 ```yaml
 environment:
@@ -213,14 +164,172 @@ environment:
 3. **HMR nativo** substitui o componente
 4. **Navegador** atualiza instantaneamente
 
+## 🖥️ Desenvolvimento Remoto (DevContainer)
+
+Se você está desenvolvendo remotamente usando **VS Code DevContainer**, há configurações específicas otimizadas para esse ambiente.
+
+### Configurações Específicas do DevContainer
+
+O projeto detecta automaticamente quando está rodando em devcontainer e ajusta o HMR:
+
+- **REMOTE_CONTAINERS=true**: Indica que está em devcontainer
+- **VITE_HMR_CLIENT_HOST=localhost**: Cliente (navegador) usa localhost via port forwarding
+- **Port Forwarding Automático**: VS Code faz port forwarding das portas 5173 e 6006
+
+**Documentação completa**: [.devcontainer/HOT_RELOAD_DEVCONTAINER.md](../.devcontainer/HOT_RELOAD_DEVCONTAINER.md)
+
 ## 🐛 Troubleshooting
 
-### Hot reload não funciona
+### 🚨 Problema: Mudanças não aparecem automaticamente
 
-1. **Verifique se está em modo dev**: `pnpm dev` ou `pnpm dev:playground`
-2. **Limpe o cache**: `rm -rf node_modules/.vite apps/playground/node_modules/.vite`
-3. **Verifique variáveis de ambiente**: `CHOKIDAR_USEPOLLING=1` em Docker
-4. **Verifique se o DS está em watch mode**: `pnpm dev:ds` deve estar rodando
+#### Passo 1: Verificar se o servidor está rodando
+
+```bash
+# Verificar se a porta 5173 está em uso
+pnpm status
+
+# Ou manualmente
+netstat -tlnp | grep 5173
+# ou
+ss -tlnp | grep 5173
+```
+
+**Se não estiver rodando:**
+
+```bash
+# Iniciar o servidor
+pnpm dev:playground
+
+# Ou se estiver em devcontainer
+pnpm start
+```
+
+#### Passo 2: Verificar variáveis de ambiente
+
+```bash
+# Verificar variáveis importantes
+echo "CHOKIDAR_USEPOLLING=$CHOKIDAR_USEPOLLING"
+echo "CHOKIDAR_INTERVAL=$CHOKIDAR_INTERVAL"
+echo "REMOTE_CONTAINERS=$REMOTE_CONTAINERS"
+```
+
+**Em devcontainer, devem estar definidas:**
+
+- `CHOKIDAR_USEPOLLING=1` (obrigatório para Docker)
+- `CHOKIDAR_INTERVAL=100` (opcional, padrão é 100ms)
+- `REMOTE_CONTAINERS=true` (opcional, para detecção automática)
+
+**Se não estiverem definidas:**
+
+```bash
+# Definir temporariamente
+export CHOKIDAR_USEPOLLING=1
+export CHOKIDAR_INTERVAL=100
+
+# Reiniciar o servidor
+pnpm dev:playground
+```
+
+#### Passo 3: Limpar cache do Vite
+
+```bash
+# Limpar cache
+pnpm dev:clean
+
+# Ou limpar completamente
+rm -rf apps/playground/node_modules/.vite
+rm -rf node_modules/.vite
+
+# Reiniciar servidor
+pnpm dev:playground
+```
+
+#### Passo 4: Verificar console do servidor
+
+Quando você salva um arquivo, você deve ver no console do servidor:
+
+```
+📝 Mudança detectada no Playground: apps/playground/src/pages/...
+```
+
+**Se não aparecer:**
+
+- O file watcher não está funcionando
+- Verifique se `CHOKIDAR_USEPOLLING=1` está definido
+- Verifique se o arquivo está dentro de `apps/playground/src/`
+
+#### Passo 5: Verificar console do navegador
+
+Abra o DevTools (F12) e verifique:
+
+1. **Console tab**: Deve mostrar:
+
+   ```
+   [HMR] connected
+   ```
+
+2. **Network tab → WS (WebSocket)**: Deve ter uma conexão ativa para `ws://localhost:5173/...`
+
+**Se não houver conexão WebSocket:**
+
+- O HMR não está conectado
+- Verifique se o port forwarding está ativo (em devcontainer)
+- Verifique se há erros no console
+
+### Problemas Comuns
+
+#### Problema: "Mudança detectada" aparece mas navegador não atualiza
+
+**Causa:** HMR não está conectado ou há erro no WebSocket
+
+**Solução:**
+
+1. Verifique console do navegador (F12) para erros
+2. Verifique Network → WS para conexão WebSocket
+3. Recarregue a página (F5)
+4. Limpe cache do navegador (Ctrl+Shift+R / Cmd+Shift+R)
+
+#### Problema: Nenhuma mensagem "Mudança detectada" aparece
+
+**Causa:** File watcher não está funcionando
+
+**Solução:**
+
+1. Verifique `CHOKIDAR_USEPOLLING=1` está definido
+2. Reinicie o servidor
+3. Verifique se o arquivo está em `apps/playground/src/`
+4. Tente aumentar o intervalo: `CHOKIDAR_INTERVAL=200`
+
+#### Problema: Hot reload funciona mas é muito lento
+
+**Causa:** Polling muito frequente ou muitos arquivos sendo assistidos
+
+**Solução:**
+
+1. Aumente o intervalo: `CHOKIDAR_INTERVAL=200` (200ms em vez de 100ms)
+2. Verifique se `watch.ignored` está configurado corretamente
+3. Limpe cache do Vite
+
+#### Problema: Hot reload funciona para alguns arquivos mas não para outros
+
+**Causa:** Arquivos podem estar em locais não assistidos
+
+**Solução:**
+
+1. Verifique se o arquivo está em `apps/playground/src/`
+2. Arquivos do DS precisam estar em `packages/ds/src/`
+3. Verifique console do servidor para ver quais arquivos são detectados
+
+#### Problema: Em devcontainer, hot reload não funciona
+
+**Causa:** Configuração de port forwarding ou HMR incorreta
+
+**Solução:**
+
+1. Verifique se o port forwarding está ativo (aba "Ports" no VS Code)
+2. Verifique variáveis de ambiente no `devcontainer.json`
+3. Recrie o container: `Dev Containers: Rebuild Container`
+4. Verifique se `VITE_HMR_CLIENT_HOST` está definido corretamente
 
 ### Mudanças no DS não aparecem
 
@@ -244,44 +353,15 @@ environment:
 
 ## ✅ Checklist de Verificação
 
-- [ ] Servidor Vite está rodando na porta 5173
-- [ ] Variável `CHOKIDAR_USEPOLLING=1` está definida (se em Docker)
-- [ ] DS está em modo watch (`pnpm dev:ds`)
-- [ ] Aliases apontam para arquivos fonte (não `dist/`)
-- [ ] Cache do Vite foi limpo recentemente
-- [ ] Navegador está conectado via WebSocket (verifique console do navegador)
-- [ ] Plugins customizados estão ativos (verifique logs do servidor)
+Antes de reportar um problema, verifique:
 
-## 🖥️ Desenvolvimento Remoto (DevContainer)
-
-Se você está desenvolvendo remotamente usando **VS Code DevContainer**, há configurações específicas otimizadas para esse ambiente.
-
-### Configurações Específicas do DevContainer
-
-O projeto detecta automaticamente quando está rodando em devcontainer e ajusta o HMR:
-
-- **REMOTE_CONTAINERS=true**: Indica que está em devcontainer
-- **VITE_HMR_CLIENT_HOST=localhost**: Cliente (navegador) usa localhost via port forwarding
-- **Port Forwarding Automático**: VS Code faz port forwarding das portas 5173 e 6006
-
-### Documentação Completa
-
-Para mais detalhes sobre hot reload em devcontainer, consulte:
-
-- **`.devcontainer/HOT_RELOAD_DEVCONTAINER.md`** - Guia completo específico para devcontainer
-
-### Verificação Rápida
-
-```bash
-# Verificar se está em devcontainer
-echo $REMOTE_CONTAINERS  # deve ser "true"
-
-# Verificar port forwarding
-# No VS Code: aba "Ports" deve mostrar porta 5173 forwardada
-
-# Verificar se o servidor está rodando
-pnpm status
-```
+- [ ] Servidor está rodando (`pnpm status`)
+- [ ] Variáveis de ambiente estão definidas (`echo $CHOKIDAR_USEPOLLING`)
+- [ ] Console do servidor mostra "Mudança detectada" quando salva arquivo
+- [ ] Console do navegador mostra `[HMR] connected`
+- [ ] WebSocket está conectado (Network → WS no DevTools)
+- [ ] Cache foi limpo (`pnpm dev:clean`)
+- [ ] Servidor foi reiniciado após mudanças
 
 ## 📚 Referências
 

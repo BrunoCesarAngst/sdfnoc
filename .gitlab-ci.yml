@@ -152,7 +152,7 @@ test:unit:
   stage: test
   <<: *install-deps
   script:
-    - pnpm turbo build --filter=@torq/tokens --filter=@torq/ds --filter=@torq/preset-vite --output-logs=hash-only && pnpm turbo safelist --output-logs=hash-only
+    - TURBO_FILTERS=$(node scripts/turbo-filters.js) && pnpm turbo build $TURBO_FILTERS --output-logs=hash-only && pnpm turbo safelist --output-logs=hash-only
     - pnpm turbo test --filter=@torq/docs --output-logs=hash-only -- --coverage
   coverage: '/Lines\s*:\s*(\d+\.\d+)%/'
   artifacts:
@@ -172,7 +172,7 @@ test:snapshot:
   stage: test
   <<: *install-deps
   script:
-    - pnpm turbo build --filter=@torq/tokens --filter=@torq/ds --filter=@torq/preset-vite --output-logs=hash-only && pnpm turbo safelist --output-logs=hash-only
+    - TURBO_FILTERS=$(node scripts/turbo-filters.js) && pnpm turbo build $TURBO_FILTERS --output-logs=hash-only && pnpm turbo safelist --output-logs=hash-only
     - pnpm turbo test:snapshot --output-logs=hash-only
   only:
     - merge_requests
@@ -188,7 +188,7 @@ build:packages:
   <<: *install-deps
   script:
     # Turborepo gerencia build com dependências e safelist automaticamente
-    - pnpm turbo build --filter=@torq/tokens --filter=@torq/ds --filter=@torq/preset-vite --output-logs=hash-only && pnpm turbo safelist --output-logs=hash-only
+    - TURBO_FILTERS=$(node scripts/turbo-filters.js) && pnpm turbo build $TURBO_FILTERS --output-logs=hash-only && pnpm turbo safelist --output-logs=hash-only
   artifacts:
     name: "torq-packages-$CI_COMMIT_SHORT_SHA"
     paths:
@@ -230,7 +230,7 @@ pages:
   <<: *install-deps
   script:
     - echo "🏗️  Buildando packages necessários para o playground com Turborepo..."
-    - pnpm turbo build --filter=@torq/tokens --filter=@torq/ds --filter=@torq/preset-vite --output-logs=hash-only && pnpm turbo safelist --output-logs=hash-only
+    - TURBO_FILTERS=$(node scripts/turbo-filters.js) && pnpm turbo build $TURBO_FILTERS --output-logs=hash-only && pnpm turbo safelist --output-logs=hash-only
     - echo "🏗️  Buildando playground para produção com Turborepo..."
     - pnpm turbo build --filter=@torq/playground --output-logs=hash-only
     - echo "📦 Copiando arquivos para public/ (requerido pelo GitLab Pages)..."

@@ -141,11 +141,13 @@ pnpm status   # Ver status dos serviços
 ### Git e Push (Dev Container)
 
 **Para fazer push no Dev Container**:
+
 - **SSH (recomendado)**: Configure SSH no seu computador e use `git remote set-url origin git@gitlab.com:unati/torqvueapp.git`
 - **Token**: Use token GitLab para autenticação
 - **Push manual**: Faça push fora do container (mais simples)
 
 **Veja mais detalhes**:
+
 - [.devcontainer/GIT_RAPIDO.md](.devcontainer/GIT_RAPIDO.md) - ⚡ Guia rápido
 - [.devcontainer/SSH_SETUP.md](.devcontainer/SSH_SETUP.md) - 🔑 Configurar SSH passo a passo
 - [.devcontainer/CONFIGURAR_GIT.md](.devcontainer/CONFIGURAR_GIT.md) - 📚 Guia completo
@@ -203,12 +205,30 @@ pnpm format:check           # Verificar formatação
 
 ## 📖 Documentação
 
-- [Fluxo de Trabalho](./scripts/README.md) - Scripts e workflows
+### 📚 Guias Principais
+
 - [Estrutura do Projeto](./ESTRUTURA_PROJETO.md) - Arquitetura completa
 - [Guia de Desenvolvimento](./DESENVOLVIMENTO.md) - Desenvolvimento detalhado
 - [Guia de Versionamento](./VERSIONAMENTO.md) - Como versionar o projeto
 - [Changelog](./CHANGELOG.md) - Histórico de mudanças
-- [Storybook](http://localhost:6006) - Documentação interativa
+
+### 🔧 Documentação Técnica
+
+- [Guia de Hot Reload](./docs/HOT_RELOAD.md) - Configuração e troubleshooting de HMR
+- [Configuração GitLab](./docs/CONFIGURACAO_GITLAB.md) - Configuração de CI/CD
+- [Variáveis de Ambiente](./VARIAVEIS_AMBIENTE.md) - Variáveis de ambiente do projeto
+
+### 🛠️ Ferramentas
+
+- [Scripts e Workflows](./scripts/README.md) - Scripts e workflows
+- [Storybook](http://localhost:6006) - Documentação interativa dos componentes
+
+### 📝 Documentos Técnicos
+
+- [Refatoração: Filtros do Turbo](./docs/REFATORACAO_FILTROS_TURBO.md) - Centralização de filtros
+- [Refatoração: Script de Dev](./docs/REFATORACAO_SCRIPT_DEV.md) - Script unificado
+- [Troubleshooting: Erro TDZ](./docs/TROUBLESHOOTING-ERRO-TDZ-BLUE.md) - Solução de erro específico
+- [Solução: Erro 504](./docs/SOLUCAO_ERRO_504.md) - Solução para erro 504
 
 ## 🎯 Características
 
