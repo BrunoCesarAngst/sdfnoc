@@ -2,6 +2,7 @@
 import { computed } from "vue";
 import { useTorqEnvironment } from "../composables/useTorqEnvironment";
 import { useI18n } from "../i18n";
+import { logger } from "../utils/error/logger";
 import TorqToolbarButton from "./TorqToolbarButton.vue";
 
 defineOptions({
@@ -47,7 +48,7 @@ const buttonColor = computed(() => {
 // Abrir contexto no Rules Editor
 const abrirContexto = (event: MouseEvent): void => {
   if (!props.value) {
-    console.warn("TorqContextButton: value não fornecido");
+    logger.warn("TorqContextButton: value não fornecido");
     return;
   }
 

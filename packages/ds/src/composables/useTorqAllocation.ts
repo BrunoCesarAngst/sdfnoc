@@ -1,4 +1,5 @@
 import { ref, type Ref } from "vue";
+import { logger } from "../utils/error/logger";
 import { useTorqNotifications } from "./useTorqNotifications";
 import { useTorqConfirmDialog } from "./useTorqConfirmDialog";
 import { useI18n } from "../i18n";
@@ -46,13 +47,13 @@ export interface UseTorqAllocationReturn {
   alocar: (
     uuid: string,
     sobrescrever?: boolean,
-    options?: Partial<AllocationOptions>
+    options?: Partial<AllocationOptions>,
   ) => Promise<void>;
   /** Tratar erro de alocação */
   tratarErro: (
     err: AllocationError,
     uuid: string,
-    funcaoForcarAlocacao: (uuid: string, sobrescrever: boolean) => Promise<void>
+    funcaoForcarAlocacao: (uuid: string, sobrescrever: boolean) => Promise<void>,
   ) => Promise<void>;
   /** Mostrar mensagem de erro */
   mostraMensagemErro: (err: unknown) => void;
@@ -117,7 +118,7 @@ export function useTorqAllocation(options: AllocationOptions): UseTorqAllocation
   // Mostrar mensagem de erro
   const mostraMensagemErro = (err: unknown): void => {
     if (!err) {
-      console.error("Ocorreu um erro indefinido!");
+      logger.error("Ocorreu um erro indefinido!");
       return;
     }
 
@@ -126,7 +127,7 @@ export function useTorqAllocation(options: AllocationOptions): UseTorqAllocation
     if (error.response?.data?.message) {
       notifications.error(
         t(error.response.data.message as any) || error.response.data.message,
-        "Erro"
+        "Erro",
       );
     } else if (typeof error === "string" || error instanceof String) {
       notifications.error(t(error as any) || String(error), "Erro");
@@ -143,7 +144,7 @@ export function useTorqAllocation(options: AllocationOptions): UseTorqAllocation
   const tratarErro = async (
     err: AllocationError,
     uuid: string,
-    funcaoForcarAlocacao: (uuid: string, sobrescrever: boolean) => Promise<void>
+    funcaoForcarAlocacao: (uuid: string, sobrescrever: boolean) => Promise<void>,
   ): Promise<void> => {
     if (err?.alocacao) {
       if (!err.outraAbaAlocada) {
@@ -180,7 +181,7 @@ export function useTorqAllocation(options: AllocationOptions): UseTorqAllocation
   const alocar = async (
     uuid: string,
     sobrescrever = false,
-    customOptions?: Partial<AllocationOptions>
+    customOptions?: Partial<AllocationOptions>,
   ): Promise<void> => {
     const finalOptions = { ...options, ...customOptions };
     const finalAllocateFn = customOptions?.allocateFn || finalOptions.allocateFn;
@@ -199,7 +200,7 @@ export function useTorqAllocation(options: AllocationOptions): UseTorqAllocation
     } catch (error) {
       const err = error as AllocationError;
       await tratarErro(err, uuid, (uuid, sobrescrever) =>
-        alocar(uuid, sobrescrever, customOptions)
+        alocar(uuid, sobrescrever, customOptions),
       );
     } finally {
       allocating.value = false;

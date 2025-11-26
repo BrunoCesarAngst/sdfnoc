@@ -11,8 +11,8 @@
  *   pnpm dev
  */
 
-import { execSync } from "child_process";
-import { existsSync } from "fs";
+import { execSync, spawn } from "child_process";
+import { existsSync, mkdirSync, writeFileSync, createWriteStream } from "fs";
 import { join } from "path";
 import { fileURLToPath } from "url";
 
@@ -41,6 +41,10 @@ function success(message) {
 
 function warning(message) {
   console.log(`${colors.yellow}⚠${colors.reset} ${message}`);
+}
+
+function info(message) {
+  console.log(`${colors.cyan}ℹ${colors.reset} ${message}`);
 }
 
 function error(message) {
@@ -92,6 +96,163 @@ function getVersion(command) {
   }
 }
 
+// Função para detectar se está rodando em container remoto (devcontainer)
+function isRemoteContainer() {
+  // Verificar variável de ambiente REMOTE_CONTAINERS
+  if (process.env.REMOTE_CONTAINERS === "true") {
+    return true;
+  }
+  // Verificar se existe arquivo /.dockerenv (indicador de container Docker)
+  if (existsSync("/.dockerenv")) {
+    return true;
+  }
+  // Verificar se está em ambiente de desenvolvimento remoto (VS Code Remote)
+  if (process.env.VSCODE_INJECTION) {
+    return true;
+  }
+  return false;
+}
+
+// Função para verificar se uma porta está em uso
+function isPortInUse(port) {
+  try {
+    if (process.platform === "win32") {
+      const result = execSync(`netstat -ano | findstr :${port}`, {
+        stdio: "pipe",
+        encoding: "utf-8",
+      });
+      return result.trim().length > 0;
+    } else {
+      // Linux/macOS
+      try {
+        execSync(`lsof -i :${port}`, { stdio: "pipe" });
+        return true;
+      } catch {
+        // Tentar com netstat ou ss
+        try {
+          execSync(`netstat -tlnp 2>/dev/null | grep :${port}`, {
+            stdio: "pipe",
+          });
+          return true;
+        } catch {
+          try {
+            execSync(`ss -tlnp 2>/dev/null | grep :${port}`, {
+              stdio: "pipe",
+            });
+            return true;
+          } catch {
+            return false;
+          }
+        }
+      }
+    }
+  } catch {
+    return false;
+  }
+}
+
+// Função para iniciar serviço em background
+function startServiceInBackground(serviceName, command, port) {
+  return new Promise((resolve) => {
+    step(`Iniciando ${serviceName}...`);
+
+    // Verificar se já está rodando (apenas se tiver porta)
+    if (port && isPortInUse(port)) {
+      success(`${serviceName} já está rodando na porta ${port}`);
+      resolve(true);
+      return;
+    }
+
+    // Criar diretório de logs se não existir
+    const logsDir = join(ROOT_DIR, ".devcontainer", "logs");
+    try {
+      mkdirSync(logsDir, { recursive: true });
+    } catch {
+      // Ignorar erro se já existir
+    }
+
+    const logFile = join(logsDir, `${serviceName}.log`);
+    const pidFile = join(logsDir, `${serviceName}.pid`);
+
+    // Executar comando em background usando shell
+    // Usar bash -c para garantir que comandos complexos funcionem
+    const shell = process.platform === "win32" ? "cmd.exe" : "/bin/bash";
+    const shellArgs = process.platform === "win32" ? ["/c", command] : ["-c", command];
+
+    // Passar todas as variáveis de ambiente necessárias para hot reload
+    const env = {
+      ...process.env,
+      // Garantir que variáveis de hot reload estejam definidas
+      CHOKIDAR_USEPOLLING: process.env.CHOKIDAR_USEPOLLING || "1",
+      CHOKIDAR_INTERVAL: process.env.CHOKIDAR_INTERVAL || "100",
+      REMOTE_CONTAINERS: process.env.REMOTE_CONTAINERS || "true",
+      VITE_HMR_CLIENT_HOST: process.env.VITE_HMR_CLIENT_HOST || "localhost",
+      VITE_HOST: process.env.VITE_HOST || "0.0.0.0",
+      VITE_FORCE_OPTIMIZE: process.env.VITE_FORCE_OPTIMIZE || "1",
+      NODE_ENV: process.env.NODE_ENV || "development",
+    };
+
+    const child = spawn(shell, shellArgs, {
+      cwd: ROOT_DIR,
+      detached: true,
+      stdio: ["ignore", "pipe", "pipe"],
+      env: env,
+    });
+
+    // Redirecionar output para arquivo de log
+    const logStream = createWriteStream(logFile, { flags: "a" });
+    child.stdout.pipe(logStream);
+    child.stderr.pipe(logStream);
+
+    // Salvar PID
+    try {
+      writeFileSync(pidFile, String(child.pid));
+    } catch {
+      // Ignorar erro
+    }
+
+    // Aguardar um pouco e verificar se iniciou
+    setTimeout(() => {
+      // Se não tem porta (como ds-watch), apenas confirma que iniciou
+      if (!port) {
+        success(`${serviceName} iniciado em background`);
+        console.log(
+          `   ${colors.cyan}├─${colors.reset} PID: ${colors.green}${child.pid}${colors.reset}`,
+        );
+        console.log(
+          `   ${colors.cyan}└─${colors.reset} Logs: ${colors.blue}${logFile}${colors.reset}`,
+        );
+        resolve(true);
+        return;
+      }
+
+      // Se tem porta, verifica se está em uso
+      if (isPortInUse(port)) {
+        success(`${serviceName} iniciado`);
+        console.log(
+          `   ${colors.cyan}├─${colors.reset} PID: ${colors.green}${child.pid}${colors.reset} | Porta: ${colors.green}${port}${colors.reset}`,
+        );
+        console.log(
+          `   ${colors.cyan}└─${colors.reset} Logs: ${colors.blue}${logFile}${colors.reset}`,
+        );
+        resolve(true);
+      } else {
+        warning(`${serviceName} ainda está iniciando...`);
+        console.log(
+          `   ${colors.cyan}├─${colors.reset} PID: ${colors.green}${child.pid}${colors.reset}`,
+        );
+        console.log(
+          `   ${colors.cyan}└─${colors.reset} Verifique os logs: ${colors.blue}${logFile}${colors.reset}`,
+        );
+        resolve(true); // Não falhar, pode estar ainda iniciando
+      }
+    }, 5000);
+
+    // Desconectar do processo pai
+    child.unref();
+  });
+}
+
 // Função principal
 async function main() {
   console.log(
@@ -137,7 +298,7 @@ async function main() {
     success(`Docker encontrado (${dockerVersion})`);
   }
 
-  // 5. Iniciar ambiente (Docker ou local)
+  // 5. Iniciar ambiente (Docker, container remoto ou local)
   if (useDocker) {
     step("Reiniciando containers Docker...");
 
@@ -161,7 +322,61 @@ async function main() {
     console.log("Para ver logs:");
     console.log("  docker-compose logs -f dev");
     console.log("");
+  } else if (isRemoteContainer()) {
+    // Container remoto detectado - iniciar serviços automaticamente
+    step("Container remoto detectado - Iniciando serviços automaticamente...");
+    console.log("");
+
+    info("Iniciando DS em watch mode para hot reload funcionar...");
+
+    // IMPORTANTE: Iniciar DS em watch mode ANTES do playground
+    // Isso garante que mudanças nos componentes do DS sejam detectadas e rebuildadas
+    await startServiceInBackground("ds-watch", "pnpm turbo dev --filter=@torq/ds", null);
+
+    // Aguardar um pouco para o DS iniciar o watch mode
+    await new Promise((resolve) => setTimeout(resolve, 3000));
+
+    // Iniciar Playground em background
+    // O turbo dev já vai buildar as dependências, mas o DS já estará em watch mode
+    await startServiceInBackground(
+      "playground",
+      "pnpm turbo dev --filter=@torq/playground",
+      "5173",
+    );
+
+    // Aguardar um pouco antes de iniciar o Storybook
+    await new Promise((resolve) => setTimeout(resolve, 2000));
+
+    // Iniciar Storybook em background
+    await startServiceInBackground("storybook", "pnpm turbo storybook --filter=@torq/docs", "6006");
+
+    console.log("");
+    console.log(`${colors.green}✅ Todos os serviços iniciados em background!${colors.reset}`);
+    console.log("");
+    console.log("📍 URLs para Acessar:");
+    console.log(
+      `  ${colors.green}►${colors.reset} Playground: ${colors.cyan}http://localhost:5173${colors.reset}`,
+    );
+    console.log(
+      `  ${colors.green}►${colors.reset} Storybook:  ${colors.cyan}http://localhost:6006${colors.reset}`,
+    );
+    console.log("");
+    console.log("📊 Comandos para Ver Logs:");
+    console.log(
+      `  ${colors.blue}►${colors.reset} DS Watch:   ${colors.cyan}tail -f .devcontainer/logs/ds-watch.log${colors.reset}`,
+    );
+    console.log(
+      `  ${colors.blue}►${colors.reset} Playground: ${colors.cyan}tail -f .devcontainer/logs/playground.log${colors.reset}`,
+    );
+    console.log(
+      `  ${colors.blue}►${colors.reset} Storybook:  ${colors.cyan}tail -f .devcontainer/logs/storybook.log${colors.reset}`,
+    );
+    console.log("");
+    console.log("🛑 Para parar os serviços:");
+    console.log(`  ${colors.green}►${colors.reset} ${colors.cyan}pnpm stop${colors.reset}`);
+    console.log("");
   } else {
+    // Modo local (não é container remoto)
     step("Iniciando em modo local...");
     console.log("");
     warning("Docker não disponível. Executando localmente:");

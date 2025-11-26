@@ -87,16 +87,27 @@ start_service() {
 
   step "Iniciando $service_name..."
 
-  # Verificar se já está rodando
-  if netstat -tlnp 2>/dev/null | grep -q ":$port " || ss -tlnp 2>/dev/null | grep -q ":$port "; then
-    success "$service_name já está rodando"
-    echo -e "   ${CYAN}└─${NC} Porta: ${GREEN}$port${NC}"
-    return 0
+  # Verificar se já está rodando (apenas se tiver porta)
+  if [ -n "$port" ]; then
+    if netstat -tlnp 2>/dev/null | grep -q ":$port " || ss -tlnp 2>/dev/null | grep -q ":$port "; then
+      success "$service_name já está rodando"
+      echo -e "   ${CYAN}└─${NC} Porta: ${GREEN}$port${NC}"
+      return 0
+    fi
   fi
 
   # Iniciar em background usando nohup e redirecionar logs
+  # Passar variáveis de ambiente necessárias para hot reload
   cd /workspace
-  nohup bash -c "$command" >> "/workspace/.devcontainer/logs/${service_name}.log" 2>&1 &
+  nohup env \
+    CHOKIDAR_USEPOLLING="${CHOKIDAR_USEPOLLING:-1}" \
+    CHOKIDAR_INTERVAL="${CHOKIDAR_INTERVAL:-100}" \
+    REMOTE_CONTAINERS="${REMOTE_CONTAINERS:-true}" \
+    VITE_HMR_CLIENT_HOST="${VITE_HMR_CLIENT_HOST:-localhost}" \
+    VITE_HOST="${VITE_HOST:-0.0.0.0}" \
+    VITE_FORCE_OPTIMIZE="${VITE_FORCE_OPTIMIZE:-1}" \
+    NODE_ENV="${NODE_ENV:-development}" \
+    bash -c "$command" >> "/workspace/.devcontainer/logs/${service_name}.log" 2>&1 &
   local pid=$!
 
   # Salvar PID para referência futura
@@ -104,6 +115,14 @@ start_service() {
 
   # Aguardar um pouco para verificar se iniciou
   sleep 5
+
+  # Se não tem porta (como ds-watch), apenas confirma que iniciou
+  if [ -z "$port" ]; then
+    success "$service_name iniciado em background"
+    echo -e "   ${CYAN}├─${NC} PID: ${GREEN}$pid${NC}"
+    echo -e "   ${CYAN}└─${NC} Logs: ${BLUE}/workspace/.devcontainer/logs/${service_name}.log${NC}"
+    return 0
+  fi
 
   # Verificar se a porta está aberta (melhor indicador de que iniciou)
   local max_attempts=12
@@ -133,7 +152,16 @@ start_service() {
   fi
 }
 
+# IMPORTANTE: Iniciar DS em watch mode ANTES do playground
+# Isso garante que mudanças nos componentes do DS sejam detectadas e rebuildadas
+# para que o hot reload funcione corretamente
+start_service "ds-watch" "pnpm turbo dev --filter=@torq/ds" ""
+
+# Aguardar um pouco para o DS iniciar o watch mode
+sleep 3
+
 # Iniciar Playground usando Turborepo
+# O turbo dev já vai buildar as dependências, mas o DS já estará em watch mode
 start_service "playground" "pnpm turbo dev --filter=@torq/playground" "5173"
 
 # Aguardar um pouco antes de iniciar o Storybook
@@ -154,6 +182,7 @@ echo -e "   ${GREEN}►${NC} Storybook:  ${CYAN}http://localhost:6006${NC}"
 echo ""
 
 section "📊 Comandos para Ver Logs:"
+echo -e "   ${BLUE}►${NC} DS Watch:   ${CYAN}tail -f /workspace/.devcontainer/logs/ds-watch.log${NC}"
 echo -e "   ${BLUE}►${NC} Playground: ${CYAN}tail -f /workspace/.devcontainer/logs/playground.log${NC}"
 echo -e "   ${BLUE}►${NC} Storybook:  ${CYAN}tail -f /workspace/.devcontainer/logs/storybook.log${NC}"
 echo ""

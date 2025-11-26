@@ -6,6 +6,7 @@
 -->
 <script setup lang="ts">
 import { computed, defineComponent, getCurrentInstance, h, onMounted, onUnmounted, ref } from "vue";
+import { logger } from "../utils/error/logger";
 import TorqIcon from "./TorqIcon.vue";
 import type { BreadcrumbItem, TorqBreadcrumbProps } from "./breadcrumb-types";
 
@@ -86,10 +87,7 @@ const handleItemClick = (item: BreadcrumbItem, index: number) => {
     } catch (error) {
       // Se a navegação falhar, apenas emite o evento
       // Erro silencioso - o evento item-click permite tratamento customizado
-      if (import.meta.env.DEV) {
-        // eslint-disable-next-line no-console
-        console.warn("Erro ao navegar no breadcrumb:", error);
-      }
+      logger.warn("Erro ao navegar no breadcrumb:", error);
     }
   }
   // Sempre emite o evento para permitir handlers customizados
@@ -109,10 +107,7 @@ const handleCollapsedItemClick = (item: BreadcrumbItem, collapsedIndex: number) 
     } catch (error) {
       // Se a navegação falhar, apenas emite o evento
       // Erro silencioso - o evento item-click permite tratamento customizado
-      if (import.meta.env.DEV) {
-        // eslint-disable-next-line no-console
-        console.warn("Erro ao navegar no breadcrumb:", error);
-      }
+      logger.warn("Erro ao navegar no breadcrumb:", error);
     }
   }
   // Sempre emite o evento para permitir handlers customizados

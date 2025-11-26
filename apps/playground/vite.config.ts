@@ -1,6 +1,6 @@
 import { torqPreset } from "@torq/preset-vite";
 import vue from "@vitejs/plugin-vue";
-import { existsSync, readdirSync, unlinkSync } from "fs";
+import { existsSync, readdirSync, unlinkSync, watch } from "fs";
 import { dirname, resolve } from "path";
 import { visualizer } from "rollup-plugin-visualizer";
 import { fileURLToPath } from "url";
@@ -10,6 +10,22 @@ import { defineConfig } from "vite";
 // resolve __dirname para es modules
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
+
+// Detectar se está em container Docker (fallback se variáveis não estiverem definidas)
+const isInDocker = existsSync("/.dockerenv");
+const isRemoteContainer = process.env.REMOTE_CONTAINERS === "true" || isInDocker;
+
+// Log das variáveis de ambiente no início para debug
+console.log("🔍 Variáveis de ambiente do Vite:", {
+  CHOKIDAR_USEPOLLING: process.env.CHOKIDAR_USEPOLLING,
+  CHOKIDAR_INTERVAL: process.env.CHOKIDAR_INTERVAL,
+  REMOTE_CONTAINERS: process.env.REMOTE_CONTAINERS,
+  VITE_HMR_CLIENT_HOST: process.env.VITE_HMR_CLIENT_HOST,
+  VITE_HOST: process.env.VITE_HOST,
+  NODE_ENV: process.env.NODE_ENV,
+  isInDocker: isInDocker,
+  isRemoteContainer: isRemoteContainer,
+});
 
 // Função para limpar cache problemático do Vite
 function cleanProblematicCache() {
@@ -51,16 +67,85 @@ function watchDebug(): Plugin {
     name: "watch-debug",
     configureServer(server) {
       const playgroundSrcPath = resolve(__dirname, "./src");
+      const playgroundSrcAbsolute = resolve(playgroundSrcPath);
 
       // Garante que a pasta src do playground está sendo assistida
+      // IMPORTANTE: Adicionar tanto o caminho relativo quanto absoluto
       server.watcher.add(playgroundSrcPath);
+      server.watcher.add(playgroundSrcAbsolute);
 
-      // Log quando detecta qualquer mudança (para debug)
-      server.watcher.on("change", (file) => {
+      // Também adicionar explicitamente arquivos Vue
+      console.log("🔍 Adicionando watch explícito para:", playgroundSrcAbsolute);
+
+      // Log quando detecta QUALQUER mudança (para debug completo)
+      server.watcher.on("change", async (file) => {
         const normalizedFile = file.replace(/\\/g, "/");
+        const absolutePath = resolve(file);
+
+        // Log TODAS as mudanças primeiro para debug
+        console.log("🔔 Watch detectou mudança:", normalizedFile);
+
         // Log apenas arquivos do playground (não do DS para não poluir)
-        if (normalizedFile.includes("/apps/playground/src/")) {
+        if (
+          normalizedFile.includes("/apps/playground/src/") ||
+          normalizedFile.includes("playground/src/") ||
+          absolutePath.includes(playgroundSrcAbsolute)
+        ) {
           console.log("📝 Mudança detectada no Playground:", normalizedFile);
+          console.log("   📍 Caminho absoluto:", absolutePath);
+
+          // Aguardar um pouco para garantir que o arquivo foi escrito completamente
+          await new Promise((resolve) => setTimeout(resolve, 50));
+
+          // Tentar encontrar o módulo de várias formas
+          let module =
+            server.moduleGraph.getModuleById(absolutePath) ||
+            server.moduleGraph.getModuleById(normalizedFile) ||
+            server.moduleGraph.getModuleById(file);
+
+          // Se não encontrou pelo ID, tentar pelo URL
+          if (!module) {
+            // Para arquivos Vue, o Vite usa ?vue como query string
+            const vueModuleId = `${absolutePath}?vue`;
+            module = server.moduleGraph.getModuleById(vueModuleId);
+          }
+
+          // Tentar encontrar em todos os módulos
+          if (!module) {
+            for (const [url, mod] of server.moduleGraph.urlToModuleMap.entries()) {
+              if (url.includes(normalizedFile) || url.includes(absolutePath)) {
+                module = mod;
+                console.log("   🔍 Módulo encontrado por URL:", url);
+                break;
+              }
+            }
+          }
+
+          if (module) {
+            console.log("   ✅ Módulo encontrado, invalidando...");
+            server.moduleGraph.invalidateModule(module);
+
+            // Para arquivos Vue, também tentar reload do módulo
+            if (normalizedFile.endsWith(".vue")) {
+              try {
+                await server.reloadModule(module);
+                console.log("   ✅ Módulo Vue recarregado");
+              } catch (err) {
+                console.log("   ⚠️ Erro ao recarregar módulo:", err);
+                // Se falhar, força full-reload
+                server.ws.send({ type: "full-reload" });
+              }
+            } else {
+              // Para outros arquivos, força full-reload
+              server.ws.send({ type: "full-reload" });
+            }
+          } else {
+            console.log("   ⚠️ Módulo não encontrado no moduleGraph");
+            console.log("   📊 Total de módulos no graph:", server.moduleGraph.urlToModuleMap.size);
+            // Força reload da página para garantir que a mudança seja aplicada
+            server.ws.send({ type: "full-reload" });
+            console.log("   🔄 Full-reload enviado");
+          }
         }
       });
 
@@ -81,6 +166,7 @@ function watchDebug(): Plugin {
       });
 
       console.log("🔍 Watch Debug: Assistindo pasta do Playground:", playgroundSrcPath);
+      console.log("   📍 Caminho absoluto:", resolve(playgroundSrcPath));
 
       // Verifica se o watcher está configurado corretamente
       const watcherOptions = server.watcher.options;
@@ -88,7 +174,95 @@ function watchDebug(): Plugin {
         usePolling: watcherOptions?.usePolling,
         interval: watcherOptions?.interval,
         ignored: watcherOptions?.ignored,
+        persistent: watcherOptions?.persistent,
       });
+
+      // Verificar se a pasta está realmente sendo assistida
+      setTimeout(() => {
+        const watchedPaths = server.watcher.getWatched();
+        const playgroundWatched = Object.keys(watchedPaths).find(
+          (path) => path.includes("playground/src") || path.includes("apps/playground"),
+        );
+        if (playgroundWatched) {
+          console.log("   ✅ Playground está sendo assistido:", playgroundWatched);
+        } else {
+          console.log("   ⚠️ Playground pode não estar sendo assistido corretamente");
+          console.log(
+            "   📊 Pastas assistidas (primeiras 5):",
+            Object.keys(watchedPaths).slice(0, 5),
+          );
+        }
+      }, 2000);
+
+      // Verificar conexão HMR
+      server.ws.on("connection", (socket) => {
+        console.log("🔌 Cliente HMR conectado");
+        socket.on("close", () => {
+          console.log("🔌 Cliente HMR desconectado");
+        });
+      });
+
+      // Log quando HMR envia atualização
+      const originalSend = server.ws.send;
+      server.ws.send = function (payload: any) {
+        if (payload?.type === "update" || payload?.type === "full-reload") {
+          console.log(`🔄 HMR: ${payload.type} enviado`);
+          if (payload?.updates) {
+            console.log(`   📦 Módulos atualizados: ${payload.updates.length}`);
+            payload.updates.forEach((update: any) => {
+              console.log(`      - ${update.path || update.type}`);
+            });
+          }
+        }
+        return originalSend.call(this, payload);
+      };
+
+      // Hook adicional: quando o Vite processa uma mudança
+      server.middlewares.use((req, res, next) => {
+        // Isso ajuda a garantir que mudanças sejam processadas
+        next();
+      });
+
+      // Listener adicional para garantir que mudanças sejam detectadas
+      // Isso é um fallback caso o watch normal não funcione
+      const watchDir = playgroundSrcAbsolute;
+
+      // Usar fs.watch como fallback
+      if (existsSync(watchDir)) {
+        console.log("🔍 Configurando watch adicional com fs.watch para:", watchDir);
+        const watcher = watch(watchDir, { recursive: true }, (eventType, filename) => {
+          if (
+            filename &&
+            (filename.endsWith(".vue") || filename.endsWith(".ts") || filename.endsWith(".js"))
+          ) {
+            const fullPath = resolve(watchDir, filename);
+            console.log("🔔 fs.watch detectou mudança:", fullPath, eventType);
+            // Forçar invalidação após um pequeno delay
+            setTimeout(() => {
+              server.ws.send({ type: "full-reload" });
+              console.log("   🔄 Full-reload enviado via fs.watch fallback");
+            }, 100);
+          }
+        });
+
+        // Limpar watcher quando o servidor fechar
+        server.httpServer?.on("close", () => {
+          watcher.close();
+        });
+      }
+    },
+
+    // Hook de build para garantir que arquivos Vue sejam processados
+    handleHotUpdate(ctx) {
+      const file = ctx.file;
+      console.log("🔥 handleHotUpdate chamado para:", file);
+      if (file.includes("/apps/playground/src/") || file.includes("playground/src/")) {
+        console.log("🔥 Hot Update detectado para arquivo do Playground:", file);
+        // Retornar undefined faz o Vite processar normalmente
+        // Retornar um array vazio cancela o update
+        // Retornar módulos específicos atualiza apenas esses módulos
+        return undefined; // Deixa o Vite processar normalmente
+      }
     },
   };
 }
@@ -368,8 +542,13 @@ export default defineConfig({
     strictPort: false, // permite usar outra porta se 5173 estiver ocupada
     watch: {
       // polling para docker (resolve problemas de watch em volumes montados)
-      usePolling: process.env.CHOKIDAR_USEPOLLING === "1",
-      interval: process.env.CHOKIDAR_INTERVAL ? parseInt(process.env.CHOKIDAR_INTERVAL) : undefined,
+      // SEMPRE usar polling em container remoto para garantir que funcione
+      // IMPORTANTE: Se as variáveis não estiverem definidas, detectar container e usar polling
+      usePolling:
+        process.env.CHOKIDAR_USEPOLLING === "1" ||
+        isRemoteContainer || // Usa detecção automática
+        true, // SEMPRE usar polling (mais seguro, funciona em todos os ambientes)
+      interval: process.env.CHOKIDAR_INTERVAL ? parseInt(process.env.CHOKIDAR_INTERVAL) : 100, // Sempre usar 100ms se não estiver definido
       // ignora arquivos desnecessários para melhor performance
       // IMPORTANTE: não ignorar arquivos do src do playground!
       ignored: [
@@ -392,10 +571,15 @@ export default defineConfig({
       // Ignora inicialização (evita muitos logs no início)
       ignoreInitial: false,
       // Aguarda um pouco antes de processar mudanças (evita múltiplas reinicializações)
+      // IMPORTANTE: Reduzir threshold para detectar mudanças mais rapidamente
       awaitWriteFinish: {
-        stabilityThreshold: 100,
-        pollInterval: 50,
+        stabilityThreshold: 50, // Reduzido de 100 para 50ms - detecta mudanças mais rápido
+        pollInterval: 25, // Reduzido de 50 para 25ms - verifica mais frequentemente
       },
+      // Garantir que arquivos Vue sejam assistidos corretamente
+      followSymlinks: false,
+      // Ignorar apenas o que realmente não precisa
+      atomic: true, // Aguarda operações atômicas completarem
     },
     // hmr (hot module replacement) - configuração otimizada para devcontainer e Docker
     // Em devcontainer: VS Code faz port forwarding, então o cliente usa localhost
@@ -403,8 +587,9 @@ export default defineConfig({
     hmr: {
       // Para devcontainer, o VS Code faz port forwarding
       // O servidor escuta em 0.0.0.0, mas o cliente (navegador) acessa via localhost
-      // Se VITE_HMR_CLIENT_HOST estiver definido, usa ele, senão tenta detectar automaticamente
-      host: process.env.VITE_HMR_HOST || undefined, // undefined = auto-detect (melhor)
+      // Em container remoto, sempre usar localhost para o cliente
+      // IMPORTANTE: Detectar container mesmo sem variável de ambiente
+      host: isRemoteContainer ? "localhost" : process.env.VITE_HMR_HOST || undefined, // undefined = auto-detect (melhor)
       port: 5173,
       // protocolo automático (ws ou wss baseado na conexão)
       protocol: undefined,
@@ -412,9 +597,10 @@ export default defineConfig({
       clientPort: process.env.VITE_HMR_CLIENT_PORT
         ? parseInt(process.env.VITE_HMR_CLIENT_PORT)
         : undefined,
-      // clientHost: se definido, usa; senão, Vite detecta automaticamente baseado na URL do navegador
-      // Em devcontainer com port forwarding, o navegador acessa localhost, então Vite detecta automaticamente
-      clientHost: process.env.VITE_HMR_CLIENT_HOST || undefined,
+      // clientHost: em container remoto, sempre usar localhost (port forwarding do VS Code)
+      // Em outros ambientes, detecta automaticamente baseado na URL do navegador
+      // IMPORTANTE: Se VITE_HMR_CLIENT_HOST estiver definido, usar; senão, detectar container
+      clientHost: process.env.VITE_HMR_CLIENT_HOST || (isRemoteContainer ? "localhost" : undefined),
       // Timeout para conexões HMR (evita erros 504)
       timeout: 30000, // 30 segundos
     },

@@ -1,6 +1,7 @@
 import { createRouter, createWebHistory } from "vue-router";
 // Import estático apenas para a Home (primeira página carregada)
 import Home from "../pages/Home.vue";
+import { logger } from "@torq/ds";
 
 // Todos os outros componentes usam lazy loading (carregamento sob demanda)
 // Isso reduz drasticamente a carga inicial do servidor Vite
@@ -419,104 +420,61 @@ router.beforeEach((to, from, next) => {
 
   // Log detalhado apenas em desenvolvimento
   if (import.meta.env.DEV) {
-    // eslint-disable-next-line no-console
-    console.group(`🧭 Navegação de Rota ${navigationInfo.navigation.direction}`);
+    logger.debug(`🧭 Navegação de Rota ${navigationInfo.navigation.direction}`);
 
     // Informações temporais
-    // eslint-disable-next-line no-console
-    console.group("⏰ Temporal");
-    // eslint-disable-next-line no-console
-    console.log("Timestamp ISO:", navigationInfo.timestamp);
-    // eslint-disable-next-line no-console
-    console.log("Data/Hora:", `${navigationInfo.date} ${navigationInfo.time}`);
-    // eslint-disable-next-line no-console
-    console.log("Tipo:", navigationInfo.navigation.type);
-    // eslint-disable-next-line no-console
-    console.groupEnd();
+    logger.debug("⏰ Temporal:", {
+      timestamp: navigationInfo.timestamp,
+      date: navigationInfo.date,
+      time: navigationInfo.time,
+      type: navigationInfo.navigation.type,
+    });
 
     // Rota de origem
-    // eslint-disable-next-line no-console
-    console.group("📍 Origem");
-    // eslint-disable-next-line no-console
-    console.log("Path:", navigationInfo.from.path);
-    // eslint-disable-next-line no-console
-    console.log("Name:", navigationInfo.from.name);
-    // eslint-disable-next-line no-console
-    console.log("Params:", navigationInfo.from.params);
-    // eslint-disable-next-line no-console
-    console.log("Query:", navigationInfo.from.query);
-    // eslint-disable-next-line no-console
-    console.log("Hash:", navigationInfo.from.hash);
-    // eslint-disable-next-line no-console
-    console.log("Full Path:", navigationInfo.from.fullPath);
-    // eslint-disable-next-line no-console
-    console.log("Matched Routes:", navigationInfo.from.matched);
-    // eslint-disable-next-line no-console
-    console.groupEnd();
+    logger.debug("📍 Origem:", {
+      path: navigationInfo.from.path,
+      name: navigationInfo.from.name,
+      params: navigationInfo.from.params,
+      query: navigationInfo.from.query,
+      hash: navigationInfo.from.hash,
+      fullPath: navigationInfo.from.fullPath,
+      matched: navigationInfo.from.matched,
+    });
 
     // Rota de destino
-    // eslint-disable-next-line no-console
-    console.group("🎯 Destino");
-    // eslint-disable-next-line no-console
-    console.log("Path:", navigationInfo.to.path);
-    // eslint-disable-next-line no-console
-    console.log("Name:", navigationInfo.to.name);
-    // eslint-disable-next-line no-console
-    console.log("Params:", navigationInfo.to.params);
-    // eslint-disable-next-line no-console
-    console.log("Query:", navigationInfo.to.query);
-    // eslint-disable-next-line no-console
-    console.log("Hash:", navigationInfo.to.hash);
-    // eslint-disable-next-line no-console
-    console.log("Full Path:", navigationInfo.to.fullPath);
-    // eslint-disable-next-line no-console
-    console.log("Meta:", navigationInfo.to.meta);
-    // eslint-disable-next-line no-console
-    console.log("Matched Routes:", navigationInfo.to.matched);
-    // eslint-disable-next-line no-console
-    console.groupEnd();
+    logger.debug("🎯 Destino:", {
+      path: navigationInfo.to.path,
+      name: navigationInfo.to.name,
+      params: navigationInfo.to.params,
+      query: navigationInfo.to.query,
+      hash: navigationInfo.to.hash,
+      fullPath: navigationInfo.to.fullPath,
+      meta: navigationInfo.to.meta,
+      matched: navigationInfo.to.matched,
+    });
 
     // Rotas matched detalhadas
     if (navigationInfo.route.matched.length > 0) {
-      // eslint-disable-next-line no-console
-      console.group("🛣️  Rotas Matched");
       navigationInfo.route.matched.forEach((route, index) => {
-        // eslint-disable-next-line no-console
-        console.group(`Rota ${index + 1}`);
-        // eslint-disable-next-line no-console
-        console.log("Path:", route.path);
-        // eslint-disable-next-line no-console
-        console.log("Name:", route.name);
-        // eslint-disable-next-line no-console
-        console.log("Meta:", route.meta);
-        // eslint-disable-next-line no-console
-        console.log("Components:", route.components);
-        // eslint-disable-next-line no-console
-        console.groupEnd();
+        logger.debug(`🛣️  Rota Matched ${index + 1}:`, {
+          path: route.path,
+          name: route.name,
+          meta: route.meta,
+          components: route.components,
+        });
       });
-      // eslint-disable-next-line no-console
-      console.groupEnd();
     }
 
     // Informações adicionais
-    // eslint-disable-next-line no-console
-    console.group("📋 Informações Adicionais");
-    // eslint-disable-next-line no-console
-    console.log("Título da Página:", document.title);
-    // eslint-disable-next-line no-console
-    console.log("URL Completa:", window.location.href);
-    // eslint-disable-next-line no-console
-    console.log("User Agent:", navigator.userAgent);
-    // eslint-disable-next-line no-console
-    console.log("Viewport:", {
-      width: window.innerWidth,
-      height: window.innerHeight,
+    logger.debug("📋 Informações Adicionais:", {
+      title: document.title,
+      url: window.location.href,
+      userAgent: navigator.userAgent,
+      viewport: {
+        width: window.innerWidth,
+        height: window.innerHeight,
+      },
     });
-    // eslint-disable-next-line no-console
-    console.groupEnd();
-
-    // eslint-disable-next-line no-console
-    console.groupEnd();
   }
 
   next();
@@ -531,8 +489,7 @@ router.afterEach(() => {
       duration < 1000 ? `${duration.toFixed(2)}ms` : `${(duration / 1000).toFixed(2)}s`;
     // Log apenas em desenvolvimento
     if (import.meta.env.DEV) {
-      // eslint-disable-next-line no-console
-      console.log(`⏱️  Navegação concluída em ${durationFormatted}`);
+      logger.debug(`⏱️  Navegação concluída em ${durationFormatted}`);
     }
     navigationStartTime = null;
   }
@@ -540,11 +497,7 @@ router.afterEach(() => {
 
 // Log de erros de navegação
 router.onError((error) => {
-  // Usar logger do sistema quando disponível, senão console.error apenas em dev
-  if (import.meta.env.DEV) {
-    // eslint-disable-next-line no-console
-    console.error("Erro na navegação:", error);
-  }
+  logger.error("Erro na navegação", error instanceof Error ? error : new Error(String(error)));
 });
 
 export default router;

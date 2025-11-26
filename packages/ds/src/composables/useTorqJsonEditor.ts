@@ -1,5 +1,6 @@
 import { computed, ref, watch, type ComputedRef, type Ref } from "vue";
 import { generateId } from "../utils/id-generator";
+import { logger } from "../utils/error/logger";
 
 export type JsonEditorStatus = "empty" | "valid" | "invalid";
 
@@ -176,8 +177,7 @@ export function useTorqJsonEditor(
         emit("copy", internalValue.value ?? "");
         return true;
       } catch (err) {
-        // eslint-disable-next-line no-console
-        console.error("Falha ao copiar JSON", err);
+        logger.error("Falha ao copiar JSON", err instanceof Error ? err : new Error(String(err)));
       }
     }
 
@@ -198,8 +198,10 @@ export function useTorqJsonEditor(
       emit("copy", internalValue.value ?? "");
       return true;
     } catch (fallbackError) {
-      // eslint-disable-next-line no-console
-      console.error("Falha ao copiar JSON", fallbackError);
+      logger.error(
+        "Falha ao copiar JSON",
+        fallbackError instanceof Error ? fallbackError : new Error(String(fallbackError)),
+      );
       return false;
     }
   }

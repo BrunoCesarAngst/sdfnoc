@@ -9,6 +9,7 @@ import {
   TorqSwitch,
   TorqIcon,
   getGlobalNotifications,
+  logger,
 } from "@torq/ds";
 
 // Sistema de notificações - usando instância global para funcionar com o container do AppLayout
@@ -17,21 +18,15 @@ const notifications = getGlobalNotifications();
 
 // Função de teste para verificar se as notificações funcionam
 const testarNotificacao = () => {
-  // eslint-disable-next-line no-console
-  console.log("🔔 Testando notificação...");
-  // eslint-disable-next-line no-console
-  console.log("📦 Instância de notificações:", notifications);
-  // eslint-disable-next-line no-console
-  console.log("📋 Notificações antes:", notifications.notifications.value);
+  logger.debug("🔔 Testando notificação...");
+  logger.debug("📦 Instância de notificações:", notifications);
+  logger.debug("📋 Notificações antes:", notifications.notifications.value);
 
   const id = notifications.success("Notificação de teste funcionando!", "Teste", 5000);
 
-  // eslint-disable-next-line no-console
-  console.log("✅ ID da notificação criada:", id);
-  // eslint-disable-next-line no-console
-  console.log("📋 Notificações depois:", notifications.notifications.value);
-  // eslint-disable-next-line no-console
-  console.log("📊 Total de notificações:", notifications.notifications.value.length);
+  logger.debug("✅ ID da notificação criada:", id);
+  logger.debug("📋 Notificações depois:", notifications.notifications.value);
+  logger.debug("📊 Total de notificações:", notifications.notifications.value.length);
 };
 
 // ============================================

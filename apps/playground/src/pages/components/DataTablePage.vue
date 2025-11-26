@@ -7,6 +7,7 @@ import {
   TorqDialog,
   TorqSection,
   TorqTextField,
+  logger,
   type DataTableColumn,
 } from "@torq/ds";
 import { ref } from "vue";
@@ -287,22 +288,34 @@ function handleSelect(rows: readonly unknown[]) {
 }
 
 function handleSort(column: string | string[], order: "asc" | "desc" | ("asc" | "desc")[]) {
-  console.log(`Ordenando por ${column} em ordem ${order}`);
+  logger.debug(`Ordenando por ${column} em ordem ${order}`);
 }
 
 function handleExpand(row: unknown) {
-  console.log("Linha expandida:", row);
+  logger.debug("Linha expandida:", row);
 }
 
 function handleCollapse(row: unknown) {
-  console.log("Linha recolhida:", row);
+  logger.debug("Linha recolhida:", row);
 }
 
 function handleEdit(row: unknown, column: string, value: unknown) {
   const tableRow = row as TableRow;
-  console.log(`Editando ${column} da linha ${tableRow.id} para:`, value);
+  logger.debug(`Editando ${column} da linha ${tableRow.id} para:`, value);
   // Aqui você faria a atualização real dos dados
   (tableRow as unknown as Record<string, unknown>)[column] = value;
+}
+
+function handleExport() {
+  logger.debug("Exportar:", selectedRows.value);
+}
+
+function handleSettings() {
+  logger.debug("Configurações");
+}
+
+function handleClearFilters() {
+  logger.debug("Limpar filtros - implementar conforme necessário");
 }
 
 // Classes dinâmicas por linha
@@ -1888,7 +1901,7 @@ async function fetchData(params, signal) {
             </button>
             <button
               class="flex items-center gap-2 rounded bg-green-600 px-3 py-1.5 text-sm text-white transition-colors hover:bg-green-700"
-              @click="() => console.log('Exportar:', selectedRows)"
+              @click="handleExport"
             >
               <svg
                 class="h-4 w-4"
@@ -1911,7 +1924,7 @@ async function fetchData(params, signal) {
           <template #toolbar-right>
             <button
               class="bg-bg-tertiary hover:bg-bg-secondary flex items-center gap-2 rounded px-3 py-1.5 text-sm transition-colors"
-              @click="() => console.log('Configurações')"
+              @click="handleSettings"
             >
               <svg
                 class="h-4 w-4"
@@ -2033,7 +2046,7 @@ async function fetchData(params, signal) {
               </p>
               <button
                 class="bg-primary-600 hover:bg-primary-700 rounded px-4 py-2 text-white transition-colors"
-                @click="() => console.log('Limpar filtros - implementar conforme necessário')"
+                @click="handleClearFilters"
               >
                 Limpar Filtros
               </button>
@@ -2149,10 +2162,10 @@ function getRowClass(item: unknown) {
     :item-class="getRowClass"
     :items-per-page="10"
     @select="selectedRows = $event"
-    @expand="console.log('Expandiu:', $event)"
-    @collapse="console.log('Recolheu:', $event)"
-    @sort="console.log('Ordenou:', $event)"
-    @edit="console.log('Editou:', $event)"
+    @expand="handleExpand"
+    @collapse="handleCollapse"
+    @sort="handleSort"
+    @edit="handleEdit"
   &gt;
     &lt;template #expanded-item="{ row }"&gt;
       &lt;div class="p-4"&gt;

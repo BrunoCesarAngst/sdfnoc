@@ -19,12 +19,12 @@ if (import.meta.env.DEV) {
 
     // Verificar se o worker está realmente ativo
     if (worker) {
-      console.log("✅ MSW Worker configurado e pronto para interceptar requisições");
+      logger.debug("✅ MSW Worker configurado e pronto para interceptar requisições");
     }
   } catch (error) {
     // Log apenas em desenvolvimento, não quebra a aplicação
-    console.warn("⚠️ MSW não pôde ser iniciado:", error);
-    console.warn("⚠️ As requisições para /api/* podem não funcionar corretamente");
+    logger.warn("⚠️ MSW não pôde ser iniciado:", error);
+    logger.warn("⚠️ As requisições para /api/* podem não funcionar corretamente");
   }
 }
 

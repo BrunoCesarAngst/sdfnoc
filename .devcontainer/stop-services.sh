@@ -165,6 +165,24 @@ stop_service() {
   fi
 }
 
+# Parar DS Watch (não tem porta, usar PID)
+step "Parando ds-watch..."
+ds_pid_file="/workspace/.devcontainer/logs/ds-watch.pid"
+if [ -f "$ds_pid_file" ]; then
+  ds_pid=$(cat "$ds_pid_file" 2>/dev/null)
+  if [ -n "$ds_pid" ] && ps -p "$ds_pid" > /dev/null 2>&1; then
+    kill "$ds_pid" 2>/dev/null && success "ds-watch parado (PID: $ds_pid)" || warning "Não foi possível parar ds-watch usando PID"
+    rm -f "$ds_pid_file"
+  fi
+fi
+# Também tentar parar usando pkill
+if pkill -f "turbo.*ds" 2>/dev/null || pkill -f "pnpm.*ds" 2>/dev/null; then
+  success "ds-watch parado usando pkill"
+fi
+
+# Aguardar um pouco antes de parar outros serviços
+sleep 1
+
 # Parar Playground
 stop_service "playground" "5173"
 

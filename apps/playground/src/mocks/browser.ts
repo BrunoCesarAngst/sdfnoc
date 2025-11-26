@@ -1,5 +1,6 @@
 import { setupWorker } from "msw/browser";
 
+import { logger } from "@torq/ds";
 import { handlers } from "./handlers";
 
 export const worker = setupWorker(...handlers);
@@ -70,13 +71,14 @@ export async function startWorker() {
     workerStarted = true;
     workerStarting = false;
 
-    if (import.meta.env.DEV) {
-      console.log("✅ MSW Worker iniciado com sucesso");
-    }
+    logger.debug("✅ MSW Worker iniciado com sucesso");
   } catch (error) {
     workerStarting = false;
     // Não relança o erro para não quebrar a aplicação
-    console.error("❌ Erro ao iniciar MSW worker:", error);
+    logger.error(
+      "❌ Erro ao iniciar MSW worker",
+      error instanceof Error ? error : new Error(String(error)),
+    );
   }
 
   return worker;
