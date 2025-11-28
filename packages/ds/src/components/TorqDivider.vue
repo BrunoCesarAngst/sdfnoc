@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import { computed } from "vue";
+import { dividerRecipe } from "../recipes/divider";
+
 defineOptions({
   name: "TorqDivider",
 });
@@ -16,53 +19,52 @@ const props = withDefaults(
     vertical: false,
     text: "",
     thickness: "md",
-  }
+  },
 );
 
-const thicknessClasses = {
-  sm: props.vertical ? "w-px" : "h-px",
-  md: props.vertical ? "w-0.5" : "h-0.5",
-  lg: props.vertical ? "w-[2px]" : "h-[2px]",
-};
+// Classes CSS geradas pelo recipe (ponto único de verdade)
+const recipe = computed(() => dividerRecipe(props.vertical, props.thickness, !!props.text));
 </script>
 
 <template>
   <div
     v-if="!vertical"
-    :class="['divider-horizontal', 'flex items-center', text ? 'gap-2' : '']"
+    :class="recipe.container"
     data-component="divider"
     data-testid="torq-divider"
     role="separator"
     aria-orientation="horizontal"
   >
+    <div :class="recipe.line" />
     <div
-      :class="['flex-1 border-t border-gray-200 dark:border-gray-700', thicknessClasses[thickness]]"
-    />
-    <div v-if="text" class="px-2 text-sm text-gray-500 dark:text-gray-400 whitespace-nowrap">
+      v-if="text"
+      :class="recipe.text"
+    >
       {{ text }}
     </div>
     <div
       v-if="text"
-      :class="['flex-1 border-t border-gray-200 dark:border-gray-700', thicknessClasses[thickness]]"
+      :class="recipe.line"
     />
   </div>
   <div
     v-else
-    :class="['divider-vertical', 'flex flex-col items-center', text ? 'gap-2' : '']"
+    :class="recipe.container"
     data-component="divider"
     data-testid="torq-divider"
     role="separator"
     aria-orientation="vertical"
   >
+    <div :class="recipe.line" />
     <div
-      :class="['flex-1 border-l border-gray-200 dark:border-gray-700', thicknessClasses[thickness]]"
-    />
-    <div v-if="text" class="py-2 text-sm text-gray-500 dark:text-gray-400 whitespace-nowrap">
+      v-if="text"
+      :class="recipe.text"
+    >
       {{ text }}
     </div>
     <div
       v-if="text"
-      :class="['flex-1 border-l border-gray-200 dark:border-gray-700', thicknessClasses[thickness]]"
+      :class="recipe.line"
     />
   </div>
 </template>

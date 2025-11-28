@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed } from "vue";
+import { computed, ref } from "vue";
 import { useI18n } from "../i18n";
 import { useTorqNotifications } from "../composables/useTorqNotifications";
 import TorqToolbarButton from "./TorqToolbarButton.vue";
@@ -7,6 +7,7 @@ import TorqTextField from "./TorqTextField.vue";
 import TorqIcon from "./TorqIcon.vue";
 import TorqDialog from "./TorqDialog.vue";
 import TorqBtn from "./TorqBtn.vue";
+import { comparadorContextoButtonRecipe } from "../recipes/comparador-contexto-button";
 
 defineOptions({
   name: "TorqComparadorContextoButton",
@@ -94,6 +95,9 @@ const fecharDialogo = (): void => {
   ativar.value = false;
   filtroContexto.value = "";
 };
+
+// Classes CSS geradas pelo recipe (ponto único de verdade)
+const recipe = computed(() => comparadorContextoButtonRecipe());
 </script>
 
 <template>
@@ -115,25 +119,25 @@ const fecharDialogo = (): void => {
       :show-actions="false"
     >
       <!-- Campo de filtro -->
-      <div class="mb-4 px-6">
+      <div :class="recipe.filterContainer">
         <div class="relative">
           <TorqIcon
             icon="mdi:magnify"
             size="20"
-            class="pointer-events-none absolute top-1/2 left-3 z-10 -translate-y-1/2 text-gray-400"
+            :class="recipe.filterIcon"
           />
           <TorqTextField
             v-model="filtroContexto"
             label="Filtro"
             placeholder="Buscar..."
             clearable
-            class="bg-gray-50 pl-10"
+            :class="recipe.filterInput"
           />
         </div>
       </div>
 
       <!-- Comparador de contexto (slot para componente customizado) -->
-      <div class="px-6 pb-6">
+      <div :class="recipe.contentContainer">
         <slot
           name="comparador"
           :contexto="comparadorContexto"
@@ -142,15 +146,13 @@ const fecharDialogo = (): void => {
           <!-- Componente padrão se não fornecido -->
           <div
             v-if="comparadorContexto"
-            class="rounded-lg border p-4"
+            :class="recipe.jsonContainer"
           >
-            <pre class="max-h-[600px] overflow-auto text-sm">{{
-              JSON.stringify(comparadorContexto, null, 2)
-            }}</pre>
+            <pre :class="recipe.jsonPre">{{ JSON.stringify(comparadorContexto, null, 2) }}</pre>
           </div>
           <div
             v-else
-            class="py-8 text-center text-gray-500"
+            :class="recipe.emptyState"
           >
             Nenhum contexto carregado
           </div>

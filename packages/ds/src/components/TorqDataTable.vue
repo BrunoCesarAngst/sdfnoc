@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import { useTorqDataTable, type DataTableColumn, type UseTorqDataTableProps } from "../composables/useTorqDataTable";
+import { dataTableRecipe } from "../recipes/data-table";
 
 defineOptions({ name: "TorqDataTable" });
 
@@ -209,6 +210,9 @@ function handleUpdate(row: unknown) {
 function handleDelete(row: unknown) {
   emit("delete", row);
 }
+
+// Classes CSS geradas pelo recipe (ponto único de verdade)
+const recipe = computed(() => dataTableRecipe(props.dense));
 </script>
 
 <template>
@@ -230,7 +234,7 @@ function handleDelete(row: unknown) {
             v-model="state.searchQuery.value"
             type="text"
             placeholder="Buscar..."
-            class="w-full pl-9 pr-3 py-2 text-sm border border-border bg-bg text-fg rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-600 transition-colors placeholder:text-fg-tertiary"
+            :class="recipe.searchInput"
             data-testid="torq-datatable-search"
             aria-label="Buscar na tabela"
           />
@@ -253,7 +257,7 @@ function handleDelete(row: unknown) {
             <button
               v-if="props.showActions && props.showCreate"
               type="button"
-              class="px-4 py-2.5 min-h-[44px] text-sm font-medium bg-primary-600 text-white rounded-lg hover:bg-primary-700 active:bg-primary-800 transition-colors flex items-center justify-center gap-2 touch-manipulation"
+              :class="recipe.createButton"
               @click="handleCreate"
             >
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -270,7 +274,7 @@ function handleDelete(row: unknown) {
             <button
               v-if="props.showActions && props.showCreate"
               type="button"
-              class="px-3 py-2 min-h-[44px] text-sm font-medium bg-primary-600 text-white rounded-lg hover:bg-primary-700 active:bg-primary-800 transition-colors flex items-center justify-center gap-1.5 touch-manipulation flex-1"
+              :class="recipe.createButtonMobile"
               @click="handleCreate"
             >
               <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -283,7 +287,7 @@ function handleDelete(row: unknown) {
         <slot name="toolbar-right" />
         <button
           v-if="!hideColumnSelector"
-          class="px-3 py-2.5 min-h-[44px] min-w-[44px] text-sm text-fg-secondary hover:bg-bg-tertiary active:bg-bg-secondary rounded-lg transition-colors flex items-center justify-center flex-shrink-0 touch-manipulation"
+          :class="recipe.columnSelectorButton"
           data-testid="torq-datatable-column-selector"
           aria-label="Selecionar colunas visíveis"
           :aria-expanded="state.showColumnSelector.value"
@@ -310,7 +314,7 @@ function handleDelete(row: unknown) {
 
     <div
       v-if="state.showColumnSelector.value"
-      class="fixed sm:absolute right-2 sm:right-4 top-20 sm:top-auto z-50 w-[calc(100vw-2rem)] sm:w-64 max-w-sm bg-bg border border-border rounded-lg shadow-xl p-3 sm:p-4 transition-colors"
+      :class="recipe.columnSelectorPanel"
       data-testid="torq-datatable-column-selector-panel"
     >
       <h3 class="text-sm font-semibold mb-3 text-fg">Colunas Visíveis</h3>
@@ -318,12 +322,12 @@ function handleDelete(row: unknown) {
         <label
           v-for="col in props.columns"
           :key="col.key"
-          class="flex items-center gap-2 sm:gap-3 text-sm cursor-pointer hover:bg-bg-secondary active:bg-bg-tertiary p-2.5 sm:p-2 rounded text-fg transition-colors min-h-[44px] sm:min-h-auto touch-manipulation"
+          :class="recipe.columnSelectorItem"
         >
           <input
             type="checkbox"
             :checked="state.isColumnVisible(col.key)"
-            class="w-4 h-4 sm:w-4 sm:h-4 rounded border-border text-primary-600 focus:ring-2 focus:ring-primary-500 bg-bg transition-colors flex-shrink-0"
+            :class="recipe.columnSelectorCheckbox"
             @change="state.toggleColumn(col.key)"
           />
           <span class="flex-1">{{ col.label }}</span>
@@ -333,7 +337,7 @@ function handleDelete(row: unknown) {
 
     <div
       :ref="(el) => (state.containerRef.value = el as HTMLElement)"
-      class="relative overflow-x-auto border-x border-border bg-bg transition-colors focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 torq-datatable-container"
+      :class="recipe.container"
       :data-height="height"
       data-testid="torq-datatable-container"
       role="grid"
@@ -345,9 +349,9 @@ function handleDelete(row: unknown) {
       @focus="state.keyboardState.hasFocus.value = true"
       @blur="state.keyboardState.hasFocus.value = false"
     >
-      <table class="w-full min-w-full table-fixed sm:table-auto" :class="{ 'torq-datatable-dense': dense }">
+      <table :class="[...recipe.table, { 'torq-datatable-dense': dense }]">
         <thead
-          class="bg-bg-secondary sticky top-0 z-10 border-b border-border transition-colors"
+          :class="recipe.thead"
           data-testid="torq-datatable-header"
         >
           <tr>
@@ -532,7 +536,7 @@ function handleDelete(row: unknown) {
                   <button
                     v-if="props.showEdit"
                     type="button"
-                    class="px-2 sm:px-2.5 py-2 sm:py-1.5 min-h-[36px] sm:min-h-[32px] min-w-[36px] sm:min-w-auto text-xs sm:text-xs text-primary-600 hover:bg-primary-50 dark:hover:bg-primary-900/20 active:bg-primary-100 rounded transition-colors flex items-center justify-center gap-1 touch-manipulation"
+                    :class="recipe.actionButtonEdit"
                     :aria-label="`${props.editButtonText} ${(row as Record<string, unknown>)[props.itemKey]}`"
                     @click.stop="handleUpdate(row)"
                   >
@@ -544,7 +548,7 @@ function handleDelete(row: unknown) {
                   <button
                     v-if="props.showDelete"
                     type="button"
-                    class="px-2 sm:px-2.5 py-2 sm:py-1.5 min-h-[36px] sm:min-h-[32px] min-w-[36px] sm:min-w-auto text-xs sm:text-xs text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 active:bg-red-100 rounded transition-colors flex items-center justify-center gap-1 touch-manipulation"
+                    :class="recipe.actionButtonDelete"
                     :aria-label="`${props.deleteButtonText} ${(row as Record<string, unknown>)[props.itemKey]}`"
                     @click.stop="handleDelete(row)"
                   >
@@ -565,7 +569,7 @@ function handleDelete(row: unknown) {
               >
                 <input
                   :value="state.editValue.value"
-                  class="w-full px-2 py-1 border border-primary-500 rounded focus:outline-none focus:ring-2 focus:ring-primary-500 bg-bg text-fg transition-colors"
+                  :class="recipe.editInput"
                   data-testid="torq-datatable-edit-input"
                   @input="state.editValue.value = ($event.target as HTMLInputElement).value"
                   @blur="state.saveEdit"
@@ -642,7 +646,7 @@ function handleDelete(row: unknown) {
                   <p class="text-sm font-semibold text-fg">{{ state.errorState.value.message }}</p>
                   <button
                     v-if="state.errorState.value.retryable"
-                    class="px-4 py-2 bg-primary-600 text-white rounded hover:bg-primary-700 transition-colors text-sm"
+                    :class="recipe.retryButton"
                     @click="state.refresh"
                   >
                     Tentar novamente
@@ -727,7 +731,7 @@ function handleDelete(row: unknown) {
           <select
             id="items-per-page"
             :value="state.currentItemsPerPage.value"
-            class="px-2 py-1 text-xs sm:text-sm border border-border rounded-lg bg-bg text-fg focus:ring-2 focus:ring-primary-500 focus:border-primary-600 transition-colors"
+            :class="recipe.paginationSelect"
             data-testid="torq-datatable-items-per-page"
             @change="state.changeItemsPerPage(parseInt(($event.target as HTMLSelectElement).value))"
           >

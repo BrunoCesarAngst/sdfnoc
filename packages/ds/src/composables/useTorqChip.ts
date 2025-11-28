@@ -1,5 +1,6 @@
 import { type ComputedRef, computed } from "vue";
 import type { Component } from "vue";
+import { chipRecipe } from "../recipes/chip";
 
 export interface UseTorqChipProps {
   label: string;
@@ -21,6 +22,8 @@ export interface UseTorqChipEmits {
 export interface UseTorqChipReturn {
   isClickable: ComputedRef<boolean>;
   isClosable: ComputedRef<boolean>;
+  classes: ComputedRef<string>;
+  recipe: ComputedRef<ReturnType<typeof chipRecipe>>;
   chipState: ComputedRef<{
     variant: string;
     size: string;
@@ -36,10 +39,22 @@ export interface UseTorqChipReturn {
 
 export function useTorqChip(
   props: UseTorqChipProps,
-  emit: (event: string, ...args: unknown[]) => void
+  emit: (event: string, ...args: unknown[]) => void,
 ): UseTorqChipReturn {
   const isClickable = computed(() => !!(props.clickable && !props.disabled));
   const isClosable = computed(() => !!(props.closable && !props.disabled));
+
+  // Classes CSS geradas pelo recipe (ponto único de verdade)
+  const recipe = computed(() =>
+    chipRecipe(
+      props.variant,
+      props.size,
+      props.active || false,
+      isClickable.value,
+      props.disabled || false,
+    ),
+  );
+  const classes = computed(() => recipe.value.chip.join(" "));
 
   const chipState = computed(() => ({
     variant: props.variant || "default",
@@ -77,6 +92,8 @@ export function useTorqChip(
   return {
     isClickable,
     isClosable,
+    classes,
+    recipe,
     chipState,
     handleClick,
     handleClose,

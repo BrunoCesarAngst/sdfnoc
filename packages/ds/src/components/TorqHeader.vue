@@ -10,6 +10,7 @@ import TorqBreadcrumb from "./TorqBreadcrumb.vue";
 import TorqBtn from "./TorqBtn.vue";
 import TorqIcon from "./TorqIcon.vue";
 import TorqInput from "./TorqInput.vue";
+import { headerRecipe } from "../recipes/header";
 
 defineOptions({
   name: "TorqHeader",
@@ -94,18 +95,10 @@ const {
   isItemActive,
 } = useTorqHeader(props, emitWrapper);
 
-// Computed para classes do header baseado no scroll
-const headerClasses = computed(() => {
-  return [
-    "fixed top-0 z-[9999] w-full transition-all duration-300 ease-in-out",
-    isScrolled.value ? "torq-header-scrolled" : "",
-  ];
-});
-
-// Computed para classes do container principal
-const containerClasses = computed(() => {
-  return ["max-w-7xl mx-auto", "flex items-center justify-between"];
-});
+// Classes CSS geradas pelo recipe (ponto único de verdade)
+const recipe = computed(() => headerRecipe(isScrolled.value));
+const headerClasses = computed(() => recipe.value.header);
+const containerClasses = computed(() => recipe.value.container);
 </script>
 
 <template>
@@ -184,7 +177,7 @@ const containerClasses = computed(() => {
             <span>{{ item.label }}</span>
             <span
               v-if="item.badge"
-              class="bg-danger-600 absolute -top-1 -right-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full px-1 text-xs font-bold text-white"
+              :class="recipe.badgeSmall"
             >
               {{ item.badge }}
             </span>
@@ -366,7 +359,7 @@ const containerClasses = computed(() => {
               <span class="flex-1 text-left">{{ item.label }}</span>
               <span
                 v-if="item.badge"
-                class="bg-danger-600 flex h-[20px] min-w-[20px] items-center justify-center rounded-full px-1.5 text-xs font-bold text-white"
+                :class="recipe.badge"
               >
                 {{ item.badge }}
               </span>

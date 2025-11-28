@@ -7,6 +7,7 @@ import {
 } from "../composables/useTorqContextMenu";
 import TorqIcon from "./TorqIcon.vue";
 import { createEventMapper, type EmitFn } from "../utils/event-mapper";
+import { contextMenuItemRecipe, contextMenuRecipe } from "../recipes/context-menu";
 
 defineOptions({
   name: "TorqContextMenu",
@@ -35,56 +36,17 @@ const state = useTorqContextMenu(props, createEventMapper(emit as EmitFn));
 // computado para largura do menu
 const menuWidth = computed(() => `${Math.min(props.maxWidth ?? 280, 320)}px`);
 
-// computado para classes dos itens
+// Classes CSS geradas pelo recipe (ponto único de verdade)
+const recipe = computed(() => contextMenuRecipe(props.dense));
+
 const itemClasses = computed(() => {
   return (index: number, item: TorqMenuItem): string => {
-    const baseClasses = [
-      "flex",
-      "items-center",
-      "gap-3",
-      "w-full",
-      "border-0",
-      "rounded-lg",
-      "bg-transparent",
-      "text-gray-900",
-      "dark:text-gray-100",
-      "text-left",
-      "cursor-pointer",
-      "transition-all",
-      "duration-200",
-      "outline-none",
-    ];
-
-    const sizeClasses = props.dense
-      ? ["px-3", "py-1.5", "text-[13px]"]
-      : ["px-3", "py-2.5", "text-sm"];
-
-    const activeClasses =
-      state.activeIndex.value === index && !item.disabled
-        ? ["bg-primary-50", "dark:bg-primary-950", "text-primary-600", "dark:text-primary-400"]
-        : [];
-
-    const disabledClasses = item.disabled
-      ? ["text-gray-400", "dark:text-gray-500", "cursor-not-allowed", "opacity-40"]
-      : ["hover:bg-gray-50", "dark:hover:bg-gray-800", "active:scale-[0.98]"];
-
-    const dangerClasses =
-      item.danger && !item.disabled
-        ? [
-            "text-danger-600",
-            "dark:text-danger-400",
-            "hover:bg-danger-50",
-            "dark:hover:bg-danger-950",
-          ]
-        : [];
-
-    return [
-      ...baseClasses,
-      ...sizeClasses,
-      ...activeClasses,
-      ...disabledClasses,
-      ...dangerClasses,
-    ].join(" ");
+    return contextMenuItemRecipe(
+      props.dense,
+      state.activeIndex.value === index && !item.disabled,
+      item.disabled || false,
+      item.danger || false,
+    ).join(" ");
   };
 });
 </script>
@@ -97,7 +59,7 @@ const itemClasses = computed(() => {
     <div
       v-if="modelValue"
       :ref="(el) => (state.panel.value = el as HTMLElement)"
-      class="torq-context-menu fixed z-[9999] overflow-hidden rounded-xl border border-gray-200 bg-white shadow-2xl backdrop-blur-sm outline-none dark:border-gray-700 dark:bg-gray-900"
+      :class="recipe.container"
       :data-width="menuWidth"
       :data-x="props.x"
       :data-y="props.y"
@@ -107,8 +69,7 @@ const itemClasses = computed(() => {
       @keydown="state.handleKeyDown"
     >
       <div
-        :class="dense ? 'p-1' : 'p-2'"
-        class="max-h-80 overflow-y-auto"
+        :class="recipe.itemsContainer(dense)"
         data-testid="torq-context-menu-items"
       >
         <template
@@ -118,7 +79,7 @@ const itemClasses = computed(() => {
           <!-- Divider -->
           <div
             v-if="item.divider"
-            class="my-2 h-px border-t border-gray-200 opacity-50 dark:border-gray-700"
+            :class="recipe.divider"
             data-testid="torq-context-menu-divider"
             role="separator"
           />
@@ -139,7 +100,7 @@ const itemClasses = computed(() => {
               v-if="item.icon && typeof item.icon === 'string'"
               :icon="item.icon"
               :size="18"
-              class="flex-shrink-0"
+              :class="recipe.icon"
               data-testid="torq-context-menu-icon"
             />
 
@@ -152,14 +113,14 @@ const itemClasses = computed(() => {
 
             <!-- Label -->
             <span
-              class="flex-1 overflow-hidden font-medium text-ellipsis whitespace-nowrap"
+              :class="recipe.label"
               data-testid="torq-context-menu-label"
               >{{ item.label }}</span>
 
             <!-- Shortcut -->
             <span
               v-if="item.shortcut"
-              class="font-mono text-xs text-gray-400 opacity-70 dark:text-gray-500"
+              :class="recipe.shortcut"
               data-testid="torq-context-menu-shortcut"
             >
               {{ item.shortcut }}

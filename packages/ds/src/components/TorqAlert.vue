@@ -18,11 +18,11 @@ const emit = defineEmits<{
 }>();
 
 // Lógica headless (gerenciamento de estado e classes)
-const { alertClasses, iconClasses, icon, role, ariaLive, handleClose } = useTorqAlert(
+const { alertClasses, iconClasses, icon, role, ariaLive, handleClose, recipe } = useTorqAlert(
   props,
   (event: string) => {
     if (event === "close") emit("close");
-  }
+  },
 );
 </script>
 
@@ -40,19 +40,22 @@ const { alertClasses, iconClasses, icon, role, ariaLive, handleClose } = useTorq
       :class="iconClasses"
       :aria-hidden="true"
     />
-    <div class="flex-1">
+    <div :class="recipe.content">
       <slot />
     </div>
     <button
       v-if="closable"
-      class="text-current opacity-60 hover:opacity-100 transition-opacity flex-shrink-0"
+      :class="recipe.closeButton"
       aria-label="Fechar"
       @click="handleClose"
     >
-      <TorqIcon icon="mdi:close" size="16" :aria-hidden="true" />
+      <TorqIcon
+        icon="mdi:close"
+        size="16"
+        :aria-hidden="true"
+      />
     </button>
   </div>
 </template>
 
-<style scoped>
-</style>
+<style scoped></style>

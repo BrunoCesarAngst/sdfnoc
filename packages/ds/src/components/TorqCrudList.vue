@@ -11,6 +11,7 @@ import TorqMoneyField from "./TorqMoneyField.vue";
 import TorqDateField from "./TorqDateField.vue";
 import { useTorqCrudList } from "../composables/useTorqCrudList";
 import { useTorqConfirmDialog } from "../composables/useTorqConfirmDialog";
+import { crudListRecipe } from "../recipes/crud-list";
 import type { CrudField, UseTorqCrudListOptions } from "../composables/useTorqCrudList";
 import type { DataTableColumn } from "../composables/useTorqDataTable";
 
@@ -170,6 +171,9 @@ function getFieldValue(field: CrudField): string | number | null {
   return typeof value === "string" ? value : String(value);
 }
 
+// Classes CSS geradas pelo recipe (ponto único de verdade)
+const recipe = computed(() => crudListRecipe(false));
+
 // Observar mudanças no filtro para atualizar a busca
 watch(
   () => crud.filtro.value,
@@ -180,18 +184,18 @@ watch(
 </script>
 
 <template>
-  <div class="torq-crud-list w-full">
+  <div :class="recipe.container">
     <!-- Toolbar com busca -->
-    <TorqCard class="overflow-hidden p-0">
+    <TorqCard :class="recipe.card">
       <TorqToolbar
         :title="props.title"
         variant="elevated"
       >
         <template #title>
-          <div class="flex items-center gap-3">
+          <div :class="recipe.toolbarTitle">
             <div
               v-if="props.icon"
-              class="bg-torq-primary-50 text-torq-primary-600 flex h-10 w-10 items-center justify-center rounded-full"
+              :class="recipe.iconContainer"
             >
               <TorqIcon
                 :icon="props.icon"
@@ -199,11 +203,11 @@ watch(
               />
             </div>
 
-            <div class="flex flex-col">
-              <span class="text-torq-neutral-900 text-lg font-semibold">{{ props.title }}</span>
+            <div :class="recipe.titleContainer">
+              <span :class="recipe.title">{{ props.title }}</span>
               <span
                 v-if="props.subtitle"
-                class="text-torq-neutral-500 text-sm"
+                :class="recipe.subtitle"
                 >{{ props.subtitle }}</span>
             </div>
           </div>
@@ -220,10 +224,7 @@ watch(
         </template>
 
         <template #actions="{ dense: isDense }">
-          <div
-            class="flex items-center"
-            :class="isDense ? 'gap-2' : 'gap-3'"
-          >
+          <div :class="crudListRecipe(isDense).actionsContainer">
             <slot
               name="toolbar-actions"
               :dense="isDense"

@@ -1,7 +1,9 @@
 <script setup lang="ts">
+import { computed } from "vue";
 import TorqInput from "./TorqInput.vue";
 import { useTorqMoneyField, type UseTorqMoneyFieldProps } from "../composables/useTorqMoneyField";
 import { createEventMapper, type EmitFn } from "../utils/event-mapper";
+import { formFieldRecipe } from "../recipes/form-field";
 
 interface Props extends UseTorqMoneyFieldProps {
   dense?: boolean;
@@ -13,7 +15,7 @@ interface Props extends UseTorqMoneyFieldProps {
 
 const props = withDefaults(defineProps<Props>(), {
   value: null,
-  habilitado: false,
+  habilitado: true,
   readonly: false,
   label: "",
   visualizar: "",
@@ -48,6 +50,16 @@ const emit = defineEmits<{
 
 const state = useTorqMoneyField(props, createEventMapper(emit as EmitFn));
 
+// Classes CSS geradas pelo recipe (ponto único de verdade)
+const containerClasses = computed(() =>
+  formFieldRecipe(
+    !!state.error.value,
+    !state.editable.value,
+    props.dense,
+    props.rounded,
+  ).container.join(" "),
+);
+
 defineOptions({ name: "TorqMoneyField" });
 </script>
 
@@ -71,17 +83,7 @@ defineOptions({ name: "TorqMoneyField" });
       </label>
     </div>
 
-    <div
-      class="flex items-center rounded-md border bg-white transition-colors"
-      :class="[
-        state.error.value
-          ? 'border-danger-600 ring-danger-300 ring-2'
-          : 'focus-within:border-primary-500 focus-within:ring-primary-300 border-gray-300 focus-within:ring-2',
-        state.editable.value ? '' : 'opacity-60',
-        dense ? 'h-10' : 'h-12',
-        rounded ? 'rounded-lg' : 'rounded-md',
-      ]"
-    >
+    <div :class="containerClasses">
       <span
         v-if="prefix"
         class="px-2 text-gray-400 select-none"

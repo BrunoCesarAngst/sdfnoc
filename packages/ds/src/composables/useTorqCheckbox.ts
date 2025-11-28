@@ -1,6 +1,7 @@
 import { ref, watch, onMounted, computed } from "vue";
 import { z, type ZodSchema } from "zod";
 import { generateId } from "../utils/id-generator";
+import { checkboxRecipe } from "../recipes/checkbox";
 
 export interface UseTorqCheckboxProps {
   modelValue?: boolean | null;
@@ -48,7 +49,19 @@ export function useTorqCheckbox(
     return !isDisabled.value && !isReadonly.value;
   });
 
-  // tamanhos
+  // Classes CSS geradas pelo recipe (ponto único de verdade)
+  const classes = computed(() =>
+    checkboxRecipe(
+      props.size || "md",
+      checked.value || false,
+      isIndeterminate.value,
+      isDisabled.value,
+      isReadonly.value,
+      !!error.value,
+    ).join(" "),
+  );
+
+  // Manter sizeClasses para compatibilidade (usado no template)
   const sizeClasses = computed(() => {
     const sizes = {
       sm: "w-4 h-4",
@@ -193,6 +206,7 @@ export function useTorqCheckbox(
     isDisabled,
     isReadonly,
     isInteractive,
+    classes,
     sizeClasses,
 
     // métodos

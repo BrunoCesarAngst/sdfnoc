@@ -1,0 +1,501 @@
+/* stylelint-disable */
+/* @tailwindcss/no-custom-classname: off */
+
+/**
+ * Tokens Semânticos de Componentes - Mapeamento de intenção para primitivos por componente
+ *
+ * Este arquivo define tokens semânticos específicos para cada componente do Design System.
+ * Cada token mapeia uma intenção de UI (ex: "button-primary-bg") para valores primitivos.
+ *
+ * Benefícios:
+ * - Mudar um token atualiza automaticamente todos os componentes que o usam
+ * - Garante consistência visual entre componentes
+ * - Facilita manutenção e temas dinâmicos
+ * - Suporta dark mode via data-theme
+ */
+
+/* Importa primitivos (necessário para referenciar via var()) */
+@import "./primitives.css";
+
+/* ============================================
+   BUTTON - Tokens Semânticos
+   ============================================ */
+:root {
+  /* Button - Base */
+  --button-base-radius: var(--radius-lg);
+  --button-base-font-weight: var(--font-weight-semibold);
+  --button-base-transition: all 200ms ease-in-out;
+
+  /* Button - Primary Variant */
+  --button-primary-bg: var(--color-primary-600);
+  --button-primary-bg-hover: var(--color-primary-700);
+  --button-primary-bg-active: var(--color-primary-800);
+  --button-primary-text: var(--color-gray-50);
+  --button-primary-focus-ring: var(--color-primary-300);
+  --button-primary-shadow: var(--shadow-md);
+  --button-primary-shadow-hover: var(--shadow-lg);
+
+  /* Button - Secondary Variant */
+  --button-secondary-bg: var(--color-bg-secondary);
+  --button-secondary-bg-hover: var(--color-bg-tertiary);
+  --button-secondary-text: var(--color-fg);
+  --button-secondary-border: var(--color-border);
+  --button-secondary-focus-ring: var(--color-primary-300);
+
+  /* Button - Ghost Variant */
+  --button-ghost-bg: transparent;
+  --button-ghost-bg-hover: var(--color-bg-secondary);
+  --button-ghost-text: var(--color-fg);
+  --button-ghost-focus-ring: var(--color-primary-300);
+
+  /* Button - Danger Variant */
+  --button-danger-bg: var(--color-error-500);
+  --button-danger-bg-hover: var(--color-error-600);
+  --button-danger-bg-active: var(--color-error-700);
+  --button-danger-text: var(--color-gray-50);
+  --button-danger-focus-ring: var(--color-error-300);
+
+  /* Button - Success Variant */
+  --button-success-bg: var(--color-success-600);
+  --button-success-bg-hover: var(--color-success-700);
+  --button-success-bg-active: var(--color-success-800);
+  --button-success-text: var(--color-gray-50);
+  --button-success-focus-ring: var(--color-success-300);
+
+  /* Button - Warning Variant */
+  --button-warning-bg: var(--color-warning-500);
+  --button-warning-bg-hover: var(--color-warning-600);
+  --button-warning-bg-active: var(--color-warning-700);
+  --button-warning-text: var(--color-gray-900);
+  --button-warning-focus-ring: var(--color-warning-300);
+
+  /* Button - Info Variant */
+  --button-info-bg: var(--color-info-600);
+  --button-info-bg-hover: var(--color-info-700);
+  --button-info-bg-active: var(--color-info-800);
+  --button-info-text: var(--color-gray-50);
+  --button-info-focus-ring: var(--color-info-300);
+
+  /* Button - Sizes */
+  --button-size-sm-padding-x: var(--spacing-4);
+  --button-size-sm-padding-y: var(--spacing-2_5);
+  --button-size-sm-text: var(--text-sm);
+  --button-size-sm-min-height: 44px;
+
+  --button-size-md-padding-x: var(--spacing-6);
+  --button-size-md-padding-y: var(--spacing-3);
+  --button-size-md-text: var(--text-base);
+  --button-size-md-min-height: 48px;
+
+  --button-size-lg-padding-x: var(--spacing-10);
+  --button-size-lg-padding-y: var(--spacing-4);
+  --button-size-lg-text: var(--text-lg);
+  --button-size-lg-min-height: 56px;
+}
+
+/* ============================================
+   CHIP - Tokens Semânticos
+   ============================================ */
+:root {
+  /* Chip - Base */
+  --chip-base-radius: var(--radius-full);
+  --chip-base-font-weight: var(--font-weight-medium);
+
+  /* Chip - Default Variant */
+  --chip-default-bg: var(--color-gray-100);
+  --chip-default-bg-hover: var(--color-gray-200);
+  --chip-default-bg-active: var(--color-gray-200);
+  --chip-default-text: var(--color-gray-800);
+  --chip-default-focus-ring: var(--color-gray-400);
+
+  /* Chip - Primary Variant */
+  --chip-primary-bg: var(--color-primary-100);
+  --chip-primary-bg-hover: var(--color-primary-200);
+  --chip-primary-bg-active: var(--color-primary-600);
+  --chip-primary-text: var(--color-primary-800);
+  --chip-primary-text-active: var(--color-gray-50);
+  --chip-primary-focus-ring: var(--color-primary-300);
+
+  /* Chip - Success Variant */
+  --chip-success-bg: var(--color-success-100);
+  --chip-success-bg-hover: var(--color-success-200);
+  --chip-success-bg-active: var(--color-success-600);
+  --chip-success-text: var(--color-success-800);
+  --chip-success-text-active: var(--color-gray-50);
+  --chip-success-focus-ring: var(--color-success-300);
+
+  /* Chip - Warning Variant */
+  --chip-warning-bg: var(--color-warning-100);
+  --chip-warning-bg-hover: var(--color-warning-200);
+  --chip-warning-bg-active: var(--color-warning-600);
+  --chip-warning-text: var(--color-warning-800);
+  --chip-warning-text-active: var(--color-gray-50);
+  --chip-warning-focus-ring: var(--color-warning-300);
+
+  /* Chip - Danger Variant */
+  --chip-danger-bg: var(--color-danger-100);
+  --chip-danger-bg-hover: var(--color-danger-200);
+  --chip-danger-bg-active: var(--color-danger-600);
+  --chip-danger-text: var(--color-danger-800);
+  --chip-danger-text-active: var(--color-gray-50);
+  --chip-danger-focus-ring: var(--color-danger-300);
+
+  /* Chip - Info Variant */
+  --chip-info-bg: var(--color-info-100);
+  --chip-info-bg-hover: var(--color-info-200);
+  --chip-info-bg-active: var(--color-info-600);
+  --chip-info-text: var(--color-info-800);
+  --chip-info-text-active: var(--color-gray-50);
+  --chip-info-focus-ring: var(--color-info-300);
+
+  /* Chip - Sizes */
+  --chip-size-sm-padding-x: var(--spacing-3);
+  --chip-size-sm-padding-y: var(--spacing-1_5);
+  --chip-size-sm-text: var(--text-xs);
+  --chip-size-sm-min-height: 24px;
+
+  --chip-size-md-padding-x: var(--spacing-4);
+  --chip-size-md-padding-y: var(--spacing-2);
+  --chip-size-md-text: var(--text-sm);
+  --chip-size-md-min-height: 32px;
+
+  --chip-size-lg-padding-x: var(--spacing-5);
+  --chip-size-lg-padding-y: var(--spacing-2_5);
+  --chip-size-lg-text: var(--text-base);
+  --chip-size-lg-min-height: 40px;
+}
+
+/* ============================================
+   INPUT / TEXT FIELD - Tokens Semânticos
+   ============================================ */
+:root {
+  /* Input - Base */
+  --input-base-radius: var(--radius-md);
+  --input-base-border-width: 2px;
+  --input-base-transition: all 200ms;
+
+  /* Input - Default Variant */
+  --input-default-bg: var(--color-gray-50);
+  --input-default-border: var(--color-gray-300);
+  --input-default-border-focus: var(--color-primary-500);
+  --input-default-text: var(--color-gray-900);
+  --input-default-placeholder: var(--color-gray-400);
+  --input-default-focus-ring: var(--color-primary-300);
+
+  /* Input - Success Variant */
+  --input-success-bg: var(--color-success-50);
+  --input-success-border: var(--color-success-500);
+  --input-success-border-focus: var(--color-success-600);
+  --input-success-text: var(--color-gray-900);
+  --input-success-focus-ring: var(--color-success-300);
+
+  /* Input - Warning Variant */
+  --input-warning-bg: var(--color-warning-50);
+  --input-warning-border: var(--color-warning-500);
+  --input-warning-border-focus: var(--color-warning-600);
+  --input-warning-text: var(--color-gray-900);
+  --input-warning-focus-ring: var(--color-warning-300);
+
+  /* Input - Error Variant */
+  --input-error-bg: var(--color-error-50);
+  --input-error-border: var(--color-danger-600);
+  --input-error-border-focus: var(--color-danger-700);
+  --input-error-text: var(--color-gray-900);
+  --input-error-focus-ring: var(--color-danger-300);
+
+  /* Input - Sizes */
+  --input-size-sm-padding-x: var(--spacing-3);
+  --input-size-sm-padding-y: var(--spacing-1_5);
+  --input-size-sm-text: var(--text-sm);
+  --input-size-sm-height: 32px;
+
+  --input-size-md-padding-x: var(--spacing-4);
+  --input-size-md-padding-y: var(--spacing-2);
+  --input-size-md-text: var(--text-base);
+  --input-size-md-height: 40px;
+
+  --input-size-lg-padding-x: var(--spacing-6);
+  --input-size-lg-padding-y: var(--spacing-3);
+  --input-size-lg-text: var(--text-lg);
+  --input-size-lg-height: 48px;
+}
+
+/* ============================================
+   CHECKBOX - Tokens Semânticos
+   ============================================ */
+:root {
+  /* Checkbox - Base */
+  --checkbox-base-radius: var(--radius-sm);
+  --checkbox-base-border-width: 2px;
+  --checkbox-base-transition: all 200ms;
+
+  /* Checkbox - States */
+  --checkbox-bg-unchecked: var(--color-gray-50);
+  --checkbox-bg-checked: var(--color-primary-600);
+  --checkbox-bg-indeterminate: var(--color-primary-600);
+  --checkbox-bg-disabled: var(--color-gray-100);
+  --checkbox-border-unchecked: var(--color-gray-300);
+  --checkbox-border-checked: var(--color-primary-600);
+  --checkbox-border-disabled: var(--color-gray-300);
+  --checkbox-text-checkmark: var(--color-gray-50);
+  --checkbox-focus-ring: var(--color-primary-300);
+
+  /* Checkbox - Sizes */
+  --checkbox-size-sm: 16px;
+  --checkbox-size-md: 20px;
+  --checkbox-size-lg: 24px;
+}
+
+/* ============================================
+   SWITCH - Tokens Semânticos
+   ============================================ */
+:root {
+  /* Switch - Base */
+  --switch-base-radius: var(--radius-full);
+  --switch-base-transition: all 200ms;
+
+  /* Switch - States */
+  --switch-bg-unchecked: var(--color-gray-100);
+  --switch-bg-checked: var(--color-primary-600);
+  --switch-bg-disabled: var(--color-gray-200);
+  --switch-thumb-bg: var(--color-gray-50);
+  --switch-thumb-bg-disabled: var(--color-gray-300);
+
+  /* Switch - Sizes */
+  --switch-size-sm-width: 36px;
+  --switch-size-sm-height: 20px;
+  --switch-size-sm-thumb: 16px;
+
+  --switch-size-md-width: 44px;
+  --switch-size-md-height: 24px;
+  --switch-size-md-thumb: 20px;
+
+  --switch-size-lg-width: 56px;
+  --switch-size-lg-height: 28px;
+  --switch-size-lg-thumb: 24px;
+}
+
+/* ============================================
+   CARD - Tokens Semânticos
+   ============================================ */
+:root {
+  /* Card - Base */
+  --card-base-radius: var(--radius-lg);
+  --card-base-border-width: 1px;
+  --card-base-bg: var(--color-gray-50);
+  --card-base-border: var(--color-gray-200);
+  --card-base-transition: all 200ms;
+
+  /* Card - Variants */
+  --card-default-shadow: var(--shadow-sm);
+  --card-elevated-shadow: var(--shadow-md);
+  --card-elevated-shadow-hover: var(--shadow-lg);
+  --card-outlined-shadow: none;
+
+  /* Card - Padding */
+  --card-padding-sm: var(--spacing-4);
+  --card-padding-md: var(--spacing-6);
+  --card-padding-lg: var(--spacing-8);
+}
+
+/* ============================================
+   CONTEXT MENU - Tokens Semânticos
+   ============================================ */
+:root {
+  /* Context Menu - Base */
+  --context-menu-base-radius: var(--radius-lg);
+  --context-menu-base-transition: all 200ms;
+
+  /* Context Menu - Item */
+  --context-menu-item-bg: transparent;
+  --context-menu-item-bg-hover: var(--color-gray-50);
+  --context-menu-item-bg-active: var(--color-primary-50);
+  --context-menu-item-text: var(--color-gray-900);
+  --context-menu-item-text-active: var(--color-primary-600);
+  --context-menu-item-text-danger: var(--color-danger-600);
+  --context-menu-item-text-disabled: var(--color-gray-400);
+
+  /* Context Menu - Sizes */
+  --context-menu-size-normal-padding-x: var(--spacing-3);
+  --context-menu-size-normal-padding-y: var(--spacing-2_5);
+  --context-menu-size-normal-text: var(--text-sm);
+
+  --context-menu-size-dense-padding-x: var(--spacing-3);
+  --context-menu-size-dense-padding-y: var(--spacing-1_5);
+  --context-menu-size-dense-text: 13px;
+}
+
+/* ============================================
+   TOOLBAR - Tokens Semânticos
+   ============================================ */
+:root {
+  /* Toolbar - Base */
+  --toolbar-base-bg: var(--color-gray-50);
+  --toolbar-base-border: var(--color-gray-200);
+  --toolbar-base-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+
+  /* Toolbar - Variants */
+  --toolbar-default-bg: var(--color-gray-50);
+  --toolbar-elevated-bg: var(--color-gray-100);
+  --toolbar-elevated-shadow: var(--shadow-md);
+
+  /* Toolbar - Sizes */
+  --toolbar-size-normal-min-height: 64px;
+  --toolbar-size-dense-min-height: 48px;
+  --toolbar-size-normal-padding-x: var(--spacing-4);
+  --toolbar-size-normal-padding-y: var(--spacing-4);
+  --toolbar-size-dense-padding-x: var(--spacing-3);
+  --toolbar-size-dense-padding-y: var(--spacing-2);
+  --toolbar-size-normal-gap: var(--spacing-2);
+  --toolbar-size-dense-gap: var(--spacing-1_5);
+}
+
+/* ============================================
+   AVATAR - Tokens Semânticos
+   ============================================ */
+:root {
+  /* Avatar - Base */
+  --avatar-base-radius: var(--radius-full);
+  --avatar-base-bg: var(--color-primary-500);
+  --avatar-base-text: var(--color-gray-50);
+  --avatar-base-font-weight: var(--font-weight-semibold);
+
+  /* Avatar - Sizes */
+  --avatar-size-sm: 32px;
+  --avatar-size-sm-text: var(--text-xs);
+
+  --avatar-size-md: 40px;
+  --avatar-size-md-text: var(--text-sm);
+
+  --avatar-size-lg: 48px;
+  --avatar-size-lg-text: var(--text-base);
+
+  --avatar-size-xl: 64px;
+  --avatar-size-xl-text: var(--text-lg);
+}
+
+/* ============================================
+   DARK MODE OVERRIDES
+   ============================================ */
+:root[data-theme="dark"] {
+  /* Button - Dark Mode */
+  --button-primary-bg: var(--color-primary-500);
+  --button-primary-bg-hover: var(--color-primary-600);
+  --button-primary-bg-active: var(--color-primary-700);
+  --button-primary-focus-ring: var(--color-primary-400);
+
+  --button-secondary-bg: var(--color-gray-800);
+  --button-secondary-bg-hover: var(--color-gray-700);
+  --button-secondary-text: var(--color-gray-50);
+  --button-secondary-border: var(--color-gray-700);
+
+  --button-ghost-bg-hover: var(--color-gray-800);
+  --button-ghost-text: var(--color-gray-50);
+
+  --button-danger-bg: var(--color-error-400);
+  --button-danger-bg-hover: var(--color-error-500);
+  --button-danger-bg-active: var(--color-error-600);
+  --button-danger-focus-ring: var(--color-error-400);
+
+  --button-success-bg: var(--color-success-500);
+  --button-success-bg-hover: var(--color-success-600);
+  --button-success-bg-active: var(--color-success-700);
+  --button-success-focus-ring: var(--color-success-400);
+
+  --button-warning-bg: var(--color-warning-600);
+  --button-warning-bg-hover: var(--color-warning-700);
+  --button-warning-bg-active: var(--color-warning-800);
+  --button-warning-text: var(--color-gray-50);
+  --button-warning-focus-ring: var(--color-warning-400);
+
+  --button-info-bg: var(--color-info-500);
+  --button-info-bg-hover: var(--color-info-600);
+  --button-info-bg-active: var(--color-info-700);
+  --button-info-focus-ring: var(--color-info-400);
+
+  /* Chip - Dark Mode */
+  --chip-default-bg: var(--color-gray-800);
+  --chip-default-bg-hover: var(--color-gray-700);
+  --chip-default-bg-active: var(--color-gray-700);
+  --chip-default-text: var(--color-gray-100);
+
+  --chip-primary-bg: var(--color-primary-950);
+  --chip-primary-bg-hover: var(--color-primary-900);
+  --chip-primary-bg-active: var(--color-primary-500);
+  --chip-primary-text: var(--color-primary-300);
+  --chip-primary-text-active: var(--color-gray-50);
+
+  --chip-success-bg: var(--color-success-950);
+  --chip-success-bg-hover: var(--color-success-900);
+  --chip-success-bg-active: var(--color-success-500);
+  --chip-success-text: var(--color-success-300);
+  --chip-success-text-active: var(--color-gray-50);
+
+  --chip-warning-bg: var(--color-warning-950);
+  --chip-warning-bg-hover: var(--color-warning-900);
+  --chip-warning-bg-active: var(--color-warning-500);
+  --chip-warning-text: var(--color-warning-300);
+  --chip-warning-text-active: var(--color-gray-50);
+
+  --chip-danger-bg: var(--color-danger-950);
+  --chip-danger-bg-hover: var(--color-danger-900);
+  --chip-danger-bg-active: var(--color-danger-500);
+  --chip-danger-text: var(--color-danger-300);
+  --chip-danger-text-active: var(--color-gray-50);
+
+  --chip-info-bg: var(--color-info-950);
+  --chip-info-bg-hover: var(--color-info-900);
+  --chip-info-bg-active: var(--color-info-500);
+  --chip-info-text: var(--color-info-300);
+  --chip-info-text-active: var(--color-gray-50);
+
+  /* Input - Dark Mode */
+  --input-default-bg: var(--color-gray-800);
+  --input-default-border: var(--color-gray-600);
+  --input-default-border-focus: var(--color-primary-400);
+  --input-default-text: var(--color-gray-50);
+  --input-default-placeholder: var(--color-gray-400);
+
+  --input-success-bg: var(--color-gray-800);
+  --input-success-border: var(--color-success-400);
+  --input-success-border-focus: var(--color-success-400);
+
+  --input-warning-bg: var(--color-gray-800);
+  --input-warning-border: var(--color-warning-400);
+  --input-warning-border-focus: var(--color-warning-400);
+
+  --input-error-bg: var(--color-gray-800);
+  --input-error-border: var(--color-danger-500);
+  --input-error-border-focus: var(--color-danger-500);
+
+  /* Checkbox - Dark Mode */
+  --checkbox-bg-unchecked: var(--color-gray-800);
+  --checkbox-bg-checked: var(--color-primary-500);
+  --checkbox-bg-indeterminate: var(--color-primary-500);
+  --checkbox-bg-disabled: var(--color-gray-800);
+  --checkbox-border-unchecked: var(--color-gray-600);
+  --checkbox-border-checked: var(--color-primary-500);
+  --checkbox-border-disabled: var(--color-gray-600);
+
+  /* Switch - Dark Mode */
+  --switch-bg-unchecked: var(--color-gray-700);
+  --switch-bg-checked: var(--color-primary-500);
+  --switch-bg-disabled: var(--color-gray-800);
+
+  /* Card - Dark Mode */
+  --card-base-bg: var(--color-gray-800);
+  --card-base-border: var(--color-gray-700);
+
+  /* Context Menu - Dark Mode */
+  --context-menu-item-bg-hover: var(--color-gray-800);
+  --context-menu-item-bg-active: var(--color-primary-950);
+  --context-menu-item-text: var(--color-gray-100);
+  --context-menu-item-text-active: var(--color-primary-400);
+  --context-menu-item-text-danger: var(--color-danger-400);
+  --context-menu-item-text-disabled: var(--color-gray-500);
+
+  /* Toolbar - Dark Mode */
+  --toolbar-default-bg: var(--color-gray-800);
+  --toolbar-elevated-bg: var(--color-gray-700);
+  --toolbar-base-border: var(--color-gray-700);
+}

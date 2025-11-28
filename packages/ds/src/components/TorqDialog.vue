@@ -1,9 +1,10 @@
 <script setup lang="ts">
-import { ref, useSlots } from "vue";
+import { computed, ref, useSlots } from "vue";
 import { useTorqDialog, type UseTorqDialogProps } from "../composables/useTorqDialog";
 import { useI18n } from "../i18n";
 import { generateId } from "../utils/id-generator";
 import { createEventMapper, type EmitFn } from "../utils/event-mapper";
+import { dialogRecipe } from "../recipes/dialog";
 
 defineOptions({
   name: "TorqDialog",
@@ -59,6 +60,9 @@ const slots = useSlots();
 const dialogEl = ref<globalThis.HTMLDivElement | null>(null);
 const titleId = generateId("torq-dialog-title");
 
+// Classes CSS geradas pelo recipe (ponto único de verdade)
+const recipe = computed(() => dialogRecipe());
+
 function handleSim(): void {
   emit("click:sim", true);
   state.close();
@@ -80,7 +84,7 @@ function handleOk(): void {
     <div
       v-show="props.modelValue"
       data-testid="torq-dialog-overlay"
-      class="torq-dialog-overlay fixed z-[9998] bg-black"
+      :class="recipe.overlay"
       :data-opacity="props.overlayOpacity || 0.46"
       @click="state.handleOverlayClick"
     ></div>
@@ -88,16 +92,18 @@ function handleOk(): void {
     <div
       v-show="props.modelValue"
       data-testid="torq-dialog-container"
-      class="torq-dialog-container fixed z-[9998] flex items-start justify-center overflow-y-auto p-3 sm:items-center sm:p-4 md:p-6"
+      :class="recipe.container"
     >
       <div
         ref="dialogEl"
         data-testid="torq-dialog"
-        class="animate-in fade-in zoom-in-95 torq-dialog my-4 w-full rounded-2xl border border-gray-200 bg-white shadow-2xl duration-200 outline-none sm:my-8 dark:border-gray-800 dark:bg-gray-900"
-        :class="{
-          'torq-dialog-default-width': props.width === '500px',
-          'torq-dialog-custom-width': props.width !== '500px',
-        }"
+        :class="[
+          recipe.dialog,
+          {
+            'torq-dialog-default-width': props.width === '500px',
+            'torq-dialog-custom-width': props.width !== '500px',
+          },
+        ]"
         :data-width="props.width"
         :data-height="props.height"
         role="dialog"
@@ -105,9 +111,7 @@ function handleOk(): void {
         :aria-labelledby="titleId"
         tabindex="-1"
       >
-        <div
-          class="flex w-full items-center gap-3 rounded-t-2xl border-b border-gray-200 bg-gray-50 px-4 py-3 sm:gap-4 sm:px-6 sm:py-4 dark:border-gray-700 dark:bg-gray-800"
-        >
+        <div :class="recipe.header">
           <svg
             class="text-primary-600 dark:text-primary-400 h-6 w-6 flex-shrink-0"
             xmlns="http://www.w3.org/2000/svg"
@@ -126,7 +130,7 @@ function handleOk(): void {
           <h2
             :id="titleId"
             data-testid="torq-dialog-title"
-            class="text-fluid-lg sm:text-fluid-xl flex-1 font-semibold text-gray-900 dark:text-gray-100"
+            :class="recipe.title"
           >
             {{ props.title }}
           </h2>
@@ -134,27 +138,27 @@ function handleOk(): void {
 
         <div
           v-if="props.html"
-          class="bg-white px-4 py-4 text-gray-700 sm:px-6 sm:py-5 dark:bg-gray-900 dark:text-gray-300"
+          :class="recipe.content"
           v-html="props.html"
         ></div>
 
         <div
           data-testid="torq-dialog-content"
-          class="torq-dialog-content overflow-y-auto bg-white px-4 py-4 text-gray-700 sm:px-6 sm:py-5 dark:bg-gray-900 dark:text-gray-300"
+          :class="recipe.content"
         >
           <slot />
         </div>
 
         <div
           v-if="props.showActions && !slots.footer"
-          class="flex w-full flex-col-reverse items-stretch gap-3 rounded-b-2xl border-t border-gray-200 bg-gray-50 px-4 py-3 sm:flex-row sm:items-center sm:px-6 sm:py-4 dark:border-gray-700 dark:bg-gray-800"
+          :class="recipe.actions"
         >
           <div class="flex-grow"></div>
 
           <button
             v-if="props.extraButton"
             data-testid="torq-dialog-btn-extra"
-            class="min-h-[44px] rounded-lg border-2 border-gray-300 bg-white px-5 py-3 text-sm font-medium text-gray-900 transition-all duration-200 hover:border-gray-400 hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-60 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100 dark:hover:border-gray-500 dark:hover:bg-gray-700"
+            :class="recipe.buttonSecondary"
             :disabled="props.disableButtons"
             @click="emit('click:extra')"
           >
@@ -164,7 +168,7 @@ function handleOk(): void {
           <template v-if="props.yesNo">
             <button
               data-testid="torq-dialog-btn-nao"
-              class="min-h-[44px] rounded-lg border-2 border-gray-300 bg-white px-5 py-3 text-sm font-medium text-gray-900 transition-all duration-200 hover:border-gray-400 hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-60 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100 dark:hover:border-gray-500 dark:hover:bg-gray-700"
+              :class="recipe.buttonSecondary"
               :disabled="props.disableButtons"
               @click="handleNao"
             >
@@ -172,7 +176,7 @@ function handleOk(): void {
             </button>
             <button
               data-testid="torq-dialog-btn-sim"
-              class="bg-primary-600 dark:bg-primary-500 hover:bg-primary-700 dark:hover:bg-primary-600 min-h-[44px] rounded-lg px-5 py-3 text-sm font-medium text-white transition-all duration-200 hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-60"
+              :class="recipe.buttonPrimary"
               :disabled="props.disableButtons"
               @click="handleSim"
             >
@@ -184,7 +188,7 @@ function handleOk(): void {
             <button
               v-if="!props.onlyOk"
               data-testid="torq-dialog-btn-cancelar"
-              class="min-h-[44px] w-full rounded-lg border-2 border-gray-300 bg-white px-5 py-3 text-sm font-medium text-gray-900 transition-all duration-200 hover:border-gray-400 hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100 dark:hover:border-gray-500 dark:hover:bg-gray-700"
+              :class="recipe.buttonPrimaryFull"
               :disabled="props.disableButtons"
               @click="state.close"
             >
@@ -205,7 +209,7 @@ function handleOk(): void {
 
         <div
           v-if="slots.footer"
-          class="w-full rounded-b-2xl border-t border-gray-200 bg-gray-50 px-4 py-3 sm:px-6 sm:py-4 dark:border-gray-700 dark:bg-gray-800"
+          :class="recipe.footer"
         >
           <slot name="footer" />
         </div>

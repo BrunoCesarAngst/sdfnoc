@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from "vue";
+import { computed, ref, watch } from "vue";
 import { useTorqTreeKeyboard } from "../composables/useTorqTreeKeyboard";
 import {
   useTorqTreeView,
@@ -7,7 +7,12 @@ import {
   type UseTorqTreeViewProps,
 } from "../composables/useTorqTreeView";
 import { flattenTree, useTorqVirtualScroll } from "../composables/useTorqVirtualScroll";
+import { useTorqTreeSearch } from "../composables/useTorqTreeSearch";
+import { useTorqTreeValidation } from "../composables/useTorqTreeValidation";
 import TorqTreeNode from "./TorqTreeNode.vue";
+import TorqTreeViewPreview from "./TorqTreeViewPreview.vue";
+import TorqTreeViewInlineEdit from "./TorqTreeViewInlineEdit.vue";
+import { treeViewRecipe } from "../recipes/tree-view";
 
 defineOptions({
   name: "TorqTreeView",
@@ -22,6 +27,22 @@ interface Props extends UseTorqTreeViewProps {
   itemHeight?: number;
   /** Habilitar drag & drop */
   draggable?: boolean;
+  /** ⭐ NOVO: Keybinds customizados */
+  keybinds?: Record<string, (item: TorqTreeItem) => void>;
+  /** ⭐ NOVO: Highlight de busca */
+  highlightSearch?: boolean;
+  /** ⭐ NOVO: Duração do fade-out (segundos) */
+  highlightFadeDuration?: number;
+  /** ⭐ NOVO: Habilita edição inline */
+  editable?: boolean;
+  /** ⭐ NOVO: Callback de edição */
+  onEdit?: (item: TorqTreeItem, newValue: string) => void | Promise<void>;
+  /** ⭐ NOVO: Habilita preview lateral */
+  showPreview?: boolean;
+  /** ⭐ NOVO: Posição do preview */
+  previewPosition?: "left" | "right" | "bottom";
+  /** ⭐ NOVO: Largura do preview */
+  previewWidth?: string;
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -42,6 +63,14 @@ const props = withDefaults(defineProps<Props>(), {
   itemHeight: 32,
   draggable: false,
   searchDebounce: 300,
+  keybinds: undefined,
+  highlightSearch: false,
+  highlightFadeDuration: 10,
+  editable: false,
+  onEdit: undefined,
+  showPreview: false,
+  previewPosition: "right",
+  previewWidth: "400px",
 });
 
 const emit = defineEmits<{
@@ -49,6 +78,14 @@ const emit = defineEmits<{
   (e: "update:active", value: readonly (string | number)[]): void;
   (e: "contextmenu", event: MouseEvent, item: TorqTreeItem): void;
   (e: "load-error", error: unknown, item: TorqTreeItem): void;
+  /** ⭐ NOVO: Observações ao carregar filhos */
+  (e: "observations-shown", item: TorqTreeItem, message: string): void;
+  /** ⭐ NOVO: Item editado */
+  (e: "node-edited", item: TorqTreeItem, oldValue: string, newValue: string): void;
+  /** ⭐ NOVO: Preview aberto */
+  (e: "preview-opened", item: TorqTreeItem): void;
+  /** ⭐ NOVO: Preview fechado */
+  (e: "preview-closed"): void;
 }>();
 
 // refs
@@ -60,12 +97,77 @@ const state = useTorqTreeView(props, (event: string, ...args: unknown[]) => {
   if (event === "update:active") emit("update:active", args[0] as readonly (string | number)[]);
   if (event === "contextmenu") emit("contextmenu", args[0] as MouseEvent, args[1] as TorqTreeItem);
   if (event === "load-error") emit("load-error", args[0] as unknown, args[1] as TorqTreeItem);
+  if (event === "observations-shown")
+    emit("observations-shown", args[0] as TorqTreeItem, args[1] as string);
 });
 
 // indicador de busca ativa
 const isSearching = computed(() => {
   return props.search !== state.debouncedSearch.value && props.search !== "";
 });
+
+// Classes CSS geradas pelo recipe (ponto único de verdade)
+const recipe = computed(() => treeViewRecipe(props.virtual));
+
+// ⭐ NOVO: Highlight de busca
+const searchQueryRef = ref(props.search || "");
+const {
+  splitText,
+  isFading: _isFading,
+  highlightClass,
+} = useTorqTreeSearch({
+  searchQuery: searchQueryRef,
+  highlightFadeDuration: props.highlightFadeDuration,
+});
+
+// Sincronizar searchQueryRef com props.search
+watch(
+  () => props.search,
+  (newSearch) => {
+    searchQueryRef.value = newSearch || "";
+  },
+);
+
+// ⭐ NOVO: Validação
+const validation = useTorqTreeValidation({
+  onBeforeActivate: props.onBeforeActivate,
+});
+
+// ⭐ NOVO: Estado de edição inline
+const editingItemId = ref<string | number | null>(null);
+const editingItem = ref<TorqTreeItem | null>(null);
+
+// ⭐ NOVO: Preview
+const previewVisible = ref(false);
+const selectedItemForPreview = computed(() => {
+  if (!props.showPreview || !props.active || props.active.length === 0) {
+    return null;
+  }
+  const activeKey = props.active[0];
+  // Encontrar item ativo na árvore
+  const findItem = (items: readonly TorqTreeItem[]): TorqTreeItem | null => {
+    for (const item of items) {
+      if (state.getItemKey(item) === activeKey) {
+        return item;
+      }
+      const children = state.getItemChildren(item);
+      if (children) {
+        const found = findItem(children);
+        if (found) return found;
+      }
+    }
+    return null;
+  };
+  return findItem(props.items);
+});
+
+// Watch para preview
+watch(
+  () => selectedItemForPreview.value,
+  (item) => {
+    previewVisible.value = !!item;
+  },
+);
 
 // virtualização (quando habilitada) - precisa estar antes de keyboardState
 const flatNodes = computed(() => {
@@ -100,9 +202,74 @@ const keyboardState = useTorqTreeKeyboard({
   }),
   getItemKey: state.getItemKey,
   onToggle: (item) => state.handleToggle(item),
-  onActivate: (item) => state.handleActivate(item),
+  onActivate: async (item) => {
+    // ⭐ NOVO: Usar validação antes de ativar
+    const canActivate = await validation.canActivate(item);
+    if (canActivate) {
+      await state.handleActivate(item);
+    }
+  },
   enabled: true,
 });
+
+// ⭐ NOVO: Handler de keybinds customizados
+function handleKeydownWithKeybinds(event: KeyboardEvent): void {
+  // Primeiro, deixar o handler padrão funcionar
+  keyboardState.handleKeydown(event);
+
+  // Depois, verificar keybinds customizados
+  if (props.keybinds && keyboardState.focusedItem.value) {
+    const focusedItem = keyboardState.focusedItem.value;
+    const keybindKey = getKeybindKey(event);
+
+    if (keybindKey && props.keybinds[keybindKey]) {
+      event.preventDefault();
+      event.stopPropagation();
+      props.keybinds[keybindKey](focusedItem);
+    }
+  }
+}
+
+// ⭐ NOVO: Converter evento de teclado para string de keybind
+function getKeybindKey(event: KeyboardEvent): string | null {
+  const parts: string[] = [];
+  if (event.ctrlKey) parts.push("ctrl");
+  if (event.metaKey) parts.push("meta");
+  if (event.altKey) parts.push("alt");
+  if (event.shiftKey) parts.push("shift");
+
+  const key = event.key.toLowerCase();
+  if (key === " ") {
+    parts.push("space");
+  } else if (key.length === 1) {
+    parts.push(key);
+  } else {
+    parts.push(key);
+  }
+
+  return parts.length > 0 ? parts.join("+") : null;
+}
+
+// ⭐ NOVO: Handler de edição inline
+async function handleEdit(item: TorqTreeItem, newValue: string): Promise<void> {
+  const oldValue = state.getItemText(item);
+  if (props.onEdit) {
+    await props.onEdit(item, newValue);
+  }
+  emit("node-edited", item, oldValue, newValue);
+  editingItemId.value = null;
+  editingItem.value = null;
+}
+
+function startEdit(item: TorqTreeItem): void {
+  editingItemId.value = state.getItemKey(item);
+  editingItem.value = item;
+}
+
+function cancelEdit(): void {
+  editingItemId.value = null;
+  editingItem.value = null;
+}
 
 const virtualScroll = useTorqVirtualScroll(flatNodes, {
   itemHeight: props.itemHeight,
@@ -151,8 +318,7 @@ function handleScroll(event: Event): void {
 <template>
   <div
     ref="treeContainer"
-    class="focus-ring-primary relative w-full select-none"
-    :class="{ 'overflow-hidden': virtual }"
+    :class="recipe.container"
     data-testid="torq-treeview"
     tabindex="0"
     role="tree"
@@ -161,12 +327,12 @@ function handleScroll(event: Event): void {
         ? `tree-item-${state.getItemKey(keyboardState.focusedItem.value)}`
         : undefined
     "
-    @keydown="keyboardState.handleKeydown"
+    @keydown="handleKeydownWithKeybinds"
   >
     <!-- Loading indicator para search debounce -->
     <div
       v-if="isSearching"
-      class="bg-primary/10 border-primary text-primary border-l-[3px] px-4 py-2 text-[13px]"
+      :class="recipe.searchLoading"
       data-testid="torq-treeview-search-loading"
     >
       <span class="animate-pulse">🔍 Buscando...</span>
@@ -199,7 +365,7 @@ function handleScroll(event: Event): void {
               : 'false'
             : undefined
         "
-        :aria-selected="state.activeItemsSet.value.has(state.getItemKey(item))"
+        :aria-selected="state.activeItemsSet.value.has(state.getItemKey(item)) ? 'true' : 'false'"
         @toggle="state.handleToggle"
         @activate="state.handleActivate"
         @contextmenu="state.handleContextMenu"
@@ -211,10 +377,41 @@ function handleScroll(event: Event): void {
           />
         </template>
         <template #label="slotProps">
-          <slot
-            name="label"
-            v-bind="slotProps"
+          <!-- ⭐ NOVO: Edição inline -->
+          <TorqTreeViewInlineEdit
+            v-if="editable && editingItemId === state.getItemKey(slotProps.item)"
+            :value="state.getItemText(slotProps.item)"
+            @save="(value) => handleEdit(slotProps.item, value)"
+            @cancel="cancelEdit"
           />
+          <!-- ⭐ NOVO: Highlight de busca ou slot padrão -->
+          <span
+            v-else-if="highlightSearch && searchQueryRef"
+            @dblclick="editable ? startEdit(slotProps.item) : undefined"
+          >
+            <template
+              v-for="(part, partIndex) in splitText(state.getItemText(slotProps.item))"
+              :key="partIndex"
+            >
+              <span
+                v-if="part.highlight"
+                :class="highlightClass.value"
+              >
+                {{ part.text }}
+              </span>
+              <span v-else>{{ part.text }}</span>
+            </template>
+          </span>
+          <!-- Slot padrão -->
+          <span
+            v-else
+            @dblclick="editable ? startEdit(slotProps.item) : undefined"
+          >
+            <slot
+              name="label"
+              v-bind="slotProps"
+            />
+          </span>
         </template>
         <template #append="slotProps">
           <slot
@@ -265,7 +462,9 @@ function handleScroll(event: Event): void {
                     : 'false'
                   : undefined
               "
-              :aria-selected="state.activeItemsSet.value.has(state.getItemKey(item))"
+              :aria-selected="
+                state.activeItemsSet.value.has(state.getItemKey(item)) ? 'true' : 'false'
+              "
               @toggle="state.handleToggle"
               @activate="state.handleActivate"
               @contextmenu="state.handleContextMenu"
@@ -277,10 +476,41 @@ function handleScroll(event: Event): void {
                 />
               </template>
               <template #label="slotProps">
-                <slot
-                  name="label"
-                  v-bind="slotProps"
+                <!-- ⭐ NOVO: Edição inline -->
+                <TorqTreeViewInlineEdit
+                  v-if="editable && editingItemId === state.getItemKey(slotProps.item)"
+                  :value="state.getItemText(slotProps.item)"
+                  @save="(value) => handleEdit(slotProps.item, value)"
+                  @cancel="cancelEdit"
                 />
+                <!-- ⭐ NOVO: Highlight de busca ou slot padrão -->
+                <span
+                  v-else-if="highlightSearch && searchQueryRef"
+                  @dblclick="editable ? startEdit(slotProps.item) : undefined"
+                >
+                  <template
+                    v-for="(part, partIndex) in splitText(state.getItemText(slotProps.item))"
+                    :key="partIndex"
+                  >
+                    <span
+                      v-if="part.highlight"
+                      :class="highlightClass.value"
+                    >
+                      {{ part.text }}
+                    </span>
+                    <span v-else>{{ part.text }}</span>
+                  </template>
+                </span>
+                <!-- Slot padrão -->
+                <span
+                  v-else
+                  @dblclick="editable ? startEdit(slotProps.item) : undefined"
+                >
+                  <slot
+                    name="label"
+                    v-bind="slotProps"
+                  />
+                </span>
               </template>
               <template #append="slotProps">
                 <slot
@@ -293,6 +523,43 @@ function handleScroll(event: Event): void {
         </div>
       </div>
     </template>
+
+    <!-- ⭐ NOVO: Preview lateral -->
+    <TorqTreeViewPreview
+      v-if="showPreview"
+      :selected-item="selectedItemForPreview"
+      :visible="previewVisible"
+      :position="previewPosition"
+      :width="previewWidth"
+      @preview-opened="(item) => emit('preview-opened', item)"
+      @preview-closed="() => emit('preview-closed')"
+      @update:visible="(visible) => (previewVisible = visible)"
+    >
+      <template #preview-header="{ item }">
+        <slot
+          name="preview-header"
+          :item="item"
+        />
+      </template>
+      <template #preview-content="{ item }">
+        <slot
+          name="preview-content"
+          :item="item"
+        />
+      </template>
+      <template #preview="{ item }">
+        <slot
+          name="preview"
+          :item="item"
+        />
+      </template>
+      <template #preview-footer="{ item }">
+        <slot
+          name="preview-footer"
+          :item="item"
+        />
+      </template>
+    </TorqTreeViewPreview>
   </div>
 </template>
 
@@ -335,5 +602,23 @@ function handleScroll(event: Event): void {
 
 .torq-treeview-transform[data-offset] {
   transform: translateY(attr(data-offset px));
+}
+
+/* ⭐ NOVO: Highlight de busca */
+.highlight {
+  background-color: var(--color-warning-200);
+  color: var(--color-warning-900);
+  padding: 0 2px;
+  border-radius: 2px;
+  transition: opacity 0.3s ease-out;
+}
+
+.highlight-fade-out {
+  opacity: 0.3;
+}
+
+:global(.dark) .highlight {
+  background-color: var(--color-warning-800);
+  color: var(--color-warning-100);
 }
 </style>

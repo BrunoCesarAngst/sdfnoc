@@ -4,6 +4,7 @@ import type { ProductConfig } from "../types/product-config";
 import type { StepSection } from "../types/product-configurator";
 import TorqConfiguratorField from "./TorqConfiguratorField.vue";
 import TorqSection from "./TorqSection.vue";
+import { configuratorSectionRecipe } from "../recipes/configurator-section";
 
 defineOptions({
   name: "TorqConfiguratorSection",
@@ -30,32 +31,11 @@ const emit = defineEmits<{
   (e: "field-change", value: unknown, fieldId: string): void;
 }>();
 
-// Mapeamento de classes de grid para evitar interpolação de strings
-const gridColsClasses: Record<number, string> = {
-  1: "md:grid-cols-1",
-  2: "md:grid-cols-2",
-  3: "md:grid-cols-3",
-  4: "md:grid-cols-4",
-  5: "md:grid-cols-5",
-  6: "md:grid-cols-6",
-};
-
-// Layout da seção
+// Classes CSS geradas pelo recipe (ponto único de verdade)
 const layoutClass = computed(() => {
-  if (props.section.layout === "grid") {
-    const columns = Math.max(1, props.section.columns || 1); // Garantir valor mínimo de 1
-    // Para valores comuns (1-6), usar classes Tailwind
-    // Para valores maiores ou customizados, usar CSS Grid dinâmico
-    if (columns >= 1 && columns <= 6 && gridColsClasses[columns]) {
-      return `grid grid-cols-1 ${gridColsClasses[columns]} gap-4`;
-    }
-    // Para valores maiores ou inválidos, usar CSS Grid com auto-fit e minmax
-    return "grid grid-cols-1 md:grid-cols-[repeat(auto-fit,minmax(250px,1fr))] gap-4";
-  }
-  if (props.section.layout === "column") {
-    return "flex flex-col gap-4";
-  }
-  return "space-y-4";
+  const layout = props.section.layout || "default";
+  const columns = props.section.columns || 1;
+  return configuratorSectionRecipe(layout, columns).join(" ");
 });
 </script>
 

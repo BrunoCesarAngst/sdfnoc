@@ -11,6 +11,7 @@ import TorqIcon from "./TorqIcon.vue";
 import TorqDivider from "./TorqDivider.vue";
 import TorqCard from "./TorqCard.vue";
 import { createEventMapper, type EmitFn } from "../utils/event-mapper";
+import { stepperStepRecipe } from "../recipes/stepper";
 
 defineOptions({
   name: "TorqStepper",
@@ -38,30 +39,29 @@ const { t } = useI18n();
 // Lógica do stepper
 const state = useTorqStepper(props, createEventMapper(emit as EmitFn));
 
-// Classes para o passo
+// Classes para o passo - usa recipe (ponto único de verdade)
 const getStepClasses = (index: number) => {
   const isActive = state.isStepActive(index);
   const isComplete = state.isStepComplete(index);
   const isEditable = state.isStepEditable(index);
+  const isDisabled = props.habilitado === false;
+
+  const recipe = stepperStepRecipe(isActive, isComplete, isDisabled);
 
   return {
-    "torq-stepper-step": true,
-    "torq-stepper-step--active": isActive,
-    "torq-stepper-step--complete": isComplete,
+    [recipe.step[0]]: true,
+    [recipe.step[1] || ""]: recipe.step[1] ? true : false,
+    [recipe.step[2] || ""]: recipe.step[2] ? true : false,
     "torq-stepper-step--editable": isEditable,
-    "torq-stepper-step--disabled": props.habilitado === false,
   };
 };
 
-// Cor do passo
+// Cor do passo - usa recipe
 const getStepColor = (index: number): string => {
-  if (state.isStepActive(index)) {
-    return "text-secondary-600 dark:text-secondary-400";
-  }
-  if (state.isStepComplete(index)) {
-    return "text-primary-600 dark:text-primary-400";
-  }
-  return "text-gray-400 dark:text-gray-500";
+  const isActive = state.isStepActive(index);
+  const isComplete = state.isStepComplete(index);
+  const recipe = stepperStepRecipe(isActive, isComplete, false);
+  return recipe.stepColor.join(" ");
 };
 
 // Ícone do passo

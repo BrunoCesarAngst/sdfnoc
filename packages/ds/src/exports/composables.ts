@@ -38,6 +38,22 @@ export { useTorqTreeView } from "../composables/useTorqTreeView";
 export type { UseTorqTreeViewProps, TorqTreeItem } from "../composables/useTorqTreeView";
 export { useTorqTreeKeyboard } from "../composables/useTorqTreeKeyboard";
 export { useTorqVirtualScroll } from "../composables/useTorqVirtualScroll";
+export { useTorqTreeSearch } from "../composables/useTorqTreeSearch";
+export type {
+  UseTorqTreeSearchOptions,
+  UseTorqTreeSearchReturn,
+  TextPart,
+} from "../composables/useTorqTreeSearch";
+export { useTorqTreeInlineEdit } from "../composables/useTorqTreeInlineEdit";
+export type {
+  UseTorqTreeInlineEditOptions,
+  UseTorqTreeInlineEditReturn,
+} from "../composables/useTorqTreeInlineEdit";
+export { useTorqTreeValidation } from "../composables/useTorqTreeValidation";
+export type {
+  UseTorqTreeValidationOptions,
+  UseTorqTreeValidationReturn,
+} from "../composables/useTorqTreeValidation";
 export { useTorqBreadcrumb } from "../composables/useTorqBreadcrumb";
 
 // Composables de interface
@@ -50,6 +66,7 @@ export type {
   TorqHeaderNavigationItem,
 } from "../composables/useTorqHeader";
 export { useTorqContextMenu } from "../composables/useTorqContextMenu";
+export type { TorqMenuItem } from "../composables/useTorqContextMenu";
 export { useTorqTabs } from "../composables/useTorqTabs";
 export type { TabItem } from "../composables/useTorqTabs";
 export {

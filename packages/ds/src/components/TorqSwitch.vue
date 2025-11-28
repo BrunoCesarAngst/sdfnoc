@@ -153,38 +153,7 @@ defineExpose({
         :aria-describedby="description ? `${state.id}-description` : undefined"
         :aria-invalid="!!state.error.value"
         :disabled="state.isDisabled.value"
-        :class="[
-          // estilos base
-          'relative inline-flex items-center rounded-full transition-all duration-300 ease-in-out',
-          'focus:ring-2 focus:ring-offset-2 focus:outline-none',
-          state.sizeClasses.value.container,
-
-          // estados
-          {
-            // estados marcados
-            'bg-primary-600': state.checked.value && !state.isDisabled.value,
-            'dark:bg-primary-500': state.checked.value && !state.isDisabled.value,
-            'bg-primary-600/50': state.checked.value && state.isDisabled.value,
-            'shadow-md': state.checked.value && !state.isDisabled.value,
-
-            // estados desmarcados
-            'bg-gray-200': !state.checked.value && !state.isDisabled.value,
-            'dark:bg-gray-700': !state.checked.value && !state.isDisabled.value,
-            'bg-gray-100': !state.checked.value && state.isDisabled.value,
-
-            // interativo
-            'cursor-pointer hover:opacity-90': state.isInteractive.value,
-            'cursor-not-allowed': state.isDisabled.value,
-            'cursor-default': state.isReadonly.value,
-
-            // anel de foco
-            'focus:ring-primary-300': !state.error.value,
-            'focus:ring-danger-300': !!state.error.value,
-
-            // erro
-            'ring-danger-300 ring-2 ring-offset-2': !!state.error.value,
-          },
-        ]"
+        :class="state.switchClasses.container"
         @click="state.toggle"
         @keydown="state.onKeydown"
         @focus="state.onFocus"
@@ -192,16 +161,7 @@ defineExpose({
       >
         <!-- Thumb -->
         <span
-          :class="[
-            'inline-block transform rounded-full shadow-xl transition-all duration-300 ease-in-out',
-            state.sizeClasses.value.thumb,
-
-            {
-              [state.sizeClasses.value.translate]: state.checked.value,
-              'translate-x-1': !state.checked.value,
-              'bg-white': true,
-            },
-          ]"
+          :class="state.switchClasses.thumb"
           aria-hidden="true"
         >
           <!-- Loading spinner -->

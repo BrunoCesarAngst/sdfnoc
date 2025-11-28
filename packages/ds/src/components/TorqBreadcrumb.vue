@@ -9,6 +9,7 @@ import { computed, defineComponent, getCurrentInstance, h, onMounted, onUnmounte
 import { logger } from "../utils/error/logger";
 import TorqIcon from "./TorqIcon.vue";
 import type { BreadcrumbItem, TorqBreadcrumbProps } from "./breadcrumb-types";
+import { breadcrumbRecipe } from "../recipes/breadcrumb";
 
 defineOptions({ name: "TorqBreadcrumb" });
 
@@ -50,6 +51,9 @@ const ellipsisRef = ref<globalThis.HTMLElement | null>(null);
 const menuRef = ref<globalThis.HTMLElement | null>(null);
 
 const showCollapsed = computed(() => props.maxItems < props.items.length && props.items.length > 0);
+
+// Classes CSS geradas pelo recipe (ponto único de verdade)
+const recipe = computed(() => breadcrumbRecipe(props.dense));
 
 const visibleItems = computed(() => {
   if (!showCollapsed.value)
@@ -152,19 +156,19 @@ const BreadcrumbItemComponent = defineComponent({
       const itemRecord = props.item as unknown as Record<string, unknown>;
       const icon = itemRecord.icon as string | undefined;
       const label = (itemRecord.label || props.item.label || "") as string;
+      const recipeClasses = breadcrumbRecipe(props.dense);
 
-      return h("div", { class: "flex items-center gap-2" }, [
+      const buttonClasses = [
+        ...recipeClasses.itemButton,
+        ...(props.isLast ? recipeClasses.itemButtonLast : []),
+        ...(isClickable ? recipeClasses.itemButtonClickable : []),
+      ];
+
+      return h("div", { class: recipeClasses.item.join(" ") }, [
         h(
           isClickable ? "button" : "span",
           {
-            class: [
-              "inline-flex items-center gap-1.5 px-2 py-1.5 text-sm bg-transparent border-0 rounded-md cursor-default no-underline transition-all whitespace-nowrap",
-              {
-                "font-medium text-fg": props.isLast,
-                "cursor-pointer text-primary-600 hover:bg-bg-secondary hover:text-primary-700 active:bg-bg-tertiary":
-                  isClickable,
-              },
-            ],
+            class: buttonClasses,
             onClick: isClickable ? handleClick : undefined,
             "aria-current": props.isLast ? "page" : undefined,
             type: isClickable ? "button" : undefined,
@@ -179,7 +183,7 @@ const BreadcrumbItemComponent = defineComponent({
         !props.isLast &&
           h(
             "span",
-            { class: "text-fg-tertiary text-sm select-none", "aria-hidden": "true" },
+            { class: recipeClasses.separator.join(" "), "aria-hidden": "true" },
             props.separator,
           ),
       ]);
@@ -193,11 +197,11 @@ onUnmounted(() => document.removeEventListener("click", handleClickOutside));
 
 <template>
   <nav
-    class="flex items-center"
+    :class="recipe.nav"
     :aria-label="ariaLabel"
     data-testid="torq-breadcrumb"
   >
-    <ol class="m-0 flex list-none flex-wrap items-center gap-1 p-0">
+    <ol :class="recipe.list">
       <template v-if="showCollapsed">
         <li
           v-if="visibleItems.first"
@@ -217,8 +221,7 @@ onUnmounted(() => document.removeEventListener("click", handleClickOutside));
         <li class="relative flex items-center gap-1">
           <button
             ref="ellipsisRef"
-            class="text-fg-secondary hover:bg-bg-secondary hover:text-fg inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-md border-0 bg-transparent p-0 font-medium transition-all"
-            :class="dense ? 'h-7 w-7' : 'h-8 w-8'"
+            :class="recipe.ellipsisButton"
             :aria-label="`Mostrar ${visibleItems.collapsed.length} itens ocultos`"
             data-testid="torq-breadcrumb-ellipsis"
             type="button"
@@ -236,13 +239,13 @@ onUnmounted(() => document.removeEventListener("click", handleClickOutside));
             <div
               v-if="ellipsisMenuOpen"
               ref="menuRef"
-              class="bg-bg border-border torq-breadcrumb-dropdown max-w-[300px] min-w-[200px] overflow-hidden rounded-lg border shadow-lg"
+              :class="recipe.dropdown"
               data-testid="torq-breadcrumb-dropdown"
             >
               <div
                 v-for="(collapsedItem, index) in visibleItems.collapsed"
                 :key="getItemKey(collapsedItem, index)"
-                class="text-fg hover:bg-bg-secondary active:bg-bg-tertiary flex cursor-pointer items-center gap-2 px-4 py-2.5 text-sm transition-[background] duration-150"
+                :class="recipe.dropdownItem"
                 @click="handleCollapsedItemClick(collapsedItem, index)"
               >
                 <TorqIcon
@@ -257,7 +260,7 @@ onUnmounted(() => document.removeEventListener("click", handleClickOutside));
           </Teleport>
 
           <span
-            class="text-fg-tertiary text-sm select-none"
+            :class="recipe.separator"
             aria-hidden="true"
             >{{ separator }}</span>
         </li>

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, useSlots } from "vue";
+import { toolbarRecipe } from "../recipes/toolbar";
 
 defineOptions({
   name: "TorqToolbar",
@@ -36,36 +37,17 @@ const emit = defineEmits<{
   "update:dense": [value: boolean];
 }>();
 
-// computado
+// Classes CSS geradas pelo recipe (ponto único de verdade)
+const recipe = computed(() =>
+  toolbarRecipe(props.variant === "elevated" ? "elevated" : "default", props.dense),
+);
+
 const toolbarClasses = computed(() => {
-  const baseClasses = [
-    "flex items-center justify-between gap-4 px-4 py-3 relative z-10 bg-white dark:bg-gray-900",
-  ];
-
-  const variantClasses = {
-    elevated: ["shadow-[0_2px_4px_rgba(0,0,0,0.1)]"],
-    flat: [],
-  };
-
-  const sizeClasses = props.dense ? ["min-h-[48px] py-2 px-3 gap-3"] : ["min-h-[64px]"];
-
-  const borderClasses = props.bordered ? ["border-b border-gray-200 dark:border-gray-700"] : [];
-
-  const stickyClasses = props.sticky ? ["sticky top-0 z-[100]"] : [];
-
-  return [
-    ...baseClasses,
-    ...variantClasses[props.variant],
-    ...sizeClasses,
-    ...borderClasses,
-    ...stickyClasses,
-  ].join(" ");
+  return recipe.value.toolbarWithExtras(props.bordered, props.sticky).join(" ");
 });
 
 const titleClasses = computed(() => {
-  return props.dense
-    ? "text-lg font-semibold text-gray-900 dark:text-gray-100 whitespace-nowrap overflow-hidden text-ellipsis m-0"
-    : "text-xl font-semibold text-gray-900 dark:text-gray-100 whitespace-nowrap overflow-hidden text-ellipsis m-0";
+  return props.dense ? recipe.value.titleDense.join(" ") : recipe.value.title.join(" ");
 });
 
 // métodos
@@ -92,12 +74,12 @@ defineExpose({
     <!-- Left Section -->
     <div
       v-if="slots.left || slots.title"
-      class="flex min-w-0 flex-[0_1_auto] items-center gap-3"
+      :class="recipe.leftSection"
     >
       <!-- Title/Left Content -->
       <div
         v-if="slots.title || props.title"
-        class="flex items-center gap-2"
+        :class="recipe.titleContainer"
       >
         <slot name="title">
           <h2 :class="titleClasses">

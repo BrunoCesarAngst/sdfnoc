@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, useSlots } from "vue";
+import { useSlots } from "vue";
 import { useTorqBtn, type UseTorqBtnProps } from "../composables/useTorqBtn";
 
 defineOptions({
@@ -21,24 +21,23 @@ const emit = defineEmits<{
   (e: "click", event: MouseEvent): void;
 }>();
 
-// lógica headless (gerenciamento de estado)
-const {
-  isDisabled,
-  handleClick,
-  buttonClasses: btnState,
-} = useTorqBtn(props, (event: string, ...args: unknown[]) => {
-  if (event === "click") emit("click", args[0] as MouseEvent);
-});
+// Lógica headless - composable gerencia estado E gera classes CSS via recipe
+const { isDisabled, handleClick, classes, recipe } = useTorqBtn(
+  props,
+  (event: string, ...args: unknown[]) => {
+    if (event === "click") emit("click", args[0] as MouseEvent);
+  },
+);
 
 const slots = useSlots();
 
-// wrapper para aceitar tanto MouseEvent quanto KeyboardEvent
+// Wrapper para aceitar tanto MouseEvent quanto KeyboardEvent
 const handleButtonClick = (event: MouseEvent | KeyboardEvent): void => {
   if (isDisabled.value) {
     event.preventDefault();
     return;
   }
-  // converter KeyboardEvent para MouseEvent quando necessário
+  // Converter KeyboardEvent para MouseEvent quando necessário
   if (event instanceof KeyboardEvent) {
     const mouseEvent = new MouseEvent("click", {
       bubbles: true,
@@ -50,198 +49,12 @@ const handleButtonClick = (event: MouseEvent | KeyboardEvent): void => {
     handleClick(event);
   }
 };
-
-// apresentação visual - 100% tailwind css com wcag aa compliance
-const buttonClasses = computed(() => {
-  const baseClasses = [
-    "inline-flex",
-    "items-center",
-    "justify-center",
-    "gap-2",
-    "rounded-lg",
-    "font-semibold", // melhor legibilidade
-    "tracking-normal",
-    "transition-all",
-    "duration-200", // animação discreta e rápida (requisito 11)
-    "ease-in-out",
-    "outline-none",
-    "focus-visible:outline-none", // remove outline padrão
-    "focus-visible:ring-4", // ring maior e mais visível (requisito 2)
-    "focus-visible:ring-offset-2",
-    "active:scale-[0.97]", // feedback tátil suave (requisito 1)
-    "leading-tight",
-    "whitespace-nowrap",
-    "select-none", // evita seleção de texto
-  ];
-
-  // cores seguindo wcag aa (≥ 4.5:1 contraste)
-  const variantClasses: Record<NonNullable<UseTorqBtnProps["variant"]>, string[]> = {
-    // primário: ação principal, alta visibilidade (azul adaptativo)
-    primary: [
-      "bg-primary-600",
-      "dark:bg-primary-500",
-      "text-white",
-      "shadow-md",
-      "hover:bg-primary-700", // escurece no modo claro
-      "dark:hover:bg-primary-600", // escurece no modo escuro
-      "hover:shadow-lg",
-      "hover:-translate-y-0.5",
-      "active:translate-y-0",
-      "active:bg-primary-800", // mais escuro no modo claro
-      "dark:active:bg-primary-700", // mais escuro no modo escuro
-      "active:shadow-md",
-      "focus-visible:ring-primary-300",
-      "dark:focus-visible:ring-primary-400",
-      "border-0",
-    ],
-    // secundário: borda/fundo neutro (cinza adaptativo)
-    secondary: [
-      "bg-bg-secondary",
-      "text-fg",
-      "shadow-sm",
-      "hover:bg-bg-tertiary", // escurece ~10%
-      "hover:shadow-md",
-      "hover:-translate-y-0.5",
-      "active:translate-y-0",
-      "active:bg-bg-tertiary",
-      "focus-visible:ring-primary-300",
-      "dark:focus-visible:ring-primary-400",
-      "border-2",
-      "border-border",
-    ],
-    // fantasma: somente texto/borda, neutro
-    ghost: [
-      "bg-transparent",
-      "text-fg",
-      "shadow-none",
-      "hover:bg-bg-secondary",
-      "hover:shadow-sm",
-      "active:bg-bg-tertiary",
-      "focus-visible:ring-primary-300",
-      "dark:focus-visible:ring-primary-400",
-      "border-0",
-    ],
-    // perigo: ações destrutivas (vermelho adaptativo para tema claro/escuro)
-    // Usando error-500 (oklch 0.55) no claro e error-400 (oklch 0.52) no escuro para melhor visibilidade
-    danger: [
-      "bg-error-500",
-      "dark:bg-error-400",
-      "text-white",
-      "shadow-md",
-      "hover:bg-error-600", // escurece no modo claro
-      "dark:hover:bg-error-500", // escurece no modo escuro
-      "hover:shadow-lg",
-      "hover:-translate-y-0.5",
-      "active:translate-y-0",
-      "active:bg-error-700", // mais escuro no modo claro
-      "dark:active:bg-error-600", // mais escuro no modo escuro
-      "active:shadow-md",
-      "focus-visible:ring-error-300",
-      "dark:focus-visible:ring-error-400",
-      "border-0",
-    ],
-    // sucesso: confirmação (verde adaptativo)
-    success: [
-      "bg-success-600",
-      "dark:bg-success-500",
-      "text-white",
-      "shadow-md",
-      "hover:bg-success-700", // escurece no modo claro
-      "dark:hover:bg-success-600", // escurece no modo escuro
-      "hover:shadow-lg",
-      "hover:-translate-y-0.5",
-      "active:translate-y-0",
-      "active:bg-success-800", // mais escuro no modo claro
-      "dark:active:bg-success-700", // mais escuro no modo escuro
-      "active:shadow-md",
-      "focus-visible:ring-success-300",
-      "dark:focus-visible:ring-success-400",
-      "border-0",
-    ],
-    // aviso: risco mas não destrutivo (amarelo adaptativo)
-    warning: [
-      "bg-warning-500",
-      "dark:bg-warning-600",
-      "text-gray-900", // texto escuro para contraste no modo claro
-      "dark:text-gray-50", // texto claro no modo escuro
-      "shadow-md",
-      "hover:bg-warning-600", // escurece no modo claro
-      "dark:hover:bg-warning-700", // escurece no modo escuro
-      "hover:shadow-lg",
-      "hover:-translate-y-0.5",
-      "active:translate-y-0",
-      "active:bg-warning-700", // mais escuro no modo claro
-      "dark:active:bg-warning-800", // mais escuro no modo escuro
-      "active:shadow-md",
-      "focus-visible:ring-warning-300",
-      "dark:focus-visible:ring-warning-400",
-      "border-0",
-    ],
-    // info: informativo (azul info adaptativo)
-    info: [
-      "bg-info-600",
-      "dark:bg-info-500",
-      "text-white",
-      "shadow-md",
-      "hover:bg-info-700", // escurece no modo claro
-      "dark:hover:bg-info-600", // escurece no modo escuro
-      "hover:shadow-lg",
-      "hover:-translate-y-0.5",
-      "active:translate-y-0",
-      "active:bg-info-800", // mais escuro no modo claro
-      "dark:active:bg-info-700", // mais escuro no modo escuro
-      "active:shadow-md",
-      "focus-visible:ring-info-300",
-      "dark:focus-visible:ring-info-400",
-      "border-0",
-    ],
-  };
-
-  // Espaçamento lateral do botão (da borda até o conteúdo) - aplicado APENAS no <button>
-  // O padding horizontal é definido SOMENTE aqui para evitar padding duplo
-  // tamanhos com mínimo de 44x44px (wcag - requisito 5)
-  const sizeClasses: Record<NonNullable<UseTorqBtnProps["size"]>, string[]> = {
-    sm: ["px-4", "py-2.5", "text-sm", "min-h-[44px]"], // pequeno: 16px de espaço lateral esquerdo e direito
-    md: ["px-6", "py-3", "text-base", "min-h-[48px]"], // médio: 24px de espaço lateral esquerdo e direito
-    lg: ["px-10", "py-4", "text-lg", "min-h-[56px]"], // grande: 40px de espaço lateral esquerdo e direito (aumentado para melhor visibilidade)
-  };
-
-  const disabledClasses = isDisabled.value
-    ? [
-        "opacity-50",
-        "cursor-not-allowed",
-        "pointer-events-none",
-        "shadow-none",
-        "transform-none", // remove transformações no disabled
-      ]
-    : ["cursor-pointer", "hover:cursor-pointer"];
-
-  const blockClasses = btnState.value.isBlock ? ["w-full"] : [];
-
-  const loadingClasses = props.loading
-    ? ["relative", "cursor-wait"] // cursor de espera no loading
-    : [];
-
-  // Garantir que as classes de tamanho sejam sempre aplicadas com fallback seguro
-  // Usar props.size diretamente para garantir que o valor correto seja usado
-  const currentSize = (props.size || "md") as NonNullable<UseTorqBtnProps["size"]>;
-  const sizeClassArray = sizeClasses[currentSize] || sizeClasses.md;
-
-  return [
-    ...baseClasses,
-    ...variantClasses[btnState.value.variant as NonNullable<UseTorqBtnProps["variant"]>],
-    ...sizeClassArray,
-    ...disabledClasses,
-    ...blockClasses,
-    ...loadingClasses,
-  ].join(" ");
-});
 </script>
 
 <template>
   <button
     :disabled="isDisabled"
-    :class="buttonClasses"
+    :class="classes"
     :type="type"
     :aria-busy="loading ? 'true' : 'false'"
     :aria-disabled="isDisabled ? 'true' : 'false'"
@@ -258,24 +71,24 @@ const buttonClasses = computed(() => {
     <slot name="prepend" />
     <span
       v-if="!loading || slots.default"
-      class="inline-flex items-center gap-2 text-inherit"
+      :class="recipe.slotContent"
     >
       <slot />
     </span>
     <span
       v-if="loading"
-      class="inline-flex items-center gap-2 text-inherit"
+      :class="recipe.slotContent"
       aria-live="polite"
     >
       <slot name="loading">
         <svg
-          class="h-4 w-4 animate-spin"
+          :class="recipe.spinner"
           fill="none"
           viewBox="0 0 24 24"
           aria-hidden="true"
         >
           <circle
-            class="opacity-25"
+            :class="recipe.spinnerCircle"
             cx="12"
             cy="12"
             r="10"

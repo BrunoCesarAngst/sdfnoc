@@ -29,6 +29,8 @@ export { default as TorqSlider } from "../components/TorqSlider.vue";
 export { default as TorqDataTable } from "../components/TorqDataTable.vue";
 export { default as TorqTreeView } from "../components/TorqTreeView.vue";
 export { default as TorqTreeNode } from "../components/TorqTreeNode.vue";
+export { default as TorqTreeViewPreview } from "../components/TorqTreeViewPreview.vue";
+export { default as TorqTreeViewInlineEdit } from "../components/TorqTreeViewInlineEdit.vue";
 export { default as TorqBreadcrumb } from "../components/TorqBreadcrumb.vue";
 export type { BreadcrumbItem } from "../components/breadcrumb-types";
 export type { TorqHeaderNavigationItem, TorqHeaderLogo } from "../components/TorqHeader.vue";

@@ -2,6 +2,7 @@
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from "vue";
 import { type TabItem } from "../composables/useTorqTabs";
 import TorqIcon from "./TorqIcon.vue";
+import { tabRecipe } from "../recipes/tabs";
 
 defineOptions({
   name: "TorqTabs",
@@ -85,6 +86,30 @@ const isTabActive = (tab: TabItem, index: number): boolean => {
   }
   const tabId = getTabKey(tab, index);
   return tabId === activeTabValue.value;
+};
+
+// Classes CSS geradas pelo recipe (ponto único de verdade) - base recipe para elementos estruturais
+const baseRecipe = computed(() =>
+  tabRecipe(props.variant, props.orientation, false, false, props.dense),
+);
+
+// Função helper para obter classes da tab usando recipe
+const getTabClasses = (tab: TabItem, index: number): string[] => {
+  const active = isTabActive(tab, index);
+  const tabRecipeResult = tabRecipe(
+    props.variant,
+    props.orientation,
+    active,
+    tab.disabled || false,
+    props.dense,
+  );
+
+  return [
+    ...tabRecipeResult.tab,
+    ...(active ? tabRecipeResult.tabActive : []),
+    ...(tab.disabled ? tabRecipeResult.tabDisabled : []),
+    ...(!tab.disabled && !active ? tabRecipeResult.tabHover : []),
+  ];
 };
 
 const handleTabClick = (tab: TabItem, index: number): void => {
@@ -219,10 +244,7 @@ watch(
 
 <template>
   <div
-    class="bg-bg border-border relative flex items-center gap-1 border-b"
-    :class="{
-      'flex-col border-r border-b-0': props.orientation === 'vertical',
-    }"
+    :class="baseRecipe.container"
     :aria-orientation="props.orientation"
     role="tablist"
     data-testid="torq-tabs"
@@ -230,8 +252,10 @@ watch(
     <!-- Scroll Left Button -->
     <button
       v-if="showScrollButtons && canScrollLeft"
-      class="bg-bg border-border text-fg-secondary hover:bg-bg-secondary hover:text-fg inline-flex h-full w-8 cursor-pointer items-center justify-center border-r p-0 transition-all duration-200"
-      :class="props.orientation === 'vertical' ? 'border-r-0 border-l' : ''"
+      :class="[
+        ...baseRecipe.scrollButton,
+        ...(props.orientation === 'vertical' ? baseRecipe.scrollButtonVertical : []),
+      ]"
       aria-label="Scroll left"
       type="button"
       @click="scrollLeft"
@@ -245,30 +269,15 @@ watch(
     <!-- Tabs Container -->
     <div
       ref="tabsContainerRef"
-      class="torq-tabs-container flex-1 overflow-x-auto overflow-y-hidden"
+      :class="baseRecipe.tabsContainer"
       @scroll="updateScrollState"
     >
-      <div class="flex min-w-min items-center gap-2 px-2 py-1">
+      <div :class="baseRecipe.tabsInner">
         <!-- Tab Items -->
         <div
           v-for="(tab, index) in tabs"
           :key="getTabKey(tab, index)"
-          class="text-fg-secondary relative inline-flex cursor-pointer items-center gap-2 rounded-t-lg border border-transparent bg-transparent px-4 py-2.5 text-sm whitespace-nowrap transition-all duration-200 select-none"
-          :class="{
-            'bg-bg border-border border-b-primary-600 text-primary-600 border-b-2 font-semibold shadow-sm':
-              isTabActive(tab, index) && variant === 'tabs',
-            'bg-primary-600 border-primary-600 rounded-full text-white shadow-md':
-              isTabActive(tab, index) && variant === 'pills',
-            'cursor-not-allowed opacity-50': tab.disabled,
-            'hover:bg-bg-secondary hover:text-fg hover:border-border':
-              !tab.disabled && !isTabActive(tab, index) && variant === 'tabs',
-            'hover:bg-primary-50 dark:hover:bg-primary-950 hover:text-primary-600 dark:hover:text-primary-400':
-              !tab.disabled && variant === 'pills' && !isTabActive(tab, index),
-            'hover:bg-primary-700 hover:shadow-lg':
-              isTabActive(tab, index) && variant === 'pills' && !tab.disabled,
-            'focus:ring-primary-500 rounded-lg focus:ring-2 focus:ring-offset-2 focus:outline-none': true,
-            'gap-1.5 px-3 py-1.5 text-[13px]': dense,
-          }"
+          :class="getTabClasses(tab, index)"
           :aria-selected="isTabActive(tab, index)"
           :aria-disabled="tab.disabled"
           :tabindex="isTabActive(tab, index) ? 0 : -1"
@@ -280,7 +289,7 @@ watch(
           <!-- Pinned indicator -->
           <span
             v-if="tab.pinned"
-            class="text-fg-tertiary inline-flex"
+            :class="baseRecipe.pinnedIndicator"
             aria-label="Pinned"
           >
             <TorqIcon
@@ -294,13 +303,12 @@ watch(
             v-if="tab.icon"
             :icon="tab.icon"
             :size="iconSize"
-            class="flex-shrink-0"
+            :class="baseRecipe.tabIcon.join(' ')"
           />
 
           <!-- Tab Label -->
           <span
-            class="overflow-hidden text-ellipsis"
-            :class="dense ? 'torq-tab-label-dense' : 'torq-tab-label'"
+            :class="[...baseRecipe.tabLabel, dense ? 'torq-tab-label-dense' : 'torq-tab-label']"
           >
             {{ getTabLabel(tab) }}
           </span>
@@ -308,7 +316,7 @@ watch(
           <!-- Tab Badge -->
           <span
             v-if="tab.badge"
-            class="bg-danger-600 inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full px-[5px] text-[11px] font-semibold text-white"
+            :class="baseRecipe.tabBadge.join(' ')"
             :aria-label="`${tab.badge} notifications`"
           >
             {{ tab.badge }}
@@ -317,7 +325,7 @@ watch(
           <!-- Modified indicator -->
           <span
             v-if="tab.modified"
-            class="text-primary-600 inline-flex"
+            :class="baseRecipe.modifiedIndicator"
             aria-label="Modified"
           >
             <TorqIcon
@@ -329,7 +337,7 @@ watch(
           <!-- Close Button -->
           <button
             v-if="closable && showCloseButton && !tab.pinned && !tab.disableClose"
-            class="text-fg-tertiary hover:bg-bg-tertiary hover:text-fg ml-0.5 inline-flex h-5 w-5 cursor-pointer items-center justify-center rounded border-0 bg-transparent p-0 transition-all duration-200"
+            :class="baseRecipe.closeButton"
             :aria-label="`Close ${getTabLabel(tab)}`"
             type="button"
             @click.stop="handleTabClose(tab, index)"
@@ -344,7 +352,7 @@ watch(
         <!-- Add Button -->
         <button
           v-if="addable"
-          class="border-border text-fg-secondary hover:bg-bg-secondary hover:border-primary-500 hover:text-primary-600 inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-md border bg-transparent p-0 transition-all duration-200"
+          :class="baseRecipe.addButton"
           aria-label="Add new tab"
           type="button"
           data-testid="torq-tabs-add"
@@ -361,7 +369,7 @@ watch(
     <!-- Scroll Right Button -->
     <button
       v-if="showScrollButtons && canScrollRight"
-      class="bg-bg border-border text-fg-secondary hover:bg-bg-secondary hover:text-fg inline-flex h-full w-8 cursor-pointer items-center justify-center border-0 border-l p-0 transition-all duration-200"
+      :class="baseRecipe.scrollButtonRight"
       aria-label="Scroll right"
       type="button"
       @click="scrollRight"
@@ -376,7 +384,7 @@ watch(
     <button
       v-if="showOverflowMenu && tabs.length > 0"
       ref="overflowButtonRef"
-      class="bg-bg border-border text-fg-secondary hover:bg-bg-secondary hover:text-fg inline-flex h-full w-8 cursor-pointer items-center justify-center border-0 border-l p-0 transition-all duration-200"
+      :class="baseRecipe.scrollButtonRight"
       aria-label="More tabs"
       type="button"
       data-testid="torq-tabs-overflow"
@@ -393,32 +401,32 @@ watch(
       <div
         v-if="overflowMenuOpen"
         ref="overflowMenuRef"
-        class="bg-bg border-border torq-tabs-dropdown max-h-[400px] max-w-[300px] min-w-[200px] overflow-y-auto rounded-lg border p-1 shadow-lg"
+        :class="baseRecipe.dropdown"
         data-testid="torq-tabs-dropdown"
       >
         <div
           v-for="(tab, index) in tabs"
           :key="getTabKey(tab, index)"
-          class="text-fg-secondary flex cursor-pointer items-center gap-2 rounded-md px-3 py-2 text-sm transition-all duration-200"
-          :class="{
-            'bg-primary-50 dark:bg-primary-950 text-primary-600 dark:text-primary-400 font-medium':
-              isTabActive(tab, index),
-            'hover:bg-bg-secondary hover:text-fg': !isTabActive(tab, index),
-          }"
+          :class="[
+            ...baseRecipe.dropdownItem,
+            {
+              'bg-primary-50 dark:bg-primary-950 text-primary-600 dark:text-primary-400 font-medium':
+                isTabActive(tab, index),
+              'hover:bg-bg-secondary hover:text-fg': !isTabActive(tab, index),
+            },
+          ]"
           @click="handleDropdownItemClick(tab, index)"
         >
           <TorqIcon
             v-if="tab.icon"
             :icon="tab.icon"
             :size="16"
-            class="flex-shrink-0"
+            :class="baseRecipe.tabIcon.join(' ')"
           />
-          <span class="flex-1 overflow-hidden text-ellipsis whitespace-nowrap">{{
-            getTabLabel(tab)
-          }}</span>
+          <span :class="baseRecipe.dropdownItemLabel">{{ getTabLabel(tab) }}</span>
           <span
             v-if="tab.badge"
-            class="bg-danger-600 inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full px-[5px] text-[11px] font-semibold text-white"
+            :class="baseRecipe.tabBadge.join(' ')"
           >
             {{ tab.badge }}
           </span>

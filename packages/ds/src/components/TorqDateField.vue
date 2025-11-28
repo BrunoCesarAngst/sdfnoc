@@ -1,7 +1,9 @@
 <script setup lang="ts">
+import { computed } from "vue";
 import { useTorqDateField, type UseTorqDateFieldProps } from "../composables/useTorqDateField";
 import { useI18n } from "../i18n";
 import { createEventMapper, type EmitFn } from "../utils/event-mapper";
+import { formFieldRecipe } from "../recipes/form-field";
 
 interface Props extends UseTorqDateFieldProps {
   locale?: string;
@@ -9,7 +11,7 @@ interface Props extends UseTorqDateFieldProps {
 
 const props = withDefaults(defineProps<Props>(), {
   value: "",
-  habilitado: false,
+  habilitado: true,
   somenteLeitura: false,
   label: "",
   visualizar: "",
@@ -33,6 +35,11 @@ const { t } = useI18n();
 
 // lógica headless (gerenciamento de estado)
 const state = useTorqDateField(props, createEventMapper(emit as EmitFn));
+
+// Classes CSS geradas pelo recipe (ponto único de verdade)
+const inputClasses = computed(() =>
+  formFieldRecipe(false, !state.editavel.value, false, true).input.join(" "),
+);
 </script>
 
 <template>
@@ -60,7 +67,7 @@ const state = useTorqDateField(props, createEventMapper(emit as EmitFn));
         readonly
         :disabled="!state.editavel.value"
         :placeholder="state.placeholder.value"
-        class="text-high disabled:bg-elevated w-full rounded-lg border px-3 py-2 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500 disabled:cursor-not-allowed"
+        :class="inputClasses"
         @click="state.abrirMenu"
       />
 

@@ -11,6 +11,7 @@ import TorqBtn from "./TorqBtn.vue";
 import TorqIcon from "./TorqIcon.vue";
 import TorqAlert from "./TorqAlert.vue";
 import { useI18n } from "../i18n";
+import { productConfiguratorRecipe } from "../recipes/product-configurator";
 
 defineOptions({
   name: "TorqProductConfigurator",
@@ -72,7 +73,7 @@ watch(
       configurator.productData.value = { ...newValue };
     }
   },
-  { deep: true }
+  { deep: true },
 );
 
 watch(
@@ -80,7 +81,7 @@ watch(
   (newValue) => {
     emit("update:modelValue", { ...newValue });
   },
-  { deep: true }
+  { deep: true },
 );
 
 // Converter steps para formato do stepper
@@ -123,6 +124,9 @@ const fieldWarnings = computed(() => {
   // Implementar mapeamento de avisos por campo se necessário
   return warnings;
 });
+
+// Classes CSS geradas pelo recipe (ponto único de verdade)
+const recipe = computed(() => productConfiguratorRecipe());
 </script>
 
 <template>
@@ -130,14 +134,24 @@ const fieldWarnings = computed(() => {
     <!-- Header -->
     <div class="flex items-center justify-between">
       <div>
-        <h1 class="text-2xl font-bold text-gray-900 dark:text-gray-100">{{ title }}</h1>
-        <p v-if="currentStepConfig" class="text-sm text-gray-600 dark:text-gray-400 mt-1">
+        <h1 :class="recipe.title">{{ title }}</h1>
+        <p
+          v-if="currentStepConfig"
+          :class="recipe.subtitle"
+        >
           {{ currentStepConfig.description }}
         </p>
       </div>
-      <div v-if="mode === 'view'" class="flex items-center gap-2">
-        <TorqIcon icon="mdi:eye" size="20" class="text-gray-500" />
-        <span class="text-sm text-gray-600 dark:text-gray-400">Modo visualização</span>
+      <div
+        v-if="mode === 'view'"
+        :class="recipe.viewModeContainer"
+      >
+        <TorqIcon
+          icon="mdi:eye"
+          size="20"
+          :class="recipe.viewModeIcon"
+        />
+        <span :class="recipe.viewModeText">Modo visualização</span>
       </div>
     </div>
 
@@ -153,7 +167,10 @@ const fieldWarnings = computed(() => {
     />
 
     <!-- Alertas de validação da etapa atual -->
-    <div v-if="currentStepErrors.length > 0 || currentStepWarnings.length > 0" class="space-y-2">
+    <div
+      v-if="currentStepErrors.length > 0 || currentStepWarnings.length > 0"
+      class="space-y-2"
+    >
       <TorqAlert
         v-for="(error, index) in currentStepErrors"
         :key="`error-${index}`"
@@ -183,28 +200,41 @@ const fieldWarnings = computed(() => {
     </TorqCard>
 
     <!-- Footer com botões de navegação -->
-    <div
-      class="flex items-center justify-between pt-4 border-t border-gray-200 dark:border-gray-700"
-    >
-      <div class="flex items-center gap-3">
+    <div :class="recipe.footer">
+      <div :class="recipe.footerLeft">
         <TorqBtn
           variant="ghost"
           size="lg"
           :disabled="!configurator.canGoBack || mode === 'view'"
           @click="configurator.previousStep"
         >
-          <TorqIcon icon="mdi:chevron-left" size="20" class="mr-2" />
+          <TorqIcon
+            icon="mdi:chevron-left"
+            size="20"
+            class="mr-2"
+          />
           {{ t("common.previous" as any) || "Anterior" }}
         </TorqBtn>
-        <TorqBtn v-if="mode !== 'view'" variant="ghost" size="lg" @click="configurator.cancel">
+        <TorqBtn
+          v-if="mode !== 'view'"
+          variant="ghost"
+          size="lg"
+          @click="configurator.cancel"
+        >
           {{ t("common.cancel") }}
         </TorqBtn>
       </div>
 
-      <div class="flex items-center gap-3">
+      <div :class="recipe.footerRight">
         <!-- Informações de validação -->
-        <div v-if="!configurator.isValid" class="flex items-center gap-2 text-sm text-warning-600">
-          <TorqIcon icon="mdi:alert" size="16" />
+        <div
+          v-if="!configurator.isValid"
+          class="text-warning-600 flex items-center gap-2 text-sm"
+        >
+          <TorqIcon
+            icon="mdi:alert"
+            size="16"
+          />
           <span>Existem erros de validação</span>
         </div>
 
@@ -217,7 +247,11 @@ const fieldWarnings = computed(() => {
           @click="configurator.nextStep"
         >
           {{ t("common.next") }}
-          <TorqIcon icon="mdi:chevron-right" size="20" class="ml-2" />
+          <TorqIcon
+            icon="mdi:chevron-right"
+            size="20"
+            class="ml-2"
+          />
         </TorqBtn>
 
         <!-- Botão salvar -->
@@ -228,7 +262,11 @@ const fieldWarnings = computed(() => {
           :disabled="!configurator.isValid || mode === 'view'"
           @click="configurator.save"
         >
-          <TorqIcon icon="mdi:content-save" size="20" class="mr-2" />
+          <TorqIcon
+            icon="mdi:content-save"
+            size="20"
+            class="mr-2"
+          />
           {{ t("common.save") }}
         </TorqBtn>
       </div>

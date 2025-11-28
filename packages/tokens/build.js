@@ -10,7 +10,13 @@ const fs = require("fs");
 const path = require("path");
 
 // Lista de arquivos CSS que devem ser copiados
-const FILES_TO_COPY = ["primitives.css", "semantic-tokens.css", "tailwind-theme.css", "tokens.css"];
+const FILES_TO_COPY = [
+  "primitives.css",
+  "semantic-tokens.css",
+  "component-tokens.css",
+  "tailwind-theme.css",
+  "tokens.css",
+];
 
 // Diretórios
 const SRC_DIR = path.join(__dirname, "src");

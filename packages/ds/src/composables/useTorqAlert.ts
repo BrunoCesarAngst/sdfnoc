@@ -1,4 +1,5 @@
 import { type ComputedRef, computed } from "vue";
+import { alertRecipe } from "../recipes/alert";
 
 export interface UseTorqAlertProps {
   variant?: "info" | "success" | "warning" | "error";
@@ -16,6 +17,7 @@ export interface UseTorqAlertReturn {
   role: ComputedRef<"alert" | "status">;
   ariaLive: ComputedRef<"assertive" | "polite">;
   handleClose: () => void;
+  recipe: ComputedRef<ReturnType<typeof alertRecipe>>;
 }
 
 /**
@@ -42,7 +44,7 @@ export interface UseTorqAlertReturn {
  */
 export function useTorqAlert(
   props: UseTorqAlertProps,
-  emit: (event: string, ...args: unknown[]) => void
+  emit: (event: string, ...args: unknown[]) => void,
 ): UseTorqAlertReturn {
   // Mapeamento de ícones por variante
   const variantIcons = {
@@ -55,20 +57,13 @@ export function useTorqAlert(
   // Ícone baseado na variante
   const icon = computed(() => variantIcons[props.variant || "info"]);
 
-  // Classes semânticas para o alerta (cores vêm de CSS vars)
-  const alertClasses = computed(() => {
-    const variant = props.variant || "info";
-    return [
-      "torq-alert",
-      `torq-alert--${variant}`,
-    ];
-  });
+  // Classes CSS geradas pelo recipe (ponto único de verdade)
+  const recipe = computed(() => alertRecipe(props.variant || "info"));
 
-  // Classes para o ícone (cor vem de CSS vars)
-  const iconClasses = computed(() => {
-    const variant = props.variant || "info";
-    return `torq-alert__icon torq-alert__icon--${variant}`;
-  });
+  const alertClasses = computed(() => recipe.value.container);
+
+  // Classes para o ícone
+  const iconClasses = computed(() => recipe.value.icon.join(" "));
 
   // Atributos de acessibilidade
   const role = computed<"alert" | "status">(() => {
@@ -93,6 +88,6 @@ export function useTorqAlert(
     role,
     ariaLive,
     handleClose,
+    recipe,
   };
 }
-

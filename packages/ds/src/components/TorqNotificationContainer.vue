@@ -4,6 +4,7 @@ import TorqAlert from "./TorqAlert.vue";
 import TorqIcon from "./TorqIcon.vue";
 import type { Notification, NotificationVariant } from "../composables/useTorqNotifications";
 import { getGlobalNotifications } from "../utils/notifications";
+import { notificationContainerRecipe } from "../recipes/notification-container";
 
 export interface TorqNotificationContainerProps {
   /** Prop opcional - se não fornecida, usa a instância global */
@@ -85,12 +86,15 @@ function handleClose(id: string) {
   globalNotifications.remove(id);
   emit("close", id);
 }
+
+// Classes CSS geradas pelo recipe (ponto único de verdade)
+const recipe = computed(() => notificationContainerRecipe());
 </script>
 
 <template>
   <Teleport to="body">
     <div
-      class="pointer-events-none fixed"
+      :class="recipe.container"
       :style="containerStyle"
       role="region"
       aria-live="polite"
@@ -100,7 +104,7 @@ function handleClose(id: string) {
       <TransitionGroup
         name="notification"
         tag="div"
-        class="flex w-[calc(100vw-var(--spacing-4))] max-w-[calc(100vw-var(--spacing-4))] min-w-[280px] flex-col gap-2 sm:max-w-[420px] sm:min-w-[320px]"
+        :class="recipe.wrapper"
       >
         <div
           v-for="notification in notificationsList"

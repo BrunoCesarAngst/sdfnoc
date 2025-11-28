@@ -334,6 +334,12 @@ const router = createRouter({
       meta: { title: "Detalhe de Regra - Torq Playground" },
     },
     {
+      path: "/torq/editor-regras",
+      name: "torq-editor-regras",
+      component: () => import("../pages/torq/EditorRegrasPage.vue"),
+      meta: { title: "Editor de Regras - Torq Playground" },
+    },
+    {
       path: "/torq/configs",
       name: "torq-configs",
       component: () => import("../pages/ConfigsPreview.vue"),

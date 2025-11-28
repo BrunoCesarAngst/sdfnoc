@@ -1,4 +1,5 @@
 import { type ComputedRef, computed } from "vue";
+import { buttonRecipe } from "../recipes/button";
 
 export interface UseTorqBtnProps {
   variant?: "primary" | "secondary" | "ghost" | "danger" | "success" | "warning" | "info";
@@ -16,6 +17,8 @@ export interface UseTorqBtnEmits {
 export interface UseTorqBtnReturn {
   isDisabled: ComputedRef<boolean>;
   handleClick: (event: MouseEvent) => void;
+  classes: ComputedRef<string>;
+  recipe: ComputedRef<ReturnType<typeof buttonRecipe>>;
   buttonClasses: ComputedRef<{
     variant: string;
     size: string;
@@ -27,7 +30,7 @@ export interface UseTorqBtnReturn {
 
 export function useTorqBtn(
   props: UseTorqBtnProps,
-  emit: (event: string, ...args: unknown[]) => void
+  emit: (event: string, ...args: unknown[]) => void,
 ): UseTorqBtnReturn {
   const isDisabled = computed(() => !!(props.disabled || props.loading));
 
@@ -39,6 +42,13 @@ export function useTorqBtn(
     emit("click", event);
   };
 
+  // Classes CSS geradas pelo recipe (ponto único de verdade)
+  const recipe = computed(() =>
+    buttonRecipe(props.variant, props.size, isDisabled.value, props.loading, props.block),
+  );
+  const classes = computed(() => recipe.value.button.join(" "));
+
+  // Manter buttonClasses para compatibilidade (se necessário)
   const buttonClasses = computed(() => ({
     variant: props.variant || "primary",
     size: props.size || "md",
@@ -50,6 +60,8 @@ export function useTorqBtn(
   return {
     isDisabled,
     handleClick,
+    classes,
+    recipe,
     buttonClasses,
   };
 }

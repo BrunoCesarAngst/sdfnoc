@@ -39,6 +39,7 @@ import { Icon } from "@iconify/vue";
 import { computed } from "vue";
 
 import { iconRegistry } from "../utils/icons";
+import { iconRecipe } from "../recipes/icon";
 
 export interface Props {
   /**
@@ -180,6 +181,10 @@ const computedAriaHidden = computed((): boolean => {
   }
   return false;
 });
+
+// Classes CSS geradas pelo recipe (ponto único de verdade)
+const recipe = computed(() => iconRecipe());
+const iconClasses = computed(() => recipe.value.icon.join(" "));
 </script>
 
 <template>
@@ -189,10 +194,7 @@ const computedAriaHidden = computed((): boolean => {
     :icon="iconifyIcon"
     :width="computedSize"
     :height="computedSize"
-    :class="[
-      'torq-icon-transform inline-block flex-shrink-0 align-middle transition-transform duration-200',
-      computedClass,
-    ]"
+    :class="[iconClasses, computedClass]"
     :data-rotate="props.rotate && props.rotate !== 0 ? props.rotate : undefined"
     :data-flip-h="props.flipH ? 'true' : undefined"
     :data-flip-v="props.flipV ? 'true' : undefined"
@@ -206,10 +208,7 @@ const computedAriaHidden = computed((): boolean => {
   <!-- Registry ou Path direto (SVG customizado) -->
   <svg
     v-else-if="iconType === 'path' || iconType === 'registry'"
-    :class="[
-      'torq-icon-transform inline-block flex-shrink-0 align-middle transition-transform duration-200',
-      computedClass,
-    ]"
+    :class="[iconClasses, computedClass]"
     :data-rotate="props.rotate && props.rotate !== 0 ? props.rotate : undefined"
     :data-flip-h="props.flipH ? 'true' : undefined"
     :data-flip-v="props.flipV ? 'true' : undefined"

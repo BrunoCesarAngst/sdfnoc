@@ -7,6 +7,7 @@
 import { ref, computed, watch, type Ref, type ComputedRef } from "vue";
 import { z, type ZodSchema } from "zod";
 import { generateId } from "../utils/id-generator";
+import { inputRecipe } from "../recipes/input";
 
 // ==================== types ====================
 
@@ -96,6 +97,7 @@ export interface UseTorqInputState {
   characterCount: ComputedRef<number>;
   hasError: ComputedRef<boolean>;
   showClearButton: ComputedRef<boolean>;
+  classes: ComputedRef<string>;
 
   // métodos
   handleInput: (event: Event) => void;
@@ -172,6 +174,13 @@ export function useTorqInput(
   const showClearButton = computed((): boolean => {
     return !!(props.clearable && !isDisabled.value && !isReadonly.value && displayValue.value);
   });
+
+  // Classes CSS geradas pelo recipe (ponto único de verdade)
+  const classes = computed(() =>
+    inputRecipe(computedVariant.value, props.size || "md", isDisabled.value, isReadonly.value).join(
+      " ",
+    ),
+  );
 
   // ===== métodos =====
 
@@ -334,6 +343,7 @@ export function useTorqInput(
     characterCount,
     hasError,
     showClearButton,
+    classes,
 
     // métodos
     handleInput,

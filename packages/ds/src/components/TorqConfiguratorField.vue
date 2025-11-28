@@ -18,6 +18,7 @@ import TorqCard from "./TorqCard.vue";
 import TorqToolbar from "./TorqToolbar.vue";
 import type { DataTableColumn } from "../composables/useTorqDataTable";
 import { getValueByPath, setValueByPath } from "../utils/object-path";
+import { configuratorFieldRecipe } from "../recipes/configurator-field";
 
 defineOptions({
   name: "TorqConfiguratorField",
@@ -43,6 +44,9 @@ const emit = defineEmits<{
   (e: "update:modelValue", value: ProductConfig): void;
   (e: "change", value: unknown, field: StepField, fieldId?: string): void;
 }>();
+
+// Classes CSS geradas pelo recipe (ponto único de verdade)
+const recipe = computed(() => configuratorFieldRecipe());
 
 // Obter valor do campo com type casting apropriado
 const fieldValue = computed<unknown>({
@@ -375,7 +379,10 @@ const formFields = computed(() => {
 </script>
 
 <template>
-  <div v-if="isVisible" class="torq-configurator-field">
+  <div
+    v-if="isVisible"
+    class="torq-configurator-field"
+  >
     <!-- Campo de texto -->
     <TorqTextField
       v-if="props.field.type === 'text'"
@@ -459,22 +466,33 @@ const formFields = computed(() => {
     />
 
     <!-- Campo lista -->
-    <div v-else-if="props.field.type === 'list'" class="torq-configurator-list">
-      <TorqCard class="p-0 overflow-hidden">
-        <TorqToolbar :title="props.field.label" variant="elevated">
+    <div
+      v-else-if="props.field.type === 'list'"
+      :class="recipe.listContainer"
+    >
+      <TorqCard :class="recipe.listCard">
+        <TorqToolbar
+          :title="props.field.label"
+          variant="elevated"
+        >
           <template #title>
-            <div class="flex flex-col">
-              <span class="text-lg font-semibold text-torq-neutral-900">{{
-                props.field.label
-              }}</span>
-              <span v-if="props.field.hint" class="text-sm text-torq-neutral-500">{{
-                props.field.hint
-              }}</span>
+            <div :class="recipe.listHeader">
+              <span :class="recipe.listTitle">{{ props.field.label }}</span>
+              <span
+                v-if="props.field.hint"
+                :class="recipe.listHint"
+                >{{ props.field.hint }}</span>
             </div>
           </template>
           <template #actions>
-            <TorqBtn variant="primary" @click="handleListCreate">
-              <TorqIcon icon="mdi:plus" class="mr-2" />
+            <TorqBtn
+              variant="primary"
+              @click="handleListCreate"
+            >
+              <TorqIcon
+                icon="mdi:plus"
+                class="mr-2"
+              />
               Adicionar
             </TorqBtn>
           </template>
@@ -487,25 +505,31 @@ const formFields = computed(() => {
           :item-key="'id'"
           hide-toolbar
           hide-search
-          class="border-x border-b border-border rounded-b-xl overflow-hidden"
+          class="border-border overflow-hidden rounded-b-xl border-x border-b"
         >
           <template #cell-__actions__="{ row }">
             <div class="flex items-center justify-end gap-1">
               <TorqBtn
                 size="sm"
                 variant="ghost"
-                class="min-w-[32px] h-8"
+                class="h-8 min-w-[32px]"
                 @click="handleListEdit(row as Record<string, unknown>)"
               >
-                <TorqIcon icon="mdi:pencil" size="18" />
+                <TorqIcon
+                  icon="mdi:pencil"
+                  size="18"
+                />
               </TorqBtn>
               <TorqBtn
                 size="sm"
                 variant="ghost"
-                class="min-w-[32px] h-8"
+                class="h-8 min-w-[32px]"
                 @click="handleListDelete((row as Record<string, unknown>).id as string | number)"
               >
-                <TorqIcon icon="mdi:delete" size="18" />
+                <TorqIcon
+                  icon="mdi:delete"
+                  size="18"
+                />
               </TorqBtn>
             </div>
           </template>
@@ -519,7 +543,10 @@ const formFields = computed(() => {
         width="600px"
       >
         <div class="space-y-4">
-          <template v-for="formField in formFields" :key="formField.id">
+          <template
+            v-for="formField in formFields"
+            :key="formField.id"
+          >
             <TorqTextField
               v-if="formField.tipo === 'text'"
               v-model="formData[formField.value] as string | number | null | undefined"
@@ -544,20 +571,36 @@ const formFields = computed(() => {
 
         <template #footer>
           <div class="flex justify-end gap-2">
-            <TorqBtn variant="ghost" @click="handleListCancel">Cancelar</TorqBtn>
-            <TorqBtn variant="primary" @click="handleListSave">Salvar</TorqBtn>
+            <TorqBtn
+              variant="ghost"
+              @click="handleListCancel"
+            >
+              Cancelar
+            </TorqBtn>
+            <TorqBtn
+              variant="primary"
+              @click="handleListSave"
+            >
+              Salvar
+            </TorqBtn>
           </div>
         </template>
       </TorqDialog>
     </div>
 
     <!-- Campo árvore (placeholder - será implementado depois) -->
-    <div v-else-if="props.field.type === 'tree'" class="p-4 border rounded-lg">
+    <div
+      v-else-if="props.field.type === 'tree'"
+      class="rounded-lg border p-4"
+    >
       <p class="text-sm text-gray-600">{{ props.field.label }} (Árvore - em desenvolvimento)</p>
     </div>
 
     <!-- Erros de validação -->
-    <div v-if="props.errors && props.errors.length > 0" class="mt-1">
+    <div
+      v-if="props.errors && props.errors.length > 0"
+      class="mt-1"
+    >
       <TorqAlert
         v-for="(error, index) in props.errors"
         :key="`error-${index}`"
@@ -569,7 +612,10 @@ const formFields = computed(() => {
     </div>
 
     <!-- Avisos de validação -->
-    <div v-if="props.warnings && props.warnings.length > 0" class="mt-1">
+    <div
+      v-if="props.warnings && props.warnings.length > 0"
+      class="mt-1"
+    >
       <TorqAlert
         v-for="(warning, index) in props.warnings"
         :key="`warning-${index}`"

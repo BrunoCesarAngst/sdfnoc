@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, useSlots } from "vue";
+import { cardRecipe, type CardPadding } from "../recipes/card";
 
 defineOptions({
   name: "TorqCard",
@@ -31,42 +32,29 @@ const emit = defineEmits<{
   click: [event: MouseEvent];
 }>();
 
-const { title, subtitle, padding, clickable } = props;
+const { title, subtitle, clickable } = props;
 
-// classes dinâmicas baseadas em props
-const paddingClasses = {
-  none: "p-0",
-  sm: "p-4",
-  md: "p-6",
-  lg: "p-8",
-};
+// Classes CSS geradas pelo recipe (ponto único de verdade)
+const recipe = computed(() => {
+  const recipeResult = cardRecipe(
+    props.variant,
+    (props.padding === "none" ? "sm" : props.padding) as CardPadding,
+    props.clickable,
+  );
 
-// classes de variante com sistema de elevação
-const variantClasses = computed(() => {
-  const base = [
-    "rounded-lg",
-    "border",
-    "transition-all",
-    "duration-200",
-    "bg-white",
-    "border-gray-200",
-  ];
+  // Se padding é "none", remover padding do recipe e adicionar p-0
+  if (props.padding === "none") {
+    return {
+      ...recipeResult,
+      card: [...recipeResult.card.filter((c) => !c.startsWith("p-")), "p-0"],
+    };
+  }
 
-  // suporte ao modo escuro
-  const dark = ["dark:bg-gray-800", "dark:border-gray-700"];
-
-  const variantSpecific = {
-    default: ["shadow-sm"],
-    elevated: ["shadow-md", "hover:shadow-lg"],
-    outlined: ["shadow-none"],
-  };
-
-  const clickableClasses = props.clickable
-    ? ["cursor-pointer", "hover:shadow-md", "hover:-translate-y-0.5", "active:translate-y-0"]
-    : [];
-
-  return [...base, ...dark, ...variantSpecific[props.variant], ...clickableClasses];
+  return recipeResult;
 });
+
+const classes = computed(() => recipe.value.card.join(" "));
+const footerClasses = computed(() => recipe.value.footer.join(" "));
 
 function handleKeydown(event: KeyboardEvent) {
   if (props.clickable && (event.key === "Enter" || event.key === " ")) {
@@ -91,7 +79,7 @@ const slots = useSlots();
 
 <template>
   <div
-    :class="[...variantClasses, paddingClasses[padding]]"
+    :class="classes"
     data-component="card"
     data-testid="torq-card"
     role="article"
@@ -103,7 +91,7 @@ const slots = useSlots();
     <!-- Media slot (imagens/mídia no topo) -->
     <div
       v-if="slots.media"
-      class="-mx-4 -mt-4 mb-4 overflow-hidden first:rounded-t-lg"
+      :class="recipe.media"
     >
       <slot name="media" />
     </div>
@@ -111,22 +99,22 @@ const slots = useSlots();
     <!-- Header opcional -->
     <header
       v-if="title || subtitle || slots.header || slots.actions"
-      class="flex items-start justify-between gap-4"
+      :class="recipe.header"
     >
-      <div class="flex-1">
+      <div :class="recipe.headerContent">
         <div
           v-if="title || subtitle"
-          class="mb-4"
+          :class="recipe.titleContainer"
         >
           <h3
             v-if="title"
-            class="ds-text-h4 text-fg font-semibold"
+            :class="recipe.title"
           >
             {{ title }}
           </h3>
           <p
             v-if="subtitle"
-            class="ds-text-body-sm text-fg-secondary mt-1"
+            :class="recipe.subtitle"
           >
             {{ subtitle }}
           </p>
@@ -136,21 +124,21 @@ const slots = useSlots();
       <!-- Actions slot (botões/menus no header) -->
       <div
         v-if="slots.actions"
-        class="flex flex-shrink-0 items-center gap-2"
+        :class="recipe.actions"
       >
         <slot name="actions" />
       </div>
     </header>
 
     <!-- Conteúdo principal -->
-    <div class="text-fg">
+    <div :class="recipe.content">
       <slot />
     </div>
 
     <!-- Footer opcional -->
     <footer
       v-if="slots.footer"
-      class="mt-4 border-t border-gray-200 pt-4 dark:border-gray-700"
+      :class="footerClasses"
     >
       <slot name="footer" />
     </footer>

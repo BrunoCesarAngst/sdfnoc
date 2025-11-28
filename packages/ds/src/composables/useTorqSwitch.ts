@@ -1,6 +1,7 @@
 import { ref, watch, onMounted, computed } from "vue";
 import { z, type ZodSchema } from "zod";
 import { generateId } from "../utils/id-generator";
+import { switchRecipe } from "../recipes/switch";
 
 export interface UseTorqSwitchProps {
   modelValue?: boolean;
@@ -46,7 +47,18 @@ export function useTorqSwitch(
     return !isDisabled.value && !isReadonly.value;
   });
 
-  // tamanhos
+  // Classes CSS geradas pelo recipe (ponto único de verdade)
+  const switchClasses = computed(() =>
+    switchRecipe(
+      props.size || "md",
+      checked.value,
+      isDisabled.value,
+      isReadonly.value,
+      !!error.value,
+    ),
+  );
+
+  // Manter sizeClasses para compatibilidade (usado no template)
   const sizeClasses = computed(() => {
     const sizes = {
       sm: {
@@ -168,6 +180,7 @@ export function useTorqSwitch(
     isDisabled,
     isReadonly,
     isInteractive,
+    switchClasses,
     sizeClasses,
 
     // métodos

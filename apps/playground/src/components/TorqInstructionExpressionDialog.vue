@@ -30,7 +30,7 @@ const props = withDefaults(
     parentLabel: null,
     editing: false,
     initialValue: () => ({}),
-  }
+  },
 );
 
 const emit = defineEmits<{
@@ -40,13 +40,31 @@ const emit = defineEmits<{
 }>();
 
 const atributoId = ref<number | string | "">(props.initialValue.atributoId ?? "");
-const operador = ref(props.initialValue.operador ?? OPERADORES[0]);
+const operadorValor = ref<string>(props.initialValue.operador ?? OPERADORES[0]);
 const valor = ref(props.initialValue.valor ?? "");
 const comentario = ref(props.initialValue.comentario ?? "");
 const comentado = ref(props.initialValue.comentado ?? false);
 const erro = ref<string | null>(null);
 
 const operadoresLista = OPERADORES.map((op) => ({ id: op, nome: op }));
+
+// TorqComboField sempre espera um objeto como modelValue, mesmo com returnObject: false
+// O returnObject: false apenas afeta o que é emitido, não o que é recebido
+const operador = computed({
+  get: () => {
+    const opStr = operadorValor.value;
+    return operadoresLista.find((op) => op.id === opStr) ?? operadoresLista[0];
+  },
+  set: (val: { id: string; nome: string } | null) => {
+    // Quando returnObject: false, o componente emite apenas o valor (string)
+    // Mas pode receber o objeto completo quando selecionado
+    if (val && typeof val === "object" && "id" in val) {
+      operadorValor.value = val.id;
+    } else if (typeof val === "string") {
+      operadorValor.value = val;
+    }
+  },
+});
 
 const itensAtributos = computed(() => [
   { id: "", nome: "Sem atributo (texto livre)" },
@@ -56,11 +74,11 @@ const itensAtributos = computed(() => [
 const atributoSelecionado = computed(() =>
   atributoId.value === ""
     ? null
-    : ((props.atributos ?? []).find((attr) => attr.id === atributoId.value) ?? null)
+    : ((props.atributos ?? []).find((attr) => attr.id === atributoId.value) ?? null),
 );
 
 const podeConfirmar = computed(() => {
-  if (!operador.value.trim()) return false;
+  if (!operadorValor.value || !operadorValor.value.trim()) return false;
   if (valor.value.trim().length === 0) return false;
   return true;
 });
@@ -70,16 +88,16 @@ watch(
   (aberto) => {
     if (!aberto) return;
     atributoId.value = props.initialValue.atributoId ?? "";
-    operador.value = props.initialValue.operador ?? OPERADORES[0];
+    operadorValor.value = props.initialValue.operador ?? OPERADORES[0];
     valor.value = props.initialValue.valor ?? "";
     comentario.value = props.initialValue.comentario ?? "";
     comentado.value = props.initialValue.comentado ?? false;
     erro.value = null;
   },
-  { immediate: true }
+  { immediate: true },
 );
 
-watch([atributoId, operador, valor], () => {
+watch([atributoId, operadorValor, valor], () => {
   if (erro.value) erro.value = null;
 });
 
@@ -98,14 +116,15 @@ function confirmar() {
   const valorLimpo = valor.value.trim();
   const atributoIdValor = atributoId.value === "" ? null : (atributoId.value as number | string);
   const nomeAtributo = atributoSelecionado.value?.nome ?? "Expressão";
+  const operadorStr = operadorValor.value;
   const trecho = atributoSelecionado.value
-    ? `${nomeAtributo} ${operador.value} ${valorLimpo}`
+    ? `${nomeAtributo} ${operadorStr} ${valorLimpo}`
     : valorLimpo;
   const label = trecho.startsWith("Se") ? trecho : `Se ${trecho}`;
   const payload: TorqExpressionResult = {
     atributoId: atributoIdValor,
     atributoNome: atributoSelecionado.value?.nome,
-    operador: operador.value,
+    operador: operadorStr,
     valor: valorLimpo,
     comentario: comentario.value.trim() || undefined,
     comentado: comentado.value,
@@ -128,7 +147,11 @@ function confirmar() {
     @cancel="fechar(false)"
   >
     <div class="space-y-4">
-      <TorqAlert v-if="parentLabel" variant="info" class="text-sm">
+      <TorqAlert
+        v-if="parentLabel"
+        variant="info"
+        class="text-sm"
+      >
         Inserindo como filho de <strong>{{ parentLabel }}</strong>
       </TorqAlert>
 
@@ -147,6 +170,7 @@ function confirmar() {
           item-text="nome"
           item-value="id"
           label="Operador"
+          :return-object="false"
           required
         />
         <TorqInput
@@ -166,9 +190,15 @@ function confirmar() {
         />
       </div>
 
-      <TorqCheckbox v-model="comentado" label="Marcar instrução como comentada" />
+      <TorqCheckbox
+        v-model="comentado"
+        label="Marcar instrução como comentada"
+      />
 
-      <TorqAlert v-if="erro" variant="error">
+      <TorqAlert
+        v-if="erro"
+        variant="error"
+      >
         {{ erro }}
       </TorqAlert>
     </div>

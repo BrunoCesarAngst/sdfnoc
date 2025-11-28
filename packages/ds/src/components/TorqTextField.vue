@@ -22,7 +22,7 @@ export interface TorqTextFieldProps extends UseTorqTextFieldProps {
 
 const props = withDefaults(defineProps<TorqTextFieldProps>(), {
   value: "",
-  habilitado: false,
+  habilitado: true,
   readonly: false,
   label: "",
   name: "",
@@ -72,45 +72,64 @@ const inputVariant = computed((): InputVariant => {
   return "default";
 });
 
-// classes do container (100% tailwind)
+// Classes do container - simplificado (o input interno já usa recipe)
 const containerClasses = computed(() => {
-  const baseClasses = [
+  const base = [
     "relative",
     "flex",
     "items-center",
     "rounded-md",
     "border",
     "bg-white",
+    "dark:bg-gray-800",
     "transition-all",
     "duration-200",
   ];
 
-  const sizeClasses = {
+  const sizes = {
     sm: "h-8",
     md: "h-10",
     lg: "h-12",
   };
 
-  const variantClasses: Record<InputVariant, string[]> = {
+  const variants: Record<InputVariant, string[]> = {
     default: [
       "border-gray-300",
+      "dark:border-gray-600",
       "focus-within:border-primary-500",
+      "dark:focus-within:border-primary-400",
       "focus-within:ring-2",
       "focus-within:ring-primary-300",
+      "dark:focus-within:ring-primary-800",
     ],
-    success: ["border-success-500", "ring-2", "ring-success-300"],
-    warning: ["border-warning-500", "ring-2", "ring-warning-300"],
-    error: ["border-danger-600", "ring-2", "ring-danger-300"],
+    success: [
+      "border-success-500",
+      "dark:border-success-400",
+      "ring-2",
+      "ring-success-300",
+      "dark:ring-success-800",
+    ],
+    warning: [
+      "border-warning-500",
+      "dark:border-warning-400",
+      "ring-2",
+      "ring-warning-300",
+      "dark:ring-warning-800",
+    ],
+    error: [
+      "border-danger-600",
+      "dark:border-danger-500",
+      "ring-2",
+      "ring-danger-300",
+      "dark:ring-danger-800",
+    ],
   };
 
-  const disabledClasses = state.isDisabled.value ? ["bg-gray-50", "cursor-not-allowed"] : [];
+  const disabled = state.isDisabled.value
+    ? ["bg-gray-50", "dark:bg-gray-800", "cursor-not-allowed"]
+    : [];
 
-  return [
-    ...baseClasses,
-    sizeClasses[props.size],
-    ...variantClasses[inputVariant.value],
-    ...disabledClasses,
-  ];
+  return [...base, sizes[props.size], ...variants[inputVariant.value], ...disabled];
 });
 
 // observar prop modelValue
@@ -120,7 +139,7 @@ watch(
     if (newVal !== undefined && newVal !== state.internalValue.value) {
       state.internalValue.value = newVal;
     }
-  }
+  },
 );
 
 // manipuladores
@@ -186,19 +205,36 @@ defineExpose({
 </script>
 
 <template>
-  <div v-if="state.visible.value" class="w-full" data-testid="torq-textfield-wrapper">
+  <div
+    v-if="state.visible.value"
+    class="w-full"
+    data-testid="torq-textfield-wrapper"
+  >
     <!-- Label -->
     <div class="mb-1">
-      <label v-if="label" :for="state.id" class="block text-sm font-medium text-fg mb-1">
+      <label
+        v-if="label"
+        :for="state.id"
+        class="text-fg mb-1 block text-sm font-medium"
+      >
         {{ label }}
-        <span v-if="state.isRequired.value" class="text-danger-600">*</span>
+        <span
+          v-if="state.isRequired.value"
+          class="text-danger-600"
+          >*</span>
       </label>
     </div>
 
     <!-- Input Container com Prefix/Suffix/Clear -->
-    <div :class="containerClasses" data-testid="torq-textfield-container">
+    <div
+      :class="containerClasses"
+      data-testid="torq-textfield-container"
+    >
       <!-- Prefix -->
-      <span v-if="prefix" class="flex items-center px-2 text-gray-600 text-sm select-none">
+      <span
+        v-if="prefix"
+        class="flex items-center px-2 text-sm text-gray-600 select-none"
+      >
         {{ prefix }}
       </span>
 
@@ -244,7 +280,10 @@ defineExpose({
       />
 
       <!-- Suffix -->
-      <span v-if="suffix" class="flex items-center px-2 text-gray-600 text-sm select-none">
+      <span
+        v-if="suffix"
+        class="flex items-center px-2 text-sm text-gray-600 select-none"
+      >
         {{ suffix }}
       </span>
 
@@ -252,20 +291,27 @@ defineExpose({
       <button
         v-if="state.showClearButton.value"
         type="button"
-        class="flex items-center justify-center w-6 h-6 mr-2 p-0 border-none rounded bg-transparent text-gray-600 cursor-pointer transition-all hover:bg-gray-100 hover:text-gray-800 active:bg-gray-200"
+        class="mr-2 flex h-6 w-6 cursor-pointer items-center justify-center rounded border-none bg-transparent p-0 text-gray-600 transition-all hover:bg-gray-100 hover:text-gray-800 active:bg-gray-200"
         data-testid="torq-textfield-clear"
         aria-label="Limpar campo"
         @click="handleClear"
       >
-        <TorqIcon icon="mdi:close" size="16" :aria-hidden="true" />
+        <TorqIcon
+          icon="mdi:close"
+          size="16"
+          :aria-hidden="true"
+        />
       </button>
     </div>
 
     <!-- Error Message -->
-    <div v-if="state.error.value" class="mt-1">
+    <div
+      v-if="state.error.value"
+      class="mt-1"
+    >
       <p
         :id="`${state.id}-error`"
-        class="text-xs text-danger-700 flex items-start gap-1"
+        class="text-danger-700 flex items-start gap-1 text-xs"
         data-testid="torq-textfield-error"
       >
         <TorqIcon
@@ -279,27 +325,48 @@ defineExpose({
     </div>
 
     <!-- Warning Message -->
-    <div v-if="state.warning.value && !state.error.value" class="mt-1">
+    <div
+      v-if="state.warning.value && !state.error.value"
+      class="mt-1"
+    >
       <p
         :id="`${state.id}-warning`"
-        class="text-xs text-warning-700 flex items-start gap-1"
+        class="text-warning-700 flex items-start gap-1 text-xs"
         data-testid="torq-textfield-warning"
       >
-        <TorqIcon icon="mdi:alert" size="14" class="mt-0.5 flex-shrink-0" :aria-hidden="true" />
+        <TorqIcon
+          icon="mdi:alert"
+          size="14"
+          class="mt-0.5 flex-shrink-0"
+          :aria-hidden="true"
+        />
         <span>{{ state.warning.value }}</span>
       </p>
     </div>
 
     <!-- Persistent Hint -->
-    <div v-if="persistentHint && hint && !state.error.value && !state.warning.value" class="mt-1">
-      <p :id="`${state.id}-hint`" class="text-xs text-gray-500" data-testid="torq-textfield-hint">
+    <div
+      v-if="persistentHint && hint && !state.error.value && !state.warning.value"
+      class="mt-1"
+    >
+      <p
+        :id="`${state.id}-hint`"
+        class="text-xs text-gray-500"
+        data-testid="torq-textfield-hint"
+      >
         {{ hint }}
       </p>
     </div>
 
     <!-- Character Count -->
-    <div v-if="state.showCharacterCount.value" class="mt-1 text-right">
-      <span class="text-xs text-gray-500" data-testid="torq-textfield-character-count">
+    <div
+      v-if="state.showCharacterCount.value"
+      class="mt-1 text-right"
+    >
+      <span
+        class="text-xs text-gray-500"
+        data-testid="torq-textfield-character-count"
+      >
         {{ state.characterCount.value }} / {{ maxlength }}
       </span>
     </div>

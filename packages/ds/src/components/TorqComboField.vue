@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import { ref, useSlots } from "vue";
+import { computed, ref, useSlots } from "vue";
 import { useTorqComboField, type UseTorqComboFieldProps } from "../composables/useTorqComboField";
 import TorqIcon from "./TorqIcon.vue";
 import { createEventMapper, type EmitFn } from "../utils/event-mapper";
+import { formFieldRecipe } from "../recipes/form-field";
 
 defineOptions({
   name: "TorqComboField",
@@ -20,7 +21,7 @@ export interface TorqComboFieldProps extends UseTorqComboFieldProps<AnyObj> {
 }
 
 const props = withDefaults(defineProps<TorqComboFieldProps>(), {
-  habilitado: false,
+  habilitado: true,
   readonly: false,
   label: "",
   visualizar: "",
@@ -58,6 +59,16 @@ const slots = useSlots();
 
 // lógica headless (gerenciamento de estado)
 const state = useTorqComboField(props, createEventMapper(emit as EmitFn));
+
+// Classes CSS geradas pelo recipe (ponto único de verdade)
+const containerClasses = computed(() =>
+  formFieldRecipe(
+    !!state.error.value,
+    state.isDisabled.value,
+    props.dense,
+    props.rounded,
+  ).container.join(" "),
+);
 
 // ==================== helpers ====================
 
@@ -126,13 +137,7 @@ defineExpose({
     <div class="relative">
       <!-- Campo -->
       <div
-        class="flex items-center rounded-md border bg-white transition-colors"
-        :class="[
-          state.error.value
-            ? 'border-danger-600 ring-danger-300 ring-2'
-            : 'focus-within:border-primary-500 focus-within:ring-primary-300 border-gray-300 focus-within:ring-2',
-          state.isDisabled.value ? 'cursor-not-allowed opacity-60' : '',
-        ]"
+        :class="containerClasses"
         data-testid="torq-combofield-container"
       >
         <!-- prepend slot -->

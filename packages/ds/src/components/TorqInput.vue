@@ -111,86 +111,7 @@ const showLabel = computed(() => {
   return state.focused.value || !!state.displayValue.value;
 });
 
-// classes do input (100% tailwind)
-const inputClasses = computed(() => {
-  const baseClasses = [
-    "w-full",
-    "rounded-md",
-    "border-2",
-    "bg-white",
-    "dark:bg-gray-800",
-    "text-gray-900",
-    "dark:!text-white",
-    "placeholder:text-gray-400",
-    "dark:placeholder:text-gray-400",
-    "transition-all",
-    "duration-200",
-    "outline-none",
-    "focus:ring-2",
-    "focus:ring-offset-1",
-    "disabled:opacity-50",
-    "disabled:cursor-not-allowed",
-    "readonly:cursor-default",
-  ];
-
-  const sizeClasses = {
-    sm: "px-3 py-1.5 text-sm h-8",
-    md: "px-4 py-2 text-base h-10",
-    lg: "px-6 py-3 text-lg h-12",
-  };
-
-  const variantClasses = {
-    default: [
-      "border-gray-300",
-      "dark:border-gray-600",
-      "focus:border-primary-500",
-      "dark:focus:border-primary-400",
-      "focus:ring-primary-300",
-      "dark:focus:ring-primary-800",
-    ],
-    success: [
-      "border-success-500",
-      "dark:border-success-400",
-      "bg-success-50",
-      "dark:bg-gray-800",
-      "focus:border-success-600",
-      "dark:focus:border-success-400",
-      "focus:ring-success-300",
-      "dark:focus:ring-success-800",
-    ],
-    warning: [
-      "border-warning-500",
-      "dark:border-warning-400",
-      "bg-warning-50",
-      "dark:bg-gray-800",
-      "focus:border-warning-600",
-      "dark:focus:border-warning-400",
-      "focus:ring-warning-300",
-      "dark:focus:ring-warning-800",
-    ],
-    error: [
-      "border-danger-600",
-      "dark:border-danger-500",
-      "bg-danger-50",
-      "dark:bg-gray-800",
-      "focus:border-danger-700",
-      "dark:focus:border-danger-500",
-      "focus:ring-danger-300",
-      "dark:focus:ring-danger-800",
-    ],
-  };
-
-  const disabledClasses = state.isDisabled.value
-    ? ["bg-gray-50", "dark:bg-gray-800"]
-    : [];
-
-  return [
-    ...baseClasses,
-    sizeClasses[props.size],
-    ...variantClasses[state.computedVariant.value],
-    ...disabledClasses,
-  ];
-});
+// Classes CSS geradas pelo composable via recipe (ponto único de verdade)
 
 // Ícone para cada variante
 const variantIcon = computed(() => {
@@ -219,8 +140,6 @@ const variantIconColor = computed(() => {
   }
 });
 
-
-
 // expor métodos
 defineExpose({
   ...state,
@@ -230,15 +149,21 @@ defineExpose({
 </script>
 
 <template>
-  <div class="w-full" data-testid="torq-input-wrapper">
+  <div
+    class="w-full"
+    data-testid="torq-input-wrapper"
+  >
     <!-- Label - aparece quando há foco ou valor -->
     <label
       v-if="showLabel"
       :for="id"
-      class="block text-sm font-medium text-gray-900 dark:text-gray-100 mb-1 transition-opacity duration-200"
+      class="mb-1 block text-sm font-medium text-gray-900 transition-opacity duration-200 dark:text-gray-100"
     >
       {{ label }}
-      <span v-if="state.isRequired.value" class="text-danger-600">*</span>
+      <span
+        v-if="state.isRequired.value"
+        class="text-danger-600"
+        >*</span>
     </label>
 
     <!-- Input Container com Ícone -->
@@ -267,10 +192,7 @@ defineExpose({
         :aria-describedby="ariaDescribedBy"
         :aria-label="label || undefined"
         :role="inputRole"
-        :class="[
-          inputClasses,
-          variantIcon ? 'pr-10' : '',
-        ]"
+        :class="[state.classes, variantIcon ? 'pr-10' : '']"
         :data-testid="testId"
         v-bind="filteredAttrs"
         @input="state.handleInput"
@@ -283,10 +205,13 @@ defineExpose({
       <!-- Ícone de Variante -->
       <div
         v-if="variantIcon && !state.isDisabled.value"
-        class="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none"
+        class="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2"
         :class="variantIconColor"
       >
-        <TorqIcon :icon="variantIcon" size="20" />
+        <TorqIcon
+          :icon="variantIcon"
+          size="20"
+        />
       </div>
     </div>
 
@@ -294,10 +219,14 @@ defineExpose({
     <p
       v-if="state.hasError.value"
       :id="`${id}-error`"
-      class="mt-1 text-sm text-danger-600 dark:text-danger-400 flex items-center gap-1"
+      class="text-danger-600 dark:text-danger-400 mt-1 flex items-center gap-1 text-sm"
       data-testid="torq-input-error"
     >
-      <TorqIcon icon="mdi:alert-circle" size="16" class="flex-shrink-0" />
+      <TorqIcon
+        icon="mdi:alert-circle"
+        size="16"
+        class="flex-shrink-0"
+      />
       <span>{{ state.error.value }}</span>
     </p>
   </div>

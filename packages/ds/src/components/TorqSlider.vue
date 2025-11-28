@@ -2,6 +2,7 @@
 import { computed } from "vue";
 import { useTorqSlider, type UseTorqSliderProps } from "../composables/useTorqSlider";
 import { createEventMapper, type EmitFn } from "../utils/event-mapper";
+import { sliderRecipe } from "../recipes/slider";
 
 defineOptions({
   name: "TorqSlider",
@@ -47,6 +48,11 @@ const displayValue = computed(() => {
   }
   return state.value.value;
 });
+
+// Classes CSS geradas pelo recipe (ponto único de verdade)
+const recipe = computed(() =>
+  sliderRecipe(state.isDisabled.value, state.isReadonly.value, state.isInteractive.value),
+);
 </script>
 
 <template>
@@ -59,13 +65,7 @@ const displayValue = computed(() => {
       <label
         v-if="props.label"
         :for="state.id"
-        :class="[
-          'text-sm font-medium transition-all duration-200 select-none',
-          {
-            'text-gray-900 dark:text-gray-100': !state.isDisabled.value,
-            'text-gray-500 dark:text-gray-500': state.isDisabled.value,
-          },
-        ]"
+        :class="recipe.label"
       >
         {{ props.label }}
         <span
@@ -75,13 +75,7 @@ const displayValue = computed(() => {
       </label>
       <span
         v-if="props.showValue"
-        :class="[
-          'text-sm font-medium',
-          {
-            'text-gray-700 dark:text-gray-300': !state.isDisabled.value,
-            'text-gray-400 dark:text-gray-500': state.isDisabled.value,
-          },
-        ]"
+        :class="recipe.value"
       >
         {{ displayValue }}
       </span>
@@ -115,14 +109,7 @@ const displayValue = computed(() => {
           props.range ? (state.value.value as [number, number])[1] : (state.value.value as number)
         "
         :aria-invalid="!!state.error.value"
-        :class="[
-          'torq-slider h-2 w-full cursor-pointer appearance-none rounded-lg bg-gray-200 transition-all duration-200 outline-none dark:bg-gray-700',
-          {
-            'cursor-not-allowed opacity-60': state.isDisabled.value,
-            'cursor-default': state.isReadonly.value,
-            'hover:bg-gray-300 dark:hover:bg-gray-600': state.isInteractive.value,
-          },
-        ]"
+        :class="recipe.input"
         @input="handleInput"
         @change="handleChange"
         @mouseenter="state.onMouseEnter"

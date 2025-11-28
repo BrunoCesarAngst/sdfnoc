@@ -10,6 +10,7 @@
     "./tokens.css": "./dist/tokens.css",
     "./primitives.css": "./dist/primitives.css",
     "./semantic-tokens.css": "./dist/semantic-tokens.css",
+    "./component-tokens.css": "./dist/component-tokens.css",
     "./tailwind-theme.css": "./dist/tailwind-theme.css",
     "./theme.css": "./dist/tokens.css",
     "./preset": "./tailwind.preset.js"

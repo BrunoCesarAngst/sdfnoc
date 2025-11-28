@@ -6,8 +6,8 @@ defineOptions({
 });
 
 import { computed, useSlots } from "vue";
-import { iconRegistry } from "../utils/icons";
 import TorqIcon from "./TorqIcon.vue";
+import { treeNodeColorRecipe } from "../recipes/tree-node";
 
 export interface TorqTreeItem {
   readonly [key: string]: unknown;
@@ -42,6 +42,13 @@ export interface Props {
   dense?: boolean;
   activatable?: boolean;
   color?: string;
+  // Atributos ARIA e HTML passados do TorqTreeView
+  id?: string;
+  "aria-level"?: number | string;
+  "aria-expanded"?: boolean | string;
+  "aria-selected"?: boolean | string;
+  draggable?: boolean | string;
+  "data-tree-item-key"?: string | number;
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -95,31 +102,21 @@ const badgeValue = computed((): string | number | null => {
 });
 
 const activeColorClass = computed((): string => {
-  const colorMap: Readonly<Record<string, string>> = {
-    // Tokens do Design System
-    brand: "bg-brand/10 text-high font-medium",
-    primary: "bg-primary/10 text-high font-medium",
-    success: "bg-success/10 text-high font-medium",
-    warning: "bg-warning/10 text-high font-medium",
-    danger: "bg-danger/10 text-high font-medium",
-    error: "bg-error/10 text-high font-medium",
-    info: "bg-info/10 text-high font-medium",
-    gray: "bg-gray/10 text-high font-medium",
-    // Compatibilidade com nomes antigos (deprecated)
-    blue: "bg-primary/10 text-high font-medium", // mapeia para primary/brand
-    green: "bg-success/10 text-high font-medium",
-    red: "bg-danger/10 text-high font-medium",
-    yellow: "bg-warning/10 text-high font-medium",
-    purple: "bg-primary/10 text-high font-medium", // mapeia para primary/brand
-    orange: "bg-warning/10 text-high font-medium",
-  };
-
-  return colorMap[props.color] || colorMap.brand;
+  return treeNodeColorRecipe(props.color as any).join(" ");
 });
 
-// verifica se o ícone está registrado no iconRegistry
-const isRegisteredIcon = computed((): boolean => {
-  return currentType.value?.icon ? iconRegistry.has(currentType.value.icon) : false;
+/**
+ * Verifica se o ícone é válido e pode ser renderizado pelo TorqIcon.
+ *
+ * O TorqIcon suporta:
+ * 1. Ícones Iconify (formato "collection:icon-name" como "mdi:target")
+ * 2. Ícones do registry local (ícones customizados registrados)
+ * 3. Fallback automático para Iconify se não estiver no registry
+ *
+ * Portanto, qualquer string não vazia é um ícone válido.
+ */
+const isValidIcon = computed((): boolean => {
+  return !!currentType.value?.icon && currentType.value.icon.trim().length > 0;
 });
 
 // métodos (usando CSS variables para cores dinâmicas)
@@ -173,13 +170,28 @@ function getTypedSlotProps(props: unknown): TorqTreeNodeSlotProps {
   >
     <!-- Node content -->
     <div
+      :id="id"
       :class="[
-        'flex cursor-pointer items-center gap-1 rounded px-2 transition-colors',
+        'flex cursor-pointer items-center gap-2 rounded px-2 transition-colors',
         dense ? 'py-0.5 text-sm' : 'py-1.5',
         isActive ? activeColorClass : 'hover:bg-elevated',
         { 'opacity-60': currentType?.muted },
         `torq-treenode-level-${level}`,
       ]"
+      role="treeitem"
+      :aria-level="props['aria-level'] ?? level + 1"
+      :aria-expanded="hasChildren ? (isOpen ? 'true' : 'false') : undefined"
+      :aria-selected="
+        props['aria-selected'] !== undefined
+          ? String(props['aria-selected']) === 'true' || props['aria-selected'] === true
+            ? 'true'
+            : 'false'
+          : isActive
+            ? 'true'
+            : 'false'
+      "
+      :draggable="draggable === true || draggable === 'true'"
+      :data-tree-item-key="props['data-tree-item-key'] ?? getItemKey(item)"
       @click="handleClick"
       @contextmenu.prevent="$emit('contextmenu', $event, item)"
     >
@@ -209,7 +221,7 @@ function getTypedSlotProps(props: unknown): TorqTreeNodeSlotProps {
 
       <!-- Prepend slot (icon) -->
       <div
-        class="flex-shrink-0"
+        class="flex flex-shrink-0 items-center justify-center"
         data-testid="torq-tree-prepend"
       >
         <slot
@@ -217,24 +229,14 @@ function getTypedSlotProps(props: unknown): TorqTreeNodeSlotProps {
           :item="item"
           :type="currentType"
         >
-          <!-- MDI Icon (se registrado no iconRegistry) -->
+          <!-- Ícone via TorqIcon (suporta Iconify, Registry e fallback automático) -->
           <TorqIcon
-            v-if="currentType?.icon && isRegisteredIcon"
-            :icon="currentType.icon"
+            v-if="isValidIcon"
+            :icon="currentType!.icon"
             :size="dense ? 16 : 20"
             :color="currentType?.color ? getColorValue(currentType.color) : undefined"
             class="torq-tree-node-icon"
           />
-          <!-- Emoji/Texto (fallback para compatibilidade) -->
-          <span
-            v-else-if="currentType?.icon"
-            :class="[
-              'text-sm',
-              currentType?.color ? `text-${currentType.color}-600` : 'text-medium',
-            ]"
-          >
-            {{ currentType.icon }}
-          </span>
         </slot>
       </div>
 

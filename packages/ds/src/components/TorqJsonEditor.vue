@@ -10,6 +10,7 @@ import TorqCard from "./TorqCard.vue";
 import TorqChip from "./TorqChip.vue";
 import TorqIcon from "./TorqIcon.vue";
 import TorqToolbar from "./TorqToolbar.vue";
+import { jsonEditorRecipe } from "../recipes/json-editor";
 
 defineOptions({
   name: "TorqJsonEditor",
@@ -120,66 +121,19 @@ function handleFocus(event: FocusEvent): void {
   emit("focus", event);
 }
 
-const textareaClasses = computed(() => {
-  const base = [
-    "block",
-    "w-full",
-    "resize-none",
-    "bg-bg",
-    "text-sm",
-    "text-fg",
-    "leading-6",
-    "font-mono",
-    "outline-none",
-    "focus:outline-none",
-    "focus:ring-0",
-    props.wrapLines ? "whitespace-pre-wrap" : "whitespace-pre",
-  ];
+// Classes CSS geradas pelo recipe (ponto único de verdade)
+const recipe = computed(() =>
+  jsonEditorRecipe(
+    !!state.error.value,
+    state.isReadonly.value,
+    state.isDisabled.value,
+    props.wrapLines,
+  ),
+);
 
-  if (state.isReadonly.value || state.isDisabled.value) {
-    base.push("bg-bg-secondary", "text-fg-secondary", "cursor-not-allowed");
-  }
-
-  return base.join(" ");
-});
-
-const lineNumberClasses = computed(() => {
-  return [
-    "hidden",
-    "md:flex",
-    "flex-col",
-    "items-end",
-    "px-3",
-    "py-3",
-    "w-14",
-    "select-none",
-    "text-xs",
-    "text-fg-tertiary",
-    "border-r",
-    "border-border",
-    "bg-bg-secondary",
-  ].join(" ");
-});
-
-const editorWrapperClasses = computed(() => {
-  const classes = [
-    "relative",
-    "flex",
-    "border",
-    "border-border",
-    "rounded-xl",
-    "overflow-hidden",
-    "bg-surface",
-  ];
-
-  if (state.error.value) {
-    classes.push("ring-2", "ring-danger-300", "border-danger-400");
-  } else {
-    classes.push("focus-within:ring-2", "focus-within:ring-primary-300");
-  }
-
-  return classes.join(" ");
-});
+const textareaClasses = computed(() => recipe.value.textarea.join(" "));
+const lineNumberClasses = computed(() => recipe.value.lineNumbers.join(" "));
+const editorWrapperClasses = computed(() => recipe.value.wrapper.join(" "));
 
 const infoLabel = computed(() => {
   return `${state.lineCount.value} linha${state.lineCount.value === 1 ? "" : "s"} • ${state.characterCount.value} caractere${state.characterCount.value === 1 ? "" : "s"}`;

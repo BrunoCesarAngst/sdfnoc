@@ -35,6 +35,10 @@ export interface UseTorqTreeViewProps {
   loadChildren?: (item: TorqTreeItem) => Promise<TorqTreeItem[]>;
   /** Debounce para search (ms) */
   searchDebounce?: number;
+  /** ⭐ NOVO: Função alternativa para obter filhos (suporta paths aninhados) */
+  getChildren?: (item: TorqTreeItem) => readonly TorqTreeItem[] | undefined;
+  /** ⭐ NOVO: Validação antes de ativar */
+  onBeforeActivate?: (item: TorqTreeItem) => boolean | Promise<boolean>;
 }
 
 export interface UseTorqTreeViewEmits {
@@ -83,6 +87,13 @@ export function useTorqTreeView(
       return loadedChildrenMap.value.get(key);
     }
 
+    // ⭐ NOVO: Se getChildren foi fornecido, usar ele (suporta paths aninhados)
+    if (typeof props.getChildren === "function") {
+      const children = props.getChildren(item);
+      return children;
+    }
+
+    // Fallback para itemChildren padrão
     const childrenKey = props.itemChildren || "children";
     const value = item[childrenKey];
     return Array.isArray(value) ? value : undefined;
@@ -216,6 +227,15 @@ export function useTorqTreeView(
           const loadedChildren = await props.loadChildren!(item);
           loadedChildrenMap.value.set(key, loadedChildren);
 
+          // ⭐ NOVO: Emitir observações se existirem após carregar filhos
+          if (
+            item.observacoesInternacionalizada &&
+            typeof item.observacoesInternacionalizada === "string" &&
+            item.observacoesInternacionalizada.length > 0
+          ) {
+            emit("observations-shown", item, item.observacoesInternacionalizada);
+          }
+
           // Abrir após carregar
           openItemsSet.value.add(key);
           emit("update:open", Array.from(openItemsSet.value));
@@ -242,8 +262,22 @@ export function useTorqTreeView(
     }
   }
 
-  function handleActivate(item: TorqTreeItem): void {
+  async function handleActivate(item: TorqTreeItem): Promise<void> {
     if (!props.activatable) return;
+
+    // ⭐ NOVO: Validação antes de ativar
+    if (typeof props.onBeforeActivate === "function") {
+      try {
+        const result = props.onBeforeActivate(item);
+        const canActivate = result instanceof Promise ? await result : result;
+        if (!canActivate) {
+          return; // Cancelar ativação
+        }
+      } catch (error) {
+        console.error("Erro na validação onBeforeActivate:", error);
+        return; // Cancelar ativação em caso de erro
+      }
+    }
 
     const key = props.returnObject ? (item as unknown as string | number) : getItemKey(item);
 

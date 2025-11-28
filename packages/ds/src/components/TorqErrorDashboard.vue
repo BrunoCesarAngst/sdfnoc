@@ -6,6 +6,7 @@ import TorqBtn from "./TorqBtn.vue";
 import TorqCard from "./TorqCard.vue";
 import TorqChip from "./TorqChip.vue";
 import TorqIcon from "./TorqIcon.vue";
+import { errorDashboardRecipe } from "../recipes/error-dashboard";
 
 export interface TorqErrorDashboardProps {
   /** Se o dashboard está visível */
@@ -190,14 +191,8 @@ const categoryChips = computed(() => {
     });
 });
 
-// Cores por categoria usando tokens do DS
-const categoryColors: Record<ErrorCategory, string> = {
-  format: "bg-info-100 text-info-800 dark:bg-info-900/30 dark:text-info-300",
-  validation: "bg-warning-100 text-warning-800 dark:bg-warning-900/30 dark:text-warning-300",
-  component: "bg-error-100 text-error-800 dark:bg-error-900/30 dark:text-error-300",
-  network: "bg-warning-100 text-warning-800 dark:bg-warning-900/30 dark:text-warning-300",
-  unknown: "bg-bg-tertiary text-fg-secondary",
-};
+// Classes CSS geradas pelo recipe (ponto único de verdade)
+const recipe = errorDashboardRecipe();
 
 // Auto-refresh
 let refreshIntervalId: number | null = null;
@@ -271,32 +266,26 @@ function formatTimestamp(date: Date): string {
   <Teleport to="body">
     <div
       v-if="visible"
-      class="torq-error-dashboard fixed z-[9998] flex items-center justify-center bg-gray-950/50 p-2 backdrop-blur-sm sm:p-4 dark:bg-gray-950/70"
+      :class="recipe.overlay"
       @click.self="emit('close')"
     >
-      <TorqCard
-        class="torq-error-dashboard-card relative flex h-full w-full max-w-7xl flex-col overflow-hidden"
-      >
+      <TorqCard :class="recipe.card">
         <!-- Header Sticky -->
-        <div
-          class="torq-error-dashboard-header border-border bg-bg flex flex-col gap-2 border-b p-3 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:p-4"
-        >
-          <div class="flex min-w-0 flex-1 items-center gap-2 sm:gap-3">
+        <div :class="recipe.header">
+          <div :class="recipe.headerContent">
             <TorqIcon
               icon="mdi:alert-circle"
               size="20"
-              class="text-error-600 dark:text-error-500 flex-shrink-0 sm:size-6"
+              :class="recipe.headerIcon"
             />
             <div class="min-w-0 flex-1">
-              <h2 class="text-fluid-base sm:text-fluid-lg text-fg truncate font-semibold">
-                Dashboard de Erros
-              </h2>
-              <p class="text-fg-secondary text-xs">
+              <h2 :class="recipe.headerTitle">Dashboard de Erros</h2>
+              <p :class="recipe.headerSubtitle">
                 {{ stats.total }} único(s) • {{ stats.totalOccurrences }} total(is)
               </p>
             </div>
           </div>
-          <div class="flex flex-shrink-0 items-center gap-1.5 sm:gap-2">
+          <div :class="recipe.headerActions">
             <TorqBtn
               variant="secondary"
               size="sm"
@@ -330,16 +319,14 @@ function formatTimestamp(date: Date): string {
         </div>
 
         <!-- Filtros e Busca - Layout Compacto -->
-        <div
-          class="border-border bg-bg-secondary flex flex-col gap-2 border-b p-2 sm:flex-row sm:items-center sm:gap-3 sm:p-3"
-        >
+        <div :class="recipe.filtersContainer">
           <!-- Filtros de Categoria - Scroll Horizontal -->
-          <div class="flex min-w-0 flex-1 items-center gap-2 overflow-x-auto pb-1 sm:pb-0">
+          <div :class="recipe.filtersScroll">
             <TorqChip
               label="Todos"
               :variant="filterCategory === 'all' ? 'primary' : 'default'"
               size="sm"
-              class="flex-shrink-0"
+              :class="recipe.filtersChip"
               @click="filterCategory = 'all'"
             >
               Todos ({{ stats.totalOccurrences }})
@@ -351,7 +338,10 @@ function formatTimestamp(date: Date): string {
               :variant="
                 (filterCategory === chip.category ? 'primary' : 'default') as 'primary' | 'default'
               "
-              :class="[categoryColors[chip.category] || categoryColors.unknown, 'flex-shrink-0']"
+              :class="[
+                ...(recipe.categoryColors[chip.category] || recipe.categoryColors.unknown),
+                'flex-shrink-0',
+              ]"
               size="sm"
               @click="filterCategory = chip.category"
             >
@@ -360,84 +350,82 @@ function formatTimestamp(date: Date): string {
           </div>
 
           <!-- Busca -->
-          <div class="flex-shrink-0 sm:w-64">
+          <div :class="recipe.searchContainer">
             <input
               v-model="searchQuery"
               type="text"
               placeholder="Buscar..."
-              class="border-border bg-bg text-fg placeholder:text-fg-tertiary focus:border-primary-500 focus:ring-primary-500 w-full rounded-md border px-2.5 py-1.5 text-sm focus:ring-2 focus:outline-none"
+              :class="recipe.searchInput"
             />
           </div>
         </div>
 
         <!-- Content Area - Grid Layout quando há erro selecionado -->
-        <div
-          class="torq-error-dashboard-content flex min-h-0 flex-1 flex-col overflow-y-hidden sm:flex-row"
-        >
+        <div :class="recipe.contentArea">
           <!-- Lista de Erros -->
-          <div
-            class="torq-error-list flex min-h-0 flex-1 flex-col overflow-y-auto p-2 sm:p-3"
-            :class="selectedError ? 'sm:border-border sm:border-r sm:pr-3' : ''"
-          >
+          <div :class="[...recipe.errorList, ...(selectedError ? recipe.errorListWithBorder : [])]">
             <div
               v-if="filteredErrors.length === 0"
-              class="text-fg-tertiary flex flex-col items-center justify-center py-12 text-center"
+              :class="recipe.emptyState"
             >
               <TorqIcon
                 icon="mdi:check-circle"
                 size="40"
-                class="text-success-600 dark:text-success-500 mb-2"
+                :class="recipe.emptyStateIcon"
               />
-              <p class="text-fg-secondary text-sm">Nenhum erro encontrado</p>
+              <p :class="recipe.emptyStateText">Nenhum erro encontrado</p>
             </div>
 
             <div
               v-else
-              class="space-y-1.5"
+              :class="recipe.errorListContainer"
             >
               <div
                 v-for="(groupedError, index) in filteredErrors"
                 :key="`${groupedError.error.timestamp.getTime()}-${groupedError.count}-${index}`"
                 :class="[
-                  'group relative cursor-pointer rounded-lg border p-2.5 transition-all sm:p-3',
+                  ...recipe.errorItem,
                   selectedError?.timestamp === groupedError.error.timestamp
-                    ? 'border-primary-500 bg-primary-50 dark:bg-primary-950/30 shadow-sm'
-                    : 'border-border hover:border-primary-500/50 hover:bg-bg-secondary hover:shadow-sm',
+                    ? recipe.errorItemActive
+                    : recipe.errorItemHover,
                 ]"
                 @click="handleSelectError(groupedError.error)"
               >
                 <!-- Badge de repetições -->
                 <div
                   v-if="groupedError.count > 1"
-                  class="torq-error-badge border-bg bg-error-600 dark:bg-error-500 pointer-events-none absolute top-2 right-2 z-10 flex h-5 min-w-[20px] items-center justify-center rounded-full border-2 px-1 text-xs font-bold text-white shadow-md"
+                  :class="recipe.badge"
                   :title="`Este erro ocorreu ${groupedError.count} vezes`"
                 >
                   {{ groupedError.count > 99 ? "99+" : groupedError.count }}
                 </div>
 
-                <div class="flex items-start gap-2">
+                <div :class="recipe.errorItemContent">
                   <TorqChip
                     :label="groupedError.error.category || 'unknown'"
-                    :class="categoryColors[groupedError.error.category] || categoryColors.unknown"
+                    :class="[
+                      recipe.categoryColors[groupedError.error.category] ||
+                        recipe.categoryColors.unknown,
+                      recipe.filtersChip,
+                    ]"
                     size="sm"
-                    class="flex-shrink-0"
                   >
                     {{ groupedError.error.category || "unknown" }}
                   </TorqChip>
                   <div class="min-w-0 flex-1">
-                    <p class="text-fg mb-1 line-clamp-1 text-sm font-semibold">
+                    <p :class="recipe.errorItemTitle">
                       {{ groupedError.error.userMessage }}
                     </p>
-                    <p class="text-fg-secondary mb-1.5 line-clamp-2 text-xs">
+                    <p :class="recipe.errorItemSubtitle">
                       {{ groupedError.error.technicalMessage }}
                     </p>
-                    <div class="text-fg-tertiary flex flex-wrap items-center gap-1.5 text-xs">
-                      <span class="flex-shrink-0">
+                    <div :class="recipe.errorItemMeta">
+                      <span :class="recipe.errorItemMetaItem">
                         {{ formatTimestamp(groupedError.error.timestamp) }}
                       </span>
                       <span
                         v-if="groupedError.error.context.source"
-                        class="flex items-center gap-1"
+                        :class="recipe.errorItemMetaSource"
                       >
                         <TorqIcon
                           icon="mdi:source-branch"
@@ -455,12 +443,10 @@ function formatTimestamp(date: Date): string {
           <!-- Painel de Detalhes - Sidebar -->
           <div
             v-if="selectedError"
-            class="torq-error-details border-border bg-bg-secondary flex w-full flex-col border-t p-3 sm:w-80 sm:border-t-0 sm:border-l sm:pl-3"
+            :class="recipe.detailsPanel"
           >
-            <div class="mb-3 flex items-center justify-between">
-              <h3 class="text-fluid-sm sm:text-fluid-base text-fg font-semibold">
-                Detalhes do Erro
-              </h3>
+            <div :class="recipe.detailsHeader">
+              <h3 :class="recipe.detailsTitle">Detalhes do Erro</h3>
               <TorqBtn
                 variant="ghost"
                 size="sm"
@@ -479,7 +465,9 @@ function formatTimestamp(date: Date): string {
                 </strong>
                 <TorqChip
                   :label="selectedError.category || 'unknown'"
-                  :class="categoryColors[selectedError.category] || categoryColors.unknown"
+                  :class="
+                    recipe.categoryColors[selectedError.category] || recipe.categoryColors.unknown
+                  "
                   size="sm"
                 >
                   {{ selectedError.category }}

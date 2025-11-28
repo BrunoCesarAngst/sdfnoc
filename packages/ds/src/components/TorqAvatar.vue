@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import { computed } from "vue";
+import { avatarRecipe } from "../recipes/avatar";
+
 const props = withDefaults(
   defineProps<{
     src?: string;
@@ -11,29 +14,31 @@ const props = withDefaults(
     alt: "",
     initials: "",
     size: "md",
-  }
+  },
 );
 
-const { src, alt, initials, size } = props;
+const { src, alt, initials } = props;
 
-const sizeClasses = {
-  sm: "w-8 h-8 text-xs",
-  md: "w-10 h-10 text-sm",
-  lg: "w-12 h-12 text-base",
-  xl: "w-16 h-16 text-lg",
-};
+// Classes CSS geradas pelo recipe (ponto único de verdade)
+const recipe = computed(() => avatarRecipe(props.size));
+const classes = computed(() => recipe.value.avatar.join(" "));
 </script>
 
 <template>
   <div
-    :class="[
-      'inline-flex items-center justify-center rounded-full overflow-hidden',
-      sizeClasses[size],
-    ]"
+    :class="[classes, recipe.container]"
     data-component="avatar"
   >
-    <img v-if="src" :src="src" :alt="alt" class="w-full h-full object-cover" />
-    <span v-else class="font-semibold uppercase">
+    <img
+      v-if="src"
+      :src="src"
+      :alt="alt"
+      :class="recipe.image"
+    />
+    <span
+      v-else
+      :class="recipe.initials"
+    >
       {{ initials }}
     </span>
   </div>

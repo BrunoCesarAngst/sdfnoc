@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, inject, nextTick, onMounted, ref, useSlots, watch } from "vue";
 import type { UseTorqSplitterProps, UseTorqSplitterReturn } from "../composables/useTorqSplitter";
+import { splitterGutterRecipe } from "../recipes/splitter-panel";
 
 defineOptions({
   name: "TorqSplitterPanel",
@@ -49,41 +50,13 @@ const panelSize = computed(() => {
   return splitterState?.panelSizes.value.get(props.id) || 0;
 });
 
-const gutterClasses = computed(() => {
-  const base = [
-    "flex-shrink-0",
-    "bg-gray-200",
-    "dark:bg-gray-700",
-    "hover:bg-gray-300",
-    "dark:hover:bg-gray-600",
-    "transition-colors",
-    "duration-200",
-    "relative",
-    "cursor-col-resize",
-  ];
+// Classes do gutter - usa recipe (ponto único de verdade)
+const gutterRecipe = computed(() =>
+  splitterGutterRecipe(isHorizontal.value ? "horizontal" : "vertical"),
+);
 
-  if (isHorizontal.value) {
-    return [...base, "w-2", "cursor-col-resize"];
-  } else {
-    return [...base, "h-2", "cursor-row-resize"];
-  }
-});
-
-const gutterHandleClasses = computed(() => {
-  const base = [
-    "absolute",
-    "inset-0",
-    "flex",
-    "items-center",
-    "justify-center",
-    "opacity-0",
-    "hover:opacity-100",
-    "transition-opacity",
-    "duration-200",
-  ];
-
-  return base;
-});
+const gutterClasses = computed(() => gutterRecipe.value.gutter);
+const gutterHandleClasses = computed(() => gutterRecipe.value.handle);
 
 const handleGutterMouseDown = (event: MouseEvent | globalThis.TouchEvent): void => {
   if (!props.resizable || !splitterState) return;
