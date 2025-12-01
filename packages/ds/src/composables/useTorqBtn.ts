@@ -8,6 +8,12 @@ export interface UseTorqBtnProps {
   loading?: boolean;
   block?: boolean;
   type?: "button" | "submit" | "reset";
+  /** Nome do ícone (ex: "mdi:download") - renderiza ícone automaticamente */
+  icon?: string;
+  /** Posição do ícone em relação ao texto */
+  iconPosition?: "left" | "right";
+  /** Label de acessibilidade - obrigatório quando não há texto (botão só com ícone) */
+  ariaLabel?: string;
 }
 
 export interface UseTorqBtnEmits {

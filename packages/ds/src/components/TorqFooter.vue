@@ -251,7 +251,7 @@ function handleBackToTop() {
   display: inline-flex;
   align-items: center;
   gap: var(--spacing-2);
-  color: var(--color-fg-muted);
+  color: var(--color-fg-secondary); /* WCAG AAA: contraste 7:1 com --color-bg-surface-elevated */
   font-size: var(--text-sm);
   text-decoration: none;
   background: transparent;
@@ -275,7 +275,7 @@ function handleBackToTop() {
 
 .torq-footer-link-icon {
   flex-shrink: 0;
-  color: var(--color-fg-muted);
+  color: var(--color-fg-secondary); /* WCAG AAA: contraste 7:1 com --color-bg-surface-elevated */
 }
 
 .torq-footer-link:hover .torq-footer-link-icon {
@@ -313,7 +313,7 @@ function handleBackToTop() {
 }
 
 .torq-footer-copyright-text {
-  color: var(--color-fg-muted);
+  color: var(--color-fg-secondary); /* WCAG AAA: contraste 7:1 com --color-bg-surface-elevated */
   font-size: var(--text-xs);
   margin: 0;
   line-height: var(--line-height-normal);
@@ -331,7 +331,7 @@ function handleBackToTop() {
   justify-content: center;
   width: 32px;
   height: 32px;
-  color: var(--color-fg-muted);
+  color: var(--color-fg-secondary); /* WCAG AAA: contraste 7:1 com --color-bg-surface-elevated */
   border-radius: var(--radius-md);
   transition: all 0.2s ease-in-out;
   text-decoration: none;
@@ -355,7 +355,7 @@ function handleBackToTop() {
   justify-content: center;
   width: 40px;
   height: 40px;
-  color: var(--color-fg-muted);
+  color: var(--color-fg-secondary); /* WCAG AAA: contraste 7:1 com --color-bg-subtle */
   background-color: var(--color-bg-subtle);
   border: 1px solid var(--color-border-subtle);
   border-radius: var(--radius-md);

@@ -62,6 +62,10 @@ export interface UseTorqInputProps {
   id?: string;
   /** Autofocus */
   autofocus?: boolean;
+  /** Mostrar contador de caracteres */
+  showCharacterCount?: boolean;
+  /** Estado de carregamento (mostra spinner) */
+  loading?: boolean;
 }
 
 export interface UseTorqInputEmits {

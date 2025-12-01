@@ -86,6 +86,31 @@ Botão padronizado do Design System Torq com variações de estilo e estados.
         defaultValue: { summary: "button" },
       },
     },
+    icon: {
+      control: { type: "text" },
+      description: "Nome do ícone (ex: 'mdi:download') - renderiza ícone automaticamente",
+      table: {
+        type: { summary: "string" },
+        defaultValue: { summary: "undefined" },
+      },
+    },
+    iconPosition: {
+      control: { type: "select" },
+      options: ["left", "right"],
+      description: "Posição do ícone em relação ao texto",
+      table: {
+        type: { summary: "string" },
+        defaultValue: { summary: "left" },
+      },
+    },
+    ariaLabel: {
+      control: { type: "text" },
+      description: "Label de acessibilidade - obrigatório quando não há texto (botão só com ícone)",
+      table: {
+        type: { summary: "string" },
+        defaultValue: { summary: "undefined" },
+      },
+    },
     onClick: {
       action: "clicked",
       description: "Evento disparado quando o botão é clicado",
@@ -543,6 +568,76 @@ export const AllVariants: Story = {
     // Verificar estados especiais
     await expect(buttons[7]).toBeDisabled();
     await expect(buttons[8]).toHaveAttribute("data-loading", "true");
+  },
+};
+
+// Botões com ícones usando prop icon
+export const WithIcons: Story = {
+  render: () => ({
+    components: { TorqBtn },
+    template: `
+      <div class="space-y-4">
+        <div class="flex gap-3 flex-wrap">
+          <TorqBtn variant="primary" icon="mdi:download">Download</TorqBtn>
+          <TorqBtn variant="success" icon="mdi:check">Salvar</TorqBtn>
+          <TorqBtn variant="danger" icon="mdi:delete">Excluir</TorqBtn>
+          <TorqBtn variant="info" icon="mdi:information">Informações</TorqBtn>
+        </div>
+        <div class="flex gap-3 flex-wrap">
+          <TorqBtn variant="primary" icon="mdi:arrow-right" icon-position="right">Próximo</TorqBtn>
+          <TorqBtn variant="secondary" icon="mdi:arrow-left" icon-position="left">Voltar</TorqBtn>
+        </div>
+      </div>
+    `,
+  }),
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const canvas = within(canvasElement);
+    const buttons = canvas.getAllByTestId("torq-btn");
+    await expect(buttons.length).toBeGreaterThan(0);
+  },
+};
+
+// Botões só com ícone (icon-only buttons)
+export const IconOnly: Story = {
+  render: () => ({
+    components: { TorqBtn },
+    template: `
+      <div class="space-y-4">
+        <div>
+          <h3 class="mb-3 text-lg font-semibold">Diferentes tamanhos</h3>
+          <div class="flex gap-3 items-center">
+            <TorqBtn variant="primary" size="sm" icon="mdi:plus" aria-label="Adicionar pequeno" />
+            <TorqBtn variant="primary" size="md" icon="mdi:plus" aria-label="Adicionar médio" />
+            <TorqBtn variant="primary" size="lg" icon="mdi:plus" aria-label="Adicionar grande" />
+          </div>
+        </div>
+        <div>
+          <h3 class="mb-3 text-lg font-semibold">Diferentes variantes</h3>
+          <div class="flex gap-3">
+            <TorqBtn variant="primary" icon="mdi:plus" aria-label="Adicionar" />
+            <TorqBtn variant="secondary" icon="mdi:edit" aria-label="Editar" />
+            <TorqBtn variant="danger" icon="mdi:delete" aria-label="Excluir" />
+            <TorqBtn variant="ghost" icon="mdi:close" aria-label="Fechar" />
+            <TorqBtn variant="success" icon="mdi:check" aria-label="Confirmar" />
+            <TorqBtn variant="info" icon="mdi:information" aria-label="Informações" />
+          </div>
+        </div>
+      </div>
+    `,
+  }),
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const canvas = within(canvasElement);
+    const buttons = canvas.getAllByTestId("torq-btn");
+
+    // Verificar que todos os botões têm aria-label
+    for (const button of buttons) {
+      await expect(button).toHaveAttribute("aria-label");
+    }
+
+    // Verificar tamanhos
+    await expect(buttons[0]).toHaveAttribute("data-size", "sm");
+    await expect(buttons[1]).toHaveAttribute("data-size", "md");
+    await expect(buttons[2]).toHaveAttribute("data-size", "lg");
   },
 };
 

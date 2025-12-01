@@ -70,3 +70,13 @@ export { default as TorqErrorDashboard } from "../components/TorqErrorDashboard.
 export { default as TorqJsonEditor } from "../components/TorqJsonEditor.vue";
 export { default as TorqTimelineItem } from "../components/TorqTimelineItem.vue";
 export { default as TorqSplitterPanel } from "../components/TorqSplitterPanel.vue";
+
+// Componentes de skeleton loading
+export { default as TorqSkeleton } from "../components/TorqSkeleton.vue";
+export { default as TorqSkeletonText } from "../components/TorqSkeletonText.vue";
+export { default as TorqSkeletonAvatar } from "../components/TorqSkeletonAvatar.vue";
+export { default as TorqSkeletonCard } from "../components/TorqSkeletonCard.vue";
+export { default as TorqSkeletonTable } from "../components/TorqSkeletonTable.vue";
+export { default as TorqSkeletonButton } from "../components/TorqSkeletonButton.vue";
+export { default as TorqSkeletonInput } from "../components/TorqSkeletonInput.vue";
+export { default as TorqSkeletonForm } from "../components/TorqSkeletonForm.vue";

@@ -1,5 +1,10 @@
+import { transitionSlow } from "./shared";
+
 /**
  * Tree View Preview Recipe - Ponto único de verdade para estilos do preview
+ *
+ * Usa recipes globais compartilhados para transitions.
+ * Mantém apenas lógica específica de positioning.
  */
 export type PreviewPosition = "left" | "right" | "bottom";
 
@@ -16,8 +21,7 @@ export function treeViewPreviewRecipe(
     "border-gray-200",
     "dark:border-gray-700",
     "shadow-lg",
-    "transition-all",
-    "duration-300",
+    ...transitionSlow(),
     "ease-in-out",
     "overflow-hidden",
     "flex",

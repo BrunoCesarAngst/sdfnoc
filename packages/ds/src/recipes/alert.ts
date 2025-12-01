@@ -1,5 +1,15 @@
+import {
+  transitionBase,
+  semanticVariantBordered,
+  semanticVariantText,
+  transitionOpacity,
+} from "./shared";
+
 /**
  * Alert Recipe - Ponto único de verdade para estilos do alert
+ *
+ * Usa recipes globais compartilhados para variantes e estados.
+ * Mantém apenas layout específico e close button.
  */
 export type AlertVariant = "info" | "success" | "warning" | "error";
 
@@ -13,58 +23,32 @@ export interface AlertRecipeReturn {
 export function alertRecipe(variant: AlertVariant = "info"): AlertRecipeReturn {
   const base = [
     "torq-alert",
+    `torq-alert--${variant}`,
     "flex",
     "items-start",
     "gap-3",
     "rounded-lg",
     "border",
     "p-4",
-    "transition-all",
-    "duration-200",
+    ...transitionBase(),
   ];
 
+  // Variantes - usa surfaceSoft com borda (semanticVariantBordered)
   const variants: Record<AlertVariant, string[]> = {
-    info: [
-      "bg-info-50",
-      "dark:bg-info-950",
-      "border-info-200",
-      "dark:border-info-800",
-      "text-info-900",
-      "dark:text-info-100",
-    ],
-    success: [
-      "bg-success-50",
-      "dark:bg-success-950",
-      "border-success-200",
-      "dark:border-success-800",
-      "text-success-900",
-      "dark:text-success-100",
-    ],
-    warning: [
-      "bg-warning-50",
-      "dark:bg-warning-950",
-      "border-warning-200",
-      "dark:border-warning-800",
-      "text-warning-900",
-      "dark:text-warning-100",
-    ],
-    error: [
-      "bg-danger-50",
-      "dark:bg-danger-950",
-      "border-danger-200",
-      "dark:border-danger-800",
-      "text-danger-900",
-      "dark:text-danger-100",
-    ],
+    info: semanticVariantBordered("info", true),
+    success: semanticVariantBordered("success", true),
+    warning: semanticVariantBordered("warning", true),
+    error: semanticVariantBordered("error", true),
   };
 
   const iconBase = ["flex-shrink-0", "mt-0.5"];
 
+  // Ícones - usa semanticVariantText
   const iconVariants: Record<AlertVariant, string[]> = {
-    info: ["text-info-600", "dark:text-info-400"],
-    success: ["text-success-600", "dark:text-success-400"],
-    warning: ["text-warning-600", "dark:text-warning-400"],
-    error: ["text-danger-600", "dark:text-danger-400"],
+    info: semanticVariantText("info", true),
+    success: semanticVariantText("success", true),
+    warning: semanticVariantText("warning", true),
+    error: semanticVariantText("error", true),
   };
 
   const content = ["flex-1"];
@@ -73,7 +57,7 @@ export function alertRecipe(variant: AlertVariant = "info"): AlertRecipeReturn {
     "text-current",
     "opacity-60",
     "hover:opacity-100",
-    "transition-opacity",
+    ...transitionOpacity(),
     "flex-shrink-0",
   ];
 

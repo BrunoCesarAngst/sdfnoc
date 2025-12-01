@@ -51,7 +51,6 @@ const emit = defineEmits<{
   "update:active": [ids: string[]];
   context: [payload: { event: MouseEvent; item: TorqRuleTreeNode }];
   dblclick: [node: TorqRuleTreeNode];
-  "node-edited": [node: TorqRuleTreeNode, oldValue: string, newValue: string];
   "node-segmented-edited": [node: TorqRuleTreeNode, fields: ParsedFields];
 }>();
 
@@ -60,9 +59,8 @@ const atuantes = computed({
   set: (value: string[]) => emit("update:active", value),
 });
 
-// Estado de edição inline
+// Estado de edição segmentada
 const editingItemId = ref<string | null>(null);
-const editingValue = ref("");
 
 // Busca e highlight
 const searchQueryRef = ref(props.search || "");
@@ -175,25 +173,12 @@ function handleContext(event: MouseEvent, node: TorqRuleTreeNode) {
 }
 
 function handleDblClick(node: TorqRuleTreeNode) {
-  if (props.editable) {
+  if (props.editable && isNodeSegmentedEditable(node)) {
     editingItemId.value = node.id;
-    editingValue.value = node.label;
-  } else {
+  } else if (!props.editable) {
     emit("dblclick", node);
   }
-}
-
-function handleEditSave(node: TorqRuleTreeNode) {
-  const oldValue = node.label;
-  node.label = editingValue.value;
-  emit("node-edited", node, oldValue, editingValue.value);
-  editingItemId.value = null;
-  editingValue.value = "";
-}
-
-function handleEditCancel() {
-  editingItemId.value = null;
-  editingValue.value = "";
+  // Se não é editável segmentadamente, não faz nada
 }
 
 // Verificar se um nó suporta edição segmentada
@@ -238,14 +223,10 @@ function handleSegmentedEditSave(node: TorqRuleTreeNode, fields: ParsedFields): 
   }
 
   // Reconstruir o label
-  const oldLabel = node.label;
   node.label = buildNodeLabel(node as ParserRuleTreeNode, fields);
 
   // Emitir evento de edição segmentada
   emit("node-segmented-edited", node, fields);
-
-  // Também emitir evento de edição normal para compatibilidade
-  emit("node-edited", node, oldLabel, node.label);
 
   editingItemId.value = null;
 }
@@ -321,20 +302,6 @@ const itemSelecionado = computed(() => {
           :node="item"
           @save="(fields: ParsedFields) => handleSegmentedEditSave(item, fields)"
           @cancel="handleSegmentedEditCancel"
-        />
-      </div>
-      <!-- Edição inline simples (fallback) -->
-      <div
-        v-else-if="props.editable && editingItemId === item.id"
-        class="flex items-center gap-2"
-      >
-        <input
-          v-model="editingValue"
-          type="text"
-          class="border-primary-300 bg-surface text-fg focus:border-primary-500 dark:border-primary-700 flex-1 rounded-md border px-2 py-1 text-sm focus:outline-none"
-          @keyup.enter="handleEditSave(item)"
-          @keyup.escape="handleEditCancel"
-          @blur="handleEditSave(item)"
         />
       </div>
       <!-- Label normal com highlight de busca -->

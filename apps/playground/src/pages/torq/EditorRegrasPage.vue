@@ -1,17 +1,23 @@
 <script setup lang="ts">
-import { computed, onMounted, onBeforeUnmount, reactive, ref } from "vue";
+import { computed, onMounted, onBeforeUnmount, reactive, ref, watch } from "vue";
+import { useRoute, useRouter } from "vue-router";
 import {
   TorqBtn,
   TorqIcon,
+  TorqJsonEditor,
   TorqCard,
-  TorqContextMenu,
   TorqSection,
   TorqBreadcrumb,
   TorqInput,
+  TorqAlert,
+  TorqContextMenu,
   getGlobalNotifications,
+  TorqSkeleton,
 } from "@torq/ds";
 import type { TorqMenuItem } from "@torq/ds";
 import {
+  TorqCheckbox,
+  TorqSelect,
   TorqRuleTreeView,
   TorqInstructionAssignmentDialog,
   TorqInstructionExpressionDialog,
@@ -20,15 +26,25 @@ import {
   TorqInstructionStatesDialog,
   TorqInstructionTableDialog,
 } from "@/components";
+import TorqTable from "@/components/TorqTable.vue";
+import TorqDialogWrapper from "@/components/TorqDialogWrapper.vue";
 import type { TorqAssignmentResult } from "@/components/TorqInstructionAssignmentDialog.vue";
 import type { TorqStatesResult } from "@/components/TorqInstructionStatesDialog.vue";
 import type { TorqExpressionResult } from "@/components/TorqInstructionExpressionDialog.vue";
 import type { TorqIterationResult } from "@/components/TorqInstructionIterationDialog.vue";
 import type { TorqRestrictionResult } from "@/components/TorqInstructionRestrictionDialog.vue";
 import type { TorqTableResult } from "@/components/TorqInstructionTableDialog.vue";
-import { atributosMock, tabelasMock } from "@/mocks/data";
-import { buildNodeLabel, type ParsedFields } from "@/utils/treeNodeLabelParser";
+import type { Regra, RegraEscopo, RegraEntidadeResumo, Entidade } from "@/types";
+import { migrarArvore } from "@/utils/tipoInstrucaoMapper";
+import {
+  buildNodeLabel,
+  type ParsedFields,
+  OPERADORES_POR_TIPO,
+} from "@/utils/treeNodeLabelParser";
 import type { RuleTreeNode as ParserRuleTreeNode } from "@/utils/treeNodeLabelParser";
+import { useRegraStore } from "@/stores/regra";
+import { useEntidadeStore } from "@/stores/entidade";
+import { atributosMock, tabelasMock } from "@/mocks/data";
 
 // ============================================
 // INTERFACES E TIPOS
@@ -78,11 +94,19 @@ interface LocatedNode {
 // INICIALIZAÇÃO
 // ============================================
 
+const route = useRoute();
+const router = useRouter();
+const regraStore = useRegraStore();
+const entidadeStore = useEntidadeStore();
 const notifications = getGlobalNotifications();
+const jsonEditorRef = ref<InstanceType<typeof TorqJsonEditor> | null>(null);
 
 // ============================================
 // ESTADO REATIVO
 // ============================================
+
+const carregando = ref(false);
+const erroCarregamento = ref<string | null>(null);
 
 // Árvore de regras
 const arvoreRegra = ref<RuleTreeNode[]>([]);
@@ -138,7 +162,23 @@ const dialogs = reactive({
     alvo: null as RuleTreeNode | null,
     initial: null as Partial<TorqTableResult> | null,
   },
+  atalhos: false,
 });
+
+// Formulário
+const formulario = reactive<Regra>({
+  id: 0,
+  uuid: "",
+  codigo: 0,
+  nome: "",
+  conteudo: JSON.stringify({ arvore: [] }),
+  desabilitada: false,
+  escopos: [],
+  entidade: null,
+});
+
+const novoEscopo = reactive<{ codigo: string; nome: string }>({ codigo: "", nome: "" });
+const entidadeSelecionada = ref<RegraEntidadeResumo | null>(null);
 
 // Contador de IDs
 let contadorId = 1;
@@ -146,6 +186,17 @@ let contadorId = 1;
 // ============================================
 // COMPUTED PROPERTIES
 // ============================================
+
+const isNova = computed(() => route.name === "torq-regra-nova" || !route.params.codigo);
+const titulo = computed(() =>
+  isNova.value ? "Nova Regra" : `Editar Regra ${formulario.codigo || ""}`,
+);
+const subtitulo = computed(() =>
+  isNova.value
+    ? "Crie uma nova regra de negócio de forma visual e intuitiva"
+    : "Edite e valide regras de negócio",
+);
+const especializacaoEntidade = computed(() => entidadeSelecionada.value?.especializacao ?? "");
 
 const atributosDisponiveis = computed(() =>
   atributosMock.map((attr) => ({
@@ -163,6 +214,23 @@ const tabelasDisponiveis = computed(() =>
     referencia: tabela.referencia ?? null,
   })),
 );
+
+const opcoesEntidade = computed<RegraEntidadeResumo[]>(() => {
+  const itens: RegraEntidadeResumo[] = [];
+  const percorrer = (lista: Entidade[]) => {
+    for (const entidade of lista) {
+      itens.push({
+        id: entidade.id,
+        uuid: entidade.uuid,
+        nome: entidade.nome,
+        especializacao: entidade.especializacao,
+      });
+      if (entidade.filhos?.length) percorrer(entidade.filhos);
+    }
+  };
+  percorrer(entidadeStore.arvore);
+  return itens;
+});
 
 const contextoTemItem = computed(() => contextoNode.value !== null);
 
@@ -250,6 +318,17 @@ const menuItems = computed<TorqMenuItem[]>(() => {
   return items;
 });
 
+const colunasEscopos = [
+  { key: "codigo", label: "Código", width: "120px" },
+  { key: "nome", label: "Nome" },
+  { key: "acoes", label: "Ações", width: "140px" },
+];
+
+const operadoresEstados = [
+  { id: "=", nome: "Igual (=)" },
+  { id: "+", nome: "Adicionar (+)" },
+];
+
 // ============================================
 // FUNÇÕES UTILITÁRIAS
 // ============================================
@@ -311,6 +390,53 @@ function arvoreParaJson(arvore: RuleTreeNode[]): string {
   }
 }
 
+function jsonParaArvore(jsonString: string): RuleTreeNode[] {
+  try {
+    if (!jsonString || jsonString.trim() === "") {
+      return [];
+    }
+    const parsed = JSON.parse(jsonString);
+
+    // Estrutura antiga - retornar vazio
+    if (parsed.condicao !== undefined || parsed.atributo !== undefined) {
+      notifications?.info("Estrutura antiga detectada. Árvore iniciada vazia.", "Aviso", 5000);
+      return [];
+    }
+
+    // Estrutura nova com arvore
+    if (parsed.arvore && Array.isArray(parsed.arvore)) {
+      return migrarArvore(parsed.arvore);
+    }
+
+    // Array direto
+    if (Array.isArray(parsed)) {
+      return migrarArvore(parsed);
+    }
+
+    return [];
+  } catch {
+    notifications?.error("Erro ao converter JSON para árvore.", "Erro", 6000);
+    return [];
+  }
+}
+
+function sincronizarArvoreParaConteudo() {
+  formulario.conteudo = arvoreParaJson(arvoreRegra.value);
+}
+
+function obterIconePorTipo(tipo: string): string {
+  const icones: Record<string, string> = {
+    ExpressaoCondicional: "mdi:target",
+    bloco: "mdi:package-variant",
+    Iteracao: "mdi:repeat",
+    Atribuicao: "mdi:arrow-right-bold-box",
+    Restricao: "mdi:alert-circle",
+    DefinicaoTabela: "mdi:table-large",
+    DefinicaoEstadosPossiveis: "mdi:clipboard-list",
+  };
+  return icones[tipo] || "mdi:package-variant";
+}
+
 // ============================================
 // MANIPULAÇÃO DA ÁRVORE
 // ============================================
@@ -365,6 +491,7 @@ function colarDepois() {
     alvo.siblings.splice(alvo.index + 1, 0, origem);
   }
   handleActive([origem.id]);
+  sincronizarArvoreParaConteudo();
   notifications?.success("Instrução colada após o item selecionado.", "Clipboard", 2000);
 }
 
@@ -378,6 +505,7 @@ function colarAntes() {
     alvo.siblings.splice(alvo.index, 0, origem);
   }
   handleActive([origem.id]);
+  sincronizarArvoreParaConteudo();
   notifications?.success("Instrução colada antes do item selecionado.", "Clipboard", 2000);
 }
 
@@ -393,6 +521,7 @@ function colarComoFilho() {
     alvo.node.children = children;
   }
   handleActive([origem.id]);
+  sincronizarArvoreParaConteudo();
   notifications?.success("Instrução colada como filho.", "Clipboard", 2000);
 }
 
@@ -403,12 +532,8 @@ function removerSelecionado() {
   alvo.siblings.splice(alvo.index, 1);
   selecionado.value = null;
   ativosArvore.value = [];
+  sincronizarArvoreParaConteudo();
   notifications?.success("Instrução removida.", "Removido", 2000);
-}
-
-function handleNodeEdited(node: RuleTreeNode, oldValue: string, newValue: string) {
-  node.label = newValue;
-  notifications?.success(`Instrução atualizada: "${oldValue}" → "${newValue}"`, "Edição", 3000);
 }
 
 function handleNodeSegmentedEdited(node: RuleTreeNode, fields: ParsedFields) {
@@ -447,6 +572,7 @@ function handleNodeSegmentedEdited(node: RuleTreeNode, fields: ParsedFields) {
     node.valor = { de: fields.de, ate: fields.ate };
   }
 
+  sincronizarArvoreParaConteudo();
   notifications?.success(`Instrução atualizada: "${oldLabel}" → "${node.label}"`, "Edição", 3000);
 }
 
@@ -621,6 +747,7 @@ function handleAtribuicaoSubmit(payload: TorqAssignmentResult) {
       alvo.node.atributoId = payload.atributoId;
       alvo.node.valor = payload.valor;
       handleActive([alvo.node.id]);
+      sincronizarArvoreParaConteudo();
     }
   } else {
     // Criar novo
@@ -652,6 +779,7 @@ function handleEstadosSubmit(payload: TorqStatesResult) {
       alvo.node.valores = payload.valores;
       alvo.node.operador = payload.operador;
       handleActive([alvo.node.id]);
+      sincronizarArvoreParaConteudo();
     }
   } else {
     const novo: RuleTreeNode = {
@@ -685,6 +813,7 @@ function handleExpressaoSubmit(payload: TorqExpressionResult) {
       alvo.node.valor = payload.valor;
       alvo.node.condicao = payload.label;
       handleActive([alvo.node.id]);
+      sincronizarArvoreParaConteudo();
       notifications?.success(`Condição "${payload.label}" atualizada!`, "Atualizado", 3000);
     }
   } else {
@@ -736,6 +865,7 @@ function handleIteracaoSubmit(payload: TorqIterationResult) {
       alvo.node.de = payload.intervalo.de;
       alvo.node.ate = payload.intervalo.ate;
       handleActive([alvo.node.id]);
+      sincronizarArvoreParaConteudo();
     }
   } else {
     const novo: RuleTreeNode = {
@@ -771,6 +901,7 @@ function handleRestricaoSubmit(payload: TorqRestrictionResult) {
       alvo.node.valor = payload.valor;
       alvo.node.estadoPadrao = payload.estadoPadrao ?? null;
       handleActive([alvo.node.id]);
+      sincronizarArvoreParaConteudo();
     }
   } else {
     const novo: RuleTreeNode = {
@@ -807,6 +938,7 @@ function handleTabelaSubmit(payload: TorqTableResult) {
       alvo.node.tabelaCodigo = payload.codigo;
       alvo.node.tabelaReferencia = payload.referencia ?? null;
       handleActive([alvo.node.id]);
+      sincronizarArvoreParaConteudo();
     }
   } else {
     const novo: RuleTreeNode = {
@@ -854,6 +986,7 @@ function inserirNo(alvo: RuleTreeNode | null, modo: "sibling" | "child", novo: R
     }
   }
   handleActive([novo.id]);
+  sincronizarArvoreParaConteudo();
 }
 
 // ============================================
@@ -902,14 +1035,112 @@ function verificaSeBlocosTemConteudo(nodes: RuleTreeNode[]): boolean {
   return true; // Árvore válida
 }
 
-function salvarRegra() {
+// ============================================
+// OPERAÇÕES DE REGRA
+// ============================================
+
+function criarRegraVazia(): Regra {
+  return {
+    id: 0,
+    uuid: globalThis.crypto?.randomUUID?.() ?? `reg-${Date.now()}`,
+    codigo: 0,
+    nome: "",
+    conteudo: JSON.stringify({ arvore: [] }),
+    desabilitada: false,
+    escopos: [],
+    entidade: null,
+  };
+}
+
+async function carregarRegra() {
+  carregando.value = true;
+  erroCarregamento.value = null;
+  try {
+    if (isNova.value) {
+      Object.assign(formulario, criarRegraVazia());
+      arvoreRegra.value = [];
+      reinicializarContador();
+      entidadeSelecionada.value = opcoesEntidade.value[0] ?? null;
+      formulario.entidade = entidadeSelecionada.value;
+      return;
+    }
+    const codigoParam = Number(route.params.codigo);
+    if (Number.isNaN(codigoParam)) throw new Error("Código inválido.");
+    await regraStore.selecionarPorCodigo(codigoParam);
+    if (regraStore.selecionada) {
+      Object.assign(formulario, JSON.parse(JSON.stringify(regraStore.selecionada)));
+      entidadeSelecionada.value = formulario.entidade;
+      const arvoreCarregada = jsonParaArvore(formulario.conteudo);
+      arvoreRegra.value = arvoreCarregada;
+      reinicializarContador();
+    }
+  } catch (error) {
+    erroCarregamento.value = (error as Error).message;
+  } finally {
+    carregando.value = false;
+  }
+}
+
+async function salvarRegra() {
   if (!verificaSeBlocosTemConteudo(arvoreRegra.value)) {
     return;
   }
 
-  arvoreParaJson(arvoreRegra.value);
-  // Regra salva com sucesso
-  notifications?.success("Regra salva com sucesso!", "Salvar", 3000);
+  sincronizarArvoreParaConteudo();
+
+  if (jsonEditorRef.value && !jsonEditorRef.value.validate()) {
+    notifications?.error("JSON inválido. Ajuste o conteúdo antes de salvar.", "Erro", 6000);
+    return;
+  }
+
+  try {
+    carregando.value = true;
+    formulario.entidade = entidadeSelecionada.value;
+    sincronizarArvoreParaConteudo();
+    const salva = await regraStore.salvar({ ...formulario });
+    notifications?.success("Regra salva com sucesso.", "Regras", 4000);
+    if (isNova.value && salva) {
+      router.replace({ name: "torq-regra-detalhe", params: { codigo: salva.codigo } });
+    }
+  } catch (error) {
+    notifications?.error((error as Error).message, "Erro ao salvar", 6000);
+  } finally {
+    carregando.value = false;
+  }
+}
+
+async function removerRegra() {
+  try {
+    carregando.value = true;
+    await regraStore.remover(formulario.id);
+    notifications?.success("Regra removida.", "Regras", 4000);
+    router.push({ name: "torq-regras" });
+  } catch (error) {
+    notifications?.error((error as Error).message, "Erro ao remover", 6000);
+  } finally {
+    carregando.value = false;
+  }
+}
+
+function adicionarEscopo() {
+  if (!novoEscopo.codigo || !novoEscopo.nome) return;
+  const codigoNumero = Number(novoEscopo.codigo);
+  const escopo: RegraEscopo = {
+    id: Number(Date.now()),
+    codigo: Number.isNaN(codigoNumero) ? Date.now() : codigoNumero,
+    nome: novoEscopo.nome,
+  };
+  formulario.escopos.push(escopo);
+  novoEscopo.codigo = "";
+  novoEscopo.nome = "";
+}
+
+function removerEscopo(codigo: number) {
+  formulario.escopos = formulario.escopos.filter((escopo: RegraEscopo) => escopo.codigo !== codigo);
+}
+
+function voltar() {
+  router.push({ name: "torq-regras" });
 }
 
 // ============================================
@@ -918,6 +1149,11 @@ function salvarRegra() {
 
 function setupKeybinds() {
   const handler = (event: KeyboardEvent) => {
+    const target = event.target as HTMLElement;
+    if (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable) {
+      return;
+    }
+
     if (event.ctrlKey || event.metaKey) {
       switch (event.key.toLowerCase()) {
         case "s":
@@ -951,6 +1187,7 @@ function setupKeybinds() {
             if (alvo) {
               alvo.siblings.splice(alvo.index + 1, 0, duplicado);
               handleActive([duplicado.id]);
+              sincronizarArvoreParaConteudo();
             }
             notifications?.success("Instrução duplicada.", "Duplicar", 2000);
           }
@@ -964,155 +1201,89 @@ function setupKeybinds() {
 }
 
 // ============================================
-// INICIALIZAÇÃO
+// WATCHERS
 // ============================================
 
-// Função para obter ícone MDI baseado no tipo (equivalente aos GIFs originais)
-// Aceita tanto tipos novos quanto antigos para compatibilidade
-function obterIconePorTipo(tipo: string): string {
-  const icones: Record<string, string> = {
-    // Tipos novos (completos)
-    ExpressaoCondicional: "mdi:target",
-    bloco: "mdi:package-variant",
-    Iteracao: "mdi:repeat",
-    Atribuicao: "mdi:arrow-right-bold-box",
-    Restricao: "mdi:alert-circle",
-    DefinicaoTabela: "mdi:table-large",
-    DefinicaoEstadosPossiveis: "mdi:clipboard-list",
-    // Tipos antigos (abreviados) - compatibilidade
-    expressao: "mdi:target",
-    iteracao: "mdi:repeat",
-    atribuicao: "mdi:arrow-right-bold-box",
-    restricao: "mdi:alert-circle",
-    tabela: "mdi:table-large",
-    estados: "mdi:clipboard-list",
-  };
-  return icones[tipo] || "mdi:package-variant";
-}
+watch(
+  () => [route.params.codigo, route.name],
+  () => {
+    carregarRegra();
+  },
+  { immediate: true },
+);
 
-function criarDadosExemplo(): RuleTreeNode[] {
-  return [
-    {
-      id: "001",
-      label: "ITP[Máquina de tração] > 1 (0)",
-      tipo: "Restricao",
-      icon: obterIconePorTipo("Restricao"),
-      comentario: null,
-      comentado: false,
-      atributoId: "1",
-      atributoNome: "ITP[Máquina de tração]",
-      operador: ">",
-      valor: "1",
-      estadoPadrao: "0",
-    },
-    {
-      id: "002",
-      label: "Entradas > Paradas *2",
-      tipo: "Restricao",
-      icon: obterIconePorTipo("Restricao"),
-      comentario: null,
-      comentado: false,
-      atributoId: "2",
-      atributoNome: "Entradas",
-      operador: ">",
-      atributoNome2: "Paradas",
-      valor: "*2",
-    },
-    {
-      id: "003",
-      label: "Entradas < Paradas",
-      tipo: "Restricao",
-      icon: obterIconePorTipo("Restricao"),
-      comentario: null,
-      comentado: false,
-      atributoId: "2",
-      atributoNome: "Entradas",
-      operador: "<",
-      atributoNome2: "Paradas",
-    },
-    {
-      id: "004",
-      label: "ITP[Grife] = 1",
-      tipo: "Atribuicao",
-      icon: obterIconePorTipo("Atribuicao"),
-      comentario: null,
-      comentado: false,
-      atributoId: "3",
-      atributoNome: "ITP[Grife]",
-      valor: "1",
-    },
-    {
-      id: "005",
-      label: "ITP[Máquina de tração] = 55",
-      tipo: "Atribuicao",
-      icon: obterIconePorTipo("Atribuicao"),
-      comentario: null,
-      comentado: false,
-      atributoId: "1",
-      atributoNome: "ITP[Máquina de tração]",
-      valor: "55",
-    },
-    {
-      id: "006",
-      label: "Cabina = ITP[Máquina de tração]",
-      tipo: "Atribuicao",
-      icon: obterIconePorTipo("Atribuicao"),
-      comentario: null,
-      comentado: false,
-      atributoId: "4",
-      atributoNome: "Cabina",
-      valor: "ITP[Máquina de tração]",
-    },
-    {
-      id: "007",
-      label: "Se (ITP[Máquina de tração] > 1)",
-      tipo: "ExpressaoCondicional",
-      icon: obterIconePorTipo("ExpressaoCondicional"),
-      comentario: null,
-      comentado: false,
-      atributoId: "1",
-      atributoNome: "ITP[Máquina de tração]",
-      operador: ">",
-      valor: "1",
-      condicao: "Se (ITP[Máquina de tração] > 1)",
-      children: [
-        {
-          id: "e-007",
-          label: "Então",
-          tipo: "bloco",
-          icon: obterIconePorTipo("bloco"),
-          children: [
-            {
-              id: "008",
-              label: "LiftDesigner[ELE-FOLGAA] = 105",
-              tipo: "Atribuicao",
-              icon: obterIconePorTipo("Atribuicao"),
-              atributoId: "5",
-              atributoNome: "LiftDesigner[ELE-FOLGAA]",
-              valor: "105",
-            },
-          ],
-        },
-        {
-          id: "s-007",
-          label: "Senão",
-          tipo: "bloco",
-          icon: obterIconePorTipo("bloco"),
-          children: [],
-        },
-      ],
-    },
-  ];
-}
+watch(
+  opcoesEntidade,
+  (lista: RegraEntidadeResumo[], listaAnterior: RegraEntidadeResumo[]) => {
+    if (!lista.length) return;
+    // Só resetar se a lista mudou (não foi apenas uma atualização)
+    const listaMudou =
+      !listaAnterior ||
+      lista.length !== listaAnterior.length ||
+      lista.some((item, idx) => item.id !== listaAnterior[idx]?.id);
 
-onMounted(() => {
-  // Inicializar com dados de exemplo
-  arvoreRegra.value = criarDadosExemplo();
+    // Só resetar se realmente não há seleção ou se a seleção atual não está mais na lista
+    if (
+      listaMudou &&
+      (!entidadeSelecionada.value ||
+        !lista.some((item) => item.id === entidadeSelecionada.value?.id))
+    ) {
+      entidadeSelecionada.value = lista[0];
+      if (isNova.value) {
+        formulario.entidade = lista[0];
+      }
+    }
+  },
+  { immediate: true },
+);
+
+// Watch para sincronizar entidadeSelecionada com formulario.entidade quando o usuário selecionar
+watch(entidadeSelecionada, (novaEntidade: RegraEntidadeResumo | null) => {
+  if (novaEntidade) {
+    formulario.entidade = novaEntidade;
+  }
+});
+
+// Watch para sincronizar quando o JSON Editor for editado manualmente
+watch(
+  () => formulario.conteudo,
+  (novoValor: string, valorAnterior: string) => {
+    // Só sincronizar se não estiver carregando e o valor realmente mudou
+    if (!carregando.value && novoValor !== valorAnterior) {
+      const novaArvore = jsonParaArvore(novoValor);
+      // Evitar loops - só atualizar se realmente mudou
+      if (JSON.stringify(novaArvore) !== JSON.stringify(arvoreRegra.value)) {
+        arvoreRegra.value = novaArvore;
+        reinicializarContador();
+      }
+    }
+  },
+);
+
+// ============================================
+// LIFECYCLE
+// ============================================
+
+// Armazenar função de cleanup dos keybinds
+let keybindsCleanup: (() => void) | null = null;
+
+onMounted(async () => {
+  if (!entidadeStore.arvore.length) {
+    await entidadeStore.carregarArvore();
+  }
+  if (!regraStore.itens.length) {
+    regraStore.carregar();
+  }
   reinicializarContador();
 
   // Setup keybinds
-  const cleanup = setupKeybinds();
-  onBeforeUnmount(cleanup);
+  keybindsCleanup = setupKeybinds();
+});
+
+onBeforeUnmount(() => {
+  if (keybindsCleanup) {
+    keybindsCleanup();
+  }
 });
 </script>
 
@@ -1123,24 +1294,44 @@ onMounted(() => {
       <TorqBreadcrumb
         :items="[
           { label: 'Home', to: '/' },
-          { label: 'Torq', to: '/torq/docs' },
-          { label: 'Editor de Regras' },
+          { label: 'Regras', to: '/torq/regras' },
+          { label: titulo },
         ]"
       />
       <div class="mt-4 flex items-center justify-between">
         <div>
-          <h1 class="text-fg text-4xl font-bold">Editor de Regras de Negócio</h1>
-          <p class="text-fg-secondary mt-2 text-lg">
-            Crie e edite regras de negócio de forma visual e intuitiva
-          </p>
+          <h1 class="text-fg text-4xl font-bold">{{ titulo }}</h1>
+          <p class="text-fg-secondary mt-2 text-lg">{{ subtitulo }}</p>
         </div>
         <div class="flex gap-2">
           <TorqBtn
+            variant="ghost"
+            size="lg"
+            @click="voltar"
+          >
+            Voltar
+          </TorqBtn>
+          <TorqBtn
+            v-if="!isNova"
+            variant="danger"
+            size="lg"
+            :disabled="carregando"
+            @click="removerRegra"
+          >
+            <TorqIcon
+              icon="mdi:delete-outline"
+              class="mr-2"
+            />
+            Remover
+          </TorqBtn>
+          <TorqBtn
             variant="primary"
+            size="lg"
+            :disabled="carregando"
             @click="salvarRegra"
           >
             <TorqIcon
-              name="mdi-content-save"
+              icon="mdi:content-save"
               class="mr-2"
             />
             Salvar (Ctrl+S)
@@ -1149,8 +1340,81 @@ onMounted(() => {
       </div>
     </TorqSection>
 
-    <!-- Layout duas colunas -->
-    <div class="mx-auto max-w-[1600px] px-6 pb-6">
+    <!-- Erro de carregamento -->
+    <TorqSection v-if="erroCarregamento">
+      <TorqAlert variant="error">
+        {{ erroCarregamento }}
+      </TorqAlert>
+    </TorqSection>
+
+    <!-- Skeleton durante carregamento inicial -->
+    <TorqSection v-else-if="carregando && !formulario.id && !isNova">
+      <div class="space-y-6">
+        <div class="grid gap-4 md:grid-cols-2">
+          <TorqSkeleton
+            v-for="i in 4"
+            :key="i"
+            height="40px"
+          />
+        </div>
+        <TorqSkeleton height="200px" />
+      </div>
+    </TorqSection>
+
+    <!-- Conteúdo principal -->
+    <TorqSection
+      v-else
+      class="space-y-6"
+    >
+      <!-- Formulário básico da regra -->
+      <TorqCard class="space-y-4 p-6">
+        <h2 class="text-fg text-xl font-semibold">Informações da Regra</h2>
+        <div class="grid gap-4 md:grid-cols-3">
+          <TorqInput
+            v-model.number="formulario.codigo"
+            label="Código"
+            type="number"
+            required
+            hint="Código numérico único da regra"
+            :disabled="carregando"
+          />
+          <TorqInput
+            v-model="formulario.nome"
+            label="Nome"
+            required
+            hint="Nome descritivo da regra"
+            placeholder="Ex: Regra de validação premium"
+            :disabled="carregando"
+          />
+          <TorqCheckbox
+            v-model="formulario.desabilitada"
+            label="Regra desabilitada"
+            hint="Quando marcado, a regra não será executada"
+            :disabled="carregando"
+          />
+        </div>
+        <div class="grid gap-4 md:grid-cols-2">
+          <TorqSelect
+            v-model="entidadeSelecionada"
+            :itens="opcoesEntidade"
+            item-text="nome"
+            item-value="id"
+            :return-object="true"
+            label="Entidade vinculada"
+            hint="Escolha onde a regra será aplicada"
+            :disabled="carregando || !opcoesEntidade.length"
+            placeholder="Selecione uma entidade"
+          />
+          <TorqInput
+            :model-value="especializacaoEntidade"
+            label="Especialização"
+            readonly
+            hint="Definida automaticamente pela entidade selecionada"
+          />
+        </div>
+      </TorqCard>
+
+      <!-- Layout duas colunas -->
       <div class="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_400px]">
         <!-- Coluna Esquerda: Árvore de Regras -->
         <TorqCard class="space-y-4 p-6">
@@ -1162,7 +1426,7 @@ onMounted(() => {
               @click="abrirMenuRaiz"
             >
               <TorqIcon
-                name="mdi-plus"
+                icon="mdi:plus"
                 class="mr-1.5"
               />
               Adicionar
@@ -1176,7 +1440,7 @@ onMounted(() => {
             class="w-full"
           >
             <template #prepend>
-              <TorqIcon name="mdi-magnify" />
+              <TorqIcon icon="mdi:magnify" />
             </template>
           </TorqInput>
 
@@ -1194,7 +1458,6 @@ onMounted(() => {
               :highlight-fade-duration="10"
               @update:active="handleActive"
               @context="abrirMenuContexto"
-              @node-edited="handleNodeEdited"
               @node-segmented-edited="handleNodeSegmentedEdited"
             />
           </div>
@@ -1205,7 +1468,7 @@ onMounted(() => {
             class="border-border bg-surface flex min-h-[400px] flex-col items-center justify-center rounded-lg border p-8 text-center"
           >
             <TorqIcon
-              name="mdi-file-tree-outline"
+              icon="mdi:file-tree-outline"
               class="text-fg-muted mb-4 text-6xl"
             />
             <p class="text-fg mb-2 text-lg font-medium">Árvore vazia</p>
@@ -1252,7 +1515,7 @@ onMounted(() => {
                   @click="editarNodeContexto"
                 >
                   <TorqIcon
-                    name="mdi-pencil"
+                    icon="mdi:pencil"
                     class="mr-1.5"
                   />
                   Editar
@@ -1263,7 +1526,7 @@ onMounted(() => {
                   @click="removerSelecionado"
                 >
                   <TorqIcon
-                    name="mdi-delete"
+                    icon="mdi:delete"
                     class="mr-1.5"
                   />
                   Remover
@@ -1276,7 +1539,7 @@ onMounted(() => {
               class="py-8 text-center"
             >
               <TorqIcon
-                name="mdi-cursor-pointer"
+                icon="mdi:cursor-pointer"
                 class="text-fg-muted mx-auto mb-2 text-4xl"
               />
               <p class="text-fg mb-1 font-medium">Nenhuma instrução selecionada</p>
@@ -1305,7 +1568,7 @@ onMounted(() => {
               class="py-8 text-center"
             >
               <TorqIcon
-                name="mdi-clipboard-outline"
+                icon="mdi:clipboard-outline"
                 class="text-fg-muted mx-auto mb-2 text-4xl"
               />
               <p class="text-fg mb-1 font-medium">Área de transferência vazia</p>
@@ -1333,7 +1596,7 @@ onMounted(() => {
                 <div class="flex items-center justify-between gap-2">
                   <div class="flex flex-1 items-center gap-2">
                     <TorqIcon
-                      :name="item.icon"
+                      :icon="item.icon"
                       class="text-primary-500 text-lg"
                     />
                     <span class="font-medium">{{ item.label }}</span>
@@ -1347,7 +1610,7 @@ onMounted(() => {
                     "
                   >
                     <TorqIcon
-                      name="mdi-close"
+                      icon="mdi:close"
                       class="text-xs"
                     />
                   </TorqBtn>
@@ -1372,7 +1635,7 @@ onMounted(() => {
                 @click="colarDepois"
               >
                 <TorqIcon
-                  name="mdi-clipboard-arrow-down-outline"
+                  icon="mdi:clipboard-arrow-down-outline"
                   class="mr-1.5"
                 />
                 Colar depois
@@ -1384,7 +1647,7 @@ onMounted(() => {
                 @click="colarAntes"
               >
                 <TorqIcon
-                  name="mdi-clipboard-arrow-up-outline"
+                  icon="mdi:clipboard-arrow-up-outline"
                   class="mr-1.5"
                 />
                 Colar antes
@@ -1396,7 +1659,7 @@ onMounted(() => {
                 @click="colarComoFilho"
               >
                 <TorqIcon
-                  name="mdi-clipboard-arrow-left-outline"
+                  icon="mdi:clipboard-arrow-left-outline"
                   class="mr-1.5"
                 />
                 Colar como filho
@@ -1405,57 +1668,137 @@ onMounted(() => {
           </TorqCard>
         </div>
       </div>
-    </div>
 
-    <!-- Menu de Contexto -->
-    <TorqContextMenu
-      v-model="contextoVisivel"
-      :items="menuItems"
-      :x="contextoPos.x"
-      :y="contextoPos.y"
-      @close="fecharMenuContexto"
-    />
+      <!-- JSON Editor -->
+      <TorqCard class="space-y-4 p-6">
+        <h2 class="text-fg text-xl font-semibold">Conteúdo (JSON)</h2>
+        <TorqJsonEditor
+          ref="jsonEditorRef"
+          v-model="formulario.conteudo"
+          label="Conteúdo da regra em JSON"
+          hint="Formate e valide o payload antes de salvar. Use Ctrl+S para salvar."
+          height="320px"
+          :disabled="carregando"
+        />
+      </TorqCard>
 
-    <!-- Diálogos de Instruções -->
-    <TorqInstructionAssignmentDialog
-      v-model="dialogs.atribuicao.aberto"
-      :atributos="atributosDisponiveis"
-      :initial="dialogs.atribuicao.initial"
-      @submit="handleAtribuicaoSubmit"
-    />
+      <!-- Escopos -->
+      <TorqCard class="space-y-4 p-6">
+        <h2 class="text-fg text-xl font-semibold">Escopos</h2>
+        <div class="grid gap-4 md:grid-cols-[180px_1fr_120px]">
+          <TorqInput
+            v-model="novoEscopo.codigo"
+            label="Código do escopo"
+            type="number"
+            placeholder="Ex: 100"
+            hint="Código numérico do escopo"
+          />
+          <TorqInput
+            v-model="novoEscopo.nome"
+            label="Nome do escopo"
+            placeholder="Ex: Escopo de teste"
+            hint="Nome descritivo do escopo"
+            required
+          />
+          <TorqBtn
+            variant="secondary"
+            size="lg"
+            class="self-end"
+            :disabled="!novoEscopo.codigo || !novoEscopo.nome"
+            @click="adicionarEscopo"
+          >
+            Adicionar
+          </TorqBtn>
+        </div>
 
-    <TorqInstructionExpressionDialog
-      v-model="dialogs.expressao.aberto"
-      :atributos="atributosDisponiveis"
-      :initial="dialogs.expressao.initial"
-      @submit="handleExpressaoSubmit"
-    />
-
-    <TorqInstructionRestrictionDialog
-      v-model="dialogs.restricao.aberto"
-      :atributos="atributosDisponiveis"
-      :initial="dialogs.restricao.initial"
-      @submit="handleRestricaoSubmit"
-    />
-
-    <TorqInstructionTableDialog
-      v-model="dialogs.tabela.aberto"
-      :tabelas="tabelasDisponiveis"
-      :initial="dialogs.tabela.initial"
-      @submit="handleTabelaSubmit"
-    />
-
-    <TorqInstructionIterationDialog
-      v-model="dialogs.iteracao.aberto"
-      :initial="dialogs.iteracao.initial"
-      @submit="handleIteracaoSubmit"
-    />
-
-    <TorqInstructionStatesDialog
-      v-model="dialogs.estados.aberto"
-      :atributos="atributosDisponiveis"
-      :initial="dialogs.estados.initial"
-      @submit="handleEstadosSubmit"
-    />
+        <TorqTable
+          title="Escopos da regra"
+          :columns="colunasEscopos"
+          :items="formulario.escopos as unknown as Record<string, unknown>[]"
+          search-placeholder="Buscar escopo"
+        >
+          <template #cell-acoes="{ row }">
+            <TorqBtn
+              variant="ghost"
+              size="sm"
+              @click="removerEscopo(row.codigo)"
+            >
+              Remover
+            </TorqBtn>
+          </template>
+        </TorqTable>
+      </TorqCard>
+    </TorqSection>
   </div>
+
+  <!-- Menu de Contexto -->
+  <TorqContextMenu
+    v-model="contextoVisivel"
+    :items="menuItems"
+    :x="contextoPos.x"
+    :y="contextoPos.y"
+    @close="fecharMenuContexto"
+  />
+
+  <!-- Diálogos de Instruções -->
+  <TorqInstructionAssignmentDialog
+    v-model="dialogs.atribuicao.aberto"
+    :atributos="atributosDisponiveis"
+    :initial-value="dialogs.atribuicao.initial"
+    @submit="handleAtribuicaoSubmit"
+  />
+
+  <TorqInstructionExpressionDialog
+    v-model="dialogs.expressao.aberto"
+    :atributos="atributosDisponiveis"
+    :initial-value="dialogs.expressao.initial"
+    @submit="handleExpressaoSubmit"
+  />
+
+  <TorqInstructionRestrictionDialog
+    v-model="dialogs.restricao.aberto"
+    :atributos="atributosDisponiveis"
+    :operadores="OPERADORES_POR_TIPO.Restricao"
+    :initial-value="dialogs.restricao.initial"
+    @submit="handleRestricaoSubmit"
+  />
+
+  <TorqInstructionTableDialog
+    v-model="dialogs.tabela.aberto"
+    :tabelas="tabelasDisponiveis"
+    :initial-value="dialogs.tabela.initial"
+    @submit="handleTabelaSubmit"
+  />
+
+  <TorqInstructionIterationDialog
+    v-model="dialogs.iteracao.aberto"
+    :initial-value="dialogs.iteracao.initial"
+    @submit="handleIteracaoSubmit"
+  />
+
+  <TorqInstructionStatesDialog
+    v-model="dialogs.estados.aberto"
+    :atributos="atributosDisponiveis"
+    :operadores="operadoresEstados"
+    :initial-value="dialogs.estados.initial"
+    @submit="handleEstadosSubmit"
+  />
+
+  <!-- Diálogo de Atalhos -->
+  <TorqDialogWrapper
+    v-model="dialogs.atalhos"
+    title="Atalhos do editor"
+    confirm-label="Entendi"
+    :show-cancel="false"
+  >
+    <div class="text-fg-secondary space-y-3 text-sm">
+      <p><strong>Ctrl + S</strong> • Salva a regra em edição.</p>
+      <p><strong>Ctrl + D</strong> • Duplica a instrução selecionada.</p>
+      <p><strong>Ctrl + C</strong> • Copia a instrução atual para a área de transferência.</p>
+      <p><strong>Ctrl + X</strong> • Recorta a instrução (copia e remove).</p>
+      <p><strong>Ctrl + V</strong> • Cola após seleção.</p>
+      <p><strong>Duplo clique</strong> • Edita a instrução inline.</p>
+      <p><strong>Escape</strong> • Fecha menus.</p>
+    </div>
+  </TorqDialogWrapper>
 </template>

@@ -1,5 +1,16 @@
+import {
+  transitionSlow,
+  focusRing,
+  stateDisabled,
+  stateReadonly,
+  stateCursorPointer,
+} from "./shared";
+
 /**
  * Switch Recipe - Ponto único de verdade para estilos do switch
+ *
+ * Usa recipes globais compartilhados para focus rings e estados.
+ * Mantém apenas lógica específica: sizes e estados checked/unchecked.
  */
 export type SwitchSize = "sm" | "md" | "lg";
 
@@ -20,12 +31,9 @@ export function switchRecipe(
     "inline-flex",
     "items-center",
     "rounded-full", // usa --switch-base-radius
-    "transition-all",
-    "duration-300", // usa --switch-base-transition
+    ...transitionSlow(),
     "ease-in-out",
-    "focus:ring-2",
-    "focus:ring-offset-2",
-    "focus:outline-none",
+    ...focusRing(error ? "error" : "primary", 2),
   ];
 
   const containerSizes: Record<SwitchSize, string[]> = {
@@ -49,18 +57,18 @@ export function switchRecipe(
     }
   }
 
+  // Estados interativos - usando recipes globais
   const containerInteractive: string[] = [];
   if (disabled) {
-    containerInteractive.push("cursor-not-allowed");
+    containerInteractive.push(...stateDisabled(50));
   } else if (readonly) {
-    containerInteractive.push("cursor-default");
+    containerInteractive.push(...stateReadonly());
   } else {
-    containerInteractive.push("cursor-pointer", "hover:opacity-90");
+    containerInteractive.push(...stateCursorPointer(), "hover:opacity-90");
   }
 
-  const containerFocus = error
-    ? ["focus:ring-danger-300", "ring-danger-300", "ring-2", "ring-offset-2"]
-    : ["focus:ring-primary-300"];
+  // Focus já está no containerBase via focusRing
+  const containerFocus: string[] = [];
 
   const thumbBase = [
     "inline-block",

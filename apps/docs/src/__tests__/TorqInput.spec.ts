@@ -496,6 +496,7 @@ describe("TorqInput - Testes Unitários", () => {
         });
 
         // Usar o método setError exposto pelo componente via defineExpose
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         const component = wrapper.vm as any;
         expect(component).toBeDefined();
         expect(typeof component.setError).toBe("function");
@@ -602,7 +603,7 @@ describe("TorqInput - Testes Unitários", () => {
 
       // Verificar que evento de validação foi emitido
       expect(
-        wrapper.emitted("validation-error") || wrapper.emitted("validation-success")
+        wrapper.emitted("validation-error") || wrapper.emitted("validation-success"),
       ).toBeTruthy();
       wrapper.unmount();
     });
@@ -620,7 +621,7 @@ describe("TorqInput - Testes Unitários", () => {
 
       // Verificar que evento de validação foi emitido
       expect(
-        wrapper.emitted("validation-error") || wrapper.emitted("validation-success")
+        wrapper.emitted("validation-error") || wrapper.emitted("validation-success"),
       ).toBeTruthy();
       wrapper.unmount();
     });
@@ -737,6 +738,7 @@ describe("TorqInput - Testes Unitários", () => {
         },
       });
 
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const state = (wrapper.vm.$ as any).setupState;
       if (state && state.handleClear) {
         state.handleClear();
@@ -789,6 +791,124 @@ describe("TorqInput - Testes Unitários", () => {
 
         unmount();
       });
+    });
+  });
+
+  // ==================== testes de slots customizados ====================
+
+  describe("Slots Customizados", () => {
+    test("deve renderizar slot prefix customizado", () => {
+      const wrapper = mount(TorqInput, {
+        slots: {
+          prefix: '<span class="custom-prefix">R$</span>',
+        },
+      });
+
+      const prefix = wrapper.find('[data-testid="torq-input-prefix"]');
+      expect(prefix.exists()).toBe(true);
+      expect(prefix.html()).toContain("R$");
+      wrapper.unmount();
+    });
+
+    test("deve renderizar slot suffix customizado", () => {
+      const wrapper = mount(TorqInput, {
+        slots: {
+          suffix: '<button class="custom-suffix">📅</button>',
+        },
+      });
+
+      const suffix = wrapper.find('[data-testid="torq-input-suffix"]');
+      expect(suffix.exists()).toBe(true);
+      expect(suffix.html()).toContain("📅");
+      wrapper.unmount();
+    });
+
+    test("deve renderizar slot helper customizado", () => {
+      const wrapper = mount(TorqInput, {
+        slots: {
+          helper: '<span class="custom-helper">Formato: R$ 0,00</span>',
+        },
+      });
+
+      const helper = wrapper.find('[data-testid="torq-input-hint"]');
+      expect(helper.exists()).toBe(true);
+      expect(helper.html()).toContain("Formato: R$ 0,00");
+      wrapper.unmount();
+    });
+
+    test("deve priorizar slot prefix sobre prop prefix", () => {
+      const wrapper = mount(TorqInput, {
+        props: {
+          prefix: "Texto prefix",
+        },
+        slots: {
+          prefix: '<span class="custom-prefix">Ícone</span>',
+        },
+      });
+
+      const prefix = wrapper.find('[data-testid="torq-input-prefix"]');
+      expect(prefix.exists()).toBe(true);
+      expect(prefix.html()).toContain("Ícone");
+      expect(prefix.html()).not.toContain("Texto prefix");
+      wrapper.unmount();
+    });
+
+    test("deve priorizar slot suffix sobre prop suffix", () => {
+      const wrapper = mount(TorqInput, {
+        props: {
+          suffix: "kg",
+        },
+        slots: {
+          suffix: '<button class="custom-suffix">Ação</button>',
+        },
+      });
+
+      const suffix = wrapper.find('[data-testid="torq-input-suffix"]');
+      expect(suffix.exists()).toBe(true);
+      expect(suffix.html()).toContain("Ação");
+      expect(suffix.html()).not.toContain("kg");
+      wrapper.unmount();
+    });
+
+    test("deve priorizar slot helper sobre prop hint", () => {
+      const wrapper = mount(TorqInput, {
+        props: {
+          hint: "Mensagem padrão",
+        },
+        slots: {
+          helper: '<span class="custom-helper">Mensagem customizada</span>',
+        },
+      });
+
+      const helper = wrapper.find('[data-testid="torq-input-hint"]');
+      expect(helper.exists()).toBe(true);
+      expect(helper.html()).toContain("Mensagem customizada");
+      expect(helper.html()).not.toContain("Mensagem padrão");
+      wrapper.unmount();
+    });
+
+    test("deve aplicar padding correto quando slot prefix está presente", () => {
+      const wrapper = mount(TorqInput, {
+        slots: {
+          prefix: "<span>R$</span>",
+        },
+      });
+
+      const input = wrapper.find('input[data-testid="torq-input"]');
+      expect(input.classes()).toContain("pl-10");
+      wrapper.unmount();
+    });
+
+    test("deve aplicar padding correto quando slot suffix está presente", () => {
+      const wrapper = mount(TorqInput, {
+        slots: {
+          suffix: "<button>📅</button>",
+        },
+      });
+
+      const input = wrapper.find('input[data-testid="torq-input"]');
+      expect(input.classes()).toContain("pr-10");
+      wrapper.unmount();
     });
   });
 });

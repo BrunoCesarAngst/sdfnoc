@@ -153,7 +153,7 @@ defineExpose({
         :aria-describedby="description ? `${state.id}-description` : undefined"
         :aria-invalid="!!state.error.value"
         :disabled="state.isDisabled.value"
-        :class="state.switchClasses.container"
+        :class="state.switchClasses.value.container"
         @click="state.toggle"
         @keydown="state.onKeydown"
         @focus="state.onFocus"
@@ -161,7 +161,7 @@ defineExpose({
       >
         <!-- Thumb -->
         <span
-          :class="state.switchClasses.thumb"
+          :class="state.switchClasses.value.thumb"
           aria-hidden="true"
         >
           <!-- Loading spinner -->

@@ -1,5 +1,19 @@
+import {
+  transitionBase,
+  focusRingInput,
+  stateHoverNeutral,
+  stateHoverTertiary,
+  stateDisabled,
+  stateCursorPointer,
+  semanticVariantSolid,
+  semanticVariantText,
+} from "./shared";
+
 /**
  * Tabs Recipe - Ponto único de verdade para estilos das tabs
+ *
+ * Usa recipes globais compartilhados para estados e variantes.
+ * Mantém apenas lógica específica: scroll buttons, dropdown, pinned indicator.
  */
 export type TabVariant = "tabs" | "pills";
 export type TabOrientation = "horizontal" | "vertical";
@@ -40,17 +54,13 @@ export function tabRecipe(
   const base = [
     "relative",
     "inline-flex",
-    "cursor-pointer",
+    ...stateCursorPointer(),
     "items-center",
     "gap-2",
     "whitespace-nowrap",
-    "transition-all",
-    "duration-200",
+    ...transitionBase(),
     "select-none",
-    "focus:ring-2",
-    "focus:ring-offset-2",
-    "focus:outline-none",
-    "focus:ring-primary-500",
+    ...focusRingInput("primary"),
   ];
 
   const sizeClasses = dense
@@ -64,16 +74,16 @@ export function tabRecipe(
         "bg-bg",
         "border-border",
         "border-b-primary-600",
-        "text-primary-600",
+        ...semanticVariantText("primary", true),
         "border-b-2",
         "font-semibold",
         "shadow-sm",
       ],
-      hover: ["hover:bg-bg-secondary", "hover:text-fg", "hover:border-border"],
+      hover: [...stateHoverNeutral(), "hover:border-border"],
     },
     pills: {
       base: ["rounded-full", "border", "border-transparent", "bg-transparent", "text-fg-secondary"],
-      active: ["bg-primary-600", "border-primary-600", "text-white", "shadow-md"],
+      active: [...semanticVariantSolid("primary", true), "border-primary-600", "shadow-md"],
       hover: [
         "hover:bg-primary-50",
         "dark:hover:bg-primary-950",
@@ -83,7 +93,7 @@ export function tabRecipe(
     },
   };
 
-  const disabledClasses = disabled ? ["cursor-not-allowed", "opacity-50"] : [];
+  const disabledClasses = disabled ? stateDisabled(50) : [];
 
   const activeHoverClasses =
     active && !disabled && variant === "pills" ? ["hover:bg-primary-700", "hover:shadow-lg"] : [];
@@ -105,18 +115,16 @@ export function tabRecipe(
     "bg-bg",
     "border-border",
     "text-fg-secondary",
-    "hover:bg-bg-secondary",
-    "hover:text-fg",
+    ...stateHoverNeutral(),
     "inline-flex",
     "h-full",
     "w-8",
-    "cursor-pointer",
+    ...stateCursorPointer(),
     "items-center",
     "justify-center",
     "border-r",
     "p-0",
-    "transition-all",
-    "duration-200",
+    ...transitionBase(),
   ];
 
   const scrollButtonVertical = ["border-r-0", "border-l"];
@@ -125,38 +133,34 @@ export function tabRecipe(
     "bg-bg",
     "border-border",
     "text-fg-secondary",
-    "hover:bg-bg-secondary",
-    "hover:text-fg",
+    ...stateHoverNeutral(),
     "inline-flex",
     "h-full",
     "w-8",
-    "cursor-pointer",
+    ...stateCursorPointer(),
     "items-center",
     "justify-center",
     "border-0",
     "border-l",
     "p-0",
-    "transition-all",
-    "duration-200",
+    ...transitionBase(),
   ];
 
   const scrollButtonRight = [
     "bg-bg",
     "border-border",
     "text-fg-secondary",
-    "hover:bg-bg-secondary",
-    "hover:text-fg",
+    ...stateHoverNeutral(),
     "inline-flex",
     "h-full",
     "w-8",
-    "cursor-pointer",
+    ...stateCursorPointer(),
     "items-center",
     "justify-center",
     "border-0",
     "border-l",
     "p-0",
-    "transition-all",
-    "duration-200",
+    ...transitionBase(),
   ];
 
   const tabsContainer = ["torq-tabs-container", "flex-1", "overflow-x-auto", "overflow-y-hidden"];
@@ -183,45 +187,42 @@ export function tabRecipe(
     "text-white",
   ];
 
-  const modifiedIndicator = ["text-primary-600", "inline-flex"];
+  const modifiedIndicator = [...semanticVariantText("primary", true), "inline-flex"];
 
   const closeButton = [
     "text-fg-tertiary",
-    "hover:bg-bg-tertiary",
-    "hover:text-fg",
+    ...stateHoverTertiary(),
     "ml-0.5",
     "inline-flex",
     "h-5",
     "w-5",
-    "cursor-pointer",
+    ...stateCursorPointer(),
     "items-center",
     "justify-center",
     "rounded",
     "border-0",
     "bg-transparent",
     "p-0",
-    "transition-all",
-    "duration-200",
+    ...transitionBase(),
   ];
 
   const addButton = [
     "border-border",
     "text-fg-secondary",
-    "hover:bg-bg-secondary",
+    ...stateHoverNeutral(),
     "hover:border-primary-500",
     "hover:text-primary-600",
     "inline-flex",
     "h-8",
     "w-8",
-    "cursor-pointer",
+    ...stateCursorPointer(),
     "items-center",
     "justify-center",
     "rounded-md",
     "border",
     "bg-transparent",
     "p-0",
-    "transition-all",
-    "duration-200",
+    ...transitionBase(),
   ];
 
   const dropdown = [
@@ -241,15 +242,14 @@ export function tabRecipe(
   const dropdownItem = [
     "text-fg-secondary",
     "flex",
-    "cursor-pointer",
+    ...stateCursorPointer(),
     "items-center",
     "gap-2",
     "rounded-md",
     "px-3",
     "py-2",
     "text-sm",
-    "transition-all",
-    "duration-200",
+    ...transitionBase(),
   ];
 
   const dropdownItemIcon = ["flex-shrink-0"];

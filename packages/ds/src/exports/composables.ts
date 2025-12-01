@@ -6,6 +6,7 @@
 // Composables base
 export { useTorqDarkMode } from "../composables/useTorqDarkMode";
 export { useTorqBtn } from "../composables/useTorqBtn";
+export type { UseTorqBtnProps } from "../composables/useTorqBtn";
 export { useTorqInput } from "../composables/useTorqInput";
 export type { UseTorqInputProps } from "../composables/useTorqInput";
 export { useTorqTextField } from "../composables/useTorqTextField";
@@ -19,6 +20,8 @@ export { useTorqSlider } from "../composables/useTorqSlider";
 export { useTorqChip } from "../composables/useTorqChip";
 export { useTorqAlert } from "../composables/useTorqAlert";
 export type { UseTorqAlertProps } from "../composables/useTorqAlert";
+export { useTorqSkeleton } from "../composables/useTorqSkeleton";
+export type { UseTorqSkeletonProps } from "../composables/useTorqSkeleton";
 
 // Composables de dados
 export { useTorqDataTable } from "../composables/useTorqDataTable";

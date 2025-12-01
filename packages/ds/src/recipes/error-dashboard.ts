@@ -1,7 +1,11 @@
 /**
  * Error Dashboard Recipe - Ponto único de verdade para estilos do error dashboard
+ *
+ * Usa recipes globais compartilhados para categoryColors.
+ * Mantém apenas layout específico do dashboard.
  */
 import type { ErrorCategory } from "../utils/error";
+import { semanticVariantSoft } from "./shared";
 
 export interface ErrorDashboardRecipeReturn {
   categoryColors: Record<ErrorCategory, string[]>;
@@ -41,21 +45,15 @@ export interface ErrorDashboardRecipeReturn {
 }
 
 export function errorDashboardRecipe(): ErrorDashboardRecipeReturn {
+  // Category colors - usa semanticVariantSoft com ajustes para dark mode
   const categoryColors: Record<ErrorCategory, string[]> = {
-    format: ["bg-info-100", "text-info-800", "dark:bg-info-900/30", "dark:text-info-300"],
-    validation: [
-      "bg-warning-100",
-      "text-warning-800",
-      "dark:bg-warning-900/30",
-      "dark:text-warning-300",
+    format: [
+      ...semanticVariantSoft("info", true),
+      "dark:bg-info-900/30", // override para opacity específica
     ],
-    component: ["bg-error-100", "text-error-800", "dark:bg-error-900/30", "dark:text-error-300"],
-    network: [
-      "bg-warning-100",
-      "text-warning-800",
-      "dark:bg-warning-900/30",
-      "dark:text-warning-300",
-    ],
+    validation: [...semanticVariantSoft("warning", true), "dark:bg-warning-900/30"],
+    component: [...semanticVariantSoft("error", true), "dark:bg-error-900/30"],
+    network: [...semanticVariantSoft("warning", true), "dark:bg-warning-900/30"],
     unknown: ["bg-bg-tertiary", "text-fg-secondary"],
   };
 

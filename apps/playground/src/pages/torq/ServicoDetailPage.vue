@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, reactive, ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
-import { TorqBtn, getGlobalNotifications } from "@torq/ds";
+import { TorqBtn, getGlobalNotifications, TorqSkeletonForm } from "@torq/ds";
 import TorqToolbarCard from "@/components/TorqToolbarCard.vue";
 import TorqTable from "@/components/TorqTable.vue";
 import { TorqCheckbox, TorqInput, TorqSelect } from "@/components";
@@ -66,7 +66,7 @@ function criarServicoVazio(): Servico {
 const formulario = reactive<Servico>(criarServicoVazio());
 const isNovo = computed(() => route.name === "torq-servico-novo");
 const titulo = computed(() =>
-  isNovo.value ? "Novo Serviço" : `Editar serviço ${formulario.codigoServico || ""}`
+  isNovo.value ? "Novo Serviço" : `Editar serviço ${formulario.codigoServico || ""}`,
 );
 const podeRemover = computed(() => !isNovo.value && Boolean(formulario.id));
 
@@ -153,7 +153,7 @@ watch(
   () => {
     carregarServico();
   },
-  { immediate: true }
+  { immediate: true },
 );
 
 onMounted(() => {
@@ -164,9 +164,18 @@ onMounted(() => {
 </script>
 
 <template>
-  <TorqToolbarCard :title="titulo" subtitle="Gerencie metadados e filiais que prestam o serviço">
+  <TorqToolbarCard
+    :title="titulo"
+    subtitle="Gerencie metadados e filiais que prestam o serviço"
+  >
     <template #actions>
-      <TorqBtn variant="ghost" size="lg" @click="voltar">Voltar</TorqBtn>
+      <TorqBtn
+        variant="ghost"
+        size="lg"
+        @click="voltar"
+      >
+        Voltar
+      </TorqBtn>
       <TorqBtn
         v-if="podeRemover"
         variant="danger"
@@ -176,36 +185,81 @@ onMounted(() => {
       >
         Remover
       </TorqBtn>
-      <TorqBtn variant="primary" size="lg" :loading="carregando" @click="salvarServico">
+      <TorqBtn
+        variant="primary"
+        size="lg"
+        :loading="carregando"
+        @click="salvarServico"
+      >
         Salvar
       </TorqBtn>
     </template>
 
     <div
       v-if="erroCarregamento"
-      class="p-4 rounded-xl bg-danger-50 border border-danger-200 text-danger-700"
+      class="bg-danger-50 border-danger-200 text-danger-700 rounded-xl border p-4"
     >
       {{ erroCarregamento }}
     </div>
 
-    <div v-else class="space-y-6">
+    <!-- Skeleton durante carregamento inicial -->
+    <TorqSkeletonForm
+      v-else-if="carregando && !formulario.id && !isNovo"
+      :fields="8"
+      :columns="2"
+    />
+
+    <div
+      v-else
+      class="space-y-6"
+    >
       <section class="grid gap-4 md:grid-cols-3">
-        <TorqInput v-model="formulario.codigoServico" label="Código do serviço" required />
-        <TorqInput v-model="formulario.nome" label="Nome" required />
-        <TorqInput v-model="formulario.nomeIngles" label="Nome (EN)" />
-        <TorqInput v-model="formulario.nomeEspanhol" label="Nome (ES)" />
-        <TorqCheckbox v-model="formulario.apenasGeor" label="Disponível apenas para GEOR" />
-        <TorqInput v-model="formulario.uuid" label="UUID" readonly />
+        <TorqInput
+          v-model="formulario.codigoServico"
+          label="Código do serviço"
+          required
+        />
+        <TorqInput
+          v-model="formulario.nome"
+          label="Nome"
+          required
+        />
+        <TorqInput
+          v-model="formulario.nomeIngles"
+          label="Nome (EN)"
+        />
+        <TorqInput
+          v-model="formulario.nomeEspanhol"
+          label="Nome (ES)"
+        />
+        <TorqCheckbox
+          v-model="formulario.apenasGeor"
+          label="Disponível apenas para GEOR"
+        />
+        <TorqInput
+          v-model="formulario.uuid"
+          label="UUID"
+          readonly
+        />
       </section>
 
       <section class="grid gap-4 md:grid-cols-3">
-        <TorqInput v-model="formulario.texto" label="Descrição" />
-        <TorqInput v-model="formulario.textoIngles" label="Descrição (EN)" />
-        <TorqInput v-model="formulario.textoEspanhol" label="Descrição (ES)" />
+        <TorqInput
+          v-model="formulario.texto"
+          label="Descrição"
+        />
+        <TorqInput
+          v-model="formulario.textoIngles"
+          label="Descrição (EN)"
+        />
+        <TorqInput
+          v-model="formulario.textoEspanhol"
+          label="Descrição (ES)"
+        />
       </section>
 
       <section class="space-y-4">
-        <div class="flex flex-col md:flex-row md:items-end gap-4">
+        <div class="flex flex-col gap-4 md:flex-row md:items-end">
           <div class="flex-1">
             <TorqSelect
               v-model="filialSelecionada"
@@ -217,7 +271,12 @@ onMounted(() => {
               clearable
             />
           </div>
-          <TorqBtn variant="secondary" size="lg" class="whitespace-nowrap" @click="adicionarFilial">
+          <TorqBtn
+            variant="secondary"
+            size="lg"
+            class="whitespace-nowrap"
+            @click="adicionarFilial"
+          >
             Adicionar
           </TorqBtn>
         </div>
@@ -229,13 +288,19 @@ onMounted(() => {
           search-placeholder="Buscar filial"
         >
           <template #actions>
-            <p class="text-sm text-fg-secondary">
+            <p class="text-fg-secondary text-sm">
               {{ formulario.filiais.length }} filial(is) vinculada(s)
             </p>
           </template>
 
           <template #cell-acoes="{ row }">
-            <TorqBtn variant="ghost" size="sm" @click="removerFilial(row.id)"> Remover </TorqBtn>
+            <TorqBtn
+              variant="ghost"
+              size="sm"
+              @click="removerFilial(row.id)"
+            >
+              Remover
+            </TorqBtn>
           </template>
         </TorqTable>
       </section>
@@ -252,7 +317,7 @@ onMounted(() => {
     :loading="carregando"
     @confirm="removerServico"
   >
-    <p class="text-sm text-fg-secondary">
+    <p class="text-fg-secondary text-sm">
       {{ formulario.nome }}
     </p>
   </TorqDialogWrapper>

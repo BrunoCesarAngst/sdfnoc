@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, watchEffect } from "vue";
 import TorqAlert from "./TorqAlert.vue";
-import TorqIcon from "./TorqIcon.vue";
 import type { Notification, NotificationVariant } from "../composables/useTorqNotifications";
 import { getGlobalNotifications } from "../utils/notifications";
 import { notificationContainerRecipe } from "../recipes/notification-container";
@@ -117,29 +116,14 @@ const recipe = computed(() => notificationContainerRecipe());
             :closable="true"
             @close="handleClose(notification.id)"
           >
-            <div class="flex items-start gap-2">
-              <TorqIcon
-                :icon="
-                  notification.variant === 'error'
-                    ? 'mdi:alert-circle'
-                    : notification.variant === 'warning'
-                      ? 'mdi:alert'
-                      : notification.variant === 'success'
-                        ? 'mdi:check-circle'
-                        : 'mdi:information'
-                "
-                :size="20"
-                class="mt-0.5 flex-shrink-0"
-              />
-              <div class="min-w-0 flex-1">
-                <div
-                  v-if="notification.title"
-                  class="mb-1 font-semibold"
-                >
-                  {{ notification.title }}
-                </div>
-                <div class="text-sm">{{ notification.message }}</div>
+            <div class="min-w-0">
+              <div
+                v-if="notification.title"
+                class="mb-1 font-semibold"
+              >
+                {{ notification.title }}
               </div>
+              <div class="text-sm">{{ notification.message }}</div>
             </div>
           </TorqAlert>
         </div>

@@ -37,12 +37,19 @@ export async function startWorker() {
         if (
           url.origin.includes("api.iconify.design") ||
           url.origin.includes("api.unisvg.com") ||
-          url.origin.includes("api.simplesvg.com")
+          url.origin.includes("api.simplesvg.com") ||
+          url.origin.includes("chrome-extension://") ||
+          url.origin.includes("moz-extension://") ||
+          url.origin.includes("fonts.googleapis.com") ||
+          url.origin.includes("fonts.gstatic.com")
         ) {
           return "bypass";
         }
 
+        // Fazer bypass de recursos do Vite e estáticos
         const isStaticAsset =
+          url.pathname.startsWith("/@") ||
+          url.pathname.startsWith("/src/") ||
           url.pathname.includes(".svg") ||
           url.pathname.includes(".png") ||
           url.pathname.includes(".jpg") ||
@@ -50,19 +57,21 @@ export async function startWorker() {
           url.pathname.includes(".gif") ||
           url.pathname.includes(".css") ||
           url.pathname.includes(".js") ||
+          url.pathname.includes(".ts") ||
+          url.pathname.includes(".vue") ||
           url.pathname.includes(".woff") ||
           url.pathname.includes(".woff2") ||
           url.pathname.includes(".ttf") ||
           url.pathname.includes(".ico") ||
-          url.pathname.startsWith("/src/") ||
-          url.pathname.startsWith("/@") ||
-          url.origin.includes("chrome-extension://") ||
-          url.origin.includes("moz-extension://") ||
-          url.origin.includes("fonts.googleapis.com") ||
-          url.origin.includes("fonts.gstatic.com");
+          url.pathname.includes(".eot");
 
-        if (!isStaticAsset) {
-          // Apenas logar requisições que realmente deveriam ser tratadas
+        if (isStaticAsset) {
+          return "bypass";
+        }
+
+        // Apenas logar requisições que realmente deveriam ser tratadas
+        // (ou seja, requisições para /api/* que não foram tratadas)
+        if (url.pathname.startsWith("/api/")) {
           print.warning();
         }
       },

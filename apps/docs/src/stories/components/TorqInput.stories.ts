@@ -23,6 +23,8 @@ Campo de entrada de texto padronizado do Design System Torq.
 - ✅ **Validação**: Integração com Zod, validação on blur/input
 - ✅ **Acessibilidade**: Suporte completo a ARIA e navegação por teclado
 - ✅ **Eventos**: Input, Change, Blur, Focus, Click
+- ✅ **Slots Customizados**: Prefix, Suffix, Helper para máxima flexibilidade
+- ✅ **UX Aprimorada**: Espaço fixo reservado para mensagens (sem jumps de layout)
 
 ## Uso
 
@@ -646,6 +648,275 @@ export const LoginFormExample: Story = {
     await userEvent.type(inputs[0], "usuario@email.com");
     await userEvent.type(inputs[1], "senha123");
   },
+};
+
+// ==================== Slots Customizados ====================
+
+// Slot Prefix Customizado
+export const CustomPrefixSlot: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story: `
+## 🎨 Slot Prefix Customizado
+
+Use o slot \`prefix\` para adicionar ícones, símbolos ou elementos customizados antes do input.
+
+### Casos de Uso:
+- Ícone de moeda (R$, $, €)
+- Ícone de busca
+- Ícone de usuário
+- Qualquer elemento customizado
+
+### Exemplo:
+\`\`\`vue
+<TorqInput>
+  <template #prefix>
+    <TorqIcon icon="mdi:currency-usd" />
+  </template>
+</TorqInput>
+\`\`\`
+        `,
+      },
+    },
+  },
+  render: () => ({
+    components: { TorqInput },
+    setup() {
+      const value = ref("");
+      return { value };
+    },
+    template: `
+      <div class="max-w-md space-y-4">
+        <TorqInput v-model="value" placeholder="Valor em dólares">
+          <template #prefix>
+            <span class="text-gray-600 dark:text-gray-400">$</span>
+          </template>
+        </TorqInput>
+        <p class="text-sm text-gray-500">
+          💡 O slot prefix permite customização completa do elemento antes do input
+        </p>
+      </div>
+    `,
+  }),
+};
+
+// Slot Suffix Customizado
+export const CustomSuffixSlot: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story: `
+## 🎨 Slot Suffix Customizado
+
+Use o slot \`suffix\` para adicionar botões, ações ou elementos customizados depois do input.
+
+### Casos de Uso:
+- Botão de calendário para date picker
+- Botão de busca
+- Botão de ação secundária
+- Qualquer controle customizado
+
+### Exemplo:
+\`\`\`vue
+<TorqInput>
+  <template #suffix>
+    <button @click="openCalendar">📅</button>
+  </template>
+</TorqInput>
+\`\`\`
+        `,
+      },
+    },
+  },
+  render: () => ({
+    components: { TorqInput },
+    setup() {
+      const value = ref("");
+      const openCalendar = () => {
+        alert("Abrir calendário");
+      };
+      return { value, openCalendar };
+    },
+    template: `
+      <div class="max-w-md space-y-4">
+        <TorqInput v-model="value" placeholder="Selecione uma data">
+          <template #suffix>
+            <button
+              @click="openCalendar"
+              class="pointer-events-auto flex items-center justify-center rounded text-gray-400 transition-colors hover:text-gray-600 focus:ring-2 focus:ring-primary-500 focus:ring-offset-1 focus:outline-none dark:hover:text-gray-300"
+              aria-label="Abrir calendário"
+            >
+              📅
+            </button>
+          </template>
+        </TorqInput>
+        <p class="text-sm text-gray-500">
+          💡 O slot suffix permite adicionar controles interativos customizados
+        </p>
+      </div>
+    `,
+  }),
+};
+
+// Slot Helper Customizado
+export const CustomHelperSlot: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story: `
+## 🎨 Slot Helper Customizado
+
+Use o slot \`helper\` para adicionar mensagens de ajuda customizadas, formatters ou qualquer conteúdo abaixo do input.
+
+### Casos de Uso:
+- Formato de entrada (ex: "Formato: R$ 0,00")
+- Mensagens dinâmicas
+- Formatters visuais
+- Links de ajuda
+
+### Exemplo:
+\`\`\`vue
+<TorqInput>
+  <template #helper>
+    <span>Formato: R$ 0,00</span>
+  </template>
+</TorqInput>
+\`\`\`
+        `,
+      },
+    },
+  },
+  render: () => ({
+    components: { TorqInput },
+    setup() {
+      const value = ref("");
+      return { value };
+    },
+    template: `
+      <div class="max-w-md space-y-4">
+        <TorqInput v-model="value" placeholder="Digite o valor">
+          <template #helper>
+            <span class="text-sm text-gray-500">
+              Formato: <strong>R$ 0,00</strong>
+            </span>
+          </template>
+        </TorqInput>
+        <p class="text-sm text-gray-500">
+          💡 O slot helper permite mensagens de ajuda completamente customizadas
+        </p>
+      </div>
+    `,
+  }),
+};
+
+// Exemplo Completo: Input de Moeda com Slots
+export const CurrencyInputExample: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story: `
+## 💰 Exemplo Completo: Input de Moeda
+
+Demonstração de como usar múltiplos slots para criar um input de moeda completo com formatação visual.
+
+### Características:
+- Slot prefix com símbolo de moeda
+- Slot helper com formato de exemplo
+- Validação e formatação
+        `,
+      },
+    },
+  },
+  render: () => ({
+    components: { TorqInput },
+    setup() {
+      const value = ref("");
+      return { value };
+    },
+    template: `
+      <div class="max-w-md space-y-4">
+        <TorqInput
+          v-model="value"
+          type="text"
+          placeholder="0,00"
+          label="Valor"
+        >
+          <template #prefix>
+            <span class="text-gray-600 dark:text-gray-400 font-medium">R$</span>
+          </template>
+          <template #helper>
+            <span class="text-sm text-gray-500">
+              Formato: <strong>R$ 0,00</strong>
+            </span>
+          </template>
+        </TorqInput>
+        <div v-if="value" class="bg-gray-50 dark:bg-gray-800 p-3 rounded-lg">
+          <p class="text-sm text-gray-600 dark:text-gray-400">
+            Valor digitado: <strong class="text-gray-900 dark:text-gray-100">{{ value }}</strong>
+          </p>
+        </div>
+      </div>
+    `,
+  }),
+};
+
+// Exemplo Completo: Input de Data com Botão
+export const DateInputExample: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story: `
+## 📅 Exemplo Completo: Input de Data
+
+Demonstração de como usar o slot suffix para adicionar um botão de calendário.
+
+### Características:
+- Slot suffix com botão de calendário
+- Placeholder formatado
+- Ação customizada no botão
+        `,
+      },
+    },
+  },
+  render: () => ({
+    components: { TorqInput },
+    setup() {
+      const value = ref("");
+      const openCalendar = () => {
+        alert("Abrir seletor de data");
+      };
+      return { value, openCalendar };
+    },
+    template: `
+      <div class="max-w-md space-y-4">
+        <TorqInput
+          v-model="value"
+          type="text"
+          placeholder="DD/MM/AAAA"
+          label="Data de Nascimento"
+        >
+          <template #suffix>
+            <button
+              @click="openCalendar"
+              class="pointer-events-auto flex items-center justify-center rounded text-gray-400 transition-colors hover:text-gray-600 focus:ring-2 focus:ring-primary-500 focus:ring-offset-1 focus:outline-none dark:hover:text-gray-300"
+              aria-label="Abrir calendário"
+              type="button"
+            >
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+            </button>
+          </template>
+          <template #helper>
+            <span class="text-sm text-gray-500">
+              Clique no ícone para selecionar uma data
+            </span>
+          </template>
+        </TorqInput>
+      </div>
+    `,
+  }),
 };
 
 // Story de Referência para Testes

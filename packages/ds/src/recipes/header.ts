@@ -1,5 +1,10 @@
+import { transitionSlow, semanticVariantSolid } from "./shared";
+
 /**
  * Header Recipe - Ponto único de verdade para estilos do header
+ *
+ * Usa recipes globais compartilhados para transitions e variantes.
+ * Mantém apenas lógica específica do header.
  */
 export interface HeaderRecipeReturn {
   header: string[];
@@ -9,22 +14,14 @@ export interface HeaderRecipeReturn {
 }
 
 export function headerRecipe(isScrolled: boolean = false): HeaderRecipeReturn {
-  const headerBase = [
-    "fixed",
-    "top-0",
-    "z-[9999]",
-    "w-full",
-    "transition-all",
-    "duration-300",
-    "ease-in-out",
-  ];
+  const headerBase = ["fixed", "top-0", "z-[9999]", "w-full", ...transitionSlow(), "ease-in-out"];
 
   const headerScrolled = isScrolled ? ["torq-header-scrolled"] : [];
 
   const container = ["max-w-7xl", "mx-auto", "flex", "items-center", "justify-between"];
 
   const badge = [
-    "bg-danger-600",
+    ...semanticVariantSolid("error", false), // bg-danger-600, text-white
     "flex",
     "h-[20px]",
     "min-w-[20px]",
@@ -34,11 +31,10 @@ export function headerRecipe(isScrolled: boolean = false): HeaderRecipeReturn {
     "px-1.5",
     "text-xs",
     "font-bold",
-    "text-white",
   ];
 
   const badgeSmall = [
-    "bg-danger-600",
+    ...semanticVariantSolid("error", false),
     "absolute",
     "-top-1",
     "-right-1",
@@ -51,7 +47,6 @@ export function headerRecipe(isScrolled: boolean = false): HeaderRecipeReturn {
     "px-1",
     "text-xs",
     "font-bold",
-    "text-white",
   ];
 
   return {

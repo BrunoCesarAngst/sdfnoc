@@ -27,10 +27,11 @@
   --button-base-transition: all 200ms ease-in-out;
 
   /* Button - Primary Variant */
-  --button-primary-bg: var(--color-primary-600);
-  --button-primary-bg-hover: var(--color-primary-700);
-  --button-primary-bg-active: var(--color-primary-800);
-  --button-primary-text: var(--color-gray-50);
+  /* WCAG AAA: contraste 7:1 requerido - usando primary-700 como base para texto branco */
+  --button-primary-bg: var(--color-primary-700);
+  --button-primary-bg-hover: var(--color-primary-800);
+  --button-primary-bg-active: var(--color-primary-900);
+  --button-primary-text: #ffffff; /* Branco puro para WCAG AAA (era var(--color-gray-50) = #F9FAFB) */
   --button-primary-focus-ring: var(--color-primary-300);
   --button-primary-shadow: var(--shadow-md);
   --button-primary-shadow-hover: var(--shadow-lg);
@@ -49,17 +50,19 @@
   --button-ghost-focus-ring: var(--color-primary-300);
 
   /* Button - Danger Variant */
-  --button-danger-bg: var(--color-error-500);
-  --button-danger-bg-hover: var(--color-error-600);
-  --button-danger-bg-active: var(--color-error-700);
-  --button-danger-text: var(--color-gray-50);
+  /* WCAG AAA: contraste 7:1 requerido - usando error-700 como base para texto branco */
+  --button-danger-bg: var(--color-error-700);
+  --button-danger-bg-hover: var(--color-error-800);
+  --button-danger-bg-active: var(--color-error-900);
+  --button-danger-text: #ffffff; /* Branco puro para WCAG AAA (era var(--color-gray-50) = #F9FAFB) */
   --button-danger-focus-ring: var(--color-error-300);
 
   /* Button - Success Variant */
-  --button-success-bg: var(--color-success-600);
-  --button-success-bg-hover: var(--color-success-700);
-  --button-success-bg-active: var(--color-success-800);
-  --button-success-text: var(--color-gray-50);
+  /* WCAG AAA: contraste 7:1 requerido - usando success-700 como base para texto branco */
+  --button-success-bg: var(--color-success-700);
+  --button-success-bg-hover: var(--color-success-800);
+  --button-success-bg-active: var(--color-success-900);
+  --button-success-text: #ffffff; /* Branco puro para WCAG AAA (era var(--color-gray-50) = #F9FAFB) */
   --button-success-focus-ring: var(--color-success-300);
 
   /* Button - Warning Variant */
@@ -70,10 +73,11 @@
   --button-warning-focus-ring: var(--color-warning-300);
 
   /* Button - Info Variant */
-  --button-info-bg: var(--color-info-600);
-  --button-info-bg-hover: var(--color-info-700);
-  --button-info-bg-active: var(--color-info-800);
-  --button-info-text: var(--color-gray-50);
+  /* WCAG AAA: contraste 7:1 requerido - usando info-700 como base para texto branco */
+  --button-info-bg: var(--color-info-700);
+  --button-info-bg-hover: var(--color-info-800);
+  --button-info-bg-active: var(--color-info-900);
+  --button-info-text: #ffffff; /* Branco puro para WCAG AAA (era var(--color-gray-50) = #F9FAFB) */
   --button-info-focus-ring: var(--color-info-300);
 
   /* Button - Sizes */
@@ -87,7 +91,7 @@
   --button-size-md-text: var(--text-base);
   --button-size-md-min-height: 48px;
 
-  --button-size-lg-padding-x: var(--spacing-10);
+  --button-size-lg-padding-x: var(--spacing-6);
   --button-size-lg-padding-y: var(--spacing-4);
   --button-size-lg-text: var(--text-lg);
   --button-size-lg-min-height: 56px;
@@ -171,20 +175,25 @@
 :root {
   /* Input - Base */
   --input-base-radius: var(--radius-md);
-  --input-base-border-width: 2px;
+  --input-base-border-width: 1px;
   --input-base-transition: all 200ms;
 
   /* Input - Default Variant */
   --input-default-bg: var(--color-gray-50);
   --input-default-border: var(--color-gray-300);
+  --input-default-border-hover: var(--color-gray-400);
   --input-default-border-focus: var(--color-primary-500);
+  --input-default-border-disabled: var(--color-gray-200);
   --input-default-text: var(--color-gray-900);
   --input-default-placeholder: var(--color-gray-400);
   --input-default-focus-ring: var(--color-primary-300);
+  --input-focus-ring-width: 3px;
+  --input-focus-ring-offset: 2px;
 
   /* Input - Success Variant */
   --input-success-bg: var(--color-success-50);
   --input-success-border: var(--color-success-500);
+  --input-success-border-hover: var(--color-success-600);
   --input-success-border-focus: var(--color-success-600);
   --input-success-text: var(--color-gray-900);
   --input-success-focus-ring: var(--color-success-300);
@@ -192,6 +201,7 @@
   /* Input - Warning Variant */
   --input-warning-bg: var(--color-warning-50);
   --input-warning-border: var(--color-warning-500);
+  --input-warning-border-hover: var(--color-warning-600);
   --input-warning-border-focus: var(--color-warning-600);
   --input-warning-text: var(--color-gray-900);
   --input-warning-focus-ring: var(--color-warning-300);
@@ -199,6 +209,7 @@
   /* Input - Error Variant */
   --input-error-bg: var(--color-error-50);
   --input-error-border: var(--color-danger-600);
+  --input-error-border-hover: var(--color-danger-700);
   --input-error-border-focus: var(--color-danger-700);
   --input-error-text: var(--color-gray-900);
   --input-error-focus-ring: var(--color-danger-300);
@@ -355,9 +366,10 @@
    ============================================ */
 :root {
   /* Avatar - Base */
+  /* WCAG AAA: contraste 7:1 requerido para texto de 14px - usando primary-700 */
   --avatar-base-radius: var(--radius-full);
-  --avatar-base-bg: var(--color-primary-500);
-  --avatar-base-text: var(--color-gray-50);
+  --avatar-base-bg: var(--color-primary-700);
+  --avatar-base-text: #ffffff; /* Branco puro para WCAG AAA (7:1) */
   --avatar-base-font-weight: var(--font-weight-semibold);
 
   /* Avatar - Sizes */
@@ -452,7 +464,9 @@
   /* Input - Dark Mode */
   --input-default-bg: var(--color-gray-800);
   --input-default-border: var(--color-gray-600);
+  --input-default-border-hover: var(--color-gray-500);
   --input-default-border-focus: var(--color-primary-400);
+  --input-default-border-disabled: var(--color-gray-700);
   --input-default-text: var(--color-gray-50);
   --input-default-placeholder: var(--color-gray-400);
 

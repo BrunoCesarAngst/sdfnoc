@@ -45,7 +45,7 @@ const props = withDefaults(
     parentLabel: null,
     editing: false,
     initialValue: () => ({}),
-  }
+  },
 );
 
 const emit = defineEmits<{
@@ -55,17 +55,17 @@ const emit = defineEmits<{
 }>();
 
 const form = reactive({
-  atributoId: props.initialValue.atributoId ?? props.atributos[0]?.id ?? "",
-  operador: props.initialValue.operador ?? props.operadores[0]?.id ?? "=",
-  comentario: props.initialValue.comentario ?? "",
-  comentado: props.initialValue.comentado ?? false,
+  atributoId: props.initialValue?.atributoId ?? props.atributos[0]?.id ?? "",
+  operador: props.initialValue?.operador ?? props.operadores[0]?.id ?? "=",
+  comentario: props.initialValue?.comentario ?? "",
+  comentado: props.initialValue?.comentado ?? false,
 });
 
-const chips = ref<string[]>(props.initialValue.valores ?? []);
+const chips = ref<string[]>(props.initialValue?.valores ?? []);
 const novoChip = ref("");
 
 const atributoSelecionado = computed(
-  () => props.atributos.find((attr) => attr.id === form.atributoId) ?? null
+  () => props.atributos.find((attr) => attr.id === form.atributoId) ?? null,
 );
 
 const podeConfirmar = computed(() => {
@@ -76,14 +76,14 @@ watch(
   () => props.modelValue,
   (aberto) => {
     if (!aberto) return;
-    form.atributoId = props.initialValue.atributoId ?? props.atributos[0]?.id ?? "";
-    form.operador = props.initialValue.operador ?? props.operadores[0]?.id ?? "=";
-    form.comentario = props.initialValue.comentario ?? "";
-    form.comentado = props.initialValue.comentado ?? false;
-    chips.value = [...(props.initialValue.valores ?? [])];
+    form.atributoId = props.initialValue?.atributoId ?? props.atributos[0]?.id ?? "";
+    form.operador = props.initialValue?.operador ?? props.operadores[0]?.id ?? "=";
+    form.comentario = props.initialValue?.comentario ?? "";
+    form.comentado = props.initialValue?.comentado ?? false;
+    chips.value = [...(props.initialValue?.valores ?? [])];
     novoChip.value = "";
   },
-  { immediate: true }
+  { immediate: true },
 );
 
 function fechar(value: boolean) {
@@ -133,7 +133,11 @@ function confirmar() {
     @cancel="fechar(false)"
   >
     <div class="space-y-4">
-      <TorqAlert v-if="parentLabel" variant="info" class="text-sm">
+      <TorqAlert
+        v-if="parentLabel"
+        variant="info"
+        class="text-sm"
+      >
         Inserindo como filho de <strong>{{ parentLabel }}</strong>
       </TorqAlert>
 
@@ -144,6 +148,7 @@ function confirmar() {
           :itens="atributos"
           item-text="nome"
           item-value="id"
+          :return-object="false"
           required
         />
 
@@ -153,6 +158,7 @@ function confirmar() {
           :itens="operadores"
           item-text="nome"
           item-value="id"
+          :return-object="false"
         />
       </div>
 
@@ -177,21 +183,24 @@ function confirmar() {
         </div>
 
         <div
-          class="flex flex-wrap gap-2 rounded-xl border border-border bg-surface-subtle px-3 py-2 text-sm text-fg-secondary"
+          class="border-border bg-surface-subtle text-fg-secondary flex flex-wrap gap-2 rounded-xl border px-3 py-2 text-sm"
           aria-live="polite"
         >
-          <span v-if="!chips.length" class="text-xs text-fg-muted">
+          <span
+            v-if="!chips.length"
+            class="text-fg-muted text-xs"
+          >
             Nenhum estado adicionado. Informe os valores acima.
           </span>
           <span
             v-for="chip in chips"
             :key="chip"
-            class="inline-flex items-center gap-1 rounded-full bg-primary-50 px-3 py-1 text-xs text-primary-700"
+            class="bg-primary-50 text-primary-700 inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs"
           >
             {{ chip }}
             <button
               type="button"
-              class="rounded-full p-0.5 text-primary-600 hover:bg-primary-100"
+              class="text-primary-600 hover:bg-primary-100 rounded-full p-0.5"
               @click="removerChip(chip)"
             >
               ×
@@ -206,7 +215,10 @@ function confirmar() {
         placeholder="Observações adicionais (opcional)"
       />
 
-      <TorqCheckbox v-model="form.comentado" label="Exibir comentário para revisão" />
+      <TorqCheckbox
+        v-model="form.comentado"
+        label="Exibir comentário para revisão"
+      />
     </div>
   </TorqDialogWrapper>
 </template>

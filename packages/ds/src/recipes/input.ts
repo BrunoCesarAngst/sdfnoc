@@ -1,7 +1,17 @@
 import type { InputVariant, InputSize } from "../composables/useTorqInput";
+import {
+  transitionBase,
+  focusRingInput,
+  semanticVariantSoft,
+  stateDisabled,
+  stateReadonly,
+} from "./shared";
 
 /**
  * Input Recipe - Ponto único de verdade para estilos do input
+ *
+ * Usa recipes globais compartilhados para focus rings e estados.
+ * Mantém apenas lógica específica: variants e sizes.
  */
 export function inputRecipe(
   variant: InputVariant = "default",
@@ -11,62 +21,63 @@ export function inputRecipe(
 ): string[] {
   const base = [
     "w-full",
-    "rounded-md", // usa --input-base-radius
-    "border-2", // usa --input-base-border-width
-    "transition-all",
-    "duration-200", // usa --input-base-transition
-    "outline-none",
-    "focus:ring-2",
-    "focus:ring-offset-1",
+    "rounded-md", // usa --input-base-radius (0.5rem)
+    "border", // 1px - usa --input-base-border-width
+    ...transitionBase(),
+    ...focusRingInput("primary"), // remove outline padrão, ring será no wrapper
   ];
 
   const variants: Record<InputVariant, string[]> = {
     default: [
       "bg-white", // usa --input-default-bg
       "dark:bg-gray-800",
-      "border-gray-300", // usa --input-default-border
+      "border-gray-300", // usa --input-default-border (1px)
       "dark:border-gray-600",
+      "hover:border-gray-400", // usa --input-default-border-hover
+      "dark:hover:border-gray-500",
       "text-gray-900", // usa --input-default-text
       "dark:!text-white",
       "placeholder:text-gray-400", // usa --input-default-placeholder
       "dark:placeholder:text-gray-400",
-      "focus:border-primary-500", // usa --input-default-border-focus
-      "dark:focus:border-primary-400",
-      "focus:ring-primary-300", // usa --input-default-focus-ring
-      "dark:focus:ring-primary-800",
+      "focus-visible:border-primary-500", // usa --input-default-border-focus
+      "dark:focus-visible:border-primary-400",
+      ...focusRingInput("primary"),
     ],
     success: [
-      "bg-success-50", // usa --input-success-bg
+      ...semanticVariantSoft("success", false), // bg-success-50 sem dark (usa dark:bg-gray-800)
       "dark:bg-gray-800",
-      "border-success-500", // usa --input-success-border
+      "border-success-500", // usa --input-success-border (1px)
       "dark:border-success-400",
+      "hover:border-success-600", // usa --input-success-border-hover
+      "dark:hover:border-success-500",
       "text-gray-900", // usa --input-success-text
-      "focus:border-success-600", // usa --input-success-border-focus
-      "dark:focus:border-success-400",
-      "focus:ring-success-300", // usa --input-success-focus-ring
-      "dark:focus:ring-success-800",
+      "focus-visible:border-success-600", // usa --input-success-border-focus
+      "dark:focus-visible:border-success-400",
+      ...focusRingInput("success"),
     ],
     warning: [
-      "bg-warning-50", // usa --input-warning-bg
+      ...semanticVariantSoft("warning", false),
       "dark:bg-gray-800",
-      "border-warning-500", // usa --input-warning-border
+      "border-warning-500", // usa --input-warning-border (1px)
       "dark:border-warning-400",
+      "hover:border-warning-600", // usa --input-warning-border-hover
+      "dark:hover:border-warning-500",
       "text-gray-900", // usa --input-warning-text
-      "focus:border-warning-600", // usa --input-warning-border-focus
-      "dark:focus:border-warning-400",
-      "focus:ring-warning-300", // usa --input-warning-focus-ring
-      "dark:focus:ring-warning-800",
+      "focus-visible:border-warning-600", // usa --input-warning-border-focus
+      "dark:focus-visible:border-warning-400",
+      ...focusRingInput("warning"),
     ],
     error: [
-      "bg-danger-50", // usa --input-error-bg
+      ...semanticVariantSoft("error", false),
       "dark:bg-gray-800",
-      "border-danger-600", // usa --input-error-border
+      "border-danger-600", // usa --input-error-border (1px)
       "dark:border-danger-500",
+      "hover:border-danger-700", // usa --input-error-border-hover
+      "dark:hover:border-danger-600",
       "text-gray-900", // usa --input-error-text
-      "focus:border-danger-700", // usa --input-error-border-focus
-      "dark:focus:border-danger-500",
-      "focus:ring-danger-300", // usa --input-error-focus-ring
-      "dark:focus:ring-danger-800",
+      "focus-visible:border-danger-700", // usa --input-error-border-focus
+      "dark:focus-visible:border-danger-500",
+      ...focusRingInput("error"),
     ],
   };
 
@@ -91,11 +102,18 @@ export function inputRecipe(
     ],
   };
 
+  // Estados - usando recipes globais
   const states = {
     disabled: disabled
-      ? ["opacity-50", "cursor-not-allowed", "bg-gray-50", "dark:bg-gray-800"]
+      ? [
+          ...stateDisabled(50),
+          "bg-gray-50",
+          "dark:bg-gray-800",
+          "border-gray-200", // usa --input-default-border-disabled
+          "dark:border-gray-700",
+        ]
       : [],
-    readonly: readonly ? ["cursor-default"] : [],
+    readonly: readonly ? stateReadonly() : [],
   };
 
   return [...base, ...variants[variant], ...sizes[size], ...states.disabled, ...states.readonly];

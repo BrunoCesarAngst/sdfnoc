@@ -12,6 +12,7 @@ import { useTorqTreeValidation } from "../composables/useTorqTreeValidation";
 import TorqTreeNode from "./TorqTreeNode.vue";
 import TorqTreeViewPreview from "./TorqTreeViewPreview.vue";
 import TorqTreeViewInlineEdit from "./TorqTreeViewInlineEdit.vue";
+import TorqSkeletonText from "./TorqSkeletonText.vue";
 import { treeViewRecipe } from "../recipes/tree-view";
 
 defineOptions({
@@ -335,7 +336,7 @@ function handleScroll(event: Event): void {
       :class="recipe.searchLoading"
       data-testid="torq-treeview-search-loading"
     >
-      <span class="animate-pulse">🔍 Buscando...</span>
+      <TorqSkeletonText :lines="3" />
     </div>
 
     <!-- Normal rendering (sem virtualização) -->

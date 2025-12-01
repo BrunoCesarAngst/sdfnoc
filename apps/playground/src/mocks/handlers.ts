@@ -23,9 +23,33 @@ const toNumber = (value: unknown): number | null => {
 };
 
 export const handlers = [
+  // Handlers para fazer bypass de recursos do Vite e estáticos
+  // IMPORTANTE: Estes handlers devem estar ANTES de todos os outros handlers
+  // para garantir que recursos do Vite não sejam interceptados
+
+  // Recursos do Vite (HMR, client, módulos)
+  http.get("/@*", () => passthrough()),
+  http.get("/src/*", () => passthrough()),
+  http.get("/*.ts", () => passthrough()),
+  http.get("/*.tsx", () => passthrough()),
+  http.get("/*.vue", () => passthrough()),
+  http.get("/*.js", () => passthrough()),
+  http.get("/*.jsx", () => passthrough()),
+
+  // Recursos estáticos
+  http.get("/*.svg", () => passthrough()),
+  http.get("/*.png", () => passthrough()),
+  http.get("/*.jpg", () => passthrough()),
+  http.get("/*.jpeg", () => passthrough()),
+  http.get("/*.gif", () => passthrough()),
+  http.get("/*.ico", () => passthrough()),
+  http.get("/*.css", () => passthrough()),
+  http.get("/*.woff", () => passthrough()),
+  http.get("/*.woff2", () => passthrough()),
+  http.get("/*.ttf", () => passthrough()),
+  http.get("/*.eot", () => passthrough()),
+
   // Handlers para fazer bypass de APIs externas de ícones
-  // IMPORTANTE: Estes handlers devem estar ANTES dos outros handlers
-  // para garantir que sejam processados primeiro
   http.get("https://api.iconify.design/*", () => passthrough()),
   http.get("https://api.unisvg.com/*", () => passthrough()),
   http.get("https://api.simplesvg.com/*", () => passthrough()),

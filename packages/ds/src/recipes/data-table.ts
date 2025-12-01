@@ -1,5 +1,20 @@
+import {
+  transitionColors,
+  focusRingInput,
+  surfaceSolid,
+  stateHoverTertiary,
+  stateActiveNeutral,
+  stateHoverNeutral,
+  stateDisabled,
+  stateCursorPointer,
+  semanticVariantSoft,
+} from "./shared";
+
 /**
  * Data Table Recipe - Ponto único de verdade para estilos do data table
+ *
+ * Usa recipes globais compartilhados para estados e variantes.
+ * Mantém apenas layout específico da tabela.
  */
 export interface DataTableRecipeReturn {
   searchInput: string[];
@@ -52,10 +67,9 @@ export function dataTableRecipe(dense: boolean = false): DataTableRecipeReturn {
     "bg-bg",
     "text-fg",
     "rounded-lg",
-    "focus:ring-2",
-    "focus:ring-primary-500",
+    ...focusRingInput("primary"),
     "focus:border-primary-600",
-    "transition-colors",
+    ...transitionColors(),
     "placeholder:text-fg-tertiary",
   ];
 
@@ -65,12 +79,9 @@ export function dataTableRecipe(dense: boolean = false): DataTableRecipeReturn {
     "min-h-[44px]",
     "text-sm",
     "font-medium",
-    "bg-primary-600",
-    "text-white",
+    ...surfaceSolid("primary", true, true),
     "rounded-lg",
-    "hover:bg-primary-700",
-    "active:bg-primary-800",
-    "transition-colors",
+    ...transitionColors(),
     "flex",
     "items-center",
     "justify-center",
@@ -84,12 +95,9 @@ export function dataTableRecipe(dense: boolean = false): DataTableRecipeReturn {
     "min-h-[44px]",
     "text-sm",
     "font-medium",
-    "bg-primary-600",
-    "text-white",
+    ...surfaceSolid("primary", true, true),
     "rounded-lg",
-    "hover:bg-primary-700",
-    "active:bg-primary-800",
-    "transition-colors",
+    ...transitionColors(),
     "flex",
     "items-center",
     "justify-center",
@@ -143,14 +151,14 @@ export function dataTableRecipe(dense: boolean = false): DataTableRecipeReturn {
     "gap-2",
     "sm:gap-3",
     "text-sm",
-    "cursor-pointer",
-    "hover:bg-bg-secondary",
-    "active:bg-bg-tertiary",
+    ...stateCursorPointer(),
+    ...stateHoverNeutral(),
+    ...stateActiveNeutral(),
     "p-2.5",
     "sm:p-2",
     "rounded",
     "text-fg",
-    "transition-colors",
+    ...transitionColors(),
     "min-h-[44px]",
     "sm:min-h-auto",
     "touch-manipulation",
@@ -210,18 +218,18 @@ export function dataTableRecipe(dense: boolean = false): DataTableRecipeReturn {
     ? [...thBase, "px-2", "py-1.5", "text-xs"]
     : [...thBase, "px-2", "sm:px-4", "py-2", "sm:py-3"];
 
-  const thSortable = ["cursor-pointer", "hover:bg-bg-tertiary"];
+  const thSortable = [...stateCursorPointer(), ...stateHoverTertiary()];
 
   const thFixed = ["sticky", "z-20", "bg-bg-secondary"];
 
   const tbody = ["relative"];
 
-  const trBase = ["transition-colors"];
+  const trBase = [...transitionColors()];
   const tr = trBase;
 
-  const trSelected = ["bg-primary-50", "dark:bg-primary-950/30"];
+  const trSelected = [...semanticVariantSoft("primary", true), "dark:bg-primary-950/30"];
 
-  const trEditing = ["bg-warning-50", "dark:bg-warning-950/30"];
+  const trEditing = [...semanticVariantSoft("warning", true), "dark:bg-warning-950/30"];
 
   const trFocused = ["ring-2", "ring-primary-500", "ring-offset-1"];
 
@@ -353,11 +361,10 @@ export function dataTableRecipe(dense: boolean = false): DataTableRecipeReturn {
     "text-xs",
     "sm:text-sm",
     "text-fg-secondary",
-    "hover:bg-bg-tertiary",
+    ...stateHoverTertiary(),
     "rounded",
-    "disabled:opacity-50",
-    "disabled:cursor-not-allowed",
-    "transition-colors",
+    ...stateDisabled(50),
+    ...transitionColors(),
     "flex-shrink-0",
   ];
 
@@ -375,11 +382,9 @@ export function dataTableRecipe(dense: boolean = false): DataTableRecipeReturn {
   const retryButton = [
     "px-4",
     "py-2",
-    "bg-primary-600",
-    "text-white",
+    ...surfaceSolid("primary", true, true),
     "rounded",
-    "hover:bg-primary-700",
-    "transition-colors",
+    ...transitionColors(),
     "text-sm",
   ];
 

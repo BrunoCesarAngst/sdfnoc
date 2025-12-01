@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, reactive, ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
-import { TorqBtn, getGlobalNotifications } from "@torq/ds";
+import { TorqBtn, getGlobalNotifications, TorqSkeletonForm } from "@torq/ds";
 import TorqToolbarCard from "@/components/TorqToolbarCard.vue";
 import TorqDialogWrapper from "@/components/TorqDialogWrapper.vue";
 import { TorqInput, TorqSelect, TorqCheckbox } from "@/components";
@@ -55,7 +55,7 @@ const formulario = reactive<Opcional>(criarOpcionalVazio());
 const isNovo = computed(() => route.name === "torq-opcional-novo");
 
 const titulo = computed(() =>
-  isNovo.value ? "Novo Opcional" : `Editar opcional ${formulario.codigo || ""}`
+  isNovo.value ? "Novo Opcional" : `Editar opcional ${formulario.codigo || ""}`,
 );
 
 watch(
@@ -65,7 +65,7 @@ watch(
       formulario.help = criarHelp();
     }
   },
-  { immediate: true }
+  { immediate: true },
 );
 
 async function carregarOpcional() {
@@ -131,7 +131,7 @@ watch(
   () => {
     carregarOpcional();
   },
-  { immediate: true }
+  { immediate: true },
 );
 
 onMounted(() => {
@@ -148,7 +148,13 @@ onMounted(() => {
       subtitle="Configure visibilidade, exportação e regras do opcional"
     >
       <template #actions>
-        <TorqBtn variant="ghost" size="lg" @click="voltar">Voltar</TorqBtn>
+        <TorqBtn
+          variant="ghost"
+          size="lg"
+          @click="voltar"
+        >
+          Voltar
+        </TorqBtn>
         <TorqBtn
           v-if="!isNovo"
           variant="danger"
@@ -158,23 +164,51 @@ onMounted(() => {
         >
           Remover
         </TorqBtn>
-        <TorqBtn variant="primary" size="lg" :loading="carregando" @click="salvarOpcional">
+        <TorqBtn
+          variant="primary"
+          size="lg"
+          :loading="carregando"
+          @click="salvarOpcional"
+        >
           Salvar
         </TorqBtn>
       </template>
 
       <div
         v-if="erroCarregamento"
-        class="p-4 rounded-xl bg-danger-50 border border-danger-200 text-danger-700"
+        class="bg-danger-50 border-danger-200 text-danger-700 rounded-xl border p-4"
       >
         {{ erroCarregamento }}
       </div>
 
-      <div v-else class="space-y-6">
+      <!-- Skeleton durante carregamento inicial -->
+      <TorqSkeletonForm
+        v-else-if="carregando && !formulario.id && !isNovo"
+        :fields="8"
+        :columns="2"
+      />
+
+      <div
+        v-else
+        class="space-y-6"
+      >
         <section class="grid gap-4 md:grid-cols-3">
-          <TorqInput v-model.number="formulario.codigo" label="Código" type="number" required />
-          <TorqInput v-model="formulario.nome" label="Nome" required />
-          <TorqInput v-model="formulario.aba" label="Aba" placeholder="Nome da aba no front" />
+          <TorqInput
+            v-model.number="formulario.codigo"
+            label="Código"
+            type="number"
+            required
+          />
+          <TorqInput
+            v-model="formulario.nome"
+            label="Nome"
+            required
+          />
+          <TorqInput
+            v-model="formulario.aba"
+            label="Aba"
+            placeholder="Nome da aba no front"
+          />
         </section>
 
         <section class="grid gap-4 md:grid-cols-2">
@@ -196,23 +230,47 @@ onMounted(() => {
         </section>
 
         <section class="grid gap-4 md:grid-cols-2">
-          <TorqCheckbox v-model="formulario.habilitado" label="Habilitado" />
+          <TorqCheckbox
+            v-model="formulario.habilitado"
+            label="Habilitado"
+          />
           <TorqCheckbox
             v-model="formulario.habilitadoExportacao"
             label="Habilitado para exportação"
           />
-          <TorqCheckbox v-model="formulario.mostrarEmTela" label="Mostrar na tela principal" />
-          <TorqCheckbox v-model="formulario.mostrarEmImpressao" label="Mostrar em impressão" />
+          <TorqCheckbox
+            v-model="formulario.mostrarEmTela"
+            label="Mostrar na tela principal"
+          />
+          <TorqCheckbox
+            v-model="formulario.mostrarEmImpressao"
+            label="Mostrar em impressão"
+          />
           <TorqCheckbox
             v-model="formulario.naoPermiteComplemento"
             label="Não permite complemento"
           />
         </section>
 
-        <section v-if="formulario.help" class="grid gap-4 md:grid-cols-3">
-          <TorqInput v-model="formulario.help.linkPortugues" label="Link PT" type="url" />
-          <TorqInput v-model="formulario.help.linkIngles" label="Link EN" type="url" />
-          <TorqInput v-model="formulario.help.linkEspanhol" label="Link ES" type="url" />
+        <section
+          v-if="formulario.help"
+          class="grid gap-4 md:grid-cols-3"
+        >
+          <TorqInput
+            v-model="formulario.help.linkPortugues"
+            label="Link PT"
+            type="url"
+          />
+          <TorqInput
+            v-model="formulario.help.linkIngles"
+            label="Link EN"
+            type="url"
+          />
+          <TorqInput
+            v-model="formulario.help.linkEspanhol"
+            label="Link ES"
+            type="url"
+          />
         </section>
       </div>
     </TorqToolbarCard>
@@ -227,7 +285,7 @@ onMounted(() => {
       confirm-variant="danger"
       @confirm="removerOpcional"
     >
-      <p class="text-sm text-fg-secondary">
+      <p class="text-fg-secondary text-sm">
         Após remover, a lista será atualizada automaticamente e uma notificação será disparada via
         event bus.
       </p>

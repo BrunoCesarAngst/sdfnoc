@@ -324,19 +324,19 @@ const router = createRouter({
     {
       path: "/torq/regras/nova",
       name: "torq-regra-nova",
-      component: () => import("../pages/torq/RegraDetailPage.vue"),
+      component: () => import("../pages/torq/EditorRegrasPage.vue"),
       meta: { title: "Nova Regra - Torq Playground" },
     },
     {
       path: "/torq/regras/:codigo",
       name: "torq-regra-detalhe",
-      component: () => import("../pages/torq/RegraDetailPage.vue"),
-      meta: { title: "Detalhe de Regra - Torq Playground" },
+      component: () => import("../pages/torq/EditorRegrasPage.vue"),
+      meta: { title: "Editar Regra - Torq Playground" },
     },
     {
       path: "/torq/editor-regras",
       name: "torq-editor-regras",
-      component: () => import("../pages/torq/EditorRegrasPage.vue"),
+      redirect: { name: "torq-regras" },
       meta: { title: "Editor de Regras - Torq Playground" },
     },
     {

@@ -26,7 +26,7 @@ const props = withDefaults(
     showCancel: true,
     confirmVariant: "primary",
     cancelVariant: "ghost",
-  }
+  },
 );
 
 const emit = defineEmits<{
@@ -56,7 +56,7 @@ function handleCancel() {
 <template>
   <TorqDialog
     v-model="aberto"
-    :titulo="title"
+    :title="title"
     :html="description"
     :show-actions="false"
     :width="width"
@@ -65,7 +65,7 @@ function handleCancel() {
     <slot />
 
     <template #footer>
-      <div class="flex flex-col-reverse sm:flex-row items-center justify-end gap-3">
+      <div class="flex flex-col-reverse items-center justify-end gap-3 sm:flex-row">
         <TorqBtn
           v-if="showCancel"
           :variant="cancelVariant"

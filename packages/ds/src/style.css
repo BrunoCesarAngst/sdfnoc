@@ -155,8 +155,8 @@ body {
   background: var(--color-gray-500);
 }
 
-/* Focus styles globais */
-:focus-visible {
+/* Focus styles globais - exclui inputs do TorqInput que usam focus ring customizado */
+:focus-visible:not(.torq-input-container input) {
   outline: 2px solid var(--color-primary);
   outline-offset: 2px;
 }
@@ -180,6 +180,88 @@ html.dark input[type="number"] {
   color: white !important;
 }
 
+/* ============================================
+   TORQ INPUT - Focus Ring WCAG 2.2 Compliant
+   ============================================ */
+
+/* Focus ring no wrapper usando :has() - padrão Material Design 3 / GOV.UK */
+/* Base: ring padrão para default */
+.torq-input-container:has(input:focus-visible) {
+  outline: 3px solid var(--input-default-focus-ring, var(--color-primary-300));
+  outline-offset: 2px;
+  border-radius: var(--input-base-radius, 0.5rem);
+}
+
+/* Variantes de focus ring - aplicado no container baseado na classe do input */
+/* Success: quando input tem border-success-* */
+.torq-input-container:has(input[class*="border-success"]:focus-visible) {
+  outline-color: var(--input-success-focus-ring, var(--color-success-300));
+}
+
+/* Warning: quando input tem border-warning-* */
+.torq-input-container:has(input[class*="border-warning"]:focus-visible) {
+  outline-color: var(--input-warning-focus-ring, var(--color-warning-300));
+}
+
+/* Error/Danger: quando input tem border-danger-* ou border-error-* */
+.torq-input-container:has(input[class*="border-danger"]:focus-visible),
+.torq-input-container:has(input[class*="border-error"]:focus-visible) {
+  outline-color: var(--input-error-focus-ring, var(--color-danger-300));
+}
+
+/* Dark mode focus ring - default */
+.dark .torq-input-container:has(input:focus-visible),
+html.dark .torq-input-container:has(input:focus-visible) {
+  outline-color: var(--color-primary-400);
+}
+
+/* Dark mode - success */
+.dark .torq-input-container:has(input[class*="border-success"]:focus-visible),
+html.dark .torq-input-container:has(input[class*="border-success"]:focus-visible) {
+  outline-color: var(--color-success-400);
+}
+
+/* Dark mode - warning */
+.dark .torq-input-container:has(input[class*="border-warning"]:focus-visible),
+html.dark .torq-input-container:has(input[class*="border-warning"]:focus-visible) {
+  outline-color: var(--color-warning-400);
+}
+
+/* Dark mode - error/danger */
+.dark .torq-input-container:has(input[class*="border-danger"]:focus-visible),
+.dark .torq-input-container:has(input[class*="border-error"]:focus-visible),
+html.dark .torq-input-container:has(input[class*="border-danger"]:focus-visible),
+html.dark .torq-input-container:has(input[class*="border-error"]:focus-visible) {
+  outline-color: var(--color-danger-400);
+}
+
+/* Desabilitar focus ring quando disabled */
+.torq-input-container:has(input:disabled) {
+  outline: none !important;
+}
+
+/* Suporte para navegadores sem :has() - fallback */
+@supports not selector(:has(*)) {
+  .torq-input-container input:focus-visible {
+    outline: 3px solid var(--input-default-focus-ring, var(--color-primary-300));
+    outline-offset: 2px;
+    border-radius: var(--input-base-radius, 0.5rem);
+  }
+
+  .torq-input-container input[class*="border-success"]:focus-visible {
+    outline-color: var(--input-success-focus-ring, var(--color-success-300));
+  }
+
+  .torq-input-container input[class*="border-warning"]:focus-visible {
+    outline-color: var(--input-warning-focus-ring, var(--color-warning-300));
+  }
+
+  .torq-input-container input[class*="border-danger"]:focus-visible,
+  .torq-input-container input[class*="border-error"]:focus-visible {
+    outline-color: var(--input-error-focus-ring, var(--color-danger-300));
+  }
+}
+
 /* Classes utilitárias para tema dinâmico */
 .bg-bg {
   background-color: var(--color-bg) !important;
@@ -194,6 +276,43 @@ html.dark input[type="number"] {
 .bg-bg-tertiary {
   background-color: var(--color-bg-tertiary) !important;
   opacity: 1 !important;
+}
+
+/* Classes utilitárias para botões usando tokens semânticos de componentes */
+/* WCAG AAA: usando primary-700 para contraste 7:1 */
+.bg-button-primary {
+  background-color: var(--button-primary-bg, var(--color-primary-700)) !important;
+}
+
+.text-button-primary {
+  color: var(--button-primary-text, #ffffff) !important; /* Branco puro para WCAG AAA */
+}
+
+/* WCAG AAA: usando success-700 para contraste 7:1 */
+.bg-button-success {
+  background-color: var(--button-success-bg, var(--color-success-700)) !important;
+}
+
+.text-button-success {
+  color: var(--button-success-text, #ffffff) !important; /* Branco puro para WCAG AAA */
+}
+
+/* WCAG AAA: usando error-700 para contraste 7:1 */
+.bg-button-danger {
+  background-color: var(--button-danger-bg, var(--color-error-700)) !important;
+}
+
+.text-button-danger {
+  color: var(--button-danger-text, #ffffff) !important; /* Branco puro para WCAG AAA */
+}
+
+/* WCAG AAA: usando info-700 para contraste 7:1 */
+.bg-button-info {
+  background-color: var(--button-info-bg, var(--color-info-700)) !important;
+}
+
+.text-button-info {
+  color: var(--button-info-text, #ffffff) !important; /* Branco puro para WCAG AAA */
 }
 
 .text-fg {

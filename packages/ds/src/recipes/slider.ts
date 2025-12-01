@@ -1,5 +1,10 @@
+import { transitionBase, stateDisabled, stateReadonly, stateCursorPointer } from "./shared";
+
 /**
  * Slider Recipe - Ponto único de verdade para estilos do slider
+ *
+ * Usa recipes globais compartilhados para transitions e estados.
+ * Mantém apenas lógica específica do slider.
  */
 export interface SliderRecipeReturn {
   input: string[];
@@ -16,23 +21,22 @@ export function sliderRecipe(
     "torq-slider",
     "h-2",
     "w-full",
-    "cursor-pointer",
+    ...stateCursorPointer(),
     "appearance-none",
     "rounded-lg",
     "bg-gray-200",
-    "transition-all",
-    "duration-200",
+    ...transitionBase(),
     "outline-none",
     "dark:bg-gray-700",
   ];
 
   const inputStates = [
-    disabled && "cursor-not-allowed opacity-60",
-    readonly && "cursor-default",
+    disabled && stateDisabled(60).join(" "),
+    readonly && stateReadonly().join(" "),
     interactive && !disabled && !readonly && "hover:bg-gray-300 dark:hover:bg-gray-600",
   ].filter(Boolean) as string[];
 
-  const labelBase = ["text-sm", "font-medium", "transition-all", "duration-200", "select-none"];
+  const labelBase = ["text-sm", "font-medium", ...transitionBase(), "select-none"];
 
   const labelStates = disabled
     ? ["text-gray-500", "dark:text-gray-500"]

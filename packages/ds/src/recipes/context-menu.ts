@@ -1,5 +1,17 @@
+import {
+  transitionBase,
+  surfaceSoft,
+  semanticVariantText,
+  stateHoverNeutral,
+  stateActiveScale,
+  stateCursorPointer,
+} from "./shared";
+
 /**
  * Context Menu Recipe - Ponto único de verdade para estilos do context menu
+ *
+ * Usa recipes globais compartilhados para estados e variantes.
+ * Mantém apenas lógica específica: sizes e layout.
  */
 export interface ContextMenuRecipeReturn {
   container: string[];
@@ -26,9 +38,8 @@ export function contextMenuItemRecipe(
     "rounded-lg", // usa --context-menu-base-radius
     "bg-transparent", // usa --context-menu-item-bg
     "text-left",
-    "cursor-pointer",
-    "transition-all",
-    "duration-200", // usa --context-menu-base-transition
+    ...stateCursorPointer(),
+    ...transitionBase(),
     "outline-none",
   ];
 
@@ -44,40 +55,33 @@ export function contextMenuItemRecipe(
         "text-sm", // usa --context-menu-size-normal-text
       ];
 
+  // Estados - usando recipes globais
   const stateClasses: string[] = [];
 
   if (active && !disabled) {
     stateClasses.push(
-      "bg-primary-50", // usa --context-menu-item-bg-active
-      "dark:bg-primary-950",
-      "text-primary-600", // usa --context-menu-item-text-active
-      "dark:text-primary-400",
+      ...surfaceSoft("primary", false, true), // bg-primary-50 com dark
+      ...semanticVariantText("primary", true),
     );
   } else if (!disabled) {
     stateClasses.push(
       "text-gray-900", // usa --context-menu-item-text
       "dark:text-gray-100",
-      "hover:bg-gray-50", // usa --context-menu-item-bg-hover
-      "dark:hover:bg-gray-800",
-      "active:scale-[0.98]",
+      ...stateHoverNeutral(),
+      ...stateActiveScale(0.98),
     );
   } else {
     stateClasses.push(
       "text-gray-400", // usa --context-menu-item-text-disabled
       "dark:text-gray-500",
+      "opacity-40", // opacity específica para context menu
       "cursor-not-allowed",
-      "opacity-40",
     );
   }
 
   const dangerClasses =
     danger && !disabled
-      ? [
-          "text-danger-600", // usa --context-menu-item-text-danger
-          "dark:text-danger-400",
-          "hover:bg-danger-50",
-          "dark:hover:bg-danger-950",
-        ]
+      ? [...semanticVariantText("error", true), "hover:bg-danger-50", "dark:hover:bg-danger-950"]
       : [];
 
   return [...base, ...sizes, ...stateClasses, ...dangerClasses];

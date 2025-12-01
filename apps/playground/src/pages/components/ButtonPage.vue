@@ -52,12 +52,43 @@ function handleLoading() {
     <TorqCard>
       <h2 class="text-fg mb-4 text-2xl font-semibold">Tamanhos</h2>
       <p class="text-fg-secondary mb-4 text-sm">
-        Três tamanhos disponíveis para diferentes densidades de interface.
+        Três tamanhos disponíveis para diferentes densidades de interface. Todos os tamanhos
+        respeitam o mínimo de 44px de altura (WCAG) para acessibilidade em dispositivos touch.
       </p>
       <div class="flex flex-wrap items-center gap-3">
         <TorqBtn size="sm">Small</TorqBtn>
         <TorqBtn size="md">Medium</TorqBtn>
         <TorqBtn size="lg">Large</TorqBtn>
+      </div>
+      <div class="bg-bg-secondary mt-4 rounded-lg p-3">
+        <p class="text-fg-secondary text-xs">
+          <strong>Nota:</strong> O padding lateral é igual entre Medium e Large para manter
+          consistência visual. A diferença está no padding vertical e tamanho da fonte.
+        </p>
+      </div>
+    </TorqCard>
+
+    <!-- Botão Block/FullWidth -->
+    <TorqCard>
+      <h2 class="text-fg mb-4 text-2xl font-semibold">Botão Block (Largura Total)</h2>
+      <p class="text-fg-secondary mb-4 text-sm">
+        Use a prop <code class="bg-bg-secondary rounded px-1 py-0.5">block</code> para fazer o botão
+        ocupar toda a largura disponível do container.
+      </p>
+      <div class="space-y-3">
+        <TorqBtn
+          variant="primary"
+          block
+        >
+          Botão Block
+        </TorqBtn>
+        <TorqBtn
+          variant="secondary"
+          block
+          icon="mdi:download"
+        >
+          Download Completo
+        </TorqBtn>
       </div>
     </TorqCard>
 
@@ -99,41 +130,155 @@ function handleLoading() {
     <TorqCard>
       <h2 class="text-fg mb-4 text-2xl font-semibold">Com Ícones</h2>
       <p class="text-fg-secondary mb-4 text-sm">
-        Botões podem incluir ícones para melhor comunicação visual.
+        Botões podem incluir ícones para melhor comunicação visual. Use a prop
+        <code class="bg-bg-secondary rounded px-1 py-0.5">icon</code> para adicionar ícones
+        automaticamente, ou use slots para controle total.
       </p>
-      <div class="flex flex-wrap gap-3">
-        <TorqBtn variant="primary">
-          <TorqIcon
+
+      <!-- Com prop icon -->
+      <div class="mb-6">
+        <h3 class="text-fg mb-3 text-lg font-semibold">
+          Usando prop <code class="bg-bg-secondary rounded px-1 py-0.5">icon</code>
+        </h3>
+        <div class="flex flex-wrap gap-3">
+          <TorqBtn
+            variant="primary"
             icon="mdi:download"
-            size="16"
-            class="mr-2"
-          />
-          Download
-        </TorqBtn>
-        <TorqBtn variant="success">
-          <TorqIcon
+          >
+            Download
+          </TorqBtn>
+          <TorqBtn
+            variant="success"
             icon="mdi:check"
-            size="16"
-            class="mr-2"
-          />
-          Salvar
-        </TorqBtn>
-        <TorqBtn variant="danger">
-          <TorqIcon
+          >
+            Salvar
+          </TorqBtn>
+          <TorqBtn
+            variant="danger"
             icon="mdi:delete"
-            size="16"
-            class="mr-2"
-          />
-          Excluir
-        </TorqBtn>
-        <TorqBtn variant="info">
-          <TorqIcon
+          >
+            Excluir
+          </TorqBtn>
+          <TorqBtn
+            variant="info"
             icon="mdi:information"
-            size="16"
-            class="mr-2"
+          >
+            Informações
+          </TorqBtn>
+          <TorqBtn
+            variant="primary"
+            icon="mdi:arrow-right"
+            icon-position="right"
+          >
+            Próximo
+          </TorqBtn>
+        </div>
+      </div>
+
+      <!-- Com slots (método tradicional) -->
+      <div>
+        <h3 class="text-fg mb-3 text-lg font-semibold">Usando slots (controle total)</h3>
+        <div class="flex flex-wrap gap-3">
+          <TorqBtn variant="primary">
+            <TorqIcon
+              icon="mdi:download"
+              size="16"
+              class="mr-2"
+            />
+            Download
+          </TorqBtn>
+          <TorqBtn variant="success">
+            <TorqIcon
+              icon="mdi:check"
+              size="16"
+              class="mr-2"
+            />
+            Salvar
+          </TorqBtn>
+        </div>
+      </div>
+    </TorqCard>
+
+    <!-- Botões só com ícone -->
+    <TorqCard>
+      <h2 class="text-fg mb-4 text-2xl font-semibold">Botões Só com Ícone</h2>
+      <p class="text-fg-secondary mb-4 text-sm">
+        Botões que contêm apenas um ícone requerem a prop
+        <code class="bg-bg-secondary rounded px-1 py-0.5">ariaLabel</code> para acessibilidade. O
+        tamanho do ícone é ajustado automaticamente baseado no
+        <code class="bg-bg-secondary rounded px-1 py-0.5">size</code> do botão. Se você esquecer o
+        <code class="bg-bg-secondary rounded px-1 py-0.5">ariaLabel</code>, um warning será exibido
+        no console e um fallback será gerado automaticamente.
+      </p>
+
+      <!-- Com ariaLabel (recomendado) -->
+      <div class="mb-6">
+        <h3 class="text-fg mb-3 text-lg font-semibold">✅ Com ariaLabel (Recomendado)</h3>
+        <div class="flex flex-wrap items-center gap-3">
+          <TorqBtn
+            variant="primary"
+            size="sm"
+            icon="mdi:plus"
+            aria-label="Adicionar"
           />
-          Informações
-        </TorqBtn>
+          <TorqBtn
+            variant="primary"
+            size="md"
+            icon="mdi:plus"
+            aria-label="Adicionar"
+          />
+          <TorqBtn
+            variant="primary"
+            size="lg"
+            icon="mdi:plus"
+            aria-label="Adicionar"
+          />
+          <TorqBtn
+            variant="secondary"
+            icon="mdi:edit"
+            aria-label="Editar"
+          />
+          <TorqBtn
+            variant="danger"
+            icon="mdi:delete"
+            aria-label="Excluir"
+          />
+          <TorqBtn
+            variant="ghost"
+            icon="mdi:close"
+            aria-label="Fechar"
+          />
+          <TorqBtn
+            variant="success"
+            icon="mdi:check"
+            aria-label="Confirmar"
+          />
+        </div>
+      </div>
+
+      <!-- Sem ariaLabel (gera warning) -->
+      <div>
+        <h3 class="text-fg mb-3 text-lg font-semibold">
+          ⚠️ Sem ariaLabel (Gera Warning no Console)
+        </h3>
+        <p class="text-fg-secondary mb-3 text-xs">
+          Abra o console do navegador para ver o warning de acessibilidade. Um fallback será gerado
+          automaticamente.
+        </p>
+        <div class="flex flex-wrap items-center gap-3">
+          <TorqBtn
+            variant="primary"
+            icon="mdi:heart"
+          />
+          <TorqBtn
+            variant="secondary"
+            icon="mdi:star"
+          />
+          <TorqBtn
+            variant="danger"
+            icon="mdi:trash"
+          />
+        </div>
       </div>
     </TorqCard>
 
@@ -151,12 +296,10 @@ function handleLoading() {
           >
             Cancelar
           </TorqBtn>
-          <TorqBtn variant="primary">
-            <TorqIcon
-              icon="mdi:content-save"
-              size="16"
-              class="mr-2"
-            />
+          <TorqBtn
+            variant="primary"
+            icon="mdi:content-save"
+          >
             Salvar Alterações
           </TorqBtn>
         </div>
@@ -183,11 +326,27 @@ import { TorqBtn, TorqIcon } from '@torq/ds';
   &lt;TorqBtn size="md"&gt;Medium&lt;/TorqBtn&gt;
   &lt;TorqBtn size="lg"&gt;Large&lt;/TorqBtn&gt;
 
+  &lt;!-- Botão Block (largura total) --&gt;
+  &lt;TorqBtn variant="primary" block&gt;Botão Block&lt;/TorqBtn&gt;
+
   &lt;!-- Estados --&gt;
   &lt;TorqBtn disabled&gt;Disabled&lt;/TorqBtn&gt;
   &lt;TorqBtn :loading="isLoading"&gt;Loading&lt;/TorqBtn&gt;
 
-  &lt;!-- Com ícone --&gt;
+  &lt;!-- Com ícone (prop icon) --&gt;
+  &lt;TorqBtn variant="primary" icon="mdi:download"&gt;
+    Download
+  &lt;/TorqBtn&gt;
+
+  &lt;!-- Ícone à direita --&gt;
+  &lt;TorqBtn variant="primary" icon="mdi:arrow-right" icon-position="right"&gt;
+    Próximo
+  &lt;/TorqBtn&gt;
+
+  &lt;!-- Botão só com ícone (requer ariaLabel) --&gt;
+  &lt;TorqBtn variant="primary" icon="mdi:plus" aria-label="Adicionar" /&gt;
+
+  &lt;!-- Com slots (controle total) --&gt;
   &lt;TorqBtn variant="primary"&gt;
     &lt;TorqIcon icon="mdi:download" size="16" class="mr-2" /&gt;
     Download

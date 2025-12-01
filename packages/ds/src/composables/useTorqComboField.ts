@@ -148,6 +148,31 @@ export function useTorqComboField<T = Record<string, unknown>>(
   const displayText = computed(() => {
     if (!selectedItem.value) return "";
 
+    // Se returnObject é false, o modelValue pode ser um valor primitivo
+    // Nesse caso, precisamos encontrar o item correspondente na lista
+    if (!props.returnObject && props.itemValue) {
+      const primitiveValue = selectedItem.value;
+      const foundItem = availableItems.value.find((item) => {
+        const itemObj = item as Record<string, unknown>;
+        return itemObj[props.itemValue!] === primitiveValue;
+      });
+
+      if (foundItem) {
+        const item = foundItem as Record<string, unknown>;
+        const textKey = props.itemText || "nome";
+        const codeKey = "codigo";
+
+        if (props.mostraCodigo && item[codeKey]) {
+          return `${item[codeKey]} - ${item[textKey]}`;
+        }
+        return String(item[textKey] || "");
+      }
+
+      // Se não encontrou, retorna o valor primitivo como string
+      return String(primitiveValue);
+    }
+
+    // Se returnObject é true, o modelValue é um objeto
     const item = selectedItem.value as Record<string, unknown>;
     const textKey = props.itemText || "nome";
     const codeKey = "codigo";

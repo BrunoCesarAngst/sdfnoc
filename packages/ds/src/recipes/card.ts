@@ -1,5 +1,10 @@
+import { transitionBase, stateHoverShadow, stateHoverLift, stateCursorPointer } from "./shared";
+
 /**
  * Card Recipe - Ponto único de verdade para estilos do card
+ *
+ * Usa recipes globais compartilhados para transitions e estados.
+ * Mantém apenas lógica específica: variants, padding e layout.
  */
 export type CardVariant = "default" | "elevated" | "outlined";
 export type CardPadding = "sm" | "md" | "lg";
@@ -25,8 +30,7 @@ export function cardRecipe(
   const base = [
     "rounded-lg", // usa --card-base-radius
     "border", // usa --card-base-border-width
-    "transition-all",
-    "duration-200", // usa --card-base-transition
+    ...transitionBase(),
     "bg-white", // usa --card-base-bg
     "dark:bg-gray-800",
     "border-gray-200", // usa --card-base-border
@@ -46,7 +50,7 @@ export function cardRecipe(
   };
 
   const clickableClasses = clickable
-    ? ["cursor-pointer", "hover:shadow-md", "hover:-translate-y-0.5", "active:translate-y-0"]
+    ? [...stateCursorPointer(), ...stateHoverShadow("md"), ...stateHoverLift()]
     : [];
 
   const footer = ["mt-4", "border-t", "border-gray-200", "pt-4", "dark:border-gray-700"];

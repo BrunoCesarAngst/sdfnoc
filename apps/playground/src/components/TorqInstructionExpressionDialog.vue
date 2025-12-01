@@ -39,11 +39,11 @@ const emit = defineEmits<{
   cancel: [];
 }>();
 
-const atributoId = ref<number | string | "">(props.initialValue.atributoId ?? "");
-const operadorValor = ref<string>(props.initialValue.operador ?? OPERADORES[0]);
-const valor = ref(props.initialValue.valor ?? "");
-const comentario = ref(props.initialValue.comentario ?? "");
-const comentado = ref(props.initialValue.comentado ?? false);
+const atributoId = ref<number | string | "">(props.initialValue?.atributoId ?? "");
+const operadorValor = ref<string>(props.initialValue?.operador ?? OPERADORES[0]);
+const valor = ref(props.initialValue?.valor ?? "");
+const comentario = ref(props.initialValue?.comentario ?? "");
+const comentado = ref(props.initialValue?.comentado ?? false);
 const erro = ref<string | null>(null);
 
 const operadoresLista = OPERADORES.map((op) => ({ id: op, nome: op }));
@@ -87,11 +87,11 @@ watch(
   () => props.modelValue,
   (aberto) => {
     if (!aberto) return;
-    atributoId.value = props.initialValue.atributoId ?? "";
-    operadorValor.value = props.initialValue.operador ?? OPERADORES[0];
-    valor.value = props.initialValue.valor ?? "";
-    comentario.value = props.initialValue.comentario ?? "";
-    comentado.value = props.initialValue.comentado ?? false;
+    atributoId.value = props.initialValue?.atributoId ?? "";
+    operadorValor.value = props.initialValue?.operador ?? OPERADORES[0];
+    valor.value = props.initialValue?.valor ?? "";
+    comentario.value = props.initialValue?.comentario ?? "";
+    comentado.value = props.initialValue?.comentado ?? false;
     erro.value = null;
   },
   { immediate: true },

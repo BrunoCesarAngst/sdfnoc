@@ -34,10 +34,11 @@ const props = withDefaults(
     initialValue?: Partial<TorqRestrictionResult>;
   }>(),
   {
+    operadores: undefined,
     parentLabel: null,
     editing: false,
     initialValue: () => ({}),
-  }
+  },
 );
 
 const emit = defineEmits<{
@@ -47,29 +48,34 @@ const emit = defineEmits<{
 }>();
 
 const atributoId = ref(
-  props.initialValue.atributoId ?? (props.atributos.length ? props.atributos[0].id : "")
+  props.initialValue?.atributoId ?? (props.atributos.length ? props.atributos[0].id : ""),
 );
-const operador = ref(props.initialValue.operador ?? props.operadores?.[0] ?? OPERADORES_PADRAO[0]);
-const valor = ref(props.initialValue.valor ?? "");
-const estadoPadrao = ref(props.initialValue.estadoPadrao ?? "");
-const comentario = ref(props.initialValue.comentario ?? "");
-const comentado = ref(props.initialValue.comentado ?? false);
+const operadorValor = ref(
+  props.initialValue?.operador ?? props.operadores?.[0] ?? OPERADORES_PADRAO[0],
+);
+const valor = ref(props.initialValue?.valor ?? "");
+const estadoPadrao = ref(props.initialValue?.estadoPadrao ?? "");
+const comentario = ref(props.initialValue?.comentario ?? "");
+const comentado = ref(props.initialValue?.comentado ?? false);
 const erro = ref<string | null>(null);
 
-const operadoresLista = computed(() =>
-  (props.operadores?.length ? props.operadores : OPERADORES_PADRAO).map((item) => ({
+const operadoresLista = computed(() => {
+  const ops = props.operadores?.length ? props.operadores : OPERADORES_PADRAO;
+  return ops.map((item) => ({
     id: item,
     nome: item,
-  }))
-);
+  }));
+});
 
 const atributoSelecionado = computed(
-  () => props.atributos.find((attr) => attr.id === atributoId.value) ?? null
+  () => props.atributos.find((attr) => attr.id === atributoId.value) ?? null,
 );
 
 const podeConfirmar = computed(
   () =>
-    Boolean(atributoId.value) && operador.value.trim().length > 0 && valor.value.trim().length > 0
+    Boolean(atributoId.value) &&
+    operadorValor.value.trim().length > 0 &&
+    valor.value.trim().length > 0,
 );
 
 watch(
@@ -77,18 +83,19 @@ watch(
   (aberto) => {
     if (!aberto) return;
     atributoId.value =
-      props.initialValue.atributoId ?? (props.atributos.length ? props.atributos[0].id : "");
-    operador.value = props.initialValue.operador ?? props.operadores?.[0] ?? OPERADORES_PADRAO[0];
-    valor.value = props.initialValue.valor ?? "";
-    estadoPadrao.value = props.initialValue.estadoPadrao ?? "";
-    comentario.value = props.initialValue.comentario ?? "";
-    comentado.value = props.initialValue.comentado ?? false;
+      props.initialValue?.atributoId ?? (props.atributos.length ? props.atributos[0].id : "");
+    operadorValor.value =
+      props.initialValue?.operador ?? props.operadores?.[0] ?? OPERADORES_PADRAO[0];
+    valor.value = props.initialValue?.valor ?? "";
+    estadoPadrao.value = props.initialValue?.estadoPadrao ?? "";
+    comentario.value = props.initialValue?.comentario ?? "";
+    comentado.value = props.initialValue?.comentado ?? false;
     erro.value = null;
   },
-  { immediate: true }
+  { immediate: true },
 );
 
-watch([atributoId, operador, valor], () => {
+watch([atributoId, operadorValor, valor], () => {
   if (erro.value) erro.value = null;
 });
 
@@ -112,12 +119,12 @@ function confirmar() {
     atributoId: atributoSelecionado.value.id,
     atributoNome: atributoSelecionado.value.nome,
     atributoTipo: atributoSelecionado.value.tipo ?? null,
-    operador: operador.value,
+    operador: operadorValor.value,
     valor: valorLimpo,
     estadoPadrao: estadoLimpo || undefined,
     comentario: comentario.value.trim() || undefined,
     comentado: comentado.value,
-    label: `${atributoSelecionado.value.nome} ${operador.value} ${valorLimpo}`,
+    label: `${atributoSelecionado.value.nome} ${operadorValor.value} ${valorLimpo}`,
   };
 
   emit("submit", payload);
@@ -137,7 +144,11 @@ function confirmar() {
     @cancel="fechar(false)"
   >
     <div class="space-y-4">
-      <TorqAlert v-if="parentLabel" variant="info" class="text-sm">
+      <TorqAlert
+        v-if="parentLabel"
+        variant="info"
+        class="text-sm"
+      >
         Inserindo como filho de <strong>{{ parentLabel }}</strong>
       </TorqAlert>
 
@@ -148,14 +159,16 @@ function confirmar() {
           :itens="atributos"
           item-text="nome"
           item-value="id"
+          :return-object="false"
           required
         />
         <TorqSelect
-          v-model="operador"
+          v-model="operadorValor"
           label="Operador"
           :itens="operadoresLista"
           item-text="nome"
           item-value="id"
+          :return-object="false"
           required
         />
       </div>
@@ -173,7 +186,10 @@ function confirmar() {
         placeholder="Valor exibido quando restrição ativa"
       />
 
-      <TorqAlert v-if="erro" variant="error">
+      <TorqAlert
+        v-if="erro"
+        variant="error"
+      >
         {{ erro }}
       </TorqAlert>
 
@@ -183,7 +199,10 @@ function confirmar() {
         placeholder="Observações adicionais (opcional)"
       />
 
-      <TorqCheckbox v-model="comentado" label="Marcar instrução como comentada" />
+      <TorqCheckbox
+        v-model="comentado"
+        label="Marcar instrução como comentada"
+      />
     </div>
   </TorqDialogWrapper>
 </template>

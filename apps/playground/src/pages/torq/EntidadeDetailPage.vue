@@ -1,7 +1,13 @@
 <script setup lang="ts">
 import { computed, reactive, ref, watch, onMounted } from "vue";
 import { useRoute, useRouter } from "vue-router";
-import { TorqBtn, TorqTabs, type TabItem, getGlobalNotifications } from "@torq/ds";
+import {
+  TorqBtn,
+  TorqTabs,
+  type TabItem,
+  getGlobalNotifications,
+  TorqSkeletonForm,
+} from "@torq/ds";
 import TorqToolbarCard from "@/components/TorqToolbarCard.vue";
 import TorqTable from "@/components/TorqTable.vue";
 import { TorqInput, TorqSelect } from "@/components";
@@ -50,7 +56,7 @@ const formulario = reactive<Entidade>(criarEntidadeVazia());
 
 const isNova = computed(() => route.name === "torq-entidade-nova");
 const titulo = computed(() =>
-  isNova.value ? "Nova Entidade" : `Editar ${formulario.nome || "Entidade"}`
+  isNova.value ? "Nova Entidade" : `Editar ${formulario.nome || "Entidade"}`,
 );
 const podeRemover = computed(() => !isNova.value && Boolean(formulario.id));
 
@@ -83,23 +89,23 @@ const regrasLista = computed(() => (formulario.regras ?? []) as Regra[]);
 
 const atributosDisponiveis = computed(() =>
   atributosMock.filter(
-    (attr) => !atributosLista.value.some((selecionado) => selecionado.id === attr.id)
-  )
+    (attr) => !atributosLista.value.some((selecionado) => selecionado.id === attr.id),
+  ),
 );
 
 const tabelasDisponiveis = computed(() =>
-  tabelasMock.filter((tbl) => !tabelasLista.value.some((selecionado) => selecionado.id === tbl.id))
+  tabelasMock.filter((tbl) => !tabelasLista.value.some((selecionado) => selecionado.id === tbl.id)),
 );
 
 const regrasDisponiveis = computed(() =>
   regrasMock.filter(
-    (regra) => !regrasLista.value.some((selecionado) => selecionado.id === regra.id)
-  )
+    (regra) => !regrasLista.value.some((selecionado) => selecionado.id === regra.id),
+  ),
 );
 
 function encontrarNoArvore(id: number): { node: Entidade; parent: Entidade | null } | null {
   const pilha: Array<{ node: Entidade; parent: Entidade | null }> = entidadeStore.arvore.map(
-    (node) => ({ node, parent: null })
+    (node) => ({ node, parent: null }),
   );
   while (pilha.length) {
     const atual = pilha.pop()!;
@@ -314,7 +320,7 @@ watch(
   () => {
     carregarEntidade();
   },
-  { immediate: true }
+  { immediate: true },
 );
 
 onMounted(async () => {
@@ -325,9 +331,18 @@ onMounted(async () => {
 </script>
 
 <template>
-  <TorqToolbarCard :title="titulo" subtitle="Gerencie dados e relacionamentos da entidade">
+  <TorqToolbarCard
+    :title="titulo"
+    subtitle="Gerencie dados e relacionamentos da entidade"
+  >
     <template #actions>
-      <TorqBtn variant="ghost" size="lg" @click="cancelar">Voltar</TorqBtn>
+      <TorqBtn
+        variant="ghost"
+        size="lg"
+        @click="cancelar"
+      >
+        Voltar
+      </TorqBtn>
       <TorqBtn
         v-if="podeRemover"
         variant="danger"
@@ -337,23 +352,50 @@ onMounted(async () => {
       >
         Remover
       </TorqBtn>
-      <TorqBtn variant="primary" size="lg" :loading="carregando" @click="salvarEntidade">
+      <TorqBtn
+        variant="primary"
+        size="lg"
+        :loading="carregando"
+        @click="salvarEntidade"
+      >
         Salvar
       </TorqBtn>
     </template>
 
     <div
       v-if="erroCarregamento"
-      class="p-4 rounded-xl bg-danger-50 border border-danger-200 text-danger-700"
+      class="bg-danger-50 border-danger-200 text-danger-700 rounded-xl border p-4"
     >
       {{ erroCarregamento }}
     </div>
 
-    <div v-else class="space-y-6">
-      <TorqTabs v-model="abaAtiva" :tabs="tabs" :closable="false" />
+    <!-- Skeleton durante carregamento inicial -->
+    <TorqSkeletonForm
+      v-else-if="carregando && !formulario.id && !isNova"
+      :fields="4"
+      :columns="2"
+    />
 
-      <div v-if="abaAtiva === 'dados'" class="grid gap-4 md:grid-cols-2">
-        <TorqInput v-model="formulario.nome" label="Nome" placeholder="Nome da entidade" required />
+    <div
+      v-else
+      class="space-y-6"
+    >
+      <TorqTabs
+        v-model="abaAtiva"
+        :tabs="tabs"
+        :closable="false"
+      />
+
+      <div
+        v-if="abaAtiva === 'dados'"
+        class="grid gap-4 md:grid-cols-2"
+      >
+        <TorqInput
+          v-model="formulario.nome"
+          label="Nome"
+          placeholder="Nome da entidade"
+          required
+        />
         <TorqInput
           v-model="formulario.especializacao"
           label="Especialização"
@@ -375,7 +417,10 @@ onMounted(async () => {
         />
       </div>
 
-      <div v-if="abaAtiva === 'atributos'" class="space-y-4">
+      <div
+        v-if="abaAtiva === 'atributos'"
+        class="space-y-4"
+      >
         <div class="flex flex-col gap-3 md:flex-row md:items-end">
           <TorqSelect
             v-model="atributoSelecionado"
@@ -402,12 +447,21 @@ onMounted(async () => {
           search-placeholder="Buscar atributo"
         >
           <template #cell-acoes="{ row }">
-            <TorqBtn variant="ghost" size="sm" @click="removerAtributo(row.id)"> Remover </TorqBtn>
+            <TorqBtn
+              variant="ghost"
+              size="sm"
+              @click="removerAtributo(row.id)"
+            >
+              Remover
+            </TorqBtn>
           </template>
         </TorqTable>
       </div>
 
-      <div v-if="abaAtiva === 'tabelas'" class="space-y-4">
+      <div
+        v-if="abaAtiva === 'tabelas'"
+        class="space-y-4"
+      >
         <div class="flex flex-col gap-3 md:flex-row md:items-end">
           <TorqSelect
             v-model="tabelaSelecionada"
@@ -437,12 +491,21 @@ onMounted(async () => {
             {{ value ? "Sim" : "Não" }}
           </template>
           <template #cell-acoes="{ row }">
-            <TorqBtn variant="ghost" size="sm" @click="removerTabela(row.id)"> Remover </TorqBtn>
+            <TorqBtn
+              variant="ghost"
+              size="sm"
+              @click="removerTabela(row.id)"
+            >
+              Remover
+            </TorqBtn>
           </template>
         </TorqTable>
       </div>
 
-      <div v-if="abaAtiva === 'regras'" class="space-y-4">
+      <div
+        v-if="abaAtiva === 'regras'"
+        class="space-y-4"
+      >
         <div class="flex flex-col gap-3 md:flex-row md:items-end">
           <TorqSelect
             v-model="regraSelecionada"
@@ -481,7 +544,13 @@ onMounted(async () => {
             {{ value ? "Desativada" : "Ativa" }}
           </template>
           <template #cell-acoes="{ row }">
-            <TorqBtn variant="ghost" size="sm" @click="removerRegra(row.id)"> Remover </TorqBtn>
+            <TorqBtn
+              variant="ghost"
+              size="sm"
+              @click="removerRegra(row.id)"
+            >
+              Remover
+            </TorqBtn>
           </template>
         </TorqTable>
       </div>
@@ -498,7 +567,7 @@ onMounted(async () => {
     :loading="carregando"
     @confirm="removerEntidade"
   >
-    <p class="text-sm text-fg-secondary">
+    <p class="text-fg-secondary text-sm">
       Todas as entidades descendentes serão removidas em conjunto.
     </p>
   </TorqDialogWrapper>

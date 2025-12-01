@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from "vue";
 import { useRouter } from "vue-router";
-import { TorqBtn, TorqTreeView } from "@torq/ds";
+import { TorqBtn, TorqTreeView, TorqSkeletonText } from "@torq/ds";
 import TorqToolbarCard from "@/components/TorqToolbarCard.vue";
 import TorqNotificationPanel from "@/components/TorqNotificationPanel.vue";
 import { useEntidadeStore } from "@/stores/entidade";
@@ -45,18 +45,27 @@ function handleActiveChange(ids: readonly (number | string)[]) {
       search-placeholder="Buscar entidade"
     >
       <template #actions>
-        <TorqBtn variant="primary" size="lg" @click="handleCriarEntidade"> Nova entidade </TorqBtn>
+        <TorqBtn
+          variant="primary"
+          size="lg"
+          @click="handleCriarEntidade"
+        >
+          Nova entidade
+        </TorqBtn>
       </template>
 
       <div class="min-h-[420px]">
-        <div v-if="carregando" class="space-y-3">
-          <div v-for="idx in 6" :key="idx" class="h-10 rounded-lg bg-bg-secondary animate-pulse" />
+        <div
+          v-if="carregando"
+          class="space-y-3"
+        >
+          <TorqSkeletonText :lines="6" />
         </div>
 
         <div v-else>
           <div
             v-if="erro"
-            class="p-4 rounded-xl bg-danger-50 border border-danger-200 text-danger-700"
+            class="bg-danger-50 border-danger-200 text-danger-700 rounded-xl border p-4"
           >
             {{ erro }}
           </div>

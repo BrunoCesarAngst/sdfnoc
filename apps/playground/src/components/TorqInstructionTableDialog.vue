@@ -33,7 +33,7 @@ const props = withDefaults(
     parentLabel: null,
     editing: false,
     initialValue: () => ({}),
-  }
+  },
 );
 
 const emit = defineEmits<{
@@ -44,10 +44,10 @@ const emit = defineEmits<{
 
 const busca = ref("");
 const selecionadoId = ref(
-  props.initialValue.tabelaId ?? (props.tabelas.length ? props.tabelas[0].id : "")
+  props.initialValue?.tabelaId ?? (props.tabelas.length ? props.tabelas[0].id : ""),
 );
-const comentario = ref(props.initialValue.comentario ?? "");
-const comentado = ref(props.initialValue.comentado ?? false);
+const comentario = ref(props.initialValue?.comentario ?? "");
+const comentado = ref(props.initialValue?.comentado ?? false);
 const erro = ref<string | null>(null);
 
 watch(
@@ -55,13 +55,13 @@ watch(
   (aberto) => {
     if (!aberto) return;
     selecionadoId.value =
-      props.initialValue.tabelaId ?? (props.tabelas.length ? props.tabelas[0].id : "");
-    comentario.value = props.initialValue.comentario ?? "";
-    comentado.value = props.initialValue.comentado ?? false;
+      props.initialValue?.tabelaId ?? (props.tabelas.length ? props.tabelas[0].id : "");
+    comentario.value = props.initialValue?.comentario ?? "";
+    comentado.value = props.initialValue?.comentado ?? false;
     busca.value = "";
     erro.value = null;
   },
-  { immediate: true }
+  { immediate: true },
 );
 
 const tabelasFiltradas = computed(() => {
@@ -76,7 +76,7 @@ const tabelasFiltradas = computed(() => {
 });
 
 const selecionado = computed(
-  () => props.tabelas.find((tbl) => tbl.id === selecionadoId.value) ?? null
+  () => props.tabelas.find((tbl) => tbl.id === selecionadoId.value) ?? null,
 );
 
 function selecionarTabela(id: number | string) {
@@ -122,20 +122,37 @@ function confirmar() {
     @cancel="fechar(false)"
   >
     <div class="space-y-4">
-      <TorqAlert v-if="parentLabel" variant="info" class="text-sm">
+      <TorqAlert
+        v-if="parentLabel"
+        variant="info"
+        class="text-sm"
+      >
         Inserindo como filho de <strong>{{ parentLabel }}</strong>
       </TorqAlert>
 
-      <TorqInput v-model="busca" label="Buscar tabela" placeholder="Código, nome ou referência" />
+      <TorqInput
+        v-model="busca"
+        label="Buscar tabela"
+        placeholder="Código, nome ou referência"
+      />
 
       <div
-        class="-mx-2 max-h-64 overflow-auto rounded-2xl border border-border bg-surface-subtle px-2 py-2"
+        class="border-border bg-surface-subtle -mx-2 max-h-64 overflow-auto rounded-2xl border px-2 py-2"
       >
-        <p v-if="!tabelasFiltradas.length" class="px-3 py-6 text-sm text-fg-secondary">
+        <p
+          v-if="!tabelasFiltradas.length"
+          class="text-fg-secondary px-3 py-6 text-sm"
+        >
           Nenhuma tabela encontrada para o filtro informado.
         </p>
-        <ul v-else class="space-y-2">
-          <li v-for="tabela in tabelasFiltradas" :key="tabela.id">
+        <ul
+          v-else
+          class="space-y-2"
+        >
+          <li
+            v-for="tabela in tabelasFiltradas"
+            :key="tabela.id"
+          >
             <button
               type="button"
               class="w-full rounded-2xl border px-4 py-3 text-left transition"
@@ -148,9 +165,12 @@ function confirmar() {
             >
               <div class="flex items-center justify-between text-sm font-semibold">
                 <span>{{ tabela.nome }}</span>
-                <span class="text-xs text-fg-secondary">#{{ tabela.codigo }}</span>
+                <span class="text-fg-secondary text-xs">#{{ tabela.codigo }}</span>
               </div>
-              <p v-if="tabela.referencia" class="mt-1 text-xs text-fg-secondary">
+              <p
+                v-if="tabela.referencia"
+                class="text-fg-secondary mt-1 text-xs"
+              >
                 Referência: {{ tabela.referencia }}
               </p>
             </button>
@@ -158,7 +178,10 @@ function confirmar() {
         </ul>
       </div>
 
-      <TorqAlert v-if="erro" variant="error">
+      <TorqAlert
+        v-if="erro"
+        variant="error"
+      >
         {{ erro }}
       </TorqAlert>
 
@@ -168,7 +191,10 @@ function confirmar() {
         placeholder="Observações adicionais (opcional)"
       />
 
-      <TorqCheckbox v-model="comentado" label="Marcar instrução como comentada" />
+      <TorqCheckbox
+        v-model="comentado"
+        label="Marcar instrução como comentada"
+      />
     </div>
   </TorqDialogWrapper>
 </template>

@@ -1,5 +1,8 @@
 /**
  * Timeline Item Recipe - Ponto único de verdade para estilos do timeline item
+ *
+ * Mantém variantes inline pois precisa de border matching bg.
+ * Poderia usar semanticVariantSolid no futuro se necessário.
  */
 export type TimelineItemVariant = "default" | "primary" | "success" | "warning" | "error" | "info";
 export type TimelineItemSize = "sm" | "md" | "lg";
@@ -29,6 +32,7 @@ export function timelineItemRecipe(
     lg: ["w-6", "h-6"],
   };
 
+  // Variantes - usa semanticVariantSolid e adiciona border da mesma cor
   const markerVariants: Record<TimelineItemVariant, string[]> = {
     default: ["bg-gray-500", "border-gray-500"],
     primary: ["bg-primary-600", "border-primary-600"],

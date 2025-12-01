@@ -1,7 +1,20 @@
 import type { UseTorqChipProps } from "../composables/useTorqChip";
+import {
+  transitionBase,
+  focusRing,
+  surfaceSolid,
+  surfaceChip,
+  stateHoverShadow,
+  stateDisabled,
+  stateCursorPointer,
+  type SemanticVariant,
+} from "./shared";
 
 /**
  * Chip Recipe - Ponto único de verdade para estilos do chip
+ *
+ * Usa recipes globais compartilhados para variantes e estados.
+ * Mantém apenas lógica específica: active/inactive states e sizes.
  */
 export interface ChipRecipeReturn {
   chip: string[];
@@ -23,14 +36,11 @@ export function chipRecipe(
     "gap-2",
     "rounded-full", // usa --chip-base-radius
     "font-medium", // usa --chip-base-font-weight
-    "transition-all",
-    "duration-200",
-    "outline-none",
-    "focus-visible:outline-none",
-    "focus-visible:ring-2",
-    "focus-visible:ring-offset-2",
+    ...transitionBase(),
+    ...focusRing("default", 2),
   ];
 
+  // Variantes - quando ativo usa surfaceSolid, quando inativo usa surfaceChip
   const variants: Record<
     NonNullable<UseTorqChipProps["variant"]>,
     (active: boolean) => string[]
@@ -55,97 +65,44 @@ export function chipRecipe(
     primary: (active) =>
       active
         ? [
-            "bg-primary-600", // usa --chip-primary-bg-active
-            "text-white", // usa --chip-primary-text-active
+            ...surfaceSolid("primary", false, true), // sem hover aqui, adiciona depois
             "shadow-md",
-            "hover:shadow-lg",
-            "dark:bg-primary-500",
+            ...stateHoverShadow("lg"),
           ]
-        : [
-            "bg-primary-100", // usa --chip-primary-bg
-            "text-primary-800", // usa --chip-primary-text
-            "hover:bg-primary-200", // usa --chip-primary-bg-hover
-            "dark:bg-primary-950",
-            "dark:text-primary-300",
-            "dark:hover:bg-primary-900",
-          ],
+        : [...surfaceChip("primary", true, true)],
     success: (active) =>
       active
-        ? [
-            "bg-success-600", // usa --chip-success-bg-active
-            "text-white", // usa --chip-success-text-active
-            "shadow-md",
-            "hover:shadow-lg",
-            "dark:bg-success-500",
-          ]
-        : [
-            "bg-success-100", // usa --chip-success-bg
-            "text-success-800", // usa --chip-success-text
-            "hover:bg-success-200", // usa --chip-success-bg-hover
-            "dark:bg-success-950",
-            "dark:text-success-300",
-            "dark:hover:bg-success-900",
-          ],
+        ? [...surfaceSolid("success", false, true), "shadow-md", ...stateHoverShadow("lg")]
+        : [...surfaceChip("success", true, true)],
     warning: (active) =>
       active
-        ? [
-            "bg-warning-600", // usa --chip-warning-bg-active
-            "text-white", // usa --chip-warning-text-active
-            "shadow-md",
-            "hover:shadow-lg",
-            "dark:bg-warning-500",
-          ]
-        : [
-            "bg-warning-100", // usa --chip-warning-bg
-            "text-warning-800", // usa --chip-warning-text
-            "hover:bg-warning-200", // usa --chip-warning-bg-hover
-            "dark:bg-warning-950",
-            "dark:text-warning-300",
-            "dark:hover:bg-warning-900",
-          ],
+        ? [...surfaceSolid("warning", false, true), "shadow-md", ...stateHoverShadow("lg")]
+        : [...surfaceChip("warning", true, true)],
     danger: (active) =>
       active
-        ? [
-            "bg-danger-600", // usa --chip-danger-bg-active
-            "text-white", // usa --chip-danger-text-active
-            "shadow-md",
-            "hover:shadow-lg",
-            "dark:bg-danger-500",
-          ]
-        : [
-            "bg-danger-100", // usa --chip-danger-bg
-            "text-danger-800", // usa --chip-danger-text
-            "hover:bg-danger-200", // usa --chip-danger-bg-hover
-            "dark:bg-danger-950",
-            "dark:text-danger-300",
-            "dark:hover:bg-danger-900",
-          ],
+        ? [...surfaceSolid("danger", false, true), "shadow-md", ...stateHoverShadow("lg")]
+        : [...surfaceChip("danger", true, true)],
     info: (active) =>
       active
-        ? [
-            "bg-info-600", // usa --chip-info-bg-active
-            "text-white", // usa --chip-info-text-active
-            "shadow-md",
-            "hover:shadow-lg",
-            "dark:bg-info-500",
-          ]
-        : [
-            "bg-info-100", // usa --chip-info-bg
-            "text-info-800", // usa --chip-info-text
-            "hover:bg-info-200", // usa --chip-info-bg-hover
-            "dark:bg-info-950",
-            "dark:text-info-300",
-            "dark:hover:bg-info-900",
-          ],
+        ? [...surfaceSolid("info", false, true), "shadow-md", ...stateHoverShadow("lg")]
+        : [...surfaceChip("info", true, true)],
+  };
+
+  // Focus rings por variante - extrai apenas as classes de ring do focusRing
+  const getFocusRingClasses = (variant: SemanticVariant): string[] => {
+    const rings = focusRing(variant, 2);
+    return rings.filter(
+      (cls) => cls.startsWith("focus-visible:ring-") || cls.startsWith("dark:focus-visible:ring-"),
+    );
   };
 
   const focusRings: Record<NonNullable<UseTorqChipProps["variant"]>, string[]> = {
     default: ["focus-visible:ring-gray-400"], // usa --chip-default-focus-ring
-    primary: ["focus-visible:ring-primary-300"], // usa --chip-primary-focus-ring
-    success: ["focus-visible:ring-success-300"], // usa --chip-success-focus-ring
-    warning: ["focus-visible:ring-warning-300"], // usa --chip-warning-focus-ring
-    danger: ["focus-visible:ring-danger-300"], // usa --chip-danger-focus-ring
-    info: ["focus-visible:ring-info-300"], // usa --chip-info-focus-ring
+    primary: getFocusRingClasses("primary"),
+    success: getFocusRingClasses("success"),
+    warning: getFocusRingClasses("warning"),
+    danger: getFocusRingClasses("danger"),
+    info: getFocusRingClasses("info"),
   };
 
   const sizes: Record<NonNullable<UseTorqChipProps["size"]>, string[]> = {
@@ -169,9 +126,10 @@ export function chipRecipe(
     ],
   };
 
+  // Estados - usando recipes globais
   const states = {
-    interactive: clickable && !disabled ? ["cursor-pointer"] : ["cursor-default"],
-    disabled: disabled ? ["cursor-not-allowed", "opacity-60", "grayscale"] : [],
+    interactive: clickable && !disabled ? stateCursorPointer() : ["cursor-default"],
+    disabled: disabled ? [...stateDisabled(60), "grayscale"] : [],
   };
 
   const validVariant = variant || "default";

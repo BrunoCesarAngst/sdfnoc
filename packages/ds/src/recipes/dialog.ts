@@ -1,5 +1,10 @@
+import { transitionBase, surfaceSolid, stateHoverShadow, stateDisabled } from "./shared";
+
 /**
  * Dialog Recipe - Ponto único de verdade para estilos do dialog
+ *
+ * Usa recipes globais compartilhados para estados dos botões.
+ * Mantém apenas layout específico do dialog.
  */
 export interface DialogRecipeReturn {
   overlay: string[];
@@ -138,12 +143,10 @@ export function dialogRecipe(): DialogRecipeReturn {
     "text-sm",
     "font-medium",
     "text-gray-900",
-    "transition-all",
-    "duration-200",
+    ...transitionBase(),
     "hover:border-gray-400",
     "hover:bg-gray-50",
-    "disabled:cursor-not-allowed",
-    "disabled:opacity-60",
+    ...stateDisabled(60),
     "dark:border-gray-600",
     "dark:bg-gray-800",
     "dark:text-gray-100",
@@ -152,22 +155,16 @@ export function dialogRecipe(): DialogRecipeReturn {
   ];
 
   const buttonPrimary = [
-    "bg-primary-600",
-    "dark:bg-primary-500",
-    "hover:bg-primary-700",
-    "dark:hover:bg-primary-600",
+    ...surfaceSolid("primary", true, true),
     "min-h-[44px]",
     "rounded-lg",
     "px-5",
     "py-3",
     "text-sm",
     "font-medium",
-    "text-white",
-    "transition-all",
-    "duration-200",
-    "hover:shadow-lg",
-    "disabled:cursor-not-allowed",
-    "disabled:opacity-60",
+    ...transitionBase(),
+    ...stateHoverShadow("lg"),
+    ...stateDisabled(60),
   ];
 
   const buttonPrimaryFull = [...buttonPrimary, "w-full", "sm:w-auto"];

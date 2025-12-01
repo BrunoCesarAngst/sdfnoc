@@ -2,6 +2,7 @@
 import { computed, ref, useSlots } from "vue";
 import { useTorqComboField, type UseTorqComboFieldProps } from "../composables/useTorqComboField";
 import TorqIcon from "./TorqIcon.vue";
+import TorqSkeletonText from "./TorqSkeletonText.vue";
 import { createEventMapper, type EmitFn } from "../utils/event-mapper";
 import { formFieldRecipe } from "../recipes/form-field";
 
@@ -90,6 +91,15 @@ function getItemDisplay(item: AnyObj): string {
 
 function isSelected(item: AnyObj): boolean {
   if (!state.selectedItem.value) return false;
+
+  // Se returnObject é false, o selectedItem pode ser um valor primitivo
+  if (!props.returnObject && props.itemValue) {
+    const selectedValue = state.selectedItem.value;
+    const itemValue = item[props.itemValue];
+    return itemValue === selectedValue;
+  }
+
+  // Se returnObject é true, o selectedItem é um objeto
   const selected = state.selectedItem.value as AnyObj;
   // comparar por itemValue se definido
   if (props.itemValue) {
@@ -268,7 +278,7 @@ defineExpose({
       <Teleport to="body">
         <div
           v-show="state.menuOpen.value"
-          class="fixed z-50 mt-1 max-h-72 overflow-auto rounded-md border border-gray-300 bg-white shadow-lg"
+          class="fixed z-[9999] mt-1 max-h-72 overflow-auto rounded-md border border-gray-300 bg-white shadow-lg"
           data-testid="torq-combofield-dropdown"
           @mousedown.prevent
         >
@@ -342,10 +352,12 @@ defineExpose({
             <!-- Loading state -->
             <li
               v-if="state.isLoading.value"
-              class="px-3 py-2 text-center text-sm text-gray-500"
+              class="px-3 py-2"
               data-testid="torq-combofield-loading-state"
             >
-              <slot name="loading"> Carregando... </slot>
+              <slot name="loading">
+                <TorqSkeletonText :lines="3" />
+              </slot>
             </li>
           </ul>
         </div>

@@ -25,7 +25,7 @@ const props = withDefaults(
     parentLabel: null,
     editing: false,
     initialValue: () => ({}),
-  }
+  },
 );
 
 const emit = defineEmits<{
@@ -34,27 +34,27 @@ const emit = defineEmits<{
   cancel: [];
 }>();
 
-const valorDe = ref(props.initialValue.intervalo?.de ?? "");
-const valorAte = ref(props.initialValue.intervalo?.ate ?? "");
-const comentario = ref(props.initialValue.comentario ?? "");
-const comentado = ref(props.initialValue.comentado ?? false);
+const valorDe = ref(props.initialValue?.intervalo?.de ?? "");
+const valorAte = ref(props.initialValue?.intervalo?.ate ?? "");
+const comentario = ref(props.initialValue?.comentario ?? "");
+const comentado = ref(props.initialValue?.comentado ?? false);
 const erro = ref<string | null>(null);
 
 watch(
   () => props.modelValue,
   (aberto) => {
     if (!aberto) return;
-    valorDe.value = props.initialValue.intervalo?.de ?? "";
-    valorAte.value = props.initialValue.intervalo?.ate ?? "";
-    comentario.value = props.initialValue.comentario ?? "";
-    comentado.value = props.initialValue.comentado ?? false;
+    valorDe.value = props.initialValue?.intervalo?.de ?? "";
+    valorAte.value = props.initialValue?.intervalo?.ate ?? "";
+    comentario.value = props.initialValue?.comentario ?? "";
+    comentado.value = props.initialValue?.comentado ?? false;
     erro.value = null;
   },
-  { immediate: true }
+  { immediate: true },
 );
 
 const podeConfirmar = computed(
-  () => valorDe.value.trim().length > 0 && valorAte.value.trim().length > 0
+  () => valorDe.value.trim().length > 0 && valorAte.value.trim().length > 0,
 );
 
 function fechar(value: boolean) {
@@ -97,16 +97,33 @@ function confirmar() {
     @cancel="fechar(false)"
   >
     <div class="space-y-4">
-      <TorqAlert v-if="parentLabel" variant="info" class="text-sm">
+      <TorqAlert
+        v-if="parentLabel"
+        variant="info"
+        class="text-sm"
+      >
         Inserindo como filho de <strong>{{ parentLabel }}</strong>
       </TorqAlert>
 
       <div class="grid gap-4 md:grid-cols-2">
-        <TorqInput v-model="valorDe" label="Valor inicial" placeholder="Ex.: 1" required />
-        <TorqInput v-model="valorAte" label="Valor final" placeholder="Ex.: 10" required />
+        <TorqInput
+          v-model="valorDe"
+          label="Valor inicial"
+          placeholder="Ex.: 1"
+          required
+        />
+        <TorqInput
+          v-model="valorAte"
+          label="Valor final"
+          placeholder="Ex.: 10"
+          required
+        />
       </div>
 
-      <TorqAlert v-if="erro" variant="error">
+      <TorqAlert
+        v-if="erro"
+        variant="error"
+      >
         {{ erro }}
       </TorqAlert>
 
@@ -116,7 +133,10 @@ function confirmar() {
         placeholder="Observações adicionais (opcional)"
       />
 
-      <TorqCheckbox v-model="comentado" label="Marcar instrução como comentada" />
+      <TorqCheckbox
+        v-model="comentado"
+        label="Marcar instrução como comentada"
+      />
     </div>
   </TorqDialogWrapper>
 </template>

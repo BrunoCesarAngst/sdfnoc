@@ -1,5 +1,16 @@
+import {
+  transitionBase,
+  focusRing,
+  stateDisabled,
+  stateReadonly,
+  stateCursorPointer,
+} from "./shared";
+
 /**
  * Checkbox Recipe - Ponto único de verdade para estilos do checkbox
+ *
+ * Usa recipes globais compartilhados para focus rings e estados.
+ * Mantém apenas lógica específica: estados checked/indeterminate.
  */
 export type CheckboxSize = "sm" | "md" | "lg";
 
@@ -15,10 +26,8 @@ export function checkboxRecipe(
     "appearance-none",
     "rounded", // usa --checkbox-base-radius
     "border-2", // usa --checkbox-base-border-width
-    "transition-all",
-    "duration-200", // usa --checkbox-base-transition
-    "focus-ring-primary",
-    "focus:outline-none",
+    ...transitionBase(),
+    ...focusRing(error ? "error" : "primary", 2),
   ];
 
   const sizes: Record<CheckboxSize, string[]> = {
@@ -44,17 +53,17 @@ export function checkboxRecipe(
     }
   }
 
-  // Estados interativos
+  // Estados interativos - usando recipes globais
   const interactiveClasses: string[] = [];
   if (disabled) {
-    interactiveClasses.push("cursor-not-allowed");
+    interactiveClasses.push(...stateDisabled(50));
   } else if (readonly) {
-    interactiveClasses.push("cursor-default");
+    interactiveClasses.push(...stateReadonly());
   } else if (!checked && !indeterminate) {
-    interactiveClasses.push("hover:border-primary", "cursor-pointer");
+    interactiveClasses.push("hover:border-primary", ...stateCursorPointer());
   }
 
-  // Erro
+  // Erro - já está no base via focusRing, mas precisa border também
   const errorClasses = error ? ["border-danger", "ring-danger", "ring-2", "ring-offset-0"] : [];
 
   return [...base, ...sizes[size], ...stateClasses, ...interactiveClasses, ...errorClasses];

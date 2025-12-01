@@ -1,5 +1,10 @@
+import { transitionColors, transitionOpacity } from "./shared";
+
 /**
  * Splitter Panel Recipe - Ponto único de verdade para estilos do splitter
+ *
+ * Usa recipes globais compartilhados para transitions.
+ * Mantém apenas lógica específica do splitter.
  */
 export type SplitterOrientation = "horizontal" | "vertical";
 
@@ -17,8 +22,7 @@ export function splitterGutterRecipe(
     "dark:bg-gray-700",
     "hover:bg-gray-300",
     "dark:hover:bg-gray-600",
-    "transition-colors",
-    "duration-200",
+    ...transitionColors(),
     "relative",
   ];
 
@@ -33,8 +37,7 @@ export function splitterGutterRecipe(
     "justify-center",
     "opacity-0",
     "hover:opacity-100",
-    "transition-opacity",
-    "duration-200",
+    ...transitionOpacity(),
   ];
 
   return {

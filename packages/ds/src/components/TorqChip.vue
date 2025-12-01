@@ -59,7 +59,7 @@ const iconSizeClasses = computed(() => {
 
 <template>
   <button
-    :class="[state.classes, 'select-none']"
+    :class="[state.classes.value, 'select-none']"
     :disabled="disabled || undefined"
     :data-testid="state.testId.value"
     type="button"

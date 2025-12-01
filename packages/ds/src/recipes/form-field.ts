@@ -1,6 +1,11 @@
+import { transitionColors, focusRingInput, stateDisabled } from "./shared";
+
 /**
  * Form Field Recipe - Ponto único de verdade para estilos de campos de formulário
  * Usado por ComboField, DateField, MoneyField e outros campos wrapper
+ *
+ * Usa recipes globais compartilhados para focus rings e estados.
+ * Mantém apenas lógica específica do form field.
  */
 export interface FormFieldRecipeReturn {
   container: string[];
@@ -19,7 +24,7 @@ export function formFieldRecipe(
     "rounded-md",
     "border",
     "bg-white",
-    "transition-colors",
+    ...transitionColors(),
     "dark:bg-gray-800",
   ];
 
@@ -36,12 +41,10 @@ export function formFieldRecipe(
         "dark:border-gray-600",
         "focus-within:border-primary-500",
         "dark:focus-within:border-primary-400",
-        "focus-within:ring-primary-300",
-        "dark:focus-within:ring-primary-800",
-        "focus-within:ring-2",
+        ...focusRingInput("primary").map((cls) => cls.replace("focus:", "focus-within:")),
       ];
 
-  const containerDisabled = disabled ? ["cursor-not-allowed", "opacity-60"] : [];
+  const containerDisabled = disabled ? stateDisabled(60) : [];
 
   const containerSize = dense ? ["h-10"] : ["h-12"];
 
@@ -56,9 +59,7 @@ export function formFieldRecipe(
     "py-2",
     "focus:border-primary-500",
     "dark:focus:border-primary-400",
-    "focus:ring-2",
-    "focus:ring-primary-300",
-    "dark:focus:ring-primary-800",
+    ...focusRingInput("primary"),
     "disabled:bg-elevated",
     "disabled:cursor-not-allowed",
     "dark:bg-gray-800",

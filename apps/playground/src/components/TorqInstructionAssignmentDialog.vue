@@ -36,7 +36,7 @@ const props = withDefaults(
     parentLabel: null,
     editing: false,
     initialValue: () => ({}),
-  }
+  },
 );
 
 const emit = defineEmits<{
@@ -46,15 +46,15 @@ const emit = defineEmits<{
 }>();
 
 const form = reactive({
-  atributoId: props.initialValue.atributoId ?? props.atributos[0]?.id ?? "",
-  valorText: props.initialValue.valor ?? "",
-  comentario: props.initialValue.comentario ?? "",
-  comentado: props.initialValue.comentado ?? false,
+  atributoId: props.initialValue?.atributoId ?? props.atributos[0]?.id ?? "",
+  valorText: props.initialValue?.valor ?? "",
+  comentario: props.initialValue?.comentario ?? "",
+  comentado: props.initialValue?.comentado ?? false,
   valorBoolean: "v",
 });
 
 const atributoSelecionado = computed(
-  () => props.atributos.find((attr) => attr.id === form.atributoId) ?? null
+  () => props.atributos.find((attr) => attr.id === form.atributoId) ?? null,
 );
 
 const isBoolean = computed(() => {
@@ -68,7 +68,7 @@ watch(
     if (!isBoolean.value) {
       form.valorText = "";
     }
-  }
+  },
 );
 
 const valorLabel = computed(() => {
@@ -121,7 +121,11 @@ function confirmar() {
     @cancel="fechar(false)"
   >
     <div class="space-y-4">
-      <TorqAlert v-if="parentLabel" variant="info" class="text-sm">
+      <TorqAlert
+        v-if="parentLabel"
+        variant="info"
+        class="text-sm"
+      >
         Inserindo como filho de <strong>{{ parentLabel }}</strong>
       </TorqAlert>
 
@@ -132,6 +136,7 @@ function confirmar() {
           :itens="atributos"
           item-text="nome"
           item-value="id"
+          :return-object="false"
           required
         />
 
@@ -162,7 +167,10 @@ function confirmar() {
         />
       </div>
 
-      <TorqCheckbox v-model="form.comentado" label="Exibir comentário para revisão" />
+      <TorqCheckbox
+        v-model="form.comentado"
+        label="Exibir comentário para revisão"
+      />
     </div>
   </TorqDialogWrapper>
 </template>

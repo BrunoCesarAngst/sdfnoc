@@ -1,5 +1,16 @@
+import {
+  transitionBase,
+  transitionFast,
+  stateHoverNeutral,
+  stateActiveNeutral,
+  stateCursorPointer,
+} from "./shared";
+
 /**
  * Breadcrumb Recipe - Ponto único de verdade para estilos do breadcrumb
+ *
+ * Usa recipes globais compartilhados para estados.
+ * Mantém apenas layout específico.
  */
 export interface BreadcrumbRecipeReturn {
   nav: string[];
@@ -34,28 +45,27 @@ export function breadcrumbRecipe(dense: boolean = false): BreadcrumbRecipeReturn
     "rounded-md",
     "cursor-default",
     "no-underline",
-    "transition-all",
+    ...transitionBase(),
     "whitespace-nowrap",
   ];
 
   const itemButtonLast = ["font-medium", "text-fg"];
 
   const itemButtonClickable = [
-    "cursor-pointer",
+    ...stateCursorPointer(),
     "text-primary-800",
-    "hover:bg-bg-secondary",
+    ...stateHoverNeutral(),
     "hover:text-primary-900",
-    "active:bg-bg-tertiary",
+    ...stateActiveNeutral(),
   ];
 
   const separator = ["text-fg-tertiary", "text-sm", "select-none"];
 
   const ellipsisButtonBase = [
     "text-fg-secondary",
-    "hover:bg-bg-secondary",
-    "hover:text-fg",
+    ...stateHoverNeutral(),
     "inline-flex",
-    "cursor-pointer",
+    ...stateCursorPointer(),
     "items-center",
     "justify-center",
     "rounded-md",
@@ -63,7 +73,7 @@ export function breadcrumbRecipe(dense: boolean = false): BreadcrumbRecipeReturn
     "bg-transparent",
     "p-0",
     "font-medium",
-    "transition-all",
+    ...transitionBase(),
   ];
 
   const ellipsisButtonSize = dense ? ["h-7", "w-7"] : ["h-8", "w-8"];
@@ -82,17 +92,16 @@ export function breadcrumbRecipe(dense: boolean = false): BreadcrumbRecipeReturn
 
   const dropdownItem = [
     "text-fg",
-    "hover:bg-bg-secondary",
-    "active:bg-bg-tertiary",
+    ...stateHoverNeutral(),
+    ...stateActiveNeutral(),
     "flex",
-    "cursor-pointer",
+    ...stateCursorPointer(),
     "items-center",
     "gap-2",
     "px-4",
     "py-2.5",
     "text-sm",
-    "transition-[background]",
-    "duration-150",
+    ...transitionFast(),
   ];
 
   return {
