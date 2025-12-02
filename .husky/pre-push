@@ -1,3 +1,20 @@
 #!/usr/bin/env sh
 set -e
+
+echo "🔍 Verificando formatação antes do push..."
+pnpm format:check || {
+  echo "❌ Arquivos não formatados encontrados!"
+  echo "💡 Execute 'pnpm format' para corrigir"
+  exit 1
+}
+
+echo "🔍 Verificando tipos TypeScript..."
+pnpm type-check:ci || {
+  echo "❌ Erros de tipo encontrados!"
+  exit 1
+}
+
+echo "🏗️  Verificando build dos pacotes..."
 pnpm turbo build --filter=@torq/tokens --filter=@torq/ds --output-logs=hash-only
+
+echo "✅ Todas as verificações passaram!"

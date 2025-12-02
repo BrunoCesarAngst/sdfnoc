@@ -1,2 +1,11 @@
 #!/usr/bin/env sh
-pnpm lint-staged
+set -e
+
+echo "🔍 Executando lint-staged..."
+pnpm lint-staged || {
+  echo "❌ Lint-staged falhou!"
+  echo "💡 Revise os erros acima e corrija antes de commitar"
+  exit 1
+}
+
+echo "✅ Pre-commit verificação passou!"

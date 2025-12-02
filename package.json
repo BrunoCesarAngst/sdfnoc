@@ -46,6 +46,8 @@
     "format:check": "prettier --check .",
     "check": "pnpm format:check && pnpm lint && pnpm type-check:ci",
     "check:fix": "pnpm format && npx eslint . --fix --cache --cache-location .eslintcache --no-warn-ignored",
+    "check:quick": "bash scripts/quick-check.sh",
+    "pre-ci": "node scripts/pre-ci-check.js",
     "validate": "pnpm check && pnpm test:run && pnpm build:packages",
     "analyze": "turbo build && echo 'Relatórios gerados em:' && echo '- DS: packages/ds/dist/stats.html' && echo '- Playground: apps/playground/dist/stats.html'",
     "analyze:ds": "turbo build --filter=@torq/ds",

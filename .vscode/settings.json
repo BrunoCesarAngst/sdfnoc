@@ -1,60 +1,95 @@
 {
-  // Configuração do terminal integrado para usar PowerShell Preview
-  "terminal.integrated.defaultProfile.windows": "PowerShell Preview",
+  // Formatação automática ao salvar
+  "editor.formatOnSave": true,
+  "editor.formatOnPaste": true,
 
-  // Configurações específicas do PowerShell Preview
-  "terminal.integrated.profiles.windows": {
-    "PowerShell Preview": {
-      "path": [
-        "${env:ProgramFiles}\\PowerShell\\7-preview\\pwsh.exe",
-        "${env:ProgramFiles(x86)}\\PowerShell\\7-preview\\pwsh.exe",
-        "${env:LOCALAPPDATA}\\Microsoft\\WindowsApps\\pwsh.exe",
-        "${env:ProgramFiles}\\PowerShell\\7\\pwsh.exe"
-      ],
-      "args": ["-NoLogo"],
-      "icon": "terminal-powershell"
-    },
-    "PowerShell": {
-      "path": [
-        "${env:ProgramFiles}\\PowerShell\\7\\pwsh.exe",
-        "${env:ProgramFiles(x86)}\\PowerShell\\7\\pwsh.exe",
-        "${env:LOCALAPPDATA}\\Microsoft\\WindowsApps\\pwsh.exe"
-      ],
-      "args": ["-NoLogo"],
-      "icon": "terminal-powershell"
-    }
+  // Correções automáticas do ESLint ao salvar
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "explicit",
+    "source.organizeImports": "never"
   },
 
-  // Configuração do editor para arquivos PowerShell
-  "powershell.powerShellDefaultVersion": "PowerShell Preview",
-  "powershell.powerShellAdditionalExePaths": {
-    "PowerShell Preview 7.6": "${env:ProgramFiles}\\PowerShell\\7-preview\\pwsh.exe"
+  // Prettier como formatador padrão
+  "prettier.enable": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+
+  // Configurações específicas por linguagem
+  "[typescript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[javascript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[vue]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[json]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[jsonc]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[markdown]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
 
-  // Configurações de execução de scripts
-  "terminal.integrated.automationProfile.windows": {
-    "path": "${env:ProgramFiles}\\PowerShell\\7-preview\\pwsh.exe",
-    "args": ["-NoLogo"]
-  },
+  // ESLint
+  "eslint.enable": true,
+  "eslint.validate": ["javascript", "typescript", "vue"],
 
-  // Configuração para tasks e scripts npm/pnpm
-  "terminal.integrated.env.windows": {
-    "PSModulePath": "${env:ProgramFiles}\\PowerShell\\7-preview\\Modules;${env:PSModulePath}"
-  },
+  // Vue
+  "volar.inlayHints.missingProps": true,
+  "volar.inlayHints.optionsWrapper": true,
 
-  // Configurações do TypeScript para melhor suporte
+  // TypeScript
   "typescript.tsdk": "node_modules/typescript/lib",
   "typescript.enablePromptUseWorkspaceTsdk": true,
-  "typescript.preferences.importModuleSpecifier": "relative",
 
-  // Configurações do Volar para melhor suporte ao Vue 3
-  "volar.autoCompleteRefs": true,
-  "volar.codeLens.scriptSetupTools": true,
-  "volar.takeOverMode.enabled": true,
-  "volar.completion.preferredTagNameCase": "pascal",
-  "volar.codeLens.pugTools": false,
-  "vue.server.hybridMode": true,
-  "vue.inlayHints.missingProps": true,
-  "vue.inlayHints.optionsWrapper": true,
-  "vue.inlayHints.vBindShorthand": true
+  // Arquivos
+  "files.eol": "\n",
+  "files.insertFinalNewline": true,
+  "files.trimTrailingWhitespace": true,
+
+  // Breadcrumbs e explorador
+  "breadcrumbs.enabled": true,
+  "explorer.fileNesting.enabled": true,
+  "explorer.fileNesting.patterns": {
+    "*.ts": "${capture}.js",
+    "*.js": "${capture}.js.map, ${capture}.min.js, ${capture}.d.ts",
+    "*.vue": "${capture}.vue.css, ${capture}.vue.scss",
+    "package.json": "package-lock.json, pnpm-lock.yaml, yarn.lock, .npmrc, .nvmrc",
+    "tsconfig.json": "tsconfig.*.json",
+    ".env": ".env.*",
+    ".gitignore": ".gitattributes, .gitmodules, .gitmessage"
+  },
+
+  // Exclusões de busca e arquivos
+  "search.exclude": {
+    "**/node_modules": true,
+    "**/dist": true,
+    "**/coverage": true,
+    "**/.turbo": true,
+    "**/.pnpm-store": true,
+    "**/storybook-static": true,
+    "**/.storybook-static": true
+  },
+  "files.exclude": {
+    "**/.turbo": true,
+    "**/.pnpm-store": true
+  },
+
+  // Git
+  "git.enableSmartCommit": false,
+  "git.confirmSync": false,
+
+  // Terminal
+  "terminal.integrated.defaultProfile.linux": "bash",
+
+  // Outros
+  "editor.bracketPairColorization.enabled": true,
+  "editor.guides.bracketPairs": true,
+  "editor.minimap.enabled": true,
+  "editor.rulers": [80, 100],
+  "editor.tabSize": 2,
+  "editor.detectIndentation": false
 }
