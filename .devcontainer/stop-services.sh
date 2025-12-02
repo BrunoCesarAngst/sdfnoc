@@ -188,10 +188,10 @@ if [ -f "$ds_pid_file" ]; then
 fi
 # Também tentar parar usando pkill com padrões específicos
 # Usar padrões exatos para evitar matar processos não relacionados (ex: pnpm install @torq/dashboard)
-# Nota: Usa (@torq/ds[^a-z]|@torq/ds$) para capturar tanto quando há caractere depois quanto quando termina
+# Nota: Usa -E para regex estendida e (@torq/ds[^a-z]|@torq/ds$) para capturar tanto quando há caractere depois quanto quando termina
 if pkill -f "turbo dev --filter=@torq/ds" 2>/dev/null || \
-   pkill -f "turbo.*--filter=(@torq/ds[^a-z]|@torq/ds$)" 2>/dev/null || \
-   pkill -f "pnpm dev .*(@torq/ds[^a-z]|@torq/ds$)" 2>/dev/null; then
+   pkill -E -f "turbo.*--filter=(@torq/ds[^a-z]|@torq/ds$)" 2>/dev/null || \
+   pkill -E -f "pnpm dev .*(@torq/ds[^a-z]|@torq/ds$)" 2>/dev/null; then
   success "ds-watch parado usando pkill"
 fi
 

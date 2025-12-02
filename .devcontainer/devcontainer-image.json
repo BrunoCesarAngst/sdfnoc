@@ -92,7 +92,9 @@
     "PNPM_IGNORE_SYMLINKS": "1",
     "NODE_ENV": "development",
     "VITE_HOST": "0.0.0.0",
-    "VITE_FORCE_OPTIMIZE": "1"
+    "VITE_FORCE_OPTIMIZE": "1",
+    "REMOTE_CONTAINERS": "true",
+    "VITE_HMR_CLIENT_HOST": "localhost"
   },
   "remoteEnv": {
     "SSH_AUTH_SOCK": "${localEnv:SSH_AUTH_SOCK}"
