@@ -40,10 +40,9 @@ export function normalizeSnapshotHtml(html: string): string {
     html
       // Normaliza data-v-* para um valor consistente (hash do Vue scoped styles)
       .replace(/data-v-[a-f0-9]+/g, "data-v-hash")
-      // Remove comentários HTML descritivos (mas preserva <!--v-if-->)
-      .replace(/<!--(?!\/?v-if).*?-->/g, "<!--v-if-->")
-      // Normaliza todos os comentários Vue vazios para um formato consistente
-      .replace(/<!---->/g, "<!--v-if-->")
+      // Remove TODOS os comentários Vue (<!--v-if-->, <!---->, etc)
+      // Isso torna os snapshots mais estáveis entre diferentes versões do Vue
+      .replace(/<!--[\s\S]*?-->/g, "")
       // Remove espaços em branco extras entre tags
       .replace(/>\s+</g, "><")
   );
