@@ -60,7 +60,9 @@ const volume = ref(75);
           <div class="bg-bg-secondary mt-3 rounded-lg p-3">
             <p class="text-fg text-sm">
               <strong>Volume atual:</strong>
-              <span class="text-primary-600 dark:text-primary-400 ml-2 font-mono">{{ volume }}%</span>
+              <span class="text-primary-600 dark:text-primary-400 ml-2 font-mono"
+                >{{ volume }}%</span
+              >
             </p>
             <div class="mt-2 h-2 w-full rounded-full bg-gray-200 dark:bg-gray-700">
               <div

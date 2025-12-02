@@ -481,7 +481,8 @@ const formFields = computed(() => {
               <span
                 v-if="props.field.hint"
                 :class="recipe.listHint"
-                >{{ props.field.hint }}</span>
+                >{{ props.field.hint }}</span
+              >
             </div>
           </template>
           <template #actions>

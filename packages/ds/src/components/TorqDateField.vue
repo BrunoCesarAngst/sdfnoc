@@ -56,7 +56,8 @@ const inputClasses = computed(() =>
       <span
         v-if="props.obrigatorio"
         class="text-red-600"
-        >*</span>
+        >*</span
+      >
     </label>
 
     <div class="relative">

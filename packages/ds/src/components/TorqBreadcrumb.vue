@@ -262,7 +262,8 @@ onUnmounted(() => document.removeEventListener("click", handleClickOutside));
           <span
             :class="recipe.separator"
             aria-hidden="true"
-            >{{ separator }}</span>
+            >{{ separator }}</span
+          >
         </li>
 
         <li

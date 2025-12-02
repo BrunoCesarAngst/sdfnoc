@@ -52,7 +52,8 @@ function setValue(compCode: string, attrKey: string, value: unknown): void {
             <span
               v-if="a.required"
               class="text-danger-600"
-              >*</span>
+              >*</span
+            >
           </label>
           <ConfiguratorField
             :attr="a"

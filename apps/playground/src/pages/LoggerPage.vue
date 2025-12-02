@@ -571,7 +571,8 @@ const exportLogs = () => {
                   <pre
                     v-if="arg.stringified"
                     class="mt-2 overflow-x-auto font-mono text-xs"
-                    >{{ arg.stringified }}</pre>
+                    >{{ arg.stringified }}</pre
+                  >
                   <div
                     v-else
                     class="mt-2 font-mono text-xs"
@@ -587,7 +588,8 @@ const exportLogs = () => {
               <div class="mb-1 text-xs font-semibold opacity-75">Stack Trace</div>
               <pre
                 class="bg-error-50 text-error-700 overflow-x-auto rounded p-3 font-mono text-xs whitespace-pre-wrap"
-                >{{ log.stack }}</pre>
+                >{{ log.stack }}</pre
+              >
             </div>
 
             <!-- Erro Detalhado -->

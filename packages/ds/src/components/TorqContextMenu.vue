@@ -115,7 +115,8 @@ const itemClasses = computed(() => {
             <span
               :class="recipe.label"
               data-testid="torq-context-menu-label"
-              >{{ item.label }}</span>
+              >{{ item.label }}</span
+            >
 
             <!-- Shortcut -->
             <span

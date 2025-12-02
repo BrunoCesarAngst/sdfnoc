@@ -119,11 +119,13 @@ const slots = useSlots();
           <span
             v-if="required"
             class="text-danger ml-0.5"
-            >*</span>
+            >*</span
+          >
           <span
             v-if="state.isDirty.value"
             class="text-low ml-1 text-xs"
-            >(modificado)</span>
+            >(modificado)</span
+          >
         </label>
 
         <!-- Description -->

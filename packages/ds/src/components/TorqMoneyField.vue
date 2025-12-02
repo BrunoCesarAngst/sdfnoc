@@ -79,7 +79,8 @@ defineOptions({ name: "TorqMoneyField" });
         <span
           v-if="obrigatorio"
           class="text-danger-600"
-          >*</span>
+          >*</span
+        >
       </label>
     </div>
 
@@ -87,7 +88,8 @@ defineOptions({ name: "TorqMoneyField" });
       <span
         v-if="prefix"
         class="px-2 text-gray-400 select-none"
-        >{{ prefix }}</span>
+        >{{ prefix }}</span
+      >
 
       <TorqInput
         :id="state.id"
@@ -107,7 +109,8 @@ defineOptions({ name: "TorqMoneyField" });
       <span
         v-if="suffix"
         class="px-2 text-gray-400 select-none"
-        >{{ suffix }}</span>
+        >{{ suffix }}</span
+      >
 
       <button
         v-if="clearable && state.display.value && state.editable.value"

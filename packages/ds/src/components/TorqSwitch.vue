@@ -214,11 +214,13 @@ defineExpose({
         <span
           v-if="required"
           class="text-danger-600 ml-1 text-lg"
-          >*</span>
+          >*</span
+        >
         <span
           v-if="state.isDirty.value"
           class="ml-2 text-xs font-normal text-gray-400"
-          >(modificado)</span>
+          >(modificado)</span
+        >
       </label>
     </div>
 

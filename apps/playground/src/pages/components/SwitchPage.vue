@@ -140,7 +140,8 @@ const publicProfile = ref(false);
             Notificações:
             <span
               :class="notifications ? 'text-success-600 dark:text-success-400' : 'text-gray-500'"
-              >{{ notifications ? "✓ Ativado" : "✗ Desativado" }}</span>
+              >{{ notifications ? "✓ Ativado" : "✗ Desativado" }}</span
+            >
           </p>
           <p class="text-fg-secondary text-sm">
             Modo Escuro:
@@ -158,7 +159,8 @@ const publicProfile = ref(false);
             Perfil Público:
             <span
               :class="publicProfile ? 'text-success-600 dark:text-success-400' : 'text-gray-500'"
-              >{{ publicProfile ? "✓ Ativado" : "✗ Desativado" }}</span>
+              >{{ publicProfile ? "✓ Ativado" : "✗ Desativado" }}</span
+            >
           </p>
         </div>
       </div>

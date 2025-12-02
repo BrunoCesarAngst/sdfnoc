@@ -101,7 +101,8 @@ function closeError() {
         System. Você pode adicionar conteúdo customizado no slot, incluindo múltiplos parágrafos,
         títulos e outros elementos. Os ícones do alerta usam tokens semânticos (<code
           class="text-xs"
-          >--alert-*-icon</code>) que garantem consistência com a variante.
+          >--alert-*-icon</code
+        >) que garantem consistência com a variante.
       </p>
       <div class="flex flex-col gap-4">
         <TorqAlert

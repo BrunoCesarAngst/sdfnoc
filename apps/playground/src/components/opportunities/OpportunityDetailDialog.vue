@@ -357,13 +357,15 @@ function isLongText(text: string | undefined): boolean {
                   <div>
                     <label
                       class="text-fg-secondary mb-0.5 block text-[10px] font-medium tracking-wider uppercase"
-                      >Empresa</label>
+                      >Empresa</label
+                    >
                     <p class="text-fg text-sm font-medium">{{ opportunity.companyName }}</p>
                   </div>
                   <div>
                     <label
                       class="text-fg-secondary mb-0.5 block text-[10px] font-medium tracking-wider uppercase"
-                      >Vendedor</label>
+                      >Vendedor</label
+                    >
                     <p class="text-fg text-sm">
                       {{ opportunity.ownerName || opportunity.ownerId }}
                     </p>
@@ -371,19 +373,22 @@ function isLongText(text: string | undefined): boolean {
                   <div v-if="opportunity.origin">
                     <label
                       class="text-fg-secondary mb-0.5 block text-[10px] font-medium tracking-wider uppercase"
-                      >Origem</label>
+                      >Origem</label
+                    >
                     <p class="text-fg text-sm">{{ opportunity.origin }}</p>
                   </div>
                   <div v-if="opportunity.campaign">
                     <label
                       class="text-fg-secondary mb-0.5 block text-[10px] font-medium tracking-wider uppercase"
-                      >Campanha</label>
+                      >Campanha</label
+                    >
                     <p class="text-fg text-sm">{{ opportunity.campaign }}</p>
                   </div>
                   <div v-if="opportunity.city">
                     <label
                       class="text-fg-secondary mb-0.5 block text-[10px] font-medium tracking-wider uppercase"
-                      >Cidade</label>
+                      >Cidade</label
+                    >
                     <p class="text-fg text-sm">{{ opportunity.city }}</p>
                   </div>
                 </div>
@@ -405,7 +410,8 @@ function isLongText(text: string | undefined): boolean {
                   <div>
                     <label
                       class="text-fg-secondary mb-0.5 block text-[10px] font-medium tracking-wider uppercase"
-                      >Valor</label>
+                      >Valor</label
+                    >
                     <p class="text-success-600 text-base font-semibold">
                       {{ formatCurrency(opportunity.amount) }}
                     </p>
@@ -413,7 +419,8 @@ function isLongText(text: string | undefined): boolean {
                   <div>
                     <label
                       class="text-fg-secondary mb-0.5 block text-[10px] font-medium tracking-wider uppercase"
-                      >Probabilidade</label>
+                      >Probabilidade</label
+                    >
                     <p class="text-fg text-base font-semibold">
                       {{ Math.round(opportunity.probability * 100) }}%
                     </p>
@@ -421,7 +428,8 @@ function isLongText(text: string | undefined): boolean {
                   <div>
                     <label
                       class="text-fg-secondary mb-0.5 block text-[10px] font-medium tracking-wider uppercase"
-                      >Próximo Follow-up</label>
+                      >Próximo Follow-up</label
+                    >
                     <p class="text-fg text-sm">
                       {{
                         opportunity.nextFollowUp
@@ -433,7 +441,8 @@ function isLongText(text: string | undefined): boolean {
                   <div>
                     <label
                       class="text-fg-secondary mb-0.5 block text-[10px] font-medium tracking-wider uppercase"
-                      >Score</label>
+                      >Score</label
+                    >
                     <div class="flex items-center gap-2">
                       <p class="text-fg text-sm font-semibold">{{ opportunity.score }}</p>
                       <div class="bg-bg-tertiary h-1.5 flex-1 overflow-hidden rounded-full">
@@ -458,13 +467,15 @@ function isLongText(text: string | undefined): boolean {
                   <div>
                     <label
                       class="text-fg-secondary mb-0.5 block text-[10px] font-medium tracking-wider uppercase"
-                      >Criada em</label>
+                      >Criada em</label
+                    >
                     <p class="text-fg text-xs">{{ formatDate(opportunity.createdAt) }}</p>
                   </div>
                   <div>
                     <label
                       class="text-fg-secondary mb-0.5 block text-[10px] font-medium tracking-wider uppercase"
-                      >Atualizada em</label>
+                      >Atualizada em</label
+                    >
                     <p class="text-fg text-xs">{{ formatDate(opportunity.updatedAt) }}</p>
                   </div>
                 </div>
@@ -564,7 +575,8 @@ function isLongText(text: string | undefined): boolean {
                   <div>
                     <label
                       class="text-fg-secondary mb-1 block text-xs font-medium tracking-wide uppercase"
-                      >Probabilidade</label>
+                      >Probabilidade</label
+                    >
                     <p class="text-fg font-semibold">
                       {{ Math.round(opportunity.probability * 100) }}%
                     </p>
@@ -605,7 +617,8 @@ function isLongText(text: string | undefined): boolean {
                   <div>
                     <label
                       class="text-fg-secondary mb-1 block text-xs font-medium tracking-wide uppercase"
-                      >Status</label>
+                      >Status</label
+                    >
                     <div class="flex items-center gap-2">
                       <div
                         :class="[
@@ -640,13 +653,15 @@ function isLongText(text: string | undefined): boolean {
                   <div>
                     <label
                       class="text-fg-secondary mb-1 block text-xs font-medium tracking-wide uppercase"
-                      >Criada em</label>
+                      >Criada em</label
+                    >
                     <p class="text-fg text-sm">{{ formatDate(opportunity.createdAt) }}</p>
                   </div>
                   <div>
                     <label
                       class="text-fg-secondary mb-1 block text-xs font-medium tracking-wide uppercase"
-                      >Atualizada em</label>
+                      >Atualizada em</label
+                    >
                     <p class="text-fg text-sm">{{ formatDate(opportunity.updatedAt) }}</p>
                   </div>
                 </div>
@@ -957,7 +972,9 @@ function isLongText(text: string | undefined): boolean {
                     >
                       <div class="mb-1 flex items-center justify-between">
                         <span class="font-medium">Comentário ID:</span>
-                        <span class="text-fg-tertiary font-mono text-[9px]">{{ event.commentId.substring(0, 8) }}...</span>
+                        <span class="text-fg-tertiary font-mono text-[9px]"
+                          >{{ event.commentId.substring(0, 8) }}...</span
+                        >
                       </div>
 
                       <!-- Edição de Comentário -->
@@ -972,7 +989,8 @@ function isLongText(text: string | undefined): boolean {
                             <div class="mb-0.5 flex items-center justify-between">
                               <span
                                 class="text-warning-600 dark:text-warning-400 text-[10px] font-medium"
-                                >Texto Antes:</span>
+                                >Texto Antes:</span
+                              >
                               <button
                                 v-if="isLongText(event.commentOldText)"
                                 type="button"
@@ -1012,7 +1030,8 @@ function isLongText(text: string | undefined): boolean {
                             <div class="mb-0.5 flex items-center justify-between">
                               <span
                                 class="text-success-600 dark:text-success-400 text-[10px] font-medium"
-                                >Texto Depois:</span>
+                                >Texto Depois:</span
+                              >
                               <button
                                 v-if="isLongText(event.commentText)"
                                 type="button"

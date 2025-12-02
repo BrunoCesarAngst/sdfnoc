@@ -221,7 +221,8 @@ defineExpose({
         <span
           v-if="state.isRequired.value"
           class="text-danger-600"
-          >*</span>
+          >*</span
+        >
       </label>
     </div>
 

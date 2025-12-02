@@ -507,7 +507,9 @@ const simulateLoading = () => {
         <p class="text-fg-secondary text-sm">
           <strong>Nota:</strong> O helper text desaparece quando há uma mensagem de erro, dando
           prioridade ao feedback de validação. O helper text é referenciado em
-          <code class="rounded bg-gray-100 px-1 py-0.5 text-xs dark:bg-gray-800">aria-describedby</code>
+          <code class="rounded bg-gray-100 px-1 py-0.5 text-xs dark:bg-gray-800"
+            >aria-describedby</code
+          >
           para acessibilidade.
         </p>
       </div>
@@ -638,7 +640,9 @@ const simulateLoading = () => {
         </ul>
         <p class="text-fg-secondary mt-3 text-sm">
           O contador é referenciado em
-          <code class="rounded bg-gray-100 px-1 py-0.5 text-xs dark:bg-gray-800">aria-describedby</code>
+          <code class="rounded bg-gray-100 px-1 py-0.5 text-xs dark:bg-gray-800"
+            >aria-describedby</code
+          >
           para acessibilidade.
         </p>
       </div>
@@ -671,7 +675,9 @@ const simulateLoading = () => {
       <div class="bg-bg-secondary mt-4 rounded-lg p-3">
         <p class="text-fg-secondary text-sm">
           <strong>Comportamento:</strong> Quando
-          <code class="rounded bg-gray-100 px-1 py-0.5 text-xs dark:bg-gray-800">loading={true}</code>, o spinner aparece no lugar do ícone de variante. Outros elementos (clear button,
+          <code class="rounded bg-gray-100 px-1 py-0.5 text-xs dark:bg-gray-800"
+            >loading={true}</code
+          >, o spinner aparece no lugar do ícone de variante. Outros elementos (clear button,
           password toggle, suffix) continuam funcionando normalmente.
         </p>
       </div>
@@ -683,7 +689,8 @@ const simulateLoading = () => {
       <p class="text-fg-secondary mb-4 text-sm">
         Toggle automático para mostrar/ocultar senha em campos do tipo password. Aparece
         automaticamente quando
-        <code class="rounded bg-gray-100 px-1 py-0.5 text-xs dark:bg-gray-800">type="password"</code>.
+        <code class="rounded bg-gray-100 px-1 py-0.5 text-xs dark:bg-gray-800">type="password"</code
+        >.
       </p>
       <div class="max-w-md space-y-4">
         <TorqInput
@@ -708,7 +715,9 @@ const simulateLoading = () => {
           password. Ao clicar, alterna entre
           <code class="rounded bg-gray-100 px-1 py-0.5 text-xs dark:bg-gray-800">type="text"</code>
           (mostrar) e
-          <code class="rounded bg-gray-100 px-1 py-0.5 text-xs dark:bg-gray-800">type="password"</code>
+          <code class="rounded bg-gray-100 px-1 py-0.5 text-xs dark:bg-gray-800"
+            >type="password"</code
+          >
           (ocultar). O ícone muda entre olho aberto e olho fechado.
         </p>
       </div>

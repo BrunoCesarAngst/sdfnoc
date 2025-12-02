@@ -71,7 +71,8 @@ const recipe = computed(() =>
         <span
           v-if="props.required"
           class="text-danger-600 ml-0.5"
-          >*</span>
+          >*</span
+        >
       </label>
       <span
         v-if="props.showValue"

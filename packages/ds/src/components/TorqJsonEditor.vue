@@ -163,7 +163,8 @@ defineExpose({
           <span
             v-if="hint"
             class="text-fg-secondary text-xs"
-            >{{ hint }}</span>
+            >{{ hint }}</span
+          >
         </div>
       </template>
 
@@ -229,7 +230,8 @@ defineExpose({
           <span
             v-for="(_, index) in lines"
             :key="index"
-            >{{ index + 1 }}</span>
+            >{{ index + 1 }}</span
+          >
         </div>
 
         <textarea

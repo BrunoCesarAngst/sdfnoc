@@ -65,7 +65,8 @@ const showSearch = computed(() => modelValue.value !== undefined && modelValue.v
             <span
               v-if="subtitle"
               class="text-torq-neutral-500 text-sm"
-              >{{ subtitle }}</span>
+              >{{ subtitle }}</span
+            >
           </div>
         </div>
       </template>

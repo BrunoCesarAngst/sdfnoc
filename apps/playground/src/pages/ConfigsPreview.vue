@@ -486,18 +486,22 @@
                     {{ item.descricao }}
                   </p>
                   <div class="flex items-center gap-3 text-xs text-gray-600 dark:text-gray-400">
-                    <span><TorqIcon
+                    <span
+                      ><TorqIcon
                         icon="mdi:barcode"
                         size="12"
                         class="inline"
                       />
-                      {{ item.codigo }}</span>
-                    <span><TorqIcon
+                      {{ item.codigo }}</span
+                    >
+                    <span
+                      ><TorqIcon
                         icon="mdi:package-variant"
                         size="12"
                         class="inline"
                       />
-                      {{ item.quantidade }} {{ item.unidade }}</span>
+                      {{ item.quantidade }} {{ item.unidade }}</span
+                    >
                   </div>
                 </div>
                 <div class="space-y-1 text-right">
@@ -518,8 +522,10 @@
                   icon="mdi:information"
                   size="16"
                 />
-                <span>Exibindo 5 de {{ configSelecionada.bom.length }} itens. Exporte o BOM completo
-                  para ver todos.</span>
+                <span
+                  >Exibindo 5 de {{ configSelecionada.bom.length }} itens. Exporte o BOM completo
+                  para ver todos.</span
+                >
               </div>
             </TorqAlert>
           </div>

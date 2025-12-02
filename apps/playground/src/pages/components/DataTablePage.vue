@@ -399,40 +399,52 @@ function handleSave() {
       <div class="mt-4 flex flex-wrap gap-2">
         <span
           class="bg-primary-100 dark:bg-primary-900/30 text-primary-700 dark:text-primary-300 rounded-full px-3 py-1 text-sm font-medium"
-          >✅ Ordenação</span>
+          >✅ Ordenação</span
+        >
         <span
           class="bg-primary-100 dark:bg-primary-900/30 text-primary-700 dark:text-primary-300 rounded-full px-3 py-1 text-sm font-medium"
-          >🔍 Busca & Filtros</span>
+          >🔍 Busca & Filtros</span
+        >
         <span
           class="bg-primary-100 dark:bg-primary-900/30 text-primary-700 dark:text-primary-300 rounded-full px-3 py-1 text-sm font-medium"
-          >📄 Paginação</span>
+          >📄 Paginação</span
+        >
         <span
           class="bg-primary-100 dark:bg-primary-900/30 text-primary-700 dark:text-primary-300 rounded-full px-3 py-1 text-sm font-medium"
-          >☑️ Seleção</span>
+          >☑️ Seleção</span
+        >
         <span
           class="bg-primary-100 dark:bg-primary-900/30 text-primary-700 dark:text-primary-300 rounded-full px-3 py-1 text-sm font-medium"
-          >📖 Expansão</span>
+          >📖 Expansão</span
+        >
         <span
           class="bg-primary-100 dark:bg-primary-900/30 text-primary-700 dark:text-primary-300 rounded-full px-3 py-1 text-sm font-medium"
-          >🎨 Classes Dinâmicas</span>
+          >🎨 Classes Dinâmicas</span
+        >
         <span
           class="bg-primary-100 dark:bg-primary-900/30 text-primary-700 dark:text-primary-300 rounded-full px-3 py-1 text-sm font-medium"
-          >⚡ Edição Inline</span>
+          >⚡ Edição Inline</span
+        >
         <span
           class="bg-primary-100 dark:bg-primary-900/30 text-primary-700 dark:text-primary-300 rounded-full px-3 py-1 text-sm font-medium"
-          >📊 Footer Customizável</span>
+          >📊 Footer Customizável</span
+        >
         <span
           class="bg-primary-100 dark:bg-primary-900/30 text-primary-700 dark:text-primary-300 rounded-full px-3 py-1 text-sm font-medium"
-          >⌨️ Navegação por Teclado</span>
+          >⌨️ Navegação por Teclado</span
+        >
         <span
           class="bg-primary-100 dark:bg-primary-900/30 text-primary-700 dark:text-primary-300 rounded-full px-3 py-1 text-sm font-medium"
-          >⚡ Debounce</span>
+          >⚡ Debounce</span
+        >
         <span
           class="bg-primary-100 dark:bg-primary-900/30 text-primary-700 dark:text-primary-300 rounded-full px-3 py-1 text-sm font-medium"
-          >🛡️ Tratamento de Erros</span>
+          >🛡️ Tratamento de Erros</span
+        >
         <span
           class="bg-primary-100 dark:bg-primary-900/30 text-primary-700 dark:text-primary-300 rounded-full px-3 py-1 text-sm font-medium"
-          >🌐 Agnóstico ao Backend</span>
+          >🌐 Agnóstico ao Backend</span
+        >
       </div>
     </TorqSection>
 
@@ -448,7 +460,8 @@ function handleSave() {
             <h3 class="text-fg text-2xl font-semibold">1. Uso Básico</h3>
             <span
               class="rounded bg-green-100 px-2 py-0.5 text-xs font-medium text-green-700 dark:bg-green-900/30 dark:text-green-300"
-              >Básico</span>
+              >Básico</span
+            >
           </div>
           <p class="text-fg-secondary mb-2 text-sm">
             Tabela simples com dados e colunas básicas.
@@ -475,10 +488,12 @@ function handleSave() {
             <h3 class="text-fg text-2xl font-semibold">2. Ordenação e Formatação</h3>
             <span
               class="rounded bg-blue-100 px-2 py-0.5 text-xs font-medium text-blue-700 dark:bg-blue-900/30 dark:text-blue-300"
-              >Ordenação</span>
+              >Ordenação</span
+            >
             <span
               class="rounded bg-purple-100 px-2 py-0.5 text-xs font-medium text-purple-700 dark:bg-purple-900/30 dark:text-purple-300"
-              >Formatação</span>
+              >Formatação</span
+            >
           </div>
           <p class="text-fg-secondary mb-2 text-sm">
             Veja como formatar valores usando a função
@@ -509,10 +524,12 @@ function handleSave() {
             <h3 class="text-fg text-2xl font-semibold">3. Busca e Paginação</h3>
             <span
               class="rounded bg-orange-100 px-2 py-0.5 text-xs font-medium text-orange-700 dark:bg-orange-900/30 dark:text-orange-300"
-              >Busca</span>
+              >Busca</span
+            >
             <span
               class="rounded bg-indigo-100 px-2 py-0.5 text-xs font-medium text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-300"
-              >Paginação</span>
+              >Paginação</span
+            >
           </div>
           <p class="text-fg-secondary mb-2 text-sm">
             Use a <strong class="text-fg">barra de busca no topo</strong> para filtrar dados em
@@ -541,7 +558,8 @@ function handleSave() {
             <h3 class="text-fg text-2xl font-semibold">4. Seleção de Linhas</h3>
             <span
               class="rounded bg-teal-100 px-2 py-0.5 text-xs font-medium text-teal-700 dark:bg-teal-900/30 dark:text-teal-300"
-              >Seleção</span>
+              >Seleção</span
+            >
           </div>
           <p class="text-fg-secondary mb-2 text-sm">
             Ative a seleção múltipla com
@@ -585,7 +603,8 @@ function handleSave() {
             <h3 class="text-fg text-2xl font-semibold">5. Filtros por Coluna</h3>
             <span
               class="rounded bg-pink-100 px-2 py-0.5 text-xs font-medium text-pink-700 dark:bg-pink-900/30 dark:text-pink-300"
-              >Filtros</span>
+              >Filtros</span
+            >
           </div>
           <p class="text-fg-secondary mb-2 text-sm">
             Cada coluna pode ter seu <strong class="text-fg">próprio filtro individual</strong> além
@@ -618,10 +637,12 @@ function handleSave() {
             <h3 class="text-fg text-2xl font-semibold">6. Expansão de Linhas</h3>
             <span
               class="rounded bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-700 dark:bg-amber-900/30 dark:text-amber-300"
-              >Expansão</span>
+              >Expansão</span
+            >
             <span
               class="rounded bg-cyan-100 px-2 py-0.5 text-xs font-medium text-cyan-700 dark:bg-cyan-900/30 dark:text-cyan-300"
-              >Slot</span>
+              >Slot</span
+            >
           </div>
           <p class="text-fg-secondary mb-2 text-sm">
             <strong class="text-fg">Clique no botão ▶️ à esquerda</strong> de qualquer linha para
@@ -691,7 +712,8 @@ function handleSave() {
             <h3 class="text-fg text-2xl font-semibold">7. Classes e Estilos Dinâmicos</h3>
             <span
               class="rounded bg-violet-100 px-2 py-0.5 text-xs font-medium text-violet-700 dark:bg-violet-900/30 dark:text-violet-300"
-              >CSS Dinâmico</span>
+              >CSS Dinâmico</span
+            >
           </div>
           <p class="text-fg-secondary mb-2 text-sm">
             Aplique
@@ -743,7 +765,8 @@ function handleSave() {
             <h3 class="text-fg text-2xl font-semibold">8. Ordenação Múltipla</h3>
             <span
               class="rounded bg-emerald-100 px-2 py-0.5 text-xs font-medium text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300"
-              >Multi-sort</span>
+              >Multi-sort</span
+            >
           </div>
           <p class="text-fg-secondary mb-2 text-sm">
             Ordene por <strong class="text-fg">várias colunas ao mesmo tempo</strong>. Os números ao
@@ -787,7 +810,8 @@ function handleSave() {
             <h3 class="text-fg text-2xl font-semibold">9. Modo Dense (Compacto)</h3>
             <span
               class="rounded bg-sky-100 px-2 py-0.5 text-xs font-medium text-sky-700 dark:bg-sky-900/30 dark:text-sky-300"
-              >Layout</span>
+              >Layout</span
+            >
           </div>
           <p class="text-fg-secondary mb-2 text-sm">
             Ative o <strong class="text-fg">modo compacto</strong> para exibir mais linhas em menos
@@ -836,7 +860,8 @@ function handleSave() {
             <h3 class="text-fg text-2xl font-semibold">10. Footer Customizável</h3>
             <span
               class="rounded bg-rose-100 px-2 py-0.5 text-xs font-medium text-rose-700 dark:bg-rose-900/30 dark:text-rose-300"
-              >Footer</span>
+              >Footer</span
+            >
           </div>
           <p class="text-fg-secondary mb-2 text-sm">
             Adicione um <strong class="text-fg">rodapé por coluna</strong> com totais, médias ou
@@ -876,7 +901,8 @@ function handleSave() {
             <h3 class="text-fg text-2xl font-semibold">11. Slots Personalizados</h3>
             <span
               class="rounded bg-fuchsia-100 px-2 py-0.5 text-xs font-medium text-fuchsia-700 dark:bg-fuchsia-900/30 dark:text-fuchsia-300"
-              >Slots</span>
+              >Slots</span
+            >
           </div>
           <p class="text-fg-secondary mb-2 text-sm">
             Use <strong class="text-fg">slots Vue</strong> para adicionar conteúdo customizado em
@@ -972,7 +998,8 @@ function handleSave() {
             <h3 class="text-fg text-2xl font-semibold">12. Edição Inline</h3>
             <span
               class="rounded bg-lime-100 px-2 py-0.5 text-xs font-medium text-lime-700 dark:bg-lime-900/30 dark:text-lime-300"
-              >Edição</span>
+              >Edição</span
+            >
           </div>
           <p class="text-fg-secondary mb-2 text-sm">
             <strong class="text-fg">Dê duplo clique</strong> em células editáveis para editá-las
@@ -1005,7 +1032,8 @@ function handleSave() {
             <h3 class="text-fg text-2xl font-semibold">13. Modo de Seleção</h3>
             <span
               class="rounded bg-yellow-100 px-2 py-0.5 text-xs font-medium text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-300"
-              >Seleção Avançada</span>
+              >Seleção Avançada</span
+            >
           </div>
           <p class="text-fg-secondary mb-2 text-sm">
             Configure se <strong class="text-fg">"Selecionar Tudo"</strong> seleciona apenas a
@@ -1025,7 +1053,9 @@ function handleSave() {
           >
             <p class="text-sm text-yellow-900 dark:text-yellow-200">
               <strong>📄 Teste:</strong> Com
-              <code class="rounded bg-yellow-100 px-1 dark:bg-yellow-900">select-all-mode="page"</code>, o checkbox do cabeçalho seleciona apenas as 3 linhas da página atual, não todas as
+              <code class="rounded bg-yellow-100 px-1 dark:bg-yellow-900"
+                >select-all-mode="page"</code
+              >, o checkbox do cabeçalho seleciona apenas as 3 linhas da página atual, não todas as
               páginas.
             </p>
           </div>
@@ -1046,7 +1076,8 @@ function handleSave() {
             <h3 class="text-fg text-2xl font-semibold">14. Estado de Carregamento</h3>
             <span
               class="rounded bg-gray-100 px-2 py-0.5 text-xs font-medium text-gray-700 dark:bg-gray-900/30 dark:text-gray-300"
-              >Loading</span>
+              >Loading</span
+            >
           </div>
           <p class="text-fg-secondary mb-2 text-sm">
             Mostre um indicador de carregamento durante operações assíncronas. Use a prop
@@ -1073,10 +1104,12 @@ function handleSave() {
             <h3 class="text-fg text-2xl font-semibold">16. Navegação por Teclado</h3>
             <span
               class="rounded bg-indigo-100 px-2 py-0.5 text-xs font-medium text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-300"
-              >Acessibilidade</span>
+              >Acessibilidade</span
+            >
             <span
               class="rounded bg-purple-100 px-2 py-0.5 text-xs font-medium text-purple-700 dark:bg-purple-900/30 dark:text-purple-300"
-              >Nova</span>
+              >Nova</span
+            >
           </div>
           <p class="text-fg-secondary mb-2 text-sm">
             O <strong class="text-fg">TorqDataTable</strong> agora suporta navegação completa por
@@ -1107,11 +1140,15 @@ function handleSave() {
                 <span>Navegar para próxima célula (editável)</span>
               </div>
               <div class="flex items-center gap-2">
-                <kbd class="rounded bg-indigo-100 px-2 py-1 font-mono dark:bg-indigo-900">Enter</kbd>
+                <kbd class="rounded bg-indigo-100 px-2 py-1 font-mono dark:bg-indigo-900"
+                  >Enter</kbd
+                >
                 <span>Iniciar edição ou ativar linha</span>
               </div>
               <div class="flex items-center gap-2">
-                <kbd class="rounded bg-indigo-100 px-2 py-1 font-mono dark:bg-indigo-900">Space</kbd>
+                <kbd class="rounded bg-indigo-100 px-2 py-1 font-mono dark:bg-indigo-900"
+                  >Space</kbd
+                >
                 <span>Selecionar linha (se selectable)</span>
               </div>
               <div class="flex items-center gap-2">
@@ -1119,15 +1156,21 @@ function handleSave() {
                 <span>Cancelar edição</span>
               </div>
               <div class="flex items-center gap-2">
-                <kbd class="rounded bg-indigo-100 px-2 py-1 font-mono dark:bg-indigo-900">Ctrl+Home</kbd>
+                <kbd class="rounded bg-indigo-100 px-2 py-1 font-mono dark:bg-indigo-900"
+                  >Ctrl+Home</kbd
+                >
                 <span>Ir para primeira linha</span>
               </div>
               <div class="flex items-center gap-2">
-                <kbd class="rounded bg-indigo-100 px-2 py-1 font-mono dark:bg-indigo-900">Ctrl+End</kbd>
+                <kbd class="rounded bg-indigo-100 px-2 py-1 font-mono dark:bg-indigo-900"
+                  >Ctrl+End</kbd
+                >
                 <span>Ir para última linha</span>
               </div>
               <div class="flex items-center gap-2">
-                <kbd class="rounded bg-indigo-100 px-2 py-1 font-mono dark:bg-indigo-900">Digite texto</kbd>
+                <kbd class="rounded bg-indigo-100 px-2 py-1 font-mono dark:bg-indigo-900"
+                  >Digite texto</kbd
+                >
                 <span>Busca rápida (type-ahead)</span>
               </div>
             </div>
@@ -1138,7 +1181,9 @@ function handleSave() {
             <p class="text-sm text-indigo-900 dark:text-indigo-200">
               <strong>🎯 Teste Agora:</strong> Clique na tabela abaixo para dar foco, depois use as
               setas ↑↓ para navegar. A linha focada terá um anel azul ao redor. Pressione
-              <kbd class="rounded bg-indigo-100 px-1.5 py-0.5 text-xs dark:bg-indigo-900">Enter</kbd>
+              <kbd class="rounded bg-indigo-100 px-1.5 py-0.5 text-xs dark:bg-indigo-900"
+                >Enter</kbd
+              >
               em uma célula editável para iniciar a edição!
             </p>
           </div>
@@ -1162,10 +1207,12 @@ function handleSave() {
             <h3 class="text-fg text-2xl font-semibold">17. Debounce no Campo de Busca</h3>
             <span
               class="rounded bg-cyan-100 px-2 py-0.5 text-xs font-medium text-cyan-700 dark:bg-cyan-900/30 dark:text-cyan-300"
-              >Performance</span>
+              >Performance</span
+            >
             <span
               class="rounded bg-purple-100 px-2 py-0.5 text-xs font-medium text-purple-700 dark:bg-purple-900/30 dark:text-purple-300"
-              >Nova</span>
+              >Nova</span
+            >
           </div>
           <p class="text-fg-secondary mb-2 text-sm">
             O campo de busca agora possui <strong class="text-fg">debounce configurável</strong>,
@@ -1189,7 +1236,9 @@ function handleSave() {
                 • <strong>Configuração:</strong> Use
                 <code class="rounded bg-cyan-100 px-1 dark:bg-cyan-900">:search-debounce="0"</code>
                 para desabilitar ou
-                <code class="rounded bg-cyan-100 px-1 dark:bg-cyan-900">:search-debounce="500"</code>
+                <code class="rounded bg-cyan-100 px-1 dark:bg-cyan-900"
+                  >:search-debounce="500"</code
+                >
                 para aumentar o delay
               </li>
             </ul>
@@ -1250,10 +1299,12 @@ function handleSave() {
             <h3 class="text-fg text-2xl font-semibold">18. Slot Customizável para Empty State</h3>
             <span
               class="rounded bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-700 dark:bg-amber-900/30 dark:text-amber-300"
-              >Customização</span>
+              >Customização</span
+            >
             <span
               class="rounded bg-purple-100 px-2 py-0.5 text-xs font-medium text-purple-700 dark:bg-purple-900/30 dark:text-purple-300"
-              >Nova</span>
+              >Nova</span
+            >
           </div>
           <p class="text-fg-secondary mb-2 text-sm">
             Quando não há dados para exibir, você pode
@@ -1327,10 +1378,12 @@ function handleSave() {
             <h3 class="text-fg text-2xl font-semibold">19. Tratamento de Erros Robusto</h3>
             <span
               class="rounded bg-red-100 px-2 py-0.5 text-xs font-medium text-red-700 dark:bg-red-900/30 dark:text-red-300"
-              >Confiabilidade</span>
+              >Confiabilidade</span
+            >
             <span
               class="rounded bg-purple-100 px-2 py-0.5 text-xs font-medium text-purple-700 dark:bg-purple-900/30 dark:text-purple-300"
-              >Nova</span>
+              >Nova</span
+            >
           </div>
           <p class="text-fg-secondary mb-2 text-sm">
             O <strong class="text-fg">TorqDataTable</strong> agora possui tratamento de erros
@@ -1378,10 +1431,12 @@ function handleSave() {
             <h3 class="text-fg text-2xl font-semibold">20. Agnóstico ao Backend</h3>
             <span
               class="rounded bg-blue-100 px-2 py-0.5 text-xs font-medium text-blue-700 dark:bg-blue-900/30 dark:text-blue-300"
-              >Backend</span>
+              >Backend</span
+            >
             <span
               class="rounded bg-purple-100 px-2 py-0.5 text-xs font-medium text-purple-700 dark:bg-purple-900/30 dark:text-purple-300"
-              >Nova</span>
+              >Nova</span
+            >
           </div>
           <p class="text-fg-secondary mb-2 text-sm">
             O <strong class="text-fg">TorqDataTable</strong> é
@@ -1431,7 +1486,9 @@ function handleSave() {
             <div class="mb-4 grid grid-cols-1 gap-2 text-xs md:grid-cols-2">
               <div class="bg-bg-secondary rounded p-3">
                 <strong class="text-fg">Quarkus/Panache & Spring Data:</strong>
-                <code class="text-fg-secondary mt-1 block">{ content: [], totalElements: number }</code>
+                <code class="text-fg-secondary mt-1 block"
+                  >{ content: [], totalElements: number }</code
+                >
               </div>
               <div class="bg-bg-secondary rounded p-3">
                 <strong class="text-fg">Django REST Framework:</strong>
@@ -1526,10 +1583,12 @@ async function fetchData(params, signal) {
             <h3 class="text-fg text-2xl font-semibold">21. CRUD Actions com Diálogo</h3>
             <span
               class="rounded bg-emerald-100 px-2 py-0.5 text-xs font-medium text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300"
-              >CRUD</span>
+              >CRUD</span
+            >
             <span
               class="rounded bg-purple-100 px-2 py-0.5 text-xs font-medium text-purple-700 dark:bg-purple-900/30 dark:text-purple-300"
-              >Nova</span>
+              >Nova</span
+            >
           </div>
           <p class="text-fg-secondary mb-2 text-sm">
             O <strong class="text-fg">TorqDataTable</strong> agora suporta
@@ -1554,7 +1613,9 @@ async function fetchData(params, signal) {
               </li>
               <li>
                 • <strong>Slot Customizável:</strong> Use
-                <code class="rounded bg-emerald-100 px-1 dark:bg-emerald-900">#cell-__actions__</code>
+                <code class="rounded bg-emerald-100 px-1 dark:bg-emerald-900"
+                  >#cell-__actions__</code
+                >
                 para customizar ações
               </li>
             </ul>
@@ -1657,10 +1718,12 @@ async function fetchData(params, signal) {
             </h3>
             <span
               class="rounded bg-gradient-to-r from-red-100 to-purple-100 px-2 py-0.5 text-xs font-medium text-red-700 dark:from-red-900/30 dark:to-purple-900/30 dark:text-red-300"
-              >Completo</span>
+              >Completo</span
+            >
             <span
               class="rounded bg-purple-100 px-2 py-0.5 text-xs font-medium text-purple-700 dark:bg-purple-900/30 dark:text-purple-300"
-              >Interativo</span>
+              >Interativo</span
+            >
           </div>
           <p class="text-fg-secondary mb-4 text-sm">
             Esta é a <strong class="text-fg">demonstração completa</strong> com
@@ -1986,7 +2049,9 @@ async function fetchData(params, signal) {
                     <span class="text-fg ml-2 font-mono">{{ row.id }}</span>
                   </div>
                   <div>
-                    <span class="text-fg-secondary text-xs font-semibold uppercase">Nome Completo:</span>
+                    <span class="text-fg-secondary text-xs font-semibold uppercase"
+                      >Nome Completo:</span
+                    >
                     <span class="text-fg ml-2">{{ row.nome }}</span>
                   </div>
                   <div>
@@ -2005,10 +2070,14 @@ async function fetchData(params, signal) {
                   </div>
                   <div>
                     <span class="text-fg-secondary text-xs font-semibold uppercase">Salário:</span>
-                    <span class="text-fg ml-2 font-semibold text-green-600">R$ {{ row.salario?.toLocaleString("pt-BR") }}</span>
+                    <span class="text-fg ml-2 font-semibold text-green-600"
+                      >R$ {{ row.salario?.toLocaleString("pt-BR") }}</span
+                    >
                   </div>
                   <div>
-                    <span class="text-fg-secondary text-xs font-semibold uppercase">Departamento:</span>
+                    <span class="text-fg-secondary text-xs font-semibold uppercase"
+                      >Departamento:</span
+                    >
                     <span class="text-fg ml-2">{{ row.departamento }}</span>
                   </div>
                   <div>

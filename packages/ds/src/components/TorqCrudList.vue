@@ -208,7 +208,8 @@ watch(
               <span
                 v-if="props.subtitle"
                 :class="recipe.subtitle"
-                >{{ props.subtitle }}</span>
+                >{{ props.subtitle }}</span
+              >
             </div>
           </div>
         </template>

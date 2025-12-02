@@ -679,17 +679,21 @@ function handleUpdateOpportunityInline(opportunityId: string, updates: Partial<O
               <h4 class="text-fg mb-1 text-sm font-semibold">{{ opportunity.title }}</h4>
               <p class="text-fg-secondary mb-1 truncate text-xs">{{ opportunity.companyName }}</p>
               <div class="text-fg-secondary flex items-center gap-4 text-xs">
-                <span>Etapa:
+                <span
+                  >Etapa:
                   {{
                     stages.find((s: OpportunityStage) => s.id === opportunity.stageId)?.name ||
                     opportunity.stageId
-                  }}</span>
-                <span>Arquivado em:
+                  }}</span
+                >
+                <span
+                  >Arquivado em:
                   {{
                     opportunity.archivedAt
                       ? new Date(opportunity.archivedAt).toLocaleDateString("pt-BR")
                       : "---"
-                  }}</span>
+                  }}</span
+                >
               </div>
             </div>
             <div class="ml-4 flex shrink-0 items-center gap-2">
