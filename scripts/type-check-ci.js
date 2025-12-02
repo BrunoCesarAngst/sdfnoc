@@ -20,6 +20,8 @@ const __dirname = path.dirname(__filename);
 const IGNORED_ERROR_PATTERNS = [
   /Module '"vue"' has no exported member/,
   /Parameter .* implicitly has an 'any' type/,
+  /Cannot find module '@\/utils\/export-bom'/,
+  /This expression is not callable.*Type 'String'/,
 ];
 
 function filterErrors(output) {

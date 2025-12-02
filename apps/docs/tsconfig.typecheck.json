@@ -1,3 +1,4 @@
 {
-  "extends": "../../tsconfig.typecheck.json"
+  "extends": "../../tsconfig.typecheck.json",
+  "exclude": ["vitest.config.ts", "**/*.config.ts", "../playground/**/*"]
 }

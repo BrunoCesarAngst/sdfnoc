@@ -3,15 +3,7 @@ import type { Meta, StoryObj } from "@storybook/vue3";
 import { ref } from "vue";
 import { TorqJsonEditor } from "@torq/ds";
 
-const meta: Meta<typeof TorqJsonEditor> = {
-  title: "Components/TorqJsonEditor",
-  component: TorqJsonEditor,
-  tags: ["autodocs"],
-  parameters: {
-    layout: "centered",
-    docs: {
-      description: {
-        component: `
+const componentDescription = `
 # TorqJsonEditor
 
 Editor de JSON acessível, utilizando os componentes do Design System Torq (Toolbar, Card, Buttons e Chips).
@@ -35,7 +27,17 @@ Editor de JSON acessível, utilizando os componentes do Design System Torq (Tool
   :indent="2"
 />
 ````
-        `,
+`;
+
+const meta: Meta<typeof TorqJsonEditor> = {
+  title: "Components/TorqJsonEditor",
+  component: TorqJsonEditor,
+  tags: ["autodocs"],
+  parameters: {
+    layout: "centered",
+    docs: {
+      description: {
+        component: componentDescription,
       },
     },
   },
@@ -158,7 +160,7 @@ export const WrappedLines: Story = {
     components: { TorqJsonEditor },
     setup() {
       const value = ref(
-        '{"mensagem":"Texto muito longo que demonstra a quebra automática de linhas quando wrapLines está ligado"}'
+        '{"mensagem":"Texto muito longo que demonstra a quebra automática de linhas quando wrapLines está ligado"}',
       );
       return { args, value };
     },

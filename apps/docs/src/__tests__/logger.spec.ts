@@ -11,10 +11,14 @@ describe("Logger", () => {
   beforeEach(() => {
     // Salvar e limpar spies
     originalEnv = process.env.NODE_ENV;
-    consoleDebugSpy = vi.spyOn(console, "debug").mockImplementation(() => {});
-    consoleInfoSpy = vi.spyOn(console, "info").mockImplementation(() => {});
-    consoleWarnSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
-    consoleErrorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    consoleDebugSpy = vi.spyOn(console, "debug" as any).mockImplementation(() => {});
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    consoleInfoSpy = vi.spyOn(console, "info" as any).mockImplementation(() => {});
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    consoleWarnSpy = vi.spyOn(console, "warn" as any).mockImplementation(() => {});
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    consoleErrorSpy = vi.spyOn(console, "error" as any).mockImplementation(() => {});
   });
 
   afterEach(() => {
@@ -79,7 +83,7 @@ describe("Logger", () => {
       logger.debug("Debug message", { data: "test" });
       expect(consoleDebugSpy).toHaveBeenCalledWith(
         expect.stringContaining("[TorqDS Debug] Debug message"),
-        { data: "test" }
+        { data: "test" },
       );
     });
 
@@ -87,7 +91,7 @@ describe("Logger", () => {
       logger.info("Info message", { data: "test" });
       expect(consoleInfoSpy).toHaveBeenCalledWith(
         expect.stringContaining("[TorqDS Info] Info message"),
-        { data: "test" }
+        { data: "test" },
       );
     });
 
@@ -95,7 +99,7 @@ describe("Logger", () => {
       logger.warn("Warn message", { data: "test" });
       expect(consoleWarnSpy).toHaveBeenCalledWith(
         expect.stringContaining("[TorqDS Warn] Warn message"),
-        { data: "test" }
+        { data: "test" },
       );
     });
 
@@ -105,7 +109,7 @@ describe("Logger", () => {
       expect(consoleErrorSpy).toHaveBeenCalledWith(
         expect.stringContaining("[TorqDS Error] Error message"),
         error,
-        { data: "test" }
+        { data: "test" },
       );
     });
 
@@ -114,7 +118,7 @@ describe("Logger", () => {
       expect(consoleErrorSpy).toHaveBeenCalledWith(
         expect.stringContaining("[TorqDS Error] Error message"),
         "string error",
-        { data: "test" }
+        { data: "test" },
       );
     });
   });

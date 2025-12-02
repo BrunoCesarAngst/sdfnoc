@@ -41,6 +41,10 @@ safelist.temp.js
 tailwind.config.js
 apps/*/tailwind.config.js
 
+# Build artifacts (GitLab Pages)
+public/
+public/**/*
+
 # Logs
 *.log
 logs
