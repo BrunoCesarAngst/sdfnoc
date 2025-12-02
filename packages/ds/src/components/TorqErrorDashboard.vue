@@ -1,7 +1,11 @@
 <script setup lang="ts">
 /* eslint-disable vue/no-deprecated-filter */
 import { computed, onMounted, onUnmounted, ref, watch } from "vue";
-import { errorHandler, type ErrorCategory, type HandledError } from "../utils/error";
+import {
+  errorHandler,
+  type ErrorCategory,
+  type HandledError,
+} from "../utils/error";
 import TorqBtn from "./TorqBtn.vue";
 import TorqCard from "./TorqCard.vue";
 import TorqChip from "./TorqChip.vue";
@@ -264,11 +268,7 @@ function formatTimestamp(date: Date): string {
 
 <template>
   <Teleport to="body">
-    <div
-      v-if="visible"
-      :class="recipe.overlay"
-      @click.self="emit('close')"
-    >
+    <div v-if="visible" :class="recipe.overlay" @click.self="emit('close')">
       <TorqCard :class="recipe.card">
         <!-- Header Sticky -->
         <div :class="recipe.header">
@@ -281,39 +281,22 @@ function formatTimestamp(date: Date): string {
             <div class="min-w-0 flex-1">
               <h2 :class="recipe.headerTitle">Dashboard de Erros</h2>
               <p :class="recipe.headerSubtitle">
-                {{ stats.total }} único(s) • {{ stats.totalOccurrences }} total(is)
+                {{ stats.total }} único(s) •
+                {{ stats.totalOccurrences }} total(is)
               </p>
             </div>
           </div>
           <div :class="recipe.headerActions">
-            <TorqBtn
-              variant="secondary"
-              size="sm"
-              @click="updateErrors"
-            >
-              <TorqIcon
-                icon="mdi:refresh"
-                size="16"
-              />
+            <TorqBtn variant="secondary" size="sm" @click="updateErrors">
+              <TorqIcon icon="mdi:refresh" size="16" />
               <span class="hidden sm:inline">Atualizar</span>
             </TorqBtn>
-            <TorqBtn
-              variant="danger"
-              size="sm"
-              @click="handleClearAll"
-            >
+            <TorqBtn variant="danger" size="sm" @click="handleClearAll">
               <span class="hidden sm:inline">Limpar</span>
               <span class="sm:hidden">Limpar</span>
             </TorqBtn>
-            <TorqBtn
-              variant="ghost"
-              size="sm"
-              @click="emit('close')"
-            >
-              <TorqIcon
-                icon="mdi:close"
-                size="16"
-              />
+            <TorqBtn variant="ghost" size="sm" @click="emit('close')">
+              <TorqIcon icon="mdi:close" size="16" />
             </TorqBtn>
           </div>
         </div>
@@ -336,10 +319,13 @@ function formatTimestamp(date: Date): string {
               :key="chip.category"
               :label="chip.label || String(chip.category) || 'unknown'"
               :variant="
-                (filterCategory === chip.category ? 'primary' : 'default') as 'primary' | 'default'
+                (filterCategory === chip.category ? 'primary' : 'default') as
+                  | 'primary'
+                  | 'default'
               "
               :class="[
-                ...(recipe.categoryColors[chip.category] || recipe.categoryColors.unknown),
+                ...(recipe.categoryColors[chip.category] ||
+                  recipe.categoryColors.unknown),
                 'flex-shrink-0',
               ]"
               size="sm"
@@ -363,11 +349,13 @@ function formatTimestamp(date: Date): string {
         <!-- Content Area - Grid Layout quando há erro selecionado -->
         <div :class="recipe.contentArea">
           <!-- Lista de Erros -->
-          <div :class="[...recipe.errorList, ...(selectedError ? recipe.errorListWithBorder : [])]">
-            <div
-              v-if="filteredErrors.length === 0"
-              :class="recipe.emptyState"
-            >
+          <div
+            :class="[
+              ...recipe.errorList,
+              ...(selectedError ? recipe.errorListWithBorder : []),
+            ]"
+          >
+            <div v-if="filteredErrors.length === 0" :class="recipe.emptyState">
               <TorqIcon
                 icon="mdi:check-circle"
                 size="40"
@@ -376,10 +364,7 @@ function formatTimestamp(date: Date): string {
               <p :class="recipe.emptyStateText">Nenhum erro encontrado</p>
             </div>
 
-            <div
-              v-else
-              :class="recipe.errorListContainer"
-            >
+            <div v-else :class="recipe.errorListContainer">
               <div
                 v-for="(groupedError, index) in filteredErrors"
                 :key="`${groupedError.error.timestamp.getTime()}-${groupedError.count}-${index}`"
@@ -427,11 +412,10 @@ function formatTimestamp(date: Date): string {
                         v-if="groupedError.error.context.source"
                         :class="recipe.errorItemMetaSource"
                       >
-                        <TorqIcon
-                          icon="mdi:source-branch"
-                          size="12"
-                        />
-                        <span class="truncate">{{ groupedError.error.context.source }}</span>
+                        <TorqIcon icon="mdi:source-branch" size="12" />
+                        <span class="truncate">{{
+                          groupedError.error.context.source
+                        }}</span>
                       </span>
                     </div>
                   </div>
@@ -441,32 +425,27 @@ function formatTimestamp(date: Date): string {
           </div>
 
           <!-- Painel de Detalhes - Sidebar -->
-          <div
-            v-if="selectedError"
-            :class="recipe.detailsPanel"
-          >
+          <div v-if="selectedError" :class="recipe.detailsPanel">
             <div :class="recipe.detailsHeader">
               <h3 :class="recipe.detailsTitle">Detalhes do Erro</h3>
-              <TorqBtn
-                variant="ghost"
-                size="sm"
-                @click="selectedError = null"
-              >
-                <TorqIcon
-                  icon="mdi:close"
-                  size="16"
-                />
+              <TorqBtn variant="ghost" size="sm" @click="selectedError = null">
+                <TorqIcon icon="mdi:close" size="16" />
               </TorqBtn>
             </div>
-            <div class="text-fg-secondary flex-1 space-y-3 overflow-y-auto text-xs sm:text-sm">
+            <div
+              class="text-fg-secondary flex-1 space-y-3 overflow-y-auto text-xs sm:text-sm"
+            >
               <div>
-                <strong class="text-fg mb-1 block text-xs font-semibold tracking-wide uppercase">
+                <strong
+                  class="text-fg mb-1 block text-xs font-semibold tracking-wide uppercase"
+                >
                   Categoria
                 </strong>
                 <TorqChip
                   :label="selectedError.category || 'unknown'"
                   :class="
-                    recipe.categoryColors[selectedError.category] || recipe.categoryColors.unknown
+                    recipe.categoryColors[selectedError.category] ||
+                    recipe.categoryColors.unknown
                   "
                   size="sm"
                 >
@@ -474,30 +453,40 @@ function formatTimestamp(date: Date): string {
                 </TorqChip>
               </div>
               <div>
-                <strong class="text-fg mb-1 block text-xs font-semibold tracking-wide uppercase">
+                <strong
+                  class="text-fg mb-1 block text-xs font-semibold tracking-wide uppercase"
+                >
                   Mensagem Técnica
                 </strong>
                 <pre
                   class="border-border bg-bg text-fg mt-1 max-h-32 overflow-auto rounded border p-2 font-mono text-xs"
-                  >{{ selectedError.technicalMessage }}</pre>
+                  >{{ selectedError.technicalMessage }}</pre
+                >
               </div>
               <div>
-                <strong class="text-fg mb-1 block text-xs font-semibold tracking-wide uppercase">
+                <strong
+                  class="text-fg mb-1 block text-xs font-semibold tracking-wide uppercase"
+                >
                   Contexto
                 </strong>
                 <pre
                   class="border-border bg-bg text-fg mt-1 max-h-32 overflow-auto rounded border p-2 font-mono text-xs"
-                  >{{ JSON.stringify(selectedError.context, null, 2) }}</pre>
+                  >{{ JSON.stringify(selectedError.context, null, 2) }}</pre
+                >
               </div>
               <div v-if="selectedError.originalError instanceof Error">
-                <strong class="text-fg mb-1 block text-xs font-semibold tracking-wide uppercase">
+                <strong
+                  class="text-fg mb-1 block text-xs font-semibold tracking-wide uppercase"
+                >
                   Erro Original
                 </strong>
                 <pre
                   class="border-border bg-bg text-fg mt-1 max-h-40 overflow-auto rounded border p-2 font-mono text-xs"
                   >{{
-                    selectedError.originalError.stack || selectedError.originalError.message
-                  }}</pre>
+                    selectedError.originalError.stack ||
+                    selectedError.originalError.message
+                  }}</pre
+                >
               </div>
             </div>
           </div>
