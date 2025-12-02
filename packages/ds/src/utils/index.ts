@@ -7,6 +7,7 @@
 export * from "./event-mapper";
 export * from "./id-generator";
 export * from "./object-path";
+export * from "./text-normalize";
 
 // Utilitários por domínio
 export * from "./data-table";

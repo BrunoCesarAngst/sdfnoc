@@ -12,4 +12,5 @@ export { default as TorqInstructionExpressionDialog } from "./TorqInstructionExp
 export { default as TorqInstructionIterationDialog } from "./TorqInstructionIterationDialog.vue";
 export { default as TorqInstructionRestrictionDialog } from "./TorqInstructionRestrictionDialog.vue";
 export { default as TorqInstructionTableDialog } from "./TorqInstructionTableDialog.vue";
+export { default as TorqAttributeRuleWizard } from "./TorqAttributeRuleWizard.vue";
 export * from "./form";

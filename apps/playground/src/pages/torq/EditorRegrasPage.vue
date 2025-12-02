@@ -25,6 +25,7 @@ import {
   TorqInstructionRestrictionDialog,
   TorqInstructionStatesDialog,
   TorqInstructionTableDialog,
+  TorqAttributeRuleWizard,
 } from "@/components";
 import TorqTable from "@/components/TorqTable.vue";
 import TorqDialogWrapper from "@/components/TorqDialogWrapper.vue";
@@ -42,6 +43,7 @@ import {
   OPERADORES_POR_TIPO,
 } from "@/utils/treeNodeLabelParser";
 import type { RuleTreeNode as ParserRuleTreeNode } from "@/utils/treeNodeLabelParser";
+import { groupNodesByAttribute } from "@/utils/groupNodesByAttribute";
 import { useRegraStore } from "@/stores/regra";
 import { useEntidadeStore } from "@/stores/entidade";
 import { atributosMock, tabelasMock } from "@/mocks/data";
@@ -164,6 +166,14 @@ const dialogs = reactive({
   },
   atalhos: false,
 });
+
+// Estado do Wizard de Atributos
+const wizardAtributoAberto = ref(false);
+const wizardAtributoSelecionado = ref<{
+  id: string | number;
+  nome: string;
+  tipo?: string | null;
+} | null>(null);
 
 // Formulário
 const formulario = reactive<Regra>({
@@ -328,6 +338,18 @@ const operadoresEstados = [
   { id: "=", nome: "Igual (=)" },
   { id: "+", nome: "Adicionar (+)" },
 ];
+
+// Computed: Clusters de atributos (agrupamento por atributo)
+const clustersPorAtributo = computed(() => groupNodesByAttribute(arvoreRegra.value));
+
+// Computed: Nós do atributo selecionado no wizard
+const nodesDoAtributoSelecionado = computed(() => {
+  if (!wizardAtributoSelecionado.value) return [];
+  const cluster = clustersPorAtributo.value.find(
+    (c) => c.atributoId === wizardAtributoSelecionado.value?.id,
+  );
+  return cluster?.nodes ?? [];
+});
 
 // ============================================
 // FUNÇÕES UTILITÁRIAS
@@ -690,6 +712,98 @@ function editarNodeContexto() {
         4000,
       );
   }
+}
+
+// ============================================
+// WIZARD DE ATRIBUTOS
+// ============================================
+
+/**
+ * Abre o wizard de atributos para o nó selecionado
+ *
+ * EXPLICAÇÃO: Quando o usuário clica no botão "Ver tudo para este atributo",
+ * esta função é chamada. Ela:
+ * 1. Verifica se o nó selecionado tem um atributo
+ * 2. Busca o cluster (grupo) de todos os nós que usam esse atributo
+ * 3. Abre o wizard mostrando esse cluster
+ */
+function abrirWizardParaAtributoDoNodeSelecionado() {
+  if (!selecionado.value || (!selecionado.value.atributoId && !selecionado.value.atributoNome)) {
+    notifications?.info(
+      "Selecione uma instrução ligada a um atributo para abrir o modo guiado.",
+      "Wizard",
+      4000,
+    );
+    return;
+  }
+
+  const id = selecionado.value.atributoId ?? selecionado.value.atributoNome ?? "";
+  const cluster = clustersPorAtributo.value.find((c) => c.atributoId === id);
+
+  if (!cluster) {
+    notifications?.info("Nenhum agrupamento encontrado para este atributo.", "Wizard", 4000);
+    return;
+  }
+
+  wizardAtributoSelecionado.value = {
+    id: cluster.atributoId,
+    nome: cluster.atributoNome,
+    tipo: cluster.atributoTipo ?? null,
+  };
+  wizardAtributoAberto.value = true;
+}
+
+/**
+ * Handler para quando o wizard solicita a criação de um novo nó
+ *
+ * EXPLICAÇÃO: O wizard não cria nós diretamente. Ele "pede" para
+ * esta função fazer isso, usando os dialogs que já existem.
+ */
+function handleWizardRequestCreate(payload: {
+  tipo: RuleTreeNode["tipo"];
+  contexto: "atributo";
+  baseNode?: RuleTreeNode | null;
+}) {
+  const alvo = payload.baseNode ?? null;
+  switch (payload.tipo) {
+    case "Restricao":
+      abrirDialogo("Restricao", alvo, "sibling");
+      break;
+    case "DefinicaoEstadosPossiveis":
+      abrirDialogo("DefinicaoEstadosPossiveis", alvo, "sibling");
+      break;
+    case "ExpressaoCondicional":
+      abrirDialogo("ExpressaoCondicional", alvo, "sibling");
+      break;
+    case "Iteracao":
+      abrirDialogo("Iteracao", alvo, "sibling");
+      break;
+    case "DefinicaoTabela":
+      abrirDialogo("DefinicaoTabela", alvo, "sibling");
+      break;
+  }
+}
+
+/**
+ * Handler para quando o wizard solicita a edição de um nó
+ *
+ * EXPLICAÇÃO: Usa a mesma função editarNodeContexto() que já existe.
+ * Só precisamos definir o contextoNode antes de chamar.
+ */
+function handleWizardRequestEdit(node: RuleTreeNode) {
+  contextoNode.value = node;
+  editarNodeContexto();
+}
+
+/**
+ * Handler para quando o wizard solicita a remoção de um nó
+ *
+ * EXPLICAÇÃO: Usa a mesma função removerSelecionado() que já existe.
+ * Só precisamos definir o selecionado antes de chamar.
+ */
+function handleWizardRequestDelete(node: RuleTreeNode) {
+  selecionado.value = node;
+  removerSelecionado();
 }
 
 // ============================================
@@ -1508,7 +1622,7 @@ onBeforeUnmount(() => {
                 <p class="text-fg text-sm">{{ selecionado.comentario }}</p>
               </div>
 
-              <div class="flex gap-2 pt-2">
+              <div class="flex flex-wrap gap-2 pt-2">
                 <TorqBtn
                   variant="secondary"
                   size="sm"
@@ -1530,6 +1644,20 @@ onBeforeUnmount(() => {
                     class="mr-1.5"
                   />
                   Remover
+                </TorqBtn>
+
+                <!-- Botão para abrir wizard de atributo -->
+                <TorqBtn
+                  v-if="selecionado.atributoId || selecionado.atributoNome"
+                  variant="ghost"
+                  size="sm"
+                  @click="abrirWizardParaAtributoDoNodeSelecionado"
+                >
+                  <TorqIcon
+                    icon="mdi:filter-variant"
+                    class="mr-1.5"
+                  />
+                  Ver tudo para este atributo
                 </TorqBtn>
               </div>
             </div>
@@ -1800,5 +1928,23 @@ onBeforeUnmount(() => {
       <p><strong>Duplo clique</strong> • Edita a instrução inline.</p>
       <p><strong>Escape</strong> • Fecha menus.</p>
     </div>
+  </TorqDialogWrapper>
+
+  <!-- Wizard de Atributos -->
+  <TorqDialogWrapper
+    v-model="wizardAtributoAberto"
+    title="Edição guiada por atributo"
+    confirm-label="Fechar"
+    :show-cancel="false"
+    width="720px"
+  >
+    <TorqAttributeRuleWizard
+      v-if="wizardAtributoSelecionado"
+      :atributo="wizardAtributoSelecionado"
+      :nodes="nodesDoAtributoSelecionado"
+      @request-create="handleWizardRequestCreate"
+      @request-edit="handleWizardRequestEdit"
+      @request-delete="handleWizardRequestDelete"
+    />
   </TorqDialogWrapper>
 </template>

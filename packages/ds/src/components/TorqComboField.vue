@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { computed, ref, useSlots } from "vue";
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch, useSlots } from "vue";
 import { useTorqComboField, type UseTorqComboFieldProps } from "../composables/useTorqComboField";
 import TorqIcon from "./TorqIcon.vue";
+import TorqChip from "./TorqChip.vue";
 import TorqSkeletonText from "./TorqSkeletonText.vue";
 import { createEventMapper, type EmitFn } from "../utils/event-mapper";
 import { formFieldRecipe } from "../recipes/form-field";
@@ -44,18 +45,25 @@ const props = withDefaults(defineProps<TorqComboFieldProps>(), {
 });
 
 const emit = defineEmits<{
-  (e: "update:modelValue", v: AnyObj | null): void;
-  (e: "change", v: AnyObj | null): void;
-  (e: "input", v: AnyObj | null): void;
+  (e: "update:modelValue", v: AnyObj | null | AnyObj[]): void;
+  (e: "change", v: AnyObj | null | AnyObj[]): void;
+  (e: "input", v: AnyObj | null | AnyObj[]): void;
   (e: "alterouCampoRegras", v: AnyObj | null, atributo: unknown): void;
   (e: "click", event?: MouseEvent): void;
   (e: "remote-error", error: Error): void;
   (e: "remote-success", items: AnyObj[]): void;
+  (e: "search", query: string): void;
+  (e: "select", item: AnyObj | null): void;
+  (e: "open"): void;
+  (e: "close"): void;
+  (e: "create", value: string): void;
+  (e: "remove-chip", item: AnyObj): void;
 }>();
 
 // refs
-const inputRef = ref<HTMLInputElement>();
-
+const inputRef = ref<HTMLInputElement | undefined>();
+const containerRef = ref<HTMLDivElement | undefined>();
+const dropdownRef = ref<HTMLDivElement | undefined>();
 const slots = useSlots();
 
 // lógica headless (gerenciamento de estado)
@@ -90,6 +98,12 @@ function getItemDisplay(item: AnyObj): string {
 }
 
 function isSelected(item: AnyObj): boolean {
+  // Usar função do composable se disponível (múltipla seleção)
+  if (state.isItemSelected) {
+    return state.isItemSelected(item);
+  }
+
+  // Fallback para seleção única
   if (!state.selectedItem.value) return false;
 
   // Se returnObject é false, o selectedItem pode ser um valor primitivo
@@ -101,16 +115,189 @@ function isSelected(item: AnyObj): boolean {
 
   // Se returnObject é true, o selectedItem é um objeto
   const selected = state.selectedItem.value as AnyObj;
+
+  // Se o selected não é um objeto válido, retorna false
+  if (!selected || typeof selected !== "object") {
+    return false;
+  }
+
   // comparar por itemValue se definido
   if (props.itemValue) {
-    return item[props.itemValue] === selected[props.itemValue];
+    const selectedValue = selected[props.itemValue];
+    const itemValue = item[props.itemValue];
+    return itemValue === selectedValue && itemValue !== undefined;
   }
-  // comparar o objeto completo
+
+  // comparar o objeto completo (usando itemValue como fallback se disponível)
+  // Primeiro tenta comparar por ID se ambos tiverem
+  if (item.id !== undefined && selected.id !== undefined) {
+    return item.id === selected.id;
+  }
+
+  // Se não tem ID, compara o objeto completo
   return JSON.stringify(item) === JSON.stringify(selected);
 }
 
-// Posicionamento do dropdown agora é feito via CSS
-// A função foi removida pois não usamos mais estilos inline
+// ==================== posicionamento do dropdown ====================
+
+const dropdownPosition = ref({ top: 0, left: 0, width: 0 });
+
+function updateDropdownPosition(): void {
+  if (!containerRef.value) return;
+
+  const containerRect = containerRef.value.getBoundingClientRect();
+
+  // Com position: fixed, usamos coordenadas do viewport (sem scroll)
+  const left = containerRect.left;
+  const width = Math.max(containerRect.width, 200); // Mínimo de 200px
+
+  // Verificar se há espaço suficiente abaixo, se não, posicionar acima
+  const viewportHeight = window.innerHeight;
+  const viewportWidth = window.innerWidth;
+  const estimatedDropdownHeight = 288; // max-h-72 = 288px
+  const spaceBelow = viewportHeight - containerRect.bottom;
+  const spaceAbove = containerRect.top;
+
+  let top: number;
+  let positionAbove = false;
+
+  // Se não há espaço abaixo e há mais espaço acima, posicionar acima
+  if (spaceBelow < estimatedDropdownHeight && spaceAbove > spaceBelow) {
+    positionAbove = true;
+  }
+
+  // Após calcular, verificar altura real se o dropdown já foi renderizado
+  if (dropdownRef.value) {
+    const actualHeight = dropdownRef.value.offsetHeight;
+    if (actualHeight > 0) {
+      // Recalcular com altura real
+      const realSpaceBelow = viewportHeight - containerRect.bottom;
+      const realSpaceAbove = containerRect.top;
+
+      if (realSpaceBelow < actualHeight && realSpaceAbove > realSpaceBelow) {
+        positionAbove = true;
+        top = containerRect.top - actualHeight; // Colado acima, sem espaçamento
+      } else {
+        positionAbove = false;
+        top = containerRect.bottom; // Colado abaixo, sem espaçamento
+      }
+    } else {
+      // Usar estimativa
+      if (positionAbove) {
+        top = containerRect.top - estimatedDropdownHeight; // Colado acima
+      } else {
+        top = containerRect.bottom; // Colado abaixo
+      }
+    }
+  } else {
+    // Usar estimativa
+    if (positionAbove) {
+      top = containerRect.top - estimatedDropdownHeight; // Colado acima
+    } else {
+      top = containerRect.bottom; // Colado abaixo
+    }
+  }
+
+  // Ajustar se o dropdown sair da tela à direita
+  const adjustedLeft = Math.min(left, viewportWidth - width);
+
+  // Ajustar se o dropdown sair da tela à esquerda
+  const finalLeft = Math.max(0, adjustedLeft);
+
+  // Garantir que não saia do topo da tela
+  const finalTop = Math.max(0, top);
+
+  dropdownPosition.value = {
+    top: finalTop,
+    left: finalLeft,
+    width,
+  };
+}
+
+// Atualizar posição quando o menu abre
+watch(
+  () => state.menuOpen.value,
+  async (isOpen) => {
+    if (isOpen) {
+      // Aguardar múltiplos ticks para garantir que o DOM foi atualizado
+      await nextTick();
+      await nextTick();
+      updateDropdownPosition();
+
+      // Atualizar novamente após um pequeno delay para garantir altura correta
+      setTimeout(() => {
+        if (state.menuOpen.value) {
+          updateDropdownPosition();
+        }
+      }, 10);
+    }
+  },
+);
+
+// Atualizar posição em scroll e resize
+let resizeObserver: ResizeObserver | null = null;
+let scrollListener: (() => void) | null = null;
+let resizeListener: (() => void) | null = null;
+
+// Computed para estilo do dropdown
+const dropdownStyle = computed(() => {
+  const style: Record<string, string> = {
+    top: `${dropdownPosition.value.top}px`,
+    left: `${dropdownPosition.value.left}px`,
+    width: `${dropdownPosition.value.width}px`,
+  };
+
+  // Garantir que não saia da tela à direita
+  if (dropdownPosition.value.left + dropdownPosition.value.width > window.innerWidth) {
+    style.left = `${Math.max(0, window.innerWidth - dropdownPosition.value.width)}px`;
+  }
+
+  return style;
+});
+
+onMounted(() => {
+  // Listener para scroll
+  scrollListener = () => {
+    if (state.menuOpen.value) {
+      updateDropdownPosition();
+    }
+  };
+  window.addEventListener("scroll", scrollListener, true);
+  document.addEventListener("scroll", scrollListener, true);
+
+  // Listener para resize
+  resizeListener = () => {
+    if (state.menuOpen.value) {
+      updateDropdownPosition();
+    }
+  };
+  window.addEventListener("resize", resizeListener);
+
+  // Observer para mudanças no container (usar nextTick para garantir que está disponível)
+  nextTick(() => {
+    if (containerRef.value) {
+      resizeObserver = new ResizeObserver(() => {
+        if (state.menuOpen.value) {
+          updateDropdownPosition();
+        }
+      });
+      resizeObserver.observe(containerRef.value);
+    }
+  });
+});
+
+onBeforeUnmount(() => {
+  if (scrollListener) {
+    window.removeEventListener("scroll", scrollListener, true);
+    document.removeEventListener("scroll", scrollListener, true);
+  }
+  if (resizeListener) {
+    window.removeEventListener("resize", resizeListener);
+  }
+  if (resizeObserver) {
+    resizeObserver.disconnect();
+  }
+});
 
 // ==================== expose ====================
 
@@ -125,16 +312,16 @@ defineExpose({
   <div
     v-if="state.visible.value"
     class="w-full"
-    :class="dense ? 'py-0' : 'py-1'"
+    :class="props.dense ? 'py-0' : 'py-1'"
     data-testid="torq-combofield-wrapper"
   >
     <label
-      v-if="label"
+      v-if="props.label"
       :for="state.id"
       class="text-fg mb-1 block text-sm font-medium"
       data-testid="torq-combofield-label"
     >
-      {{ label }}
+      {{ props.label }}
       <span
         v-if="state.isRequired.value"
         class="text-danger-600"
@@ -144,10 +331,20 @@ defineExpose({
       </span>
     </label>
 
-    <div class="relative">
+    <div
+      ref="containerRef"
+      class="relative"
+    >
       <!-- Campo -->
       <div
-        :class="containerClasses"
+        :class="[
+          containerClasses,
+          'transition-all duration-200',
+          state.menuOpen.value ? 'ring-primary-500 ring-2 ring-offset-0' : '',
+          !state.isDisabled.value && !state.isReadonly.value
+            ? 'focus-within:ring-primary-500 focus-within:ring-2 focus-within:ring-offset-0 hover:border-gray-400'
+            : '',
+        ]"
         data-testid="torq-combofield-container"
       >
         <!-- prepend slot -->
@@ -157,6 +354,24 @@ defineExpose({
           data-testid="torq-combofield-prepend"
         >
           <slot name="prepend" />
+        </div>
+
+        <!-- Chips (múltipla seleção) -->
+        <div
+          v-if="props.multiple && state.selectedItems.value.length > 0"
+          class="flex flex-wrap items-center gap-1 px-2 py-1"
+          data-testid="torq-combofield-chips"
+        >
+          <TorqChip
+            v-for="(selectedItem, idx) in state.selectedItems.value"
+            :key="getItemKey(selectedItem, idx)"
+            :label="getItemDisplay(selectedItem)"
+            variant="primary"
+            size="sm"
+            closable
+            class="max-w-[200px]"
+            @close="state.removeChip(selectedItem)"
+          />
         </div>
 
         <!-- input -->
@@ -174,9 +389,9 @@ defineExpose({
             state.menuOpen.value ? `${state.id}-option-${state.highlightedIndex.value}` : undefined
           "
           role="combobox"
-          class="min-w-0 flex-1 rounded-md bg-transparent px-3 py-2 text-gray-900 outline-none placeholder:text-gray-400"
-          :placeholder="hint"
-          :value="state.displayText.value"
+          class="focus:ring-primary-500 min-w-0 flex-1 rounded-md bg-transparent px-3 py-2 text-gray-900 outline-none placeholder:text-gray-400 focus:ring-2 focus:ring-offset-0"
+          :placeholder="props.hint"
+          :value="state.inputValue.value"
           data-testid="torq-combofield-input"
           @input="state.handleSearchInput"
           @click="state.handleClick"
@@ -232,7 +447,7 @@ defineExpose({
           <!-- Clear button -->
           <button
             v-if="
-              clearable &&
+              props.clearable &&
               state.selectedItem.value &&
               !state.isReadonly.value &&
               !state.isDisabled.value
@@ -277,75 +492,209 @@ defineExpose({
       <!-- Dropdown Menu -->
       <Teleport to="body">
         <div
-          v-show="state.menuOpen.value"
-          class="fixed z-[9999] mt-1 max-h-72 overflow-auto rounded-md border border-gray-300 bg-white shadow-lg"
+          v-if="state.menuOpen.value"
+          ref="dropdownRef"
+          class="fixed z-[9999] max-h-72 min-w-[200px] overflow-auto rounded-md border border-gray-300 bg-white shadow-lg dark:border-gray-700 dark:bg-gray-800"
+          :style="dropdownStyle"
           data-testid="torq-combofield-dropdown"
           @mousedown.prevent
         >
+          <!-- eslint-disable vue/no-unused-refs -->
           <ul
             :id="`${state.id}-listbox`"
+            ref="state.listboxRef"
             role="listbox"
             :aria-labelledby="state.id"
             class="py-1"
             data-testid="torq-combofield-listbox"
           >
-            <!-- Items -->
-            <li
-              v-for="(item, idx) in state.filteredItems.value"
-              :id="`${state.id}-option-${idx}`"
-              :key="getItemKey(item, idx)"
-              role="option"
-              :aria-selected="isSelected(item)"
-              :class="[
-                'flex cursor-pointer items-center justify-between px-3 py-2 transition-colors',
-                state.highlightedIndex.value === idx
-                  ? 'bg-primary-100 text-gray-900'
-                  : 'text-gray-900',
-                isSelected(item) ? 'bg-primary-200' : 'hover:bg-gray-100',
-              ]"
-              data-testid="torq-combofield-option"
-              :data-highlighted="state.highlightedIndex.value === idx"
-              @mouseenter="state.highlightedIndex.value = idx"
-              @mouseleave="state.highlightedIndex.value = -1"
-              @click="state.selectItem(item)"
-            >
-              <!-- Custom item slot -->
-              <slot
-                v-if="slots.item"
-                name="item"
-                :item="item"
-                :index="idx"
-                :highlighted="state.highlightedIndex.value === idx"
-                :selected="isSelected(item)"
-              />
-
-              <!-- Default item rendering -->
-              <span
-                v-else
-                class="flex-1 text-sm"
-                data-testid="torq-combofield-option-text"
+            <!-- Items agrupados -->
+            <template v-if="props.groupBy && state.groupedItems.value.length > 0">
+              <template
+                v-for="(group, groupIdx) in state.groupedItems.value"
+                :key="group.group"
               >
-                {{ getItemDisplay(item) }}
-              </span>
+                <!-- Group header -->
+                <li
+                  class="sticky top-0 z-10 bg-gray-50 px-3 py-2 text-xs font-semibold tracking-wider text-gray-500 uppercase dark:bg-gray-900 dark:text-gray-400"
+                  role="separator"
+                >
+                  {{ group.group }}
+                </li>
+                <!-- Group items -->
+                <li
+                  v-for="(item, itemIdx) in group.items"
+                  :id="`${state.id}-option-${groupIdx}-${itemIdx}`"
+                  :key="getItemKey(item, itemIdx)"
+                  role="option"
+                  :aria-selected="isSelected(item)"
+                  :class="[
+                    'flex cursor-pointer items-center justify-between px-3 py-2 transition-all duration-150',
+                    state.highlightedIndex.value === itemIdx
+                      ? 'bg-primary-100 dark:bg-primary-900 ring-primary-500 text-gray-900 ring-2 ring-inset dark:text-gray-100'
+                      : 'text-gray-900 dark:text-gray-100',
+                    isSelected(item)
+                      ? 'bg-primary-50 dark:bg-primary-950 font-medium'
+                      : 'hover:bg-gray-100 dark:hover:bg-gray-800',
+                  ]"
+                  data-testid="torq-combofield-option"
+                  :data-highlighted="state.highlightedIndex.value === itemIdx"
+                  @mouseenter="state.highlightedIndex.value = itemIdx"
+                  @mouseleave="state.highlightedIndex.value = -1"
+                  @click="state.selectItem(item)"
+                >
+                  <slot
+                    v-if="slots.item"
+                    name="item"
+                    :item="item"
+                    :index="itemIdx"
+                    :highlighted="state.highlightedIndex.value === itemIdx"
+                    :selected="isSelected(item)"
+                  />
+                  <span
+                    v-else
+                    class="flex-1 text-sm"
+                    data-testid="torq-combofield-option-text"
+                  >
+                    <template
+                      v-for="(part, partIdx) in state.getHighlightedText(getItemDisplay(item))"
+                      :key="`part-${itemIdx}-${partIdx}`"
+                    >
+                      <mark
+                        v-if="part.highlight"
+                        class="rounded bg-yellow-200 px-0.5 font-semibold text-gray-900 dark:bg-yellow-800 dark:text-gray-100"
+                      >
+                        {{ part.text }}
+                      </mark>
+                      <span v-else>{{ part.text }}</span>
+                    </template>
+                  </span>
+                  <TorqIcon
+                    v-if="isSelected(item)"
+                    icon="mdi:check"
+                    size="16"
+                    class="text-primary-600 ml-2 flex-shrink-0"
+                    :aria-hidden="true"
+                  />
+                </li>
+              </template>
+            </template>
 
-              <!-- Selected checkmark -->
+            <!-- Items não agrupados -->
+            <template v-else>
+              <li
+                v-for="(item, idx) in state.filteredItems.value"
+                :id="`${state.id}-option-${idx}`"
+                :key="getItemKey(item, idx)"
+                role="option"
+                :aria-selected="isSelected(item)"
+                :class="[
+                  'flex cursor-pointer items-center justify-between px-3 py-2 transition-all duration-150',
+                  state.highlightedIndex.value === idx
+                    ? 'bg-primary-100 dark:bg-primary-900 ring-primary-500 text-gray-900 ring-2 ring-inset dark:text-gray-100'
+                    : 'text-gray-900 dark:text-gray-100',
+                  isSelected(item)
+                    ? 'bg-primary-50 dark:bg-primary-950 font-medium'
+                    : 'hover:bg-gray-100 dark:hover:bg-gray-800',
+                ]"
+                data-testid="torq-combofield-option"
+                :data-highlighted="state.highlightedIndex.value === idx"
+                @mouseenter="state.highlightedIndex.value = idx"
+                @mouseleave="state.highlightedIndex.value = -1"
+                @click="state.selectItem(item)"
+              >
+                <!-- Custom item slot -->
+                <slot
+                  v-if="slots.item"
+                  name="item"
+                  :item="item"
+                  :index="idx"
+                  :highlighted="state.highlightedIndex.value === idx"
+                  :selected="isSelected(item)"
+                />
+
+                <!-- Default item rendering com highlight -->
+                <span
+                  v-else
+                  class="flex-1 text-sm"
+                  data-testid="torq-combofield-option-text"
+                >
+                  <template
+                    v-for="(part, partIdx) in state.getHighlightedText(getItemDisplay(item))"
+                    :key="`part-${idx}-${partIdx}`"
+                  >
+                    <mark
+                      v-if="part.highlight"
+                      class="rounded bg-yellow-200 px-0.5 font-semibold text-gray-900 dark:bg-yellow-800 dark:text-gray-100"
+                    >
+                      {{ part.text }}
+                    </mark>
+                    <span v-else>{{ part.text }}</span>
+                  </template>
+                </span>
+
+                <!-- Selected checkmark -->
+                <TorqIcon
+                  v-if="isSelected(item)"
+                  icon="mdi:check"
+                  size="16"
+                  class="text-primary-600 ml-2 flex-shrink-0"
+                  :aria-hidden="true"
+                />
+              </li>
+            </template>
+
+            <!-- Opção de criar novo item -->
+            <li
+              v-if="state.canCreate.value"
+              :id="`${state.id}-option-create`"
+              role="option"
+              :class="[
+                'flex cursor-pointer items-center gap-2 px-3 py-2 transition-all duration-150',
+                state.highlightedIndex.value === state.filteredItems.value.length
+                  ? 'bg-primary-100 dark:bg-primary-900 ring-primary-500 text-gray-900 ring-2 ring-inset dark:text-gray-100'
+                  : 'text-gray-900 hover:bg-gray-100 dark:text-gray-100 dark:hover:bg-gray-800',
+              ]"
+              data-testid="torq-combofield-create-option"
+              @mouseenter="state.highlightedIndex.value = state.filteredItems.value.length"
+              @click="state.createItem(state.searchQuery.value)"
+            >
               <TorqIcon
-                v-if="isSelected(item)"
-                icon="mdi:check"
-                size="16"
-                class="text-primary-600 ml-2 flex-shrink-0"
-                :aria-hidden="true"
+                icon="mdi:plus-circle"
+                size="20"
+                class="text-primary-600 dark:text-primary-400"
               />
+              <span class="flex-1 text-sm font-medium">
+                {{ state.createLabel.value }}
+              </span>
+              <span class="text-xs text-gray-500 dark:text-gray-400"> Ctrl+Enter </span>
             </li>
 
             <!-- Empty state -->
             <li
-              v-if="!state.isLoading.value && state.filteredItems.value.length === 0"
-              class="px-3 py-2 text-center text-sm text-gray-500"
+              v-if="
+                !state.isLoading.value &&
+                state.filteredItems.value.length === 0 &&
+                !state.canCreate.value
+              "
+              class="px-3 py-4 text-center text-sm text-gray-500 dark:text-gray-400"
               data-testid="torq-combofield-no-results"
             >
               <slot name="no-results">
-                {{ noResultsText }}
+                <div class="flex flex-col items-center gap-2">
+                  <TorqIcon
+                    icon="mdi:magnify"
+                    size="24"
+                    class="text-gray-400 dark:text-gray-500"
+                  />
+                  <p class="font-medium">{{ props.noResultsText }}</p>
+                  <p
+                    v-if="state.searchQuery.value.trim()"
+                    class="text-xs text-gray-400 dark:text-gray-500"
+                  >
+                    Tente buscar com termos diferentes
+                  </p>
+                </div>
               </slot>
             </li>
 
@@ -360,6 +709,7 @@ defineExpose({
               </slot>
             </li>
           </ul>
+          <!-- eslint-enable vue/no-unused-refs -->
         </div>
       </Teleport>
     </div>
@@ -368,11 +718,11 @@ defineExpose({
     <div class="mt-1">
       <!-- Hint -->
       <p
-        v-if="persistentHint && hint && !state.error.value"
+        v-if="props.persistentHint && props.hint && !state.error.value"
         class="text-xs text-gray-500"
         data-testid="torq-combofield-hint"
       >
-        {{ hint }}
+        {{ props.hint }}
       </p>
 
       <!-- Error -->

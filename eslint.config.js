@@ -78,6 +78,7 @@ const commonGlobals = {
   KeyboardEvent: "readonly",
   FocusEvent: "readonly",
   HTMLInputElement: "readonly",
+  HTMLDivElement: "readonly",
   HTMLElement: "readonly",
   Node: "readonly",
   Event: "readonly",
@@ -105,6 +106,7 @@ const commonGlobals = {
   localStorage: "readonly",
   AbortController: "readonly",
   DOMRect: "readonly",
+  ResizeObserver: "readonly",
 };
 
 export default [
