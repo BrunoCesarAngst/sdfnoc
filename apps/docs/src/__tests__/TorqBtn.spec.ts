@@ -7,12 +7,15 @@ import { TorqBtn } from "@torq/ds";
  * Normaliza o HTML para snapshot tests, removendo valores que variam entre builds:
  * - data-v-* (scoped styles do Vue) - hash que muda entre builds
  * - Comentários Vue que variam (<!--v-if--> vs <!---->)
+ * - Comentários HTML descritivos (<!-- texto -->) que não fazem parte do output renderizado
  */
 function normalizeSnapshotHtml(html: string): string {
   return (
     html
       // Normaliza data-v-* para um valor consistente (hash do Vue scoped styles)
       .replace(/data-v-[a-f0-9]+/g, "data-v-hash")
+      // Remove comentários HTML descritivos (mas preserva <!--v-if-->)
+      .replace(/<!--(?!\/?v-if).*?-->/g, "<!--v-if-->")
       // Normaliza todos os comentários Vue vazios para um formato consistente
       .replace(/<!---->/g, "<!--v-if-->")
       // Remove espaços em branco extras entre tags
