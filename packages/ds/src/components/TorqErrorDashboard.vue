@@ -276,7 +276,7 @@ function formatTimestamp(date: Date): string {
             <TorqIcon
               icon="mdi:alert-circle"
               size="20"
-              :class="recipe.headerIcon"
+              :class="recipe.headerIcon.join(' ')"
             />
             <div class="min-w-0 flex-1">
               <h2 :class="recipe.headerTitle">Dashboard de Erros</h2>
@@ -371,7 +371,7 @@ function formatTimestamp(date: Date): string {
               <TorqIcon
                 icon="mdi:check-circle"
                 size="40"
-                :class="recipe.emptyStateIcon"
+                :class="recipe.emptyStateIcon.join(' ')"
               />
               <p :class="recipe.emptyStateText">Nenhum erro encontrado</p>
             </div>
@@ -479,8 +479,7 @@ function formatTimestamp(date: Date): string {
                 </strong>
                 <pre
                   class="border-border bg-bg text-fg mt-1 max-h-32 overflow-auto rounded border p-2 font-mono text-xs"
-                  >{{ selectedError.technicalMessage }}</pre
-                >
+                  >{{ selectedError.technicalMessage }}</pre>
               </div>
               <div>
                 <strong class="text-fg mb-1 block text-xs font-semibold tracking-wide uppercase">
@@ -488,8 +487,7 @@ function formatTimestamp(date: Date): string {
                 </strong>
                 <pre
                   class="border-border bg-bg text-fg mt-1 max-h-32 overflow-auto rounded border p-2 font-mono text-xs"
-                  >{{ JSON.stringify(selectedError.context, null, 2) }}</pre
-                >
+                  >{{ JSON.stringify(selectedError.context, null, 2) }}</pre>
               </div>
               <div v-if="selectedError.originalError instanceof Error">
                 <strong class="text-fg mb-1 block text-xs font-semibold tracking-wide uppercase">
@@ -499,8 +497,7 @@ function formatTimestamp(date: Date): string {
                   class="border-border bg-bg text-fg mt-1 max-h-40 overflow-auto rounded border p-2 font-mono text-xs"
                   >{{
                     selectedError.originalError.stack || selectedError.originalError.message
-                  }}</pre
-                >
+                  }}</pre>
               </div>
             </div>
           </div>
