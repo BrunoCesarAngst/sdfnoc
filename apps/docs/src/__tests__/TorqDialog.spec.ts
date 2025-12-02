@@ -21,7 +21,7 @@ describe("TorqDialog - Testes Unitários", () => {
       const wrapper = mount(TorqDialog, {
         props: {
           modelValue: true,
-          titulo: "Título do Dialog",
+          title: "Título do Dialog",
         },
         attachTo: document.body,
       });
@@ -37,7 +37,7 @@ describe("TorqDialog - Testes Unitários", () => {
       const wrapper = mount(TorqDialog, {
         props: {
           modelValue: false,
-          titulo: "Título",
+          title: "Título",
         },
         attachTo: document.body,
       });
@@ -61,7 +61,7 @@ describe("TorqDialog - Testes Unitários", () => {
       const wrapper = mount(TorqDialog, {
         props: {
           modelValue: true,
-          titulo: "Meu Título",
+          title: "Meu Título",
         },
         attachTo: document.body,
       });
@@ -78,7 +78,7 @@ describe("TorqDialog - Testes Unitários", () => {
       const wrapper = mount(TorqDialog, {
         props: {
           modelValue: true,
-          titulo: "Título",
+          title: "Título",
         },
         slots: {
           default: "<p>Conteúdo do dialog</p>",
@@ -101,7 +101,7 @@ describe("TorqDialog - Testes Unitários", () => {
       const wrapper = mount(TorqDialog, {
         props: {
           modelValue: true,
-          titulo: "Título",
+          title: "Título",
           width: "800px",
         },
         attachTo: document.body,
@@ -110,7 +110,7 @@ describe("TorqDialog - Testes Unitários", () => {
       await wrapper.vm.$nextTick();
 
       const dialog = document.querySelector('[data-testid="torq-dialog"]') as HTMLElement;
-      expect(dialog?.style.width).toBe("800px");
+      expect(dialog?.style.getPropertyValue("--dialog-width")).toBe("800px");
       wrapper.unmount();
     });
 
@@ -118,7 +118,7 @@ describe("TorqDialog - Testes Unitários", () => {
       const wrapper = mount(TorqDialog, {
         props: {
           modelValue: true,
-          titulo: "Título",
+          title: "Título",
           height: "600px",
         },
         attachTo: document.body,
@@ -127,7 +127,7 @@ describe("TorqDialog - Testes Unitários", () => {
       await wrapper.vm.$nextTick();
 
       const dialog = document.querySelector('[data-testid="torq-dialog"]') as HTMLElement;
-      expect(dialog?.style.height).toBe("600px");
+      expect(dialog?.style.getPropertyValue("--dialog-height")).toBe("600px");
       wrapper.unmount();
     });
 
@@ -135,7 +135,7 @@ describe("TorqDialog - Testes Unitários", () => {
       const wrapper = mount(TorqDialog, {
         props: {
           modelValue: true,
-          titulo: "Título",
+          title: "Título",
         },
         attachTo: document.body,
       });
@@ -150,12 +150,12 @@ describe("TorqDialog - Testes Unitários", () => {
       wrapper.unmount();
     });
 
-    test("deve renderizar botões Sim/Não quando simNao é true", async () => {
+    test("deve renderizar botões Sim/Não quando yesNo é true", async () => {
       const wrapper = mount(TorqDialog, {
         props: {
           modelValue: true,
-          titulo: "Título",
-          simNao: true,
+          title: "Título",
+          yesNo: true,
         },
         attachTo: document.body,
       });
@@ -170,12 +170,12 @@ describe("TorqDialog - Testes Unitários", () => {
       wrapper.unmount();
     });
 
-    test("deve renderizar somente OK quando somenteOk é true", async () => {
+    test("deve renderizar somente OK quando onlyOk é true", async () => {
       const wrapper = mount(TorqDialog, {
         props: {
           modelValue: true,
-          titulo: "Título",
-          somenteOk: true,
+          title: "Título",
+          onlyOk: true,
         },
         attachTo: document.body,
       });
@@ -190,12 +190,12 @@ describe("TorqDialog - Testes Unitários", () => {
       wrapper.unmount();
     });
 
-    test("deve renderizar somente Cancelar quando somenteCancelar é true", async () => {
+    test("deve renderizar somente Cancelar quando onlyCancel é true", async () => {
       const wrapper = mount(TorqDialog, {
         props: {
           modelValue: true,
-          titulo: "Título",
-          somenteCancelar: true,
+          title: "Título",
+          onlyCancel: true,
         },
         attachTo: document.body,
       });
@@ -210,12 +210,12 @@ describe("TorqDialog - Testes Unitários", () => {
       wrapper.unmount();
     });
 
-    test("deve renderizar botão extra quando botaoExtra é fornecido", async () => {
+    test("deve renderizar botão extra quando extraButton é fornecido", async () => {
       const wrapper = mount(TorqDialog, {
         props: {
           modelValue: true,
-          titulo: "Título",
-          botaoExtra: "Extra",
+          title: "Título",
+          extraButton: "Extra",
         },
         attachTo: document.body,
       });
@@ -232,7 +232,7 @@ describe("TorqDialog - Testes Unitários", () => {
       const wrapper = mount(TorqDialog, {
         props: {
           modelValue: true,
-          titulo: "Título",
+          title: "Título",
           disableButtons: true,
         },
         attachTo: document.body,
@@ -251,7 +251,7 @@ describe("TorqDialog - Testes Unitários", () => {
       const wrapper = mount(TorqDialog, {
         props: {
           modelValue: true,
-          titulo: "Título",
+          title: "Título",
           html: "<p>HTML customizado</p>",
         },
         attachTo: document.body,
@@ -272,7 +272,7 @@ describe("TorqDialog - Testes Unitários", () => {
       const wrapper = mount(TorqDialog, {
         props: {
           modelValue: true,
-          titulo: "Título",
+          title: "Título",
         },
         attachTo: document.body,
       });
@@ -294,7 +294,7 @@ describe("TorqDialog - Testes Unitários", () => {
       const wrapper = mount(TorqDialog, {
         props: {
           modelValue: true,
-          titulo: "Título",
+          title: "Título",
         },
         attachTo: document.body,
       });
@@ -318,8 +318,8 @@ describe("TorqDialog - Testes Unitários", () => {
       const wrapper = mount(TorqDialog, {
         props: {
           modelValue: true,
-          titulo: "Título",
-          simNao: true,
+          title: "Título",
+          yesNo: true,
         },
         attachTo: document.body,
       });
@@ -340,8 +340,8 @@ describe("TorqDialog - Testes Unitários", () => {
       const wrapper = mount(TorqDialog, {
         props: {
           modelValue: true,
-          titulo: "Título",
-          simNao: true,
+          title: "Título",
+          yesNo: true,
         },
         attachTo: document.body,
       });
@@ -362,8 +362,8 @@ describe("TorqDialog - Testes Unitários", () => {
       const wrapper = mount(TorqDialog, {
         props: {
           modelValue: true,
-          titulo: "Título",
-          botaoExtra: "Extra",
+          title: "Título",
+          extraButton: "Extra",
         },
         attachTo: document.body,
       });
@@ -383,7 +383,7 @@ describe("TorqDialog - Testes Unitários", () => {
       const wrapper = mount(TorqDialog, {
         props: {
           modelValue: true,
-          titulo: "Título",
+          title: "Título",
         },
         attachTo: document.body,
       });
@@ -500,7 +500,7 @@ describe("TorqDialog - Testes Unitários", () => {
       const wrapper = mount(TorqDialog, {
         props: {
           modelValue: true,
-          titulo: "Título",
+          title: "Título",
         },
         attachTo: document.body,
       });
@@ -516,7 +516,7 @@ describe("TorqDialog - Testes Unitários", () => {
       const wrapper = mount(TorqDialog, {
         props: {
           modelValue: true,
-          titulo: "Título",
+          title: "Título",
         },
         attachTo: document.body,
       });
@@ -532,7 +532,7 @@ describe("TorqDialog - Testes Unitários", () => {
       const wrapper = mount(TorqDialog, {
         props: {
           modelValue: true,
-          titulo: "Título",
+          title: "Título",
         },
         attachTo: document.body,
       });
@@ -552,7 +552,7 @@ describe("TorqDialog - Testes Unitários", () => {
       const { container } = render(TorqDialog, {
         props: {
           modelValue: true,
-          titulo: "Título do Dialog",
+          title: "Título do Dialog",
         },
         slots: {
           default: "<p>Conteúdo do dialog</p>",
@@ -576,7 +576,7 @@ describe("TorqDialog - Testes Unitários", () => {
       const wrapper = mount(TorqDialog, {
         props: {
           modelValue: false,
-          titulo: "Título",
+          title: "Título",
         },
         attachTo: document.body,
       });
@@ -604,7 +604,7 @@ describe("TorqDialog - Testes Unitários", () => {
       const wrapper = mount(TorqDialog, {
         props: {
           modelValue: true,
-          titulo: "Título",
+          title: "Título",
           persistent: false,
         },
         attachTo: document.body,
@@ -632,7 +632,7 @@ describe("TorqDialog - Testes Unitários", () => {
       const { getByTestId } = render(TorqDialog, {
         props: {
           modelValue: true,
-          titulo: "Título",
+          title: "Título",
         },
         container: document.body,
       });
@@ -648,7 +648,7 @@ describe("TorqDialog - Testes Unitários", () => {
       const { getByRole } = render(TorqDialog, {
         props: {
           modelValue: true,
-          titulo: "Título",
+          title: "Título",
         },
         container: document.body,
       });
@@ -664,7 +664,7 @@ describe("TorqDialog - Testes Unitários", () => {
       const { getByText } = render(TorqDialog, {
         props: {
           modelValue: true,
-          titulo: "Meu Título",
+          title: "Meu Título",
         },
         container: document.body,
       });
@@ -680,7 +680,7 @@ describe("TorqDialog - Testes Unitários", () => {
       const { getByText } = render(TorqDialog, {
         props: {
           modelValue: true,
-          titulo: "Título",
+          title: "Título",
         },
         container: document.body,
       });

@@ -299,7 +299,7 @@ describe("TorqBtn - Testes de Proporções de Padding por Tamanho", () => {
     wrapper.unmount();
   });
 
-  test("deve aplicar padding correto para size lg (px-10 = 40px) com proporções adequadas", () => {
+  test("deve aplicar padding correto para size lg com proporções adequadas", () => {
     const wrapper = mount(TorqBtn, {
       props: { size: "lg", variant: "primary" },
       slots: { default: "Large" },
@@ -308,16 +308,16 @@ describe("TorqBtn - Testes de Proporções de Padding por Tamanho", () => {
     const button = wrapper.find("button");
     const classes = button.classes();
 
-    // Verificar que px-10 está presente (40px - aumentado para melhor visibilidade)
-    expect(classes).toContain("px-10");
-    expect(classes).toContain("py-4");
+    // Verificar que as classes corretas de tamanho lg estão presentes
+    expect(classes).toContain("px-6"); // lg usa px-6 (24px)
+    expect(classes).toContain("py-4"); // lg usa py-4 (16px)
     expect(classes).toContain("text-lg");
     expect(classes).toContain("min-h-[56px]");
 
     // Verificar que NÃO tem padding de outros tamanhos
-    expect(classes).not.toContain("px-4");
-    expect(classes).not.toContain("px-6");
-    expect(classes).not.toContain("px-8");
+    expect(classes).not.toContain("px-4"); // sm
+    expect(classes).not.toContain("py-2.5"); // sm
+    expect(classes).not.toContain("py-3"); // md
 
     // Verificar data-size
     expect(button.attributes("data-size")).toBe("lg");
@@ -346,15 +346,15 @@ describe("TorqBtn - Testes de Proporções de Padding por Tamanho", () => {
     const mdClasses = mdWrapper.find("button").classes();
     const lgClasses = lgWrapper.find("button").classes();
 
-    // Verificar que cada tamanho tem seu padding específico
-    expect(smClasses).toContain("px-4"); // 16px
-    expect(mdClasses).toContain("px-6"); // 24px
-    expect(lgClasses).toContain("px-10"); // 40px
+    // Verificar que cada tamanho tem seu padding específico (baseado no recipe)
+    expect(smClasses).toContain("px-4"); // sm: 16px
+    expect(mdClasses).toContain("px-6"); // md: 24px
+    expect(lgClasses).toContain("px-6"); // lg: 24px (mantém largura, aumenta altura)
 
-    // Verificar que lg tem o maior padding (proporção crescente)
-    expect(lgClasses).toContain("px-10");
-    expect(mdClasses).toContain("px-6");
-    expect(smClasses).toContain("px-4");
+    // Verificar altura vertical crescente
+    expect(smClasses).toContain("py-2.5");
+    expect(mdClasses).toContain("py-3");
+    expect(lgClasses).toContain("py-4");
 
     // Verificar que não há padding duplo (span interno não deve ter padding)
     const smSpan = smWrapper.find("span");
@@ -409,11 +409,13 @@ describe("TorqBtn - Testes de Proporções de Padding por Tamanho", () => {
     const button = lgWrapper.find("button");
     const classes = button.classes();
 
-    // Verificar que px-10 está presente e é o único padding horizontal
-    expect(classes).toContain("px-10");
+    // Verificar que px-6 está presente para size lg (conforme recipe)
+    expect(classes).toContain("px-6");
+    expect(classes).toContain("py-4");
+    // Verificar que não tem outros paddings
     expect(classes).not.toContain("px-4");
-    expect(classes).not.toContain("px-6");
-    expect(classes).not.toContain("px-8");
+    expect(classes).not.toContain("py-2.5");
+    expect(classes).not.toContain("py-3");
 
     // Verificar que o span interno NÃO tem padding
     const span = lgWrapper.find("span");

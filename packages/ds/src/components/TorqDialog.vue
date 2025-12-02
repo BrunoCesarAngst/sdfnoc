@@ -104,6 +104,10 @@ function handleOk(): void {
             'torq-dialog-custom-width': props.width !== '500px',
           },
         ]"
+        :style="{
+          '--dialog-width': props.width,
+          '--dialog-height': props.height,
+        }"
         :data-width="props.width"
         :data-height="props.height"
         role="dialog"

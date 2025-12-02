@@ -13,9 +13,13 @@ describe("TorqErrorDashboard", () => {
       props: {
         visible: true,
       },
+      attachTo: document.body,
     });
 
-    expect(wrapper.find(".torq-error-dashboard").exists()).toBe(true);
+    // O componente usa Teleport, então verificamos no body
+    const dashboard = document.querySelector(".torq-error-dashboard");
+    expect(dashboard).toBeTruthy();
+    wrapper.unmount();
   });
 
   it("não deve renderizar quando visible é false", () => {
@@ -71,11 +75,13 @@ describe("TorqErrorDashboard", () => {
       props: {
         visible: true,
       },
+      attachTo: document.body,
     });
 
-    // Verificar que os erros são exibidos
-    const errors = wrapper.findAll(".border.rounded-lg");
+    // Verificar que os erros são exibidos no documento (usa Teleport)
+    const errors = document.querySelectorAll(".torq-error-list .border.rounded-lg");
     expect(errors.length).toBeGreaterThan(0);
+    wrapper.unmount();
   });
 
   it("deve filtrar erros por categoria", async () => {

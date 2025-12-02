@@ -142,7 +142,7 @@ describe("TorqDataTable - Testes Unitários", () => {
 
       const container = wrapper.find('[data-testid="torq-datatable-container"]');
       const containerEl = container.element as HTMLElement;
-      expect(containerEl.style.height).toBe("800px");
+      expect(containerEl.style.getPropertyValue("--datatable-height")).toBe("800");
       wrapper.unmount();
     });
 

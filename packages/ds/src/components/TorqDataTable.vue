@@ -339,12 +339,11 @@ const recipe = computed(() => dataTableRecipe(props.dense));
     <div
       :ref="(el) => (state.containerRef.value = el as HTMLElement)"
       :class="recipe.container"
+      :style="{ '--datatable-height': height }"
       :data-height="height"
       data-testid="torq-datatable-container"
-      role="grid"
       :tabindex="0"
       :aria-label="`Tabela de dados com ${state.filteredData.value.length} itens`"
-      :aria-rowcount="state.filteredData.value.length"
       @scroll="state.handleScroll"
       @keydown="state.keyboardState.handleKeydown"
       @focus="state.keyboardState.hasFocus.value = true"
@@ -797,7 +796,7 @@ const recipe = computed(() => dataTableRecipe(props.dense));
 
 <style scoped>
 .torq-datatable-container[data-height] {
-  height: attr(data-height px);
+  height: var(--datatable-height);
   min-height: 300px;
 }
 
@@ -807,7 +806,7 @@ const recipe = computed(() => dataTableRecipe(props.dense));
 }
 
 .torq-datatable-spacer[data-height] {
-  height: attr(data-height px);
+  height: var(--spacer-height, 0);
   padding: 0;
   margin: 0;
   line-height: 0;

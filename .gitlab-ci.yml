@@ -181,7 +181,7 @@ test:snapshot:
   <<: *install-deps
   script:
     - TURBO_FILTERS=$(node scripts/turbo-filters.js) && pnpm turbo build $TURBO_FILTERS --output-logs=hash-only && pnpm turbo safelist --output-logs=hash-only
-    - pnpm turbo test:snapshot --output-logs=hash-only
+    - pnpm turbo test:snapshot --output-logs=hash-only -- --run
   only:
     - merge_requests
     - develop

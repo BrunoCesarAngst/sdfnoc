@@ -709,8 +709,8 @@ export const CompleteTestStory: Story = {
   },
 };
 
-// Com ícones
-export const WithIcons: Story = {
+// Com ícones usando slots
+export const WithIconSlots: Story = {
   play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
     const canvas = within(canvasElement);
     const buttons = canvas.getAllByTestId("torq-btn");
