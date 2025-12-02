@@ -52,7 +52,7 @@ guard:cycles:
   <<: *install-deps
   script:
     - |
-      OUTPUT=$(pnpm dlx madge packages --circular 2>&1)
+      OUTPUT=$(pnpm madge packages --circular 2>&1)
       if echo "$OUTPUT" | grep -q "✔ No circular dependency found"; then
         echo "✅ OK - Sem ciclos de dependências"
       else
@@ -153,7 +153,7 @@ test:unit:
   <<: *install-deps
   script:
     - TURBO_FILTERS=$(node scripts/turbo-filters.js) && pnpm turbo build $TURBO_FILTERS --output-logs=hash-only && pnpm turbo safelist --output-logs=hash-only
-    - pnpm turbo test --filter=@torq/docs --output-logs=hash-only -- --coverage
+    - pnpm turbo test --filter=@torq/docs --output-logs=hash-only -- --run --coverage
   coverage: '/Lines\s*:\s*(\d+\.\d+)%/'
   artifacts:
     reports:
@@ -211,6 +211,8 @@ publish:npm:
   needs:
     - build:packages
   script:
+    # Nota: Os packages devem ter "private": false nos seus package.json para serem publicados
+    # ou usar --access public se necessário
     - echo "//registry.npmjs.org/:_authToken=${NPM_TOKEN}" > .npmrc
     - pnpm publish --filter @torq/tokens --filter @torq/ds --filter @torq/preset-vite --no-git-checks
   only:
