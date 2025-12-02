@@ -218,7 +218,7 @@ export function generateBomItem(
   nome: string,
   custoUnit: number,
   fornecedor: string,
-  prazo: number
+  prazo: number,
 ): BomItem {
   const quantidade = faker.number.int({ min: 1, max: 10 });
   const custoTotal = currencyBRL(custoUnit * quantidade);
@@ -254,13 +254,13 @@ export function generateProductConfig(): ProductConfig {
   // Gerar BOM
   const bom: BomItem[] = [
     ...mecanicos.map((m) =>
-      generateBomItem("mechanical", m.nome, m.custoUnitarioBRL, m.fornecedor, m.prazoEntregaDias)
+      generateBomItem("mechanical", m.nome, m.custoUnitarioBRL, m.fornecedor, m.prazoEntregaDias),
     ),
     ...eletricos.map((e) =>
-      generateBomItem("electrical", e.nome, e.custoUnitarioBRL, e.fornecedor, e.prazoEntregaDias)
+      generateBomItem("electrical", e.nome, e.custoUnitarioBRL, e.fornecedor, e.prazoEntregaDias),
     ),
     ...hidraulicos.map((h) =>
-      generateBomItem("hydraulic", h.nome, h.custoUnitarioBRL, h.fornecedor, h.prazoEntregaDias)
+      generateBomItem("hydraulic", h.nome, h.custoUnitarioBRL, h.fornecedor, h.prazoEntregaDias),
     ),
   ];
 
@@ -269,7 +269,7 @@ export function generateProductConfig(): ProductConfig {
   const pesoTotal = currencyBRL(
     mecanicos.reduce((sum, m) => sum + m.pesoKg, 0) +
       eletricos.reduce((sum, e) => sum + e.pesoKg, 0) +
-      hidraulicos.reduce((sum, h) => sum + h.pesoKg, 0)
+      hidraulicos.reduce((sum, h) => sum + h.pesoKg, 0),
   );
   const prazoMax = Math.max(...bom.map((item) => item.prazoEntregaDias));
 

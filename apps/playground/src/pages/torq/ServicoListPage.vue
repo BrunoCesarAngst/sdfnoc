@@ -72,7 +72,13 @@ async function removerSelecionado() {
     @row-dblclick="handleEditar"
   >
     <template #actions>
-      <TorqBtn variant="primary" size="lg" @click="handleNovo">Novo serviço</TorqBtn>
+      <TorqBtn
+        variant="primary"
+        size="lg"
+        @click="handleNovo"
+      >
+        Novo serviço
+      </TorqBtn>
     </template>
 
     <template #cell-apenasGeor="{ value }">
@@ -85,8 +91,18 @@ async function removerSelecionado() {
 
     <template #cell-acoes="{ row }">
       <div class="flex items-center gap-2">
-        <TorqBtn variant="secondary" size="sm" @click="handleEditar(row)"> Editar </TorqBtn>
-        <TorqBtn variant="ghost" size="sm" @click="solicitarExclusao(row as Servico)">
+        <TorqBtn
+          variant="secondary"
+          size="sm"
+          @click="handleEditar(row)"
+        >
+          Editar
+        </TorqBtn>
+        <TorqBtn
+          variant="ghost"
+          size="sm"
+          @click="solicitarExclusao(row as Servico)"
+        >
           Remover
         </TorqBtn>
       </div>
@@ -103,7 +119,7 @@ async function removerSelecionado() {
     :loading="carregando"
     @confirm="removerSelecionado"
   >
-    <p class="text-sm text-fg-secondary">
+    <p class="text-fg-secondary text-sm">
       {{ servicoSelecionado?.nome }}
     </p>
   </TorqDialogWrapper>

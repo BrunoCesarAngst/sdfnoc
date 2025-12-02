@@ -47,7 +47,7 @@ export interface TreeKeyboardState<T = unknown> {
 }
 
 export function useTorqTreeKeyboard<T = unknown>(
-  options: UseTreeKeyboardOptions<T>
+  options: UseTreeKeyboardOptions<T>,
 ): TreeKeyboardState<T> {
   const { flatNodes, onToggle, onActivate, getItemKey, enabled = true, containerRef } = options;
 
@@ -105,7 +105,7 @@ export function useTorqTreeKeyboard<T = unknown>(
     // Encontrar o elemento DOM do item focado
     const key = getItemKey(focusedItem.value);
     const element = containerRef.value.querySelector(
-      `[data-tree-item-key="${key}"]`
+      `[data-tree-item-key="${key}"]`,
     ) as HTMLElement;
 
     if (element) {
@@ -169,7 +169,7 @@ export function useTorqTreeKeyboard<T = unknown>(
           // Move para o pai
           const parentKey = getItemKey(currentNode.parent.item);
           const parentIndex = flatNodes.value.findIndex(
-            (node) => getItemKey(node.item) === parentKey
+            (node) => getItemKey(node.item) === parentKey,
           );
           if (parentIndex !== -1) {
             focusIndex(parentIndex);
@@ -280,7 +280,7 @@ export function useTorqTreeKeyboard<T = unknown>(
 
   function getItemAttrs(
     item: T,
-    index: number
+    index: number,
   ): Record<string, string | number | boolean | undefined> {
     const node = flatNodes.value[index];
     const isFocused = index === focusedIndex.value;
@@ -324,7 +324,7 @@ export function useTorqTreeKeyboard<T = unknown>(
       if (newLength !== oldLength && focusedIndex.value >= newLength) {
         focusIndex(Math.max(0, newLength - 1));
       }
-    }
+    },
   );
 
   return {

@@ -16,7 +16,7 @@ const props = withDefaults(
     icon: undefined,
     modelValue: "",
     searchPlaceholder: "Buscar...",
-  }
+  },
 );
 
 const { title, subtitle, icon, dense, searchPlaceholder, modelValue } = toRefs(props);
@@ -39,27 +39,41 @@ const showSearch = computed(() => modelValue.value !== undefined && modelValue.v
 </script>
 
 <template>
-  <TorqCard class="p-0 overflow-hidden">
-    <TorqToolbar :title="title" :dense="dense" variant="elevated">
+  <TorqCard class="overflow-hidden p-0">
+    <TorqToolbar
+      :title="title"
+      :dense="dense"
+      variant="elevated"
+    >
       <template #title>
         <div class="flex items-center gap-3">
           <div
             v-if="slots.icon || icon"
-            class="flex items-center justify-center h-10 w-10 rounded-full bg-torq-primary-50 text-torq-primary-600"
+            class="bg-torq-primary-50 text-torq-primary-600 flex h-10 w-10 items-center justify-center rounded-full"
           >
             <slot name="icon">
-              <TorqIcon v-if="icon" :name="icon" size="lg" />
+              <TorqIcon
+                v-if="icon"
+                :name="icon"
+                size="lg"
+              />
             </slot>
           </div>
 
           <div class="flex flex-col">
-            <span class="text-lg font-semibold text-torq-neutral-900">{{ title }}</span>
-            <span v-if="subtitle" class="text-sm text-torq-neutral-500">{{ subtitle }}</span>
+            <span class="text-torq-neutral-900 text-lg font-semibold">{{ title }}</span>
+            <span
+              v-if="subtitle"
+              class="text-torq-neutral-500 text-sm"
+              >{{ subtitle }}</span>
           </div>
         </div>
       </template>
 
-      <template v-if="showSearch" #search="{ dense: isDense }">
+      <template
+        v-if="showSearch"
+        #search="{ dense: isDense }"
+      >
         <TorqTextField
           v-model="searchValue"
           :dense="isDense"
@@ -69,14 +83,26 @@ const showSearch = computed(() => modelValue.value !== undefined && modelValue.v
         />
       </template>
 
-      <template v-if="slots.actions" #actions="{ dense: isDense }">
-        <div class="flex items-center" :class="isDense ? 'gap-2' : 'gap-3'">
-          <slot name="actions" :dense="isDense" />
+      <template
+        v-if="slots.actions"
+        #actions="{ dense: isDense }"
+      >
+        <div
+          class="flex items-center"
+          :class="isDense ? 'gap-2' : 'gap-3'"
+        >
+          <slot
+            name="actions"
+            :dense="isDense"
+          />
         </div>
       </template>
     </TorqToolbar>
 
-    <div v-if="slots.default" class="bg-white px-6 py-5">
+    <div
+      v-if="slots.default"
+      class="bg-white px-6 py-5"
+    >
       <slot />
     </div>
   </TorqCard>

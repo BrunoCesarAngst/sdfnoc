@@ -241,7 +241,7 @@ describe("TorqDialog - Testes Unitários", () => {
       await wrapper.vm.$nextTick();
 
       const okButton = document.querySelector(
-        '[data-testid="torq-dialog-btn-ok"]'
+        '[data-testid="torq-dialog-btn-ok"]',
       ) as HTMLButtonElement;
       expect(okButton?.disabled).toBe(true);
       wrapper.unmount();
@@ -280,7 +280,7 @@ describe("TorqDialog - Testes Unitários", () => {
       await wrapper.vm.$nextTick();
 
       const okButton = document.querySelector(
-        '[data-testid="torq-dialog-btn-ok"]'
+        '[data-testid="torq-dialog-btn-ok"]',
       ) as HTMLButtonElement;
       await okButton?.click();
 
@@ -302,7 +302,7 @@ describe("TorqDialog - Testes Unitários", () => {
       await wrapper.vm.$nextTick();
 
       const cancelButton = document.querySelector(
-        '[data-testid="torq-dialog-btn-cancelar"]'
+        '[data-testid="torq-dialog-btn-cancelar"]',
       ) as HTMLButtonElement;
       await cancelButton?.click();
       await wrapper.vm.$nextTick();
@@ -327,7 +327,7 @@ describe("TorqDialog - Testes Unitários", () => {
       await wrapper.vm.$nextTick();
 
       const simButton = document.querySelector(
-        '[data-testid="torq-dialog-btn-sim"]'
+        '[data-testid="torq-dialog-btn-sim"]',
       ) as HTMLButtonElement;
       await simButton?.click();
 
@@ -349,7 +349,7 @@ describe("TorqDialog - Testes Unitários", () => {
       await wrapper.vm.$nextTick();
 
       const naoButton = document.querySelector(
-        '[data-testid="torq-dialog-btn-nao"]'
+        '[data-testid="torq-dialog-btn-nao"]',
       ) as HTMLButtonElement;
       await naoButton?.click();
 
@@ -371,7 +371,7 @@ describe("TorqDialog - Testes Unitários", () => {
       await wrapper.vm.$nextTick();
 
       const extraButton = document.querySelector(
-        '[data-testid="torq-dialog-btn-extra"]'
+        '[data-testid="torq-dialog-btn-extra"]',
       ) as HTMLButtonElement;
       await extraButton?.click();
 
@@ -391,7 +391,7 @@ describe("TorqDialog - Testes Unitários", () => {
       await wrapper.vm.$nextTick();
 
       const cancelButton = document.querySelector(
-        '[data-testid="torq-dialog-btn-cancelar"]'
+        '[data-testid="torq-dialog-btn-cancelar"]',
       ) as HTMLButtonElement;
       await cancelButton?.click();
 

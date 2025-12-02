@@ -31,13 +31,16 @@ watch(
   (newFilters: OpportunityFilters) => {
     localFilters.value = { ...newFilters };
   },
-  { deep: true }
+  { deep: true },
 );
 
 // Opções para os selects
 const stageOptions = computed(() => [
   { value: "all", label: "TODAS" },
-  ...props.stages.map((s: { id: OpportunityStageId; name: string }) => ({ value: s.id, label: s.name })),
+  ...props.stages.map((s: { id: OpportunityStageId; name: string }) => ({
+    value: s.id,
+    label: s.name,
+  })),
 ]);
 
 const ownerOptions = computed(() => [
@@ -95,7 +98,7 @@ function handleClearFilters() {
           item-value="value"
           hint="TODAS"
           dense
-          @update:modelValue="handleFilterChange"
+          @update:model-value="handleFilterChange"
         />
       </div>
       <div>
@@ -107,7 +110,7 @@ function handleClearFilters() {
           item-value="value"
           hint="TODOS"
           dense
-          @update:modelValue="handleFilterChange"
+          @update:model-value="handleFilterChange"
         />
       </div>
       <div>
@@ -125,7 +128,7 @@ function handleClearFilters() {
           item-value="value"
           hint="TODOS"
           dense
-          @update:modelValue="handleFilterChange"
+          @update:model-value="handleFilterChange"
         />
       </div>
       <div>
@@ -137,7 +140,7 @@ function handleClearFilters() {
           item-value="value"
           hint="TODAS"
           dense
-          @update:modelValue="handleFilterChange"
+          @update:model-value="handleFilterChange"
         />
       </div>
       <div>
@@ -149,7 +152,7 @@ function handleClearFilters() {
           item-value="value"
           hint="TODAS"
           dense
-          @update:modelValue="handleFilterChange"
+          @update:model-value="handleFilterChange"
         />
       </div>
       <div>
@@ -161,13 +164,13 @@ function handleClearFilters() {
           item-value="value"
           hint="TODAS"
           dense
-          @update:modelValue="handleFilterChange"
+          @update:model-value="handleFilterChange"
         />
       </div>
     </div>
 
     <!-- Segunda linha: Campos de texto e datas -->
-    <div class="grid grid-cols-7 gap-2 items-end">
+    <div class="grid grid-cols-7 items-end gap-2">
       <div>
         <TorqInput
           v-model="localFilters.name"
@@ -191,7 +194,7 @@ function handleClearFilters() {
           v-model="localFilters.dateFrom"
           label="De:"
           placeholder="De: dd/mm/aaaa"
-          @update:modelValue="handleFilterChange"
+          @update:model-value="handleFilterChange"
         />
       </div>
       <div>
@@ -199,11 +202,15 @@ function handleClearFilters() {
           v-model="localFilters.dateTo"
           label="até:"
           placeholder="até: dd/mm/aaaa"
-          @update:modelValue="handleFilterChange"
+          @update:model-value="handleFilterChange"
         />
       </div>
       <div class="col-span-3 flex items-end justify-end">
-        <TorqBtn variant="secondary" size="sm" @click="handleClearFilters">
+        <TorqBtn
+          variant="secondary"
+          size="sm"
+          @click="handleClearFilters"
+        >
           Limpar Filtros
         </TorqBtn>
       </div>
@@ -244,4 +251,3 @@ function handleClearFilters() {
   flex-direction: column;
 }
 </style>
-

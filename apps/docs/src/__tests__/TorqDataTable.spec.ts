@@ -236,7 +236,7 @@ describe("TorqDataTable - Testes Unitários", () => {
       await wrapper.vm.$nextTick();
 
       const headerCheckbox = wrapper.find(
-        '[data-testid="torq-datatable-checkbox-header"] input[type="checkbox"]'
+        '[data-testid="torq-datatable-checkbox-header"] input[type="checkbox"]',
       );
       if (headerCheckbox.exists()) {
         await headerCheckbox.setValue(true);

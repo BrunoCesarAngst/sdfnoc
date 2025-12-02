@@ -41,7 +41,7 @@ export interface UseTorqContextMenuReturn {
 
 export function useTorqContextMenu(
   props: UseTorqContextMenuProps,
-  emit: (event: string, ...args: unknown[]) => void
+  emit: (event: string, ...args: unknown[]) => void,
 ): UseTorqContextMenuReturn {
   // estado
   const panel = ref<HTMLElement | null>(null);
@@ -142,7 +142,7 @@ export function useTorqContextMenu(
       } else {
         activeIndex.value = 0;
       }
-    }
+    },
   );
 
   // Atualiza posição quando x ou y mudam (só se o menu estiver aberto)
@@ -153,7 +153,7 @@ export function useTorqContextMenu(
         nextTick(() => updatePosition());
       }
     },
-    { immediate: false }
+    { immediate: false },
   );
 
   // ciclo de vida

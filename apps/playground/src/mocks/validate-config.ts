@@ -20,7 +20,7 @@ export function validateConfig(cfg: ProductConfig): ValidationResult {
   const conexoesUnicas = new Set(conexoes);
   if (conexoesUnicas.size > 2) {
     errors.push(
-      `Aviso: Existem ${conexoesUnicas.size} tipos diferentes de conexões hidráulicas. Isso pode causar incompatibilidade e necessidade de adaptadores.`
+      `Aviso: Existem ${conexoesUnicas.size} tipos diferentes de conexões hidráulicas. Isso pode causar incompatibilidade e necessidade de adaptadores.`,
     );
   }
 
@@ -28,12 +28,12 @@ export function validateConfig(cfg: ProductConfig): ValidationResult {
   cfg.modulos.eletricos.forEach((modulo, index) => {
     if (modulo.tensaoV >= 380 && modulo.fase === "monofásico") {
       errors.push(
-        `Erro no módulo elétrico #${index + 1} "${modulo.nome}": Tensão de ${modulo.tensaoV}V não é compatível com sistema monofásico.`
+        `Erro no módulo elétrico #${index + 1} "${modulo.nome}": Tensão de ${modulo.tensaoV}V não é compatível com sistema monofásico.`,
       );
     }
     if (modulo.tensaoV < 220 && modulo.fase === "trifásico") {
       errors.push(
-        `Aviso no módulo elétrico #${index + 1} "${modulo.nome}": Tensão de ${modulo.tensaoV}V é incomum para sistema trifásico.`
+        `Aviso no módulo elétrico #${index + 1} "${modulo.nome}": Tensão de ${modulo.tensaoV}V é incomum para sistema trifásico.`,
       );
     }
   });
@@ -43,7 +43,7 @@ export function validateConfig(cfg: ProductConfig): ValidationResult {
     const margemSeguranca = modulo.pressaoMaxBar - modulo.pressaoNominalBar;
     if (margemSeguranca < 20) {
       errors.push(
-        `Aviso no módulo hidráulico #${index + 1} "${modulo.nome}": Margem de segurança de pressão muito baixa (${margemSeguranca} bar). Recomendado mínimo de 20 bar.`
+        `Aviso no módulo hidráulico #${index + 1} "${modulo.nome}": Margem de segurança de pressão muito baixa (${margemSeguranca} bar). Recomendado mínimo de 20 bar.`,
       );
     }
   });
@@ -55,7 +55,7 @@ export function validateConfig(cfg: ProductConfig): ValidationResult {
 
   if (toleranciaPercentual > 0.5) {
     errors.push(
-      `Erro: Custo total declarado (R$ ${cfg.custoTotalBRL.toFixed(2)}) difere do calculado pelo BOM (R$ ${custoCalculadoBOM.toFixed(2)}) em ${toleranciaPercentual.toFixed(2)}%. Tolerância máxima: 0.5%.`
+      `Erro: Custo total declarado (R$ ${cfg.custoTotalBRL.toFixed(2)}) difere do calculado pelo BOM (R$ ${custoCalculadoBOM.toFixed(2)}) em ${toleranciaPercentual.toFixed(2)}%. Tolerância máxima: 0.5%.`,
     );
   }
 
@@ -66,7 +66,7 @@ export function validateConfig(cfg: ProductConfig): ValidationResult {
 
   if (cfg.modulos.eletricos.length === 0 && cfg.modulos.hidraulicos.length === 0) {
     errors.push(
-      "Aviso: Configuração não possui componentes elétricos nem hidráulicos. Verifique se está completa."
+      "Aviso: Configuração não possui componentes elétricos nem hidráulicos. Verifique se está completa.",
     );
   }
 
@@ -78,7 +78,7 @@ export function validateConfig(cfg: ProductConfig): ValidationResult {
   // Regra 7: Prazo realista
   if (cfg.prazoEntregaDias > 180) {
     errors.push(
-      `Aviso: Prazo de entrega muito longo (${cfg.prazoEntregaDias} dias). Considere revisar fornecedores ou componentes.`
+      `Aviso: Prazo de entrega muito longo (${cfg.prazoEntregaDias} dias). Considere revisar fornecedores ou componentes.`,
     );
   }
 

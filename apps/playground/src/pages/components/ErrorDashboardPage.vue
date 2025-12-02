@@ -1,6 +1,13 @@
 <script setup lang="ts">
 import { ref } from "vue";
-import { TorqErrorDashboard, TorqCard, TorqSection, TorqBreadcrumb, TorqBtn, errorHandler } from "@torq/ds";
+import {
+  TorqErrorDashboard,
+  TorqCard,
+  TorqSection,
+  TorqBreadcrumb,
+  TorqBtn,
+  errorHandler,
+} from "@torq/ds";
 
 const showDashboard = ref(true);
 
@@ -15,7 +22,7 @@ function generateTestError() {
       {
         source: "TestError",
         action: "generate",
-      }
+      },
     );
   }
 }
@@ -31,23 +38,31 @@ function generateTestError() {
           { label: 'ErrorDashboard' },
         ]"
       />
-      <h1 class="text-4xl font-bold mt-4 mb-2 text-fg">TorqErrorDashboard</h1>
-      <p class="text-lg text-fg-secondary">
-        Dashboard para visualização e gerenciamento de erros do sistema. Exibe erros capturados
-        pelo error handler global com filtros e detalhes.
+      <h1 class="text-fg mt-4 mb-2 text-4xl font-bold">TorqErrorDashboard</h1>
+      <p class="text-fg-secondary text-lg">
+        Dashboard para visualização e gerenciamento de erros do sistema. Exibe erros capturados pelo
+        error handler global com filtros e detalhes.
       </p>
     </TorqSection>
 
     <!-- Uso Básico -->
     <TorqCard>
-      <h2 class="text-2xl font-semibold mb-4 text-fg">Uso Básico</h2>
-      <p class="text-sm text-fg-secondary mb-4">
+      <h2 class="text-fg mb-4 text-2xl font-semibold">Uso Básico</h2>
+      <p class="text-fg-secondary mb-4 text-sm">
         Dashboard que exibe todos os erros capturados pelo sistema. Clique no botão para gerar um
         erro de teste.
       </p>
-      <div class="flex gap-3 mb-4">
-        <TorqBtn variant="danger" @click="generateTestError">Gerar Erro de Teste</TorqBtn>
-        <TorqBtn variant="ghost" @click="showDashboard = !showDashboard">
+      <div class="mb-4 flex gap-3">
+        <TorqBtn
+          variant="danger"
+          @click="generateTestError"
+        >
+          Gerar Erro de Teste
+        </TorqBtn>
+        <TorqBtn
+          variant="ghost"
+          @click="showDashboard = !showDashboard"
+        >
           {{ showDashboard ? "Ocultar" : "Mostrar" }} Dashboard
         </TorqBtn>
       </div>
@@ -56,9 +71,9 @@ function generateTestError() {
 
     <!-- Como Usar -->
     <TorqCard>
-      <h2 class="text-2xl font-semibold mb-4 text-fg">Como Usar</h2>
+      <h2 class="text-fg mb-4 text-2xl font-semibold">Como Usar</h2>
       <div
-        class="bg-[var(--color-gray-900)] dark:bg-[var(--color-gray-950)] rounded-lg p-4 overflow-x-auto"
+        class="overflow-x-auto rounded-lg bg-[var(--color-gray-900)] p-4 dark:bg-[var(--color-gray-950)]"
       >
         <pre class="text-sm text-[var(--color-gray-50)]"><code>&lt;script setup lang="ts"&gt;
 import { ref } from 'vue';
@@ -92,4 +107,3 @@ function generateError() {
     </TorqCard>
   </div>
 </template>
-

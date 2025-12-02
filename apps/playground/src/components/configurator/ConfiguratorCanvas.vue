@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from "vue";
-import type { ProductSchema, AttributeDef } from "@/types/configurator";
+import type { ProductSchema } from "@/types/configurator";
 import { TorqCard } from "@torq/ds";
 import ConfiguratorField from "./ConfiguratorField.vue";
 
@@ -38,7 +38,7 @@ function setValue(compCode: string, attrKey: string, value: unknown): void {
       :key="comp.code"
       class="p-4"
     >
-      <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-3">
+      <h3 class="mb-3 text-lg font-semibold text-gray-900 dark:text-gray-100">
         {{ comp.name }}
       </h3>
       <div class="space-y-3">
@@ -49,7 +49,10 @@ function setValue(compCode: string, attrKey: string, value: unknown): void {
         >
           <label class="text-sm font-medium text-gray-700 dark:text-gray-300">
             {{ a.label }}
-            <span v-if="a.required" class="text-danger-600">*</span>
+            <span
+              v-if="a.required"
+              class="text-danger-600"
+              >*</span>
           </label>
           <ConfiguratorField
             :attr="a"
@@ -67,4 +70,3 @@ function setValue(compCode: string, attrKey: string, value: unknown): void {
     </TorqCard>
   </div>
 </template>
-

@@ -96,7 +96,10 @@ function normalizeSnapshotHtml(html: string): string {
 **Antes (varia entre builds)**:
 
 ```html
-<button data-v-3dfdb3db="" class="...">
+<button
+  data-v-3dfdb3db=""
+  class="..."
+>
   <span data-v-3dfdb3db="">Botão</span>
   <!--v-if-->
 </button>
@@ -105,7 +108,10 @@ function normalizeSnapshotHtml(html: string): string {
 **Depois (normalizado)**:
 
 ```html
-<button data-v-hash="" class="...">
+<button
+  data-v-hash=""
+  class="..."
+>
   <span data-v-hash="">Botão</span>
   <!--v-if-->
 </button>

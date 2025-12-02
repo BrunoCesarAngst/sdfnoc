@@ -29,7 +29,7 @@ export interface UseBreadcrumbReturn {
   clear: () => void;
   fromPath: (
     path: string[],
-    getIcon?: (segment: string, index: number) => string | undefined
+    getIcon?: (segment: string, index: number) => string | undefined,
   ) => void;
   fromTreeNode: (node: TreeNode | null) => void;
   asString: Ref<string>;
@@ -46,7 +46,7 @@ export function useTorqBreadcrumb(options: UseBreadcrumbOptions = {}): UseBreadc
   } = options;
 
   const items = ref<BreadcrumbItem[]>(
-    includeHome ? [{ label: homeLabel, icon: homeIcon, isHome: true }] : []
+    includeHome ? [{ label: homeLabel, icon: homeIcon, isHome: true }] : [],
   );
 
   const asString = computed(() => {
@@ -88,7 +88,7 @@ export function useTorqBreadcrumb(options: UseBreadcrumbOptions = {}): UseBreadc
 
   const fromPath = (
     path: string[],
-    getIcon?: (segment: string, index: number) => string | undefined
+    getIcon?: (segment: string, index: number) => string | undefined,
   ) => {
     const pathItems: BreadcrumbItem[] = path.map((segment, index) => ({
       label: segment,
@@ -148,7 +148,7 @@ export function breadcrumbFromUrl(url: string, options?: UseBreadcrumbOptions): 
 
 export function breadcrumbFromNodes(
   nodes: TreeNode[],
-  options?: UseBreadcrumbOptions
+  options?: UseBreadcrumbOptions,
 ): BreadcrumbItem[] {
   const labelKey = options?.labelKey || "label";
   const iconKey = options?.iconKey || "icon";

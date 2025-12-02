@@ -22,7 +22,7 @@ const props = withDefaults(
     loading: false,
     itemKey: "id",
     dense: false,
-  }
+  },
 );
 
 const emit = defineEmits<{
@@ -72,8 +72,14 @@ function handleRowDbClick(row: unknown) {
     :search-placeholder="searchPlaceholder"
     :dense="dense"
   >
-    <template v-if="$slots.actions" #actions="slotProps">
-      <slot name="actions" v-bind="slotProps" />
+    <template
+      v-if="$slots.actions"
+      #actions="slotProps"
+    >
+      <slot
+        name="actions"
+        v-bind="slotProps"
+      />
     </template>
 
     <TorqDataTable
@@ -84,17 +90,23 @@ function handleRowDbClick(row: unknown) {
       :item-key="itemKey"
       hide-toolbar
       hide-search
-      class="border-x border-b border-border rounded-b-xl overflow-hidden"
+      class="border-border overflow-hidden rounded-b-xl border-x border-b"
       @row-dblclick="handleRowDbClick"
     >
-      <template v-for="(_, name) in slots" #[name]="slotProps">
-        <slot :name="name" v-bind="slotProps" />
+      <template
+        v-for="(_, name) in slots"
+        #[name]="slotProps"
+      >
+        <slot
+          :name="name"
+          v-bind="slotProps"
+        />
       </template>
     </TorqDataTable>
 
     <div
       v-if="!filteredItems.length && !loading"
-      class="py-10 text-center text-sm text-torq-neutral-500"
+      class="text-torq-neutral-500 py-10 text-center text-sm"
       data-testid="torq-table-empty"
     >
       <slot name="empty">Nenhum registro encontrado.</slot>

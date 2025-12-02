@@ -14,9 +14,7 @@ import {
 
 export function useConfigurator(schema: ProductSchema) {
   const restored = restore(schema.id);
-  const state = reactive<ConfigState>(
-    restored ?? initEmptyState(schema)
-  );
+  const state = reactive<ConfigState>(restored ?? initEmptyState(schema));
 
   function recompute() {
     state.errors = [];
@@ -31,9 +29,8 @@ export function useConfigurator(schema: ProductSchema) {
       recompute();
       persist(schema.id, state);
     },
-    { deep: true, immediate: true }
+    { deep: true, immediate: true },
   );
 
   return { state, recompute };
 }
-

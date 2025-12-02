@@ -254,7 +254,7 @@ export const WithComponent: Story = {
         } catch (error) {
           errorHandler.handleNetworkError(
             error instanceof Error ? error : new Error(String(error)),
-            "https://api.example.com/data"
+            "https://api.example.com/data",
           );
         } finally {
           isLoading.value = false;

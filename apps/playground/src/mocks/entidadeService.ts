@@ -68,8 +68,8 @@ export class EntidadeServiceMock implements EntidadeService {
   }
 
   private gerarUuid(): string {
-    if (typeof crypto !== "undefined" && crypto.randomUUID) {
-      return crypto.randomUUID();
+    if (typeof globalThis.crypto !== "undefined" && globalThis.crypto.randomUUID) {
+      return globalThis.crypto.randomUUID();
     }
     const s4 = () =>
       Math.floor((1 + Math.random()) * 0x10000)
@@ -115,7 +115,7 @@ export class EntidadeServiceMock implements EntidadeService {
   }
 
   private encontrarNaArvore(
-    id: number
+    id: number,
   ): { node: Entidade; parent: Entidade | null; index: number } | null {
     const pilha: Array<{ lista: Entidade[]; parent: Entidade | null }> = [
       { lista: this.entidades, parent: null },

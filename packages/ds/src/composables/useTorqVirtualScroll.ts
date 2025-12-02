@@ -25,7 +25,7 @@ export interface UseVirtualScrollState {
 
 export function useTorqVirtualScroll<T = any>(
   flatNodes: Ref<FlatTreeNode<T>[]>,
-  options: UseVirtualScrollOptions
+  options: UseVirtualScrollOptions,
 ): UseVirtualScrollState {
   const { itemHeight, containerHeight, buffer = 5, enabled = true } = options;
 
@@ -38,7 +38,7 @@ export function useTorqVirtualScroll<T = any>(
     const startIndex = Math.max(0, Math.floor(scrollTop.value / itemHeight) - buffer);
     const endIndex = Math.min(
       flatNodes.value.length - 1,
-      Math.ceil((scrollTop.value + containerHeight) / itemHeight) + buffer
+      Math.ceil((scrollTop.value + containerHeight) / itemHeight) + buffer,
     );
 
     return flatNodes.value.slice(startIndex, endIndex + 1);
@@ -81,7 +81,7 @@ export function flattenTree<T = any>(
   getKey: (item: T) => string | number,
   openItems: Set<string | number>,
   level = 0,
-  parent?: FlatTreeNode<T>
+  parent?: FlatTreeNode<T>,
 ): FlatTreeNode<T>[] {
   const result: FlatTreeNode<T>[] = [];
 

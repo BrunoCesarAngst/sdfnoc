@@ -87,7 +87,7 @@ export const produtoService = {
         (p) =>
           p.nome.toLowerCase().includes(filtroLower) ||
           p.descricao.toLowerCase().includes(filtroLower) ||
-          p.categoria.toLowerCase().includes(filtroLower)
+          p.categoria.toLowerCase().includes(filtroLower),
       );
     }
 

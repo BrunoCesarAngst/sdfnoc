@@ -66,7 +66,7 @@ export interface UseTorqCommandPaletteState {
 // ==================== composable ====================
 
 export function useTorqCommandPalette(
-  options: UseTorqCommandPaletteOptions = {}
+  options: UseTorqCommandPaletteOptions = {},
 ): UseTorqCommandPaletteState {
   // ===== estado =====
 
@@ -191,7 +191,7 @@ export function useTorqCommandPalette(
       if (open !== undefined) {
         isOpen.value = open;
       }
-    }
+    },
   );
 
   watch(isOpen, (open) => {

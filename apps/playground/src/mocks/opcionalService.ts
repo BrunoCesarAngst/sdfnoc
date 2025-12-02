@@ -79,14 +79,14 @@ export class OpcionalServiceMock implements OpcionalService {
     });
 
     const atributoBase = atributosMock.some(
-      (attr) => attr.codigoRetorno === `40.${opcional.codigo}`
+      (attr) => attr.codigoRetorno === `40.${opcional.codigo}`,
     );
     if (!atributoBase) {
       throw new Error(`Atributo 40.${opcional.codigo} não encontrado`);
     }
 
     const atributoQuantidade = atributosMock.some(
-      (attr) => attr.codigoRetorno === `80.${opcional.codigo}`
+      (attr) => attr.codigoRetorno === `80.${opcional.codigo}`,
     );
     if (!atributoQuantidade) {
       throw new Error(`Atributo 80.${opcional.codigo} não encontrado`);
@@ -94,7 +94,7 @@ export class OpcionalServiceMock implements OpcionalService {
 
     if (opcional.regraComplemento && opcional.regraComplemento !== "NENHUMA") {
       const atributoComplemento = atributosMock.some(
-        (attr) => attr.codigoRetorno === `329.${opcional.codigo}`
+        (attr) => attr.codigoRetorno === `329.${opcional.codigo}`,
       );
       if (!atributoComplemento) {
         throw new Error(`Atributo 329.${opcional.codigo} não encontrado`);

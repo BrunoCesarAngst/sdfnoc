@@ -130,8 +130,7 @@ export const elevatorSchema: ProductSchema = {
     },
     {
       kind: "compatibility",
-      expr:
-        'get("porta.material") !== "aço pintado" || get("maquina.velocidade") <= 1.75',
+      expr: 'get("porta.material") !== "aço pintado" || get("maquina.velocidade") <= 1.75',
       msg: "Aço pintado só até 1.75 m/s.",
     },
   ],
@@ -143,8 +142,7 @@ export const elevatorSchema: ProductSchema = {
         {
           set: {
             path: "preco.base",
-            expr:
-              " 50000 + (get(\"maquina.capacidade\") * 15) + (get(\"maquina.velocidade\") * 12000) ",
+            expr: ' 50000 + (get("maquina.capacidade") * 15) + (get("maquina.velocidade") * 12000) ',
           },
         },
       ],
@@ -156,8 +154,7 @@ export const elevatorSchema: ProductSchema = {
         {
           set: {
             path: "preco.total",
-            expr:
-              ' get("preco.base") + (get("porta.material") === "inox" ? 8000 : 3000) ',
+            expr: ' get("preco.base") + (get("porta.material") === "inox" ? 8000 : 3000) ',
           },
         },
       ],
@@ -262,8 +259,7 @@ export const ebikeSchema: ProductSchema = {
         {
           set: {
             path: "meta.autonomiaKm",
-            expr:
-              ' Math.round( get("bateria.capacidade") / (get("motor.potencia")/100) ) ',
+            expr: ' Math.round( get("bateria.capacidade") / (get("motor.potencia")/100) ) ',
           },
         },
       ],
@@ -347,8 +343,7 @@ export const fridgeSchema: ProductSchema = {
         {
           set: {
             path: "preco.total",
-            expr:
-              ' 1800 + (get("gabinete.litros") * 3) + (get("compressor.classeEnergetica") === "A" ? 600 : 0) ',
+            expr: ' 1800 + (get("gabinete.litros") * 3) + (get("compressor.classeEnergetica") === "A" ? 600 : 0) ',
           },
         },
       ],
@@ -357,4 +352,3 @@ export const fridgeSchema: ProductSchema = {
 };
 
 export const schemas = [elevatorSchema, ebikeSchema, fridgeSchema];
-

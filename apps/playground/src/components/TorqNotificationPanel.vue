@@ -24,16 +24,16 @@ function handleLimpar() {
 
 <template>
   <aside
-    class="w-full max-w-sm bg-white border border-border rounded-2xl shadow-lg p-4 space-y-4"
+    class="border-border w-full max-w-sm space-y-4 rounded-2xl border bg-white p-4 shadow-lg"
     data-testid="torq-notification-panel"
   >
     <header class="flex items-center justify-between">
       <div>
-        <h2 class="text-base font-semibold text-torq-neutral-900">Notificações</h2>
-        <p class="text-xs text-torq-neutral-500">Atualizações do motor em tempo real</p>
+        <h2 class="text-torq-neutral-900 text-base font-semibold">Notificações</h2>
+        <p class="text-torq-neutral-500 text-xs">Atualizações do motor em tempo real</p>
       </div>
       <button
-        class="text-xs font-medium text-primary-600 hover:text-primary-700"
+        class="text-primary-600 hover:text-primary-700 text-xs font-medium"
         type="button"
         @click="handleLimpar"
       >
@@ -41,34 +41,40 @@ function handleLimpar() {
       </button>
     </header>
 
-    <div v-if="!itens.length" class="text-sm text-torq-neutral-500 py-6 text-center">
+    <div
+      v-if="!itens.length"
+      class="text-torq-neutral-500 py-6 text-center text-sm"
+    >
       Nenhuma atualização pendente.
     </div>
 
-    <ul v-else class="space-y-3">
+    <ul
+      v-else
+      class="space-y-3"
+    >
       <li
         v-for="item in itens"
         :key="item.id"
-        class="border border-border rounded-xl p-3 transition-all duration-150"
+        class="border-border rounded-xl border p-3 transition-all duration-150"
         :class="item.lida ? 'opacity-60' : 'bg-torq-neutral-50'"
       >
-        <div class="flex items-center justify-between text-[11px] text-torq-neutral-500">
+        <div class="text-torq-neutral-500 flex items-center justify-between text-[11px]">
           <span>{{ formatarData(item.evento.dataEvento) }}</span>
           <span>{{ item.evento.usuario }}</span>
         </div>
 
-        <div class="mt-1 text-sm font-semibold text-torq-neutral-900">
+        <div class="text-torq-neutral-900 mt-1 text-sm font-semibold">
           {{ item.evento.tipo }} {{ item.evento.codigo }}
         </div>
 
-        <p class="text-sm text-torq-neutral-600">
+        <p class="text-torq-neutral-600 text-sm">
           {{ item.evento.removendo ? "Removida" : "Atualizada" }} • {{ item.evento.nome }}
         </p>
 
         <div class="mt-2 flex items-center justify-between">
-          <span class="text-xs text-torq-neutral-400">Score {{ item.evento.score }}</span>
+          <span class="text-torq-neutral-400 text-xs">Score {{ item.evento.score }}</span>
           <button
-            class="text-xs font-medium text-primary-600 hover:text-primary-700"
+            class="text-primary-600 hover:text-primary-700 text-xs font-medium"
             type="button"
             @click="handleMarcarComoLida(item.id)"
           >

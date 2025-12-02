@@ -27,62 +27,98 @@ const passwordSchema = z.string().min(8, "Senha deve ter no mínimo 8 caracteres
           { label: 'TextField' },
         ]"
       />
-      <h1 class="text-4xl font-bold mt-4 mb-2 text-fg">TorqTextField</h1>
-      <p class="text-lg text-fg-secondary">
+      <h1 class="text-fg mt-4 mb-2 text-4xl font-bold">TorqTextField</h1>
+      <p class="text-fg-secondary text-lg">
         Campo de texto avançado com validação, máscaras e feedback visual completo.
       </p>
     </TorqSection>
 
     <TorqCard>
-      <h2 class="text-2xl font-semibold mb-4 text-fg">Uso Básico</h2>
-      <p class="text-sm text-fg-secondary mb-4">
+      <h2 class="text-fg mb-4 text-2xl font-semibold">Uso Básico</h2>
+      <p class="text-fg-secondary mb-4 text-sm">
         Digite nos campos abaixo para ver o valor atualizado em tempo real.
       </p>
-      <div class="space-y-4 max-w-md">
-        <TorqTextField v-model="name" label="Nome completo" hint="Digite seu nome completo" />
-        <TorqTextField v-model="email" label="Email" type="email" required />
+      <div class="max-w-md space-y-4">
+        <TorqTextField
+          v-model="name"
+          label="Nome completo"
+          hint="Digite seu nome completo"
+        />
+        <TorqTextField
+          v-model="email"
+          label="Email"
+          type="email"
+          required
+        />
       </div>
-      <div v-if="name || email" class="mt-4 p-3 bg-bg-secondary rounded-lg">
-        <p class="text-sm text-fg">
+      <div
+        v-if="name || email"
+        class="bg-bg-secondary mt-4 rounded-lg p-3"
+      >
+        <p class="text-fg text-sm">
           <strong>Valores digitados:</strong>
         </p>
-        <p class="text-sm text-fg-secondary mt-1">
-          Nome: <span class="font-mono text-primary-600 dark:text-primary-400">{{ name || "(vazio)" }}</span>
+        <p class="text-fg-secondary mt-1 text-sm">
+          Nome:
+          <span class="text-primary-600 dark:text-primary-400 font-mono">{{
+            name || "(vazio)"
+          }}</span>
         </p>
-        <p class="text-sm text-fg-secondary">
-          Email: <span class="font-mono text-primary-600 dark:text-primary-400">{{ email || "(vazio)" }}</span>
+        <p class="text-fg-secondary text-sm">
+          Email:
+          <span class="text-primary-600 dark:text-primary-400 font-mono">{{
+            email || "(vazio)"
+          }}</span>
         </p>
       </div>
     </TorqCard>
 
     <TorqCard>
-      <h2 class="text-2xl font-semibold mb-4 text-fg">Com Máscara</h2>
-      <p class="text-sm text-fg-secondary mb-4">
-        Campos com máscara para formatação automática de dados. Digite números e veja a formatação automática.
+      <h2 class="text-fg mb-4 text-2xl font-semibold">Com Máscara</h2>
+      <p class="text-fg-secondary mb-4 text-sm">
+        Campos com máscara para formatação automática de dados. Digite números e veja a formatação
+        automática.
       </p>
-      <div class="space-y-4 max-w-md">
-        <TorqTextField v-model="phone" label="Telefone" mask="(##) #####-####" />
-        <TorqTextField v-model="cpf" label="CPF" mask="###.###.###-##" />
+      <div class="max-w-md space-y-4">
+        <TorqTextField
+          v-model="phone"
+          label="Telefone"
+          mask="(##) #####-####"
+        />
+        <TorqTextField
+          v-model="cpf"
+          label="CPF"
+          mask="###.###.###-##"
+        />
       </div>
-      <div v-if="phone || cpf" class="mt-4 p-3 bg-bg-secondary rounded-lg">
-        <p class="text-sm text-fg">
+      <div
+        v-if="phone || cpf"
+        class="bg-bg-secondary mt-4 rounded-lg p-3"
+      >
+        <p class="text-fg text-sm">
           <strong>Valores formatados:</strong>
         </p>
-        <p class="text-sm text-fg-secondary mt-1">
-          Telefone: <span class="font-mono text-primary-600 dark:text-primary-400">{{ phone || "(vazio)" }}</span>
+        <p class="text-fg-secondary mt-1 text-sm">
+          Telefone:
+          <span class="text-primary-600 dark:text-primary-400 font-mono">{{
+            phone || "(vazio)"
+          }}</span>
         </p>
-        <p class="text-sm text-fg-secondary">
-          CPF: <span class="font-mono text-primary-600 dark:text-primary-400">{{ cpf || "(vazio)" }}</span>
+        <p class="text-fg-secondary text-sm">
+          CPF:
+          <span class="text-primary-600 dark:text-primary-400 font-mono">{{
+            cpf || "(vazio)"
+          }}</span>
         </p>
       </div>
     </TorqCard>
 
     <TorqCard>
-      <h2 class="text-2xl font-semibold mb-4 text-fg">Com Validação</h2>
-      <p class="text-sm text-fg-secondary mb-4">
+      <h2 class="text-fg mb-4 text-2xl font-semibold">Com Validação</h2>
+      <p class="text-fg-secondary mb-4 text-sm">
         Campos com validação em tempo real usando Zod schema e feedback visual.
       </p>
-      <div class="space-y-4 max-w-md">
+      <div class="max-w-md space-y-4">
         <TorqTextField
           v-model="email"
           label="Email"
@@ -108,20 +144,38 @@ const passwordSchema = z.string().min(8, "Senha deve ter no mínimo 8 caracteres
     </TorqCard>
 
     <TorqCard>
-      <h2 class="text-2xl font-semibold mb-4 text-fg">Estados e Variantes</h2>
-      <p class="text-sm text-fg-secondary mb-4">Diferentes estados e variantes do campo.</p>
-      <div class="space-y-4 max-w-md">
-        <TorqTextField v-model="name" label="Normal" hint="Campo normal" />
-        <TorqTextField v-model="name" label="Desabilitado" disabled hint="Campo desabilitado" />
-        <TorqTextField v-model="name" label="Somente Leitura" readonly hint="Campo somente leitura" />
-        <TorqTextField v-model="description" label="Descrição" hint="Campo de texto longo" />
+      <h2 class="text-fg mb-4 text-2xl font-semibold">Estados e Variantes</h2>
+      <p class="text-fg-secondary mb-4 text-sm">Diferentes estados e variantes do campo.</p>
+      <div class="max-w-md space-y-4">
+        <TorqTextField
+          v-model="name"
+          label="Normal"
+          hint="Campo normal"
+        />
+        <TorqTextField
+          v-model="name"
+          label="Desabilitado"
+          disabled
+          hint="Campo desabilitado"
+        />
+        <TorqTextField
+          v-model="name"
+          label="Somente Leitura"
+          readonly
+          hint="Campo somente leitura"
+        />
+        <TorqTextField
+          v-model="description"
+          label="Descrição"
+          hint="Campo de texto longo"
+        />
       </div>
     </TorqCard>
 
     <TorqCard>
-      <h2 class="text-2xl font-semibold mb-4 text-fg">Como Usar</h2>
+      <h2 class="text-fg mb-4 text-2xl font-semibold">Como Usar</h2>
       <div
-        class="bg-[var(--color-gray-900)] dark:bg-[var(--color-gray-950)] rounded-lg p-4 overflow-x-auto"
+        class="overflow-x-auto rounded-lg bg-[var(--color-gray-900)] p-4 dark:bg-[var(--color-gray-950)]"
       >
         <pre
           class="text-sm text-[var(--color-gray-50)]"

@@ -21,7 +21,7 @@ const lastResult = ref<string>("");
 async function showYesNoDialog() {
   const result = await confirmDialog.abrirGeneralDialog(
     "Esta ação não pode ser desfeita. Deseja continuar?",
-    "Confirmação Importante"
+    "Confirmação Importante",
   );
   lastResult.value = result === true ? "Sim" : result === false ? "Não" : "Cancelado";
 }
@@ -29,16 +29,13 @@ async function showYesNoDialog() {
 async function showOkCancelDialog() {
   const result = await confirmDialog.abrirOkCancelarDialog(
     "Deseja salvar as alterações antes de sair?",
-    "Salvar Alterações"
+    "Salvar Alterações",
   );
   lastResult.value = result === true ? "OK" : result === false ? "Cancelar" : "Fechado";
 }
 
 async function showOkOnlyDialog() {
-  const result = await confirmDialog.abrirOkDialog(
-    "Operação concluída com sucesso!",
-    "Sucesso"
-  );
+  const result = await confirmDialog.abrirOkDialog("Operação concluída com sucesso!", "Sucesso");
   lastResult.value = result === true ? "OK" : "Fechado";
 }
 
@@ -73,35 +70,48 @@ function handleCancelar() {
           { label: 'ConfirmDialog' },
         ]"
       />
-      <h1 class="text-4xl font-bold mt-4 mb-2 text-fg">TorqConfirmDialog</h1>
-      <p class="text-lg text-fg-secondary">
-        Diálogo de confirmação com diferentes tipos de ações. Ideal para confirmar ações críticas
-        ou exibir mensagens importantes.
+      <h1 class="text-fg mt-4 mb-2 text-4xl font-bold">TorqConfirmDialog</h1>
+      <p class="text-fg-secondary text-lg">
+        Diálogo de confirmação com diferentes tipos de ações. Ideal para confirmar ações críticas ou
+        exibir mensagens importantes.
       </p>
     </TorqSection>
 
     <!-- Usando Composable -->
     <TorqCard>
-      <h2 class="text-2xl font-semibold mb-4 text-fg">Usando Composable (Recomendado)</h2>
-      <p class="text-sm text-fg-secondary mb-4">
-        Use o composable <code class="px-1 py-0.5 bg-bg-secondary rounded">useTorqConfirmDialog</code> para
-        gerenciar diálogos de forma reativa.
+      <h2 class="text-fg mb-4 text-2xl font-semibold">Usando Composable (Recomendado)</h2>
+      <p class="text-fg-secondary mb-4 text-sm">
+        Use o composable
+        <code class="bg-bg-secondary rounded px-1 py-0.5">useTorqConfirmDialog</code> para gerenciar
+        diálogos de forma reativa.
       </p>
       <div class="flex flex-wrap gap-3">
-        <TorqBtn variant="primary" @click="showYesNoDialog">
+        <TorqBtn
+          variant="primary"
+          @click="showYesNoDialog"
+        >
           Diálogo Sim/Não
         </TorqBtn>
-        <TorqBtn variant="warning" @click="showOkCancelDialog">
+        <TorqBtn
+          variant="warning"
+          @click="showOkCancelDialog"
+        >
           Diálogo OK/Cancelar
         </TorqBtn>
-        <TorqBtn variant="success" @click="showOkOnlyDialog">
+        <TorqBtn
+          variant="success"
+          @click="showOkOnlyDialog"
+        >
           Diálogo Somente OK
         </TorqBtn>
       </div>
-      <div v-if="lastResult" class="mt-4 p-3 bg-bg-secondary rounded-lg">
-        <p class="text-sm text-fg">
+      <div
+        v-if="lastResult"
+        class="bg-bg-secondary mt-4 rounded-lg p-3"
+      >
+        <p class="text-fg text-sm">
           <strong>Última resposta:</strong>
-          <span class="ml-2 font-mono text-primary-600 dark:text-primary-400">
+          <span class="text-primary-600 dark:text-primary-400 ml-2 font-mono">
             {{ lastResult }}
           </span>
         </p>
@@ -110,11 +120,17 @@ function handleCancelar() {
 
     <!-- Diálogo Sim/Não -->
     <TorqCard>
-      <h2 class="text-2xl font-semibold mb-4 text-fg">Diálogo Sim/Não</h2>
-      <p class="text-sm text-fg-secondary mb-4">
+      <h2 class="text-fg mb-4 text-2xl font-semibold">Diálogo Sim/Não</h2>
+      <p class="text-fg-secondary mb-4 text-sm">
         Diálogo com botões "Sim" e "Não" para confirmações binárias.
       </p>
-      <TorqBtn variant="primary" @click="showDialog = true; dialogType = 'simNao'">
+      <TorqBtn
+        variant="primary"
+        @click="
+          showDialog = true;
+          dialogType = 'simNao';
+        "
+      >
         Abrir Diálogo Sim/Não
       </TorqBtn>
       <TorqConfirmDialog
@@ -129,11 +145,17 @@ function handleCancelar() {
 
     <!-- Diálogo OK/Cancelar -->
     <TorqCard>
-      <h2 class="text-2xl font-semibold mb-4 text-fg">Diálogo OK/Cancelar</h2>
-      <p class="text-sm text-fg-secondary mb-4">
+      <h2 class="text-fg mb-4 text-2xl font-semibold">Diálogo OK/Cancelar</h2>
+      <p class="text-fg-secondary mb-4 text-sm">
         Diálogo com botões "OK" e "Cancelar" para ações que podem ser canceladas.
       </p>
-      <TorqBtn variant="warning" @click="showDialog = true; dialogType = 'okCancelar'">
+      <TorqBtn
+        variant="warning"
+        @click="
+          showDialog = true;
+          dialogType = 'okCancelar';
+        "
+      >
         Abrir Diálogo OK/Cancelar
       </TorqBtn>
       <TorqConfirmDialog
@@ -148,11 +170,17 @@ function handleCancelar() {
 
     <!-- Diálogo Somente OK -->
     <TorqCard>
-      <h2 class="text-2xl font-semibold mb-4 text-fg">Diálogo Somente OK</h2>
-      <p class="text-sm text-fg-secondary mb-4">
+      <h2 class="text-fg mb-4 text-2xl font-semibold">Diálogo Somente OK</h2>
+      <p class="text-fg-secondary mb-4 text-sm">
         Diálogo informativo com apenas botão "OK" para exibir mensagens.
       </p>
-      <TorqBtn variant="success" @click="showDialog = true; dialogType = 'somenteOk'">
+      <TorqBtn
+        variant="success"
+        @click="
+          showDialog = true;
+          dialogType = 'somenteOk';
+        "
+      >
         Abrir Diálogo Somente OK
       </TorqBtn>
       <TorqConfirmDialog
@@ -166,9 +194,9 @@ function handleCancelar() {
 
     <!-- Como Usar -->
     <TorqCard>
-      <h2 class="text-2xl font-semibold mb-4 text-fg">Como Usar</h2>
+      <h2 class="text-fg mb-4 text-2xl font-semibold">Como Usar</h2>
       <div
-        class="bg-[var(--color-gray-900)] dark:bg-[var(--color-gray-950)] rounded-lg p-4 overflow-x-auto"
+        class="overflow-x-auto rounded-lg bg-[var(--color-gray-900)] p-4 dark:bg-[var(--color-gray-950)]"
       >
         <pre class="text-sm text-[var(--color-gray-50)]"><code>&lt;script setup lang="ts"&gt;
 import { ref } from 'vue';
@@ -214,4 +242,3 @@ function handleSim() {
     </TorqCard>
   </div>
 </template>
-

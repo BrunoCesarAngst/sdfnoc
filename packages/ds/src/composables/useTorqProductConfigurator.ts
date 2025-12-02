@@ -65,7 +65,7 @@ export interface UseTorqProductConfiguratorReturn {
  * Composable para gerenciar configurador de produto
  */
 export function useTorqProductConfigurator(
-  options: UseTorqProductConfiguratorOptions
+  options: UseTorqProductConfiguratorOptions,
 ): UseTorqProductConfiguratorReturn {
   const {
     steps,
@@ -284,7 +284,7 @@ export function useTorqProductConfigurator(
       if (!validation.valid) {
         notifications.error(
           `Etapa possui erros de validação: ${validation.errors.join(", ")}`,
-          "Validação"
+          "Validação",
         );
         return;
       }
@@ -321,7 +321,7 @@ export function useTorqProductConfigurator(
     if (!validation.valid) {
       notifications.error(
         `Configuração possui erros: ${validation.errors.join(", ")}`,
-        "Erro ao salvar"
+        "Erro ao salvar",
       );
       return;
     }
@@ -337,7 +337,7 @@ export function useTorqProductConfigurator(
     } catch (error) {
       notifications.error(
         error instanceof Error ? error.message : "Erro ao salvar configuração",
-        "Erro"
+        "Erro",
       );
     }
   };
@@ -407,7 +407,7 @@ export function useTorqProductConfigurator(
     () => {
       calculateTotals();
     },
-    { deep: true }
+    { deep: true },
   );
 
   return {

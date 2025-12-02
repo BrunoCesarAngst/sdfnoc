@@ -586,7 +586,7 @@ export const DeleteConfirmationExample: Story = {
         if (!d) throw new Error("Dialog not found");
         return d;
       },
-      { timeout: 3000 }
+      { timeout: 3000 },
     );
     await expect(dialog).toBeInTheDocument();
     await expect(dialog).toBeVisible();
@@ -598,7 +598,7 @@ export const DeleteConfirmationExample: Story = {
         if (!btn) throw new Error("Sim button not found");
         return btn;
       },
-      { timeout: 3000 }
+      { timeout: 3000 },
     );
     await expect(simButton).toBeInTheDocument();
     await expect(simButton).toBeVisible();

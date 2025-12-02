@@ -91,7 +91,11 @@ function handleClick(event: MouseEvent): void {
       data-testid="torq-toolbar-button"
       @click="handleClick"
     >
-      <TorqIcon :icon="icon" :size="20" :color="iconColor" />
+      <TorqIcon
+        :icon="icon"
+        :size="20"
+        :color="iconColor"
+      />
     </TorqBtn>
   </div>
 </template>

@@ -97,8 +97,8 @@ stop_service() {
       if pkill -f "turbo dev --filter=@torq/playground" 2>/dev/null || \
          pkill -f "turbo.*--filter=@torq/playground" 2>/dev/null; then
         success "$service_name parado usando pkill (turbo)"
-      elif pkill -f "pnpm.*dev.*playground" 2>/dev/null || \
-           pkill -f "pnpm.*--filter.*playground" 2>/dev/null; then
+      elif pkill -f "pnpm dev .*playground" 2>/dev/null || \
+           pkill -f "pnpm.*--filter.*@torq/playground" 2>/dev/null; then
         success "$service_name parado usando pkill (pnpm)"
       elif pkill -f "vite.*5173" 2>/dev/null; then
         success "$service_name parado usando pkill (vite)"
@@ -137,7 +137,7 @@ stop_service() {
         # Padrões específicos para forçar parada
         pkill -9 -f "turbo dev --filter=@torq/playground" 2>/dev/null || true
         pkill -9 -f "turbo.*--filter=@torq/playground" 2>/dev/null || true
-        pkill -9 -f "pnpm.*dev.*playground" 2>/dev/null || true
+        pkill -9 -f "pnpm dev .*playground" 2>/dev/null || true
         pkill -9 -f "vite.*5173" 2>/dev/null || true
         ;;
       storybook)
@@ -189,8 +189,8 @@ fi
 # Também tentar parar usando pkill com padrões específicos
 # Usar padrões exatos para evitar matar processos não relacionados (ex: pnpm install @torq/dashboard)
 if pkill -f "turbo dev --filter=@torq/ds" 2>/dev/null || \
-   pkill -f "turbo.*--filter=@torq/ds" 2>/dev/null || \
-   pkill -f "pnpm.*dev.*@torq/ds" 2>/dev/null; then
+   pkill -f "turbo.*--filter=@torq/ds[^a-z]" 2>/dev/null || \
+   pkill -f "pnpm dev .*@torq/ds[^a-z]" 2>/dev/null; then
   success "ds-watch parado usando pkill"
 fi
 

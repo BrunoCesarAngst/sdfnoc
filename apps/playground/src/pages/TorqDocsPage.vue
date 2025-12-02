@@ -5,8 +5,8 @@ import { TorqCard, TorqSection, TorqDivider } from "@torq/ds";
 <template>
   <div class="space-y-6">
     <TorqSection>
-      <h1 class="text-3xl font-bold text-fg">Playground Torq</h1>
-      <p class="text-lg text-fg-secondary max-w-3xl">
+      <h1 class="text-fg text-3xl font-bold">Playground Torq</h1>
+      <p class="text-fg-secondary max-w-3xl text-lg">
         Este guia resume como o playground replica os fluxos dos módulos Engineering e Rules Editor.
         Cada tela está conectada a serviços mockados que validam JSONs estruturados e disparam
         notificações, permitindo testar front-end e regras sem depender de um backend real.
@@ -14,14 +14,14 @@ import { TorqCard, TorqSection, TorqDivider } from "@torq/ds";
     </TorqSection>
 
     <TorqCard class="space-y-4 p-6">
-      <h2 class="text-2xl font-semibold text-fg">Modelagem de Dados</h2>
-      <p class="text-sm text-fg-secondary">
+      <h2 class="text-fg text-2xl font-semibold">Modelagem de Dados</h2>
+      <p class="text-fg-secondary text-sm">
         As interfaces em
-        <code class="font-mono text-xs bg-bg-secondary px-1 py-0.5 rounded">src/types</code>
+        <code class="bg-bg-secondary rounded px-1 py-0.5 font-mono text-xs">src/types</code>
         espelham os JSONs consumidos pelos serviços Grails. Isso garante interoperabilidade entre o
         mock e a futura API.
       </p>
-      <ul class="list-disc list-inside text-sm text-fg-secondary space-y-1">
+      <ul class="text-fg-secondary list-inside list-disc space-y-1 text-sm">
         <li><strong>Opcional</strong>: valida atributos 40/80/329 antes de salvar.</li>
         <li><strong>Serviço</strong>: mantém filiais vinculadas e permite múltiplos idiomas.</li>
         <li><strong>Entidade</strong>: árvore com tabs para atributos, tabelas e regras.</li>
@@ -33,10 +33,10 @@ import { TorqCard, TorqSection, TorqDivider } from "@torq/ds";
     </TorqCard>
 
     <TorqCard class="space-y-4 p-6">
-      <h2 class="text-2xl font-semibold text-fg">Serviços Mockados</h2>
-      <p class="text-sm text-fg-secondary">
+      <h2 class="text-fg text-2xl font-semibold">Serviços Mockados</h2>
+      <p class="text-fg-secondary text-sm">
         Os mocks em
-        <code class="font-mono text-xs bg-bg-secondary px-1 py-0.5 rounded">src/mocks</code> expõem
+        <code class="bg-bg-secondary rounded px-1 py-0.5 font-mono text-xs">src/mocks</code> expõem
         os mesmos métodos que o backend: <code class="font-mono text-xs">listar</code>,
         <code class="font-mono text-xs">buscarPorId</code>,
         <code class="font-mono text-xs">salvar</code> e
@@ -44,7 +44,7 @@ import { TorqCard, TorqSection, TorqDivider } from "@torq/ds";
         <em>delay</em> artificial e validações para simular respostas reais.
       </p>
       <TorqDivider />
-      <p class="text-sm text-fg-secondary">
+      <p class="text-fg-secondary text-sm">
         O <code class="font-mono text-xs">motorEventBus</code> replica o evento
         <code class="font-mono text-xs">AtualizacaoMotor</code>. Ao excluir uma regra, a store de
         notificações adiciona um cartão ao painel lateral.
@@ -52,8 +52,8 @@ import { TorqCard, TorqSection, TorqDivider } from "@torq/ds";
     </TorqCard>
 
     <TorqCard class="space-y-4 p-6">
-      <h2 class="text-2xl font-semibold text-fg">Componentes Compostos</h2>
-      <ul class="list-disc list-inside text-sm text-fg-secondary space-y-1">
+      <h2 class="text-fg text-2xl font-semibold">Componentes Compostos</h2>
+      <ul class="text-fg-secondary list-inside list-disc space-y-1 text-sm">
         <li>
           <strong>TorqToolbarCard</strong>: Toolbar + Card com slots para ações, ícone e busca.
         </li>
@@ -73,8 +73,8 @@ import { TorqCard, TorqSection, TorqDivider } from "@torq/ds";
     </TorqCard>
 
     <TorqCard class="space-y-4 p-6">
-      <h2 class="text-2xl font-semibold text-fg">Fluxos Implementados</h2>
-      <ol class="list-decimal list-inside text-sm text-fg-secondary space-y-2">
+      <h2 class="text-fg text-2xl font-semibold">Fluxos Implementados</h2>
+      <ol class="text-fg-secondary list-inside list-decimal space-y-2 text-sm">
         <li>
           <strong>Entidades</strong>: árvore navegável &rarr; tabs de edição &rarr; salvar com
           feedback.
@@ -88,7 +88,7 @@ import { TorqCard, TorqSection, TorqDivider } from "@torq/ds";
           e remoção com evento.
         </li>
       </ol>
-      <p class="text-xs text-fg-tertiary">
+      <p class="text-fg-tertiary text-xs">
         Todos os fluxos utilizam Pinia para sincronizar estado com o mock. A troca para uma API real
         exige apenas substituir as classes em <code class="font-mono">src/mocks</code> por chamadas
         HTTP.

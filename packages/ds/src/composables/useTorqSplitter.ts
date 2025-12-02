@@ -1,3 +1,4 @@
+/* global TouchEvent */
 import { ref, onMounted, onUnmounted, type Ref } from "vue";
 
 export type SplitterOrientation = "horizontal" | "vertical";
@@ -50,7 +51,7 @@ export interface UseTorqSplitterReturn {
 
 export function useTorqSplitter(
   props: UseTorqSplitterProps,
-  emit: (event: string, ...args: unknown[]) => void
+  emit: (event: string, ...args: unknown[]) => void,
 ): UseTorqSplitterReturn {
   const containerRef = ref<HTMLElement | null>(null);
   const isResizing = ref(false);

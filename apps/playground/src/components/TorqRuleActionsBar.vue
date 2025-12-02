@@ -18,7 +18,7 @@ const props = withDefaults(
     shortcutsHint: "Ctrl + S para salvar, Ctrl + D para remover linha, Ctrl + F para buscar",
     disableVersionAnterior: false,
     disableVersionAtual: false,
-  }
+  },
 );
 
 const emit = defineEmits<{
@@ -65,7 +65,7 @@ onBeforeUnmount(() => {
 <template>
   <div
     ref="containerRef"
-    class="flex flex-wrap items-center gap-2 rounded-2xl border border-border bg-white px-4 py-3 shadow-sm"
+    class="border-border flex flex-wrap items-center gap-2 rounded-2xl border bg-white px-4 py-3 shadow-sm"
   >
     <TorqBtn
       size="lg"
@@ -74,7 +74,10 @@ onBeforeUnmount(() => {
       :disabled="!props.canSave"
       @click="$emit('save')"
     >
-      <TorqIcon name="mdi-content-save-check" class="mr-2" />
+      <TorqIcon
+        name="mdi-content-save-check"
+        class="mr-2"
+      />
       Salvar
     </TorqBtn>
 
@@ -83,34 +86,41 @@ onBeforeUnmount(() => {
         size="lg"
         variant="secondary"
         :disabled="props.loading"
-        class="pl-3 pr-10"
+        class="pr-10 pl-3"
         @click.stop="alternarMenu"
       >
-        <TorqIcon name="mdi-source-branch-sync" class="mr-2" />
+        <TorqIcon
+          name="mdi-source-branch-sync"
+          class="mr-2"
+        />
         Carregar versão
         <TorqIcon
           name="mdi-menu-down"
-          class="absolute right-3 top-1/2 -translate-y-1/2 text-lg text-fg-tertiary"
+          class="text-fg-tertiary absolute top-1/2 right-3 -translate-y-1/2 text-lg"
         />
       </TorqBtn>
 
       <transition name="fade">
         <div
           v-if="menuAberto"
-          class="absolute z-20 mt-2 w-56 rounded-xl border border-border bg-surface shadow-lg"
+          class="border-border bg-surface absolute z-20 mt-2 w-56 rounded-xl border shadow-lg"
         >
           <button
             type="button"
-            class="flex w-full items-center justify-between px-4 py-3 text-sm text-fg-primary hover:bg-surface-hover disabled:text-fg-disabled disabled:hover:bg-transparent"
+            class="text-fg-primary hover:bg-surface-hover disabled:text-fg-disabled flex w-full items-center justify-between px-4 py-3 text-sm disabled:hover:bg-transparent"
             :disabled="props.disableVersionAnterior"
             @click="carregarVersao('anterior')"
           >
             Versão anterior
-            <TorqIcon v-if="props.disableVersionAnterior" name="mdi-lock" size="sm" />
+            <TorqIcon
+              v-if="props.disableVersionAnterior"
+              name="mdi-lock"
+              size="sm"
+            />
           </button>
           <button
             type="button"
-            class="flex w-full items-center justify-between border-t border-border px-4 py-3 text-sm text-fg-primary hover:bg-surface-hover disabled:text-fg-disabled disabled:hover:bg-transparent"
+            class="border-border text-fg-primary hover:bg-surface-hover disabled:text-fg-disabled flex w-full items-center justify-between border-t px-4 py-3 text-sm disabled:hover:bg-transparent"
             :disabled="props.disableVersionAtual"
             @click="carregarVersao('atual')"
           >
@@ -133,7 +143,10 @@ onBeforeUnmount(() => {
       class="text-sm"
       @click="$emit('new-instruction')"
     >
-      <TorqIcon name="mdi-content-save-plus-outline" class="mr-2" />
+      <TorqIcon
+        name="mdi-content-save-plus-outline"
+        class="mr-2"
+      />
       Nova instrução
     </TorqBtn>
 
@@ -148,14 +161,17 @@ onBeforeUnmount(() => {
         @blur="tooltipAberto = false"
         @click="$emit('show-shortcuts')"
       >
-        <TorqIcon name="mdi-lightbulb-outline" class="mr-2" />
+        <TorqIcon
+          name="mdi-lightbulb-outline"
+          class="mr-2"
+        />
         Atalhos
       </TorqBtn>
 
       <transition name="fade">
         <div
           v-if="tooltipAberto"
-          class="absolute left-1/2 z-10 mt-2 w-64 -translate-x-1/2 rounded-xl border border-border bg-neutral-900 px-4 py-3 text-xs text-white shadow-xl"
+          class="border-border absolute left-1/2 z-10 mt-2 w-64 -translate-x-1/2 rounded-xl border bg-neutral-900 px-4 py-3 text-xs text-white shadow-xl"
         >
           <p class="mb-1 font-semibold text-neutral-100">Dicas rápidas</p>
           <p class="leading-relaxed text-neutral-200">

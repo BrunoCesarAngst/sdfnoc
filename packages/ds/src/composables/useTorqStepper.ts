@@ -57,7 +57,7 @@ export interface UseTorqStepperReturn {
 
 export function useTorqStepper(
   props: UseTorqStepperProps,
-  emit: (event: string, ...args: unknown[]) => void
+  emit: (event: string, ...args: unknown[]) => void,
 ): UseTorqStepperReturn {
   const passoHabilitadoLocal = ref(props.passoHabilitado ?? true);
   const currentStep = ref(props.modelValue);
@@ -67,7 +67,7 @@ export function useTorqStepper(
     () => props.passoHabilitado,
     (val) => {
       passoHabilitadoLocal.value = val ?? true;
-    }
+    },
   );
 
   // Observar mudanças no modelo
@@ -75,7 +75,7 @@ export function useTorqStepper(
     () => props.modelValue,
     (val) => {
       currentStep.value = val;
-    }
+    },
   );
 
   // Verificar se pode avançar

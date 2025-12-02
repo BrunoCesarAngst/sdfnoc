@@ -18,15 +18,14 @@ Editor de JSON acessível, utilizando os componentes do Design System Torq (Tool
 
 ## Uso Básico
 
-\
-````vue
+\`\`\`vue
 <TorqJsonEditor
   v-model="conteudo"
   label="Conteúdo JSON"
   hint="Cole um JSON válido para validar e formatar"
   :indent="2"
 />
-````
+\`\`\`
 `;
 
 const meta: Meta<typeof TorqJsonEditor> = {

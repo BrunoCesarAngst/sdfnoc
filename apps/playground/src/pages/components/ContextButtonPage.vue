@@ -16,8 +16,8 @@ const showButton = ref(true);
           { label: 'ContextButton' },
         ]"
       />
-      <h1 class="text-4xl font-bold mt-4 mb-2 text-fg">TorqContextButton</h1>
-      <p class="text-lg text-fg-secondary">
+      <h1 class="text-fg mt-4 mb-2 text-4xl font-bold">TorqContextButton</h1>
+      <p class="text-fg-secondary text-lg">
         Botão para abrir contexto no Rules Editor. Ideal para integração com sistemas de regras e
         configuração.
       </p>
@@ -25,16 +25,19 @@ const showButton = ref(true);
 
     <!-- Uso Básico -->
     <TorqCard>
-      <h2 class="text-2xl font-semibold mb-4 text-fg">Uso Básico</h2>
-      <p class="text-sm text-fg-secondary mb-4">
+      <h2 class="text-fg mb-4 text-2xl font-semibold">Uso Básico</h2>
+      <p class="text-fg-secondary mb-4 text-sm">
         Botão de contexto que abre o Rules Editor em uma nova aba com o contexto especificado.
       </p>
       <div class="flex items-center gap-4">
-        <TorqContextButton :value="contextId" :mostrar="showButton" />
-        <div class="p-3 bg-bg-secondary rounded-lg">
-          <p class="text-sm text-fg">
+        <TorqContextButton
+          :value="contextId"
+          :mostrar="showButton"
+        />
+        <div class="bg-bg-secondary rounded-lg p-3">
+          <p class="text-fg text-sm">
             <strong>ID do Contexto:</strong>
-            <span class="ml-2 font-mono text-primary-600 dark:text-primary-400">
+            <span class="text-primary-600 dark:text-primary-400 ml-2 font-mono">
               {{ contextId }}
             </span>
           </p>
@@ -44,8 +47,8 @@ const showButton = ref(true);
 
     <!-- Sem Contexto -->
     <TorqCard>
-      <h2 class="text-2xl font-semibold mb-4 text-fg">Sem Contexto (Desabilitado)</h2>
-      <p class="text-sm text-fg-secondary mb-4">
+      <h2 class="text-fg mb-4 text-2xl font-semibold">Sem Contexto (Desabilitado)</h2>
+      <p class="text-fg-secondary mb-4 text-sm">
         Quando não há valor de contexto, o botão aparece em vermelho (danger) indicando que não há
         contexto disponível.
       </p>
@@ -54,22 +57,28 @@ const showButton = ref(true);
 
     <!-- Controle de Visibilidade -->
     <TorqCard>
-      <h2 class="text-2xl font-semibold mb-4 text-fg">Controle de Visibilidade</h2>
-      <p class="text-sm text-fg-secondary mb-4">
-        Use a propriedade <code class="px-1 py-0.5 bg-bg-secondary rounded">mostrar</code> para
+      <h2 class="text-fg mb-4 text-2xl font-semibold">Controle de Visibilidade</h2>
+      <p class="text-fg-secondary mb-4 text-sm">
+        Use a propriedade <code class="bg-bg-secondary rounded px-1 py-0.5">mostrar</code> para
         controlar a visibilidade do botão baseado em permissões.
       </p>
       <div class="space-y-4">
         <div class="flex items-center gap-4">
-          <TorqContextButton :value="contextId" :mostrar="showButton" />
-          <TorqBtn variant="primary" @click="showButton = !showButton">
+          <TorqContextButton
+            :value="contextId"
+            :mostrar="showButton"
+          />
+          <TorqBtn
+            variant="primary"
+            @click="showButton = !showButton"
+          >
             {{ showButton ? "Ocultar" : "Mostrar" }} Botão
           </TorqBtn>
         </div>
-        <div class="p-3 bg-bg-secondary rounded-lg">
-          <p class="text-sm text-fg">
+        <div class="bg-bg-secondary rounded-lg p-3">
+          <p class="text-fg text-sm">
             <strong>Botão visível:</strong>
-            <span class="ml-2 font-mono text-primary-600 dark:text-primary-400">
+            <span class="text-primary-600 dark:text-primary-400 ml-2 font-mono">
               {{ showButton ? "Sim" : "Não" }}
             </span>
           </p>
@@ -79,9 +88,9 @@ const showButton = ref(true);
 
     <!-- Como Usar -->
     <TorqCard>
-      <h2 class="text-2xl font-semibold mb-4 text-fg">Como Usar</h2>
+      <h2 class="text-fg mb-4 text-2xl font-semibold">Como Usar</h2>
       <div
-        class="bg-[var(--color-gray-900)] dark:bg-[var(--color-gray-950)] rounded-lg p-4 overflow-x-auto"
+        class="overflow-x-auto rounded-lg bg-[var(--color-gray-900)] p-4 dark:bg-[var(--color-gray-950)]"
       >
         <pre class="text-sm text-[var(--color-gray-50)]"><code>&lt;script setup lang="ts"&gt;
 import { ref } from 'vue';
@@ -105,4 +114,3 @@ const showButton = ref(true);
     </TorqCard>
   </div>
 </template>
-

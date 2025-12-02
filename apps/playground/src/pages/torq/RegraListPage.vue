@@ -38,7 +38,7 @@ watch(
       regraStore.selecionarPorCodigo(Number(codigo));
     }
   },
-  { immediate: true }
+  { immediate: true },
 );
 
 const carregando = computed(() => regraStore.carregando);
@@ -83,7 +83,13 @@ async function removerSelecionada() {
     @row-dblclick="handleAbrir"
   >
     <template #actions>
-      <TorqBtn variant="primary" size="lg" @click="handleNova">Nova regra</TorqBtn>
+      <TorqBtn
+        variant="primary"
+        size="lg"
+        @click="handleNova"
+      >
+        Nova regra
+      </TorqBtn>
     </template>
 
     <template #cell-desabilitada="{ value }">
@@ -96,8 +102,18 @@ async function removerSelecionada() {
 
     <template #cell-acoes="{ row }">
       <div class="flex items-center gap-2">
-        <TorqBtn variant="secondary" size="sm" @click="handleAbrir(row)"> Editar </TorqBtn>
-        <TorqBtn variant="ghost" size="sm" @click="solicitarExclusao(row as Regra)">
+        <TorqBtn
+          variant="secondary"
+          size="sm"
+          @click="handleAbrir(row)"
+        >
+          Editar
+        </TorqBtn>
+        <TorqBtn
+          variant="ghost"
+          size="sm"
+          @click="solicitarExclusao(row as Regra)"
+        >
           Remover
         </TorqBtn>
       </div>
@@ -114,7 +130,7 @@ async function removerSelecionada() {
     :loading="carregando"
     @confirm="removerSelecionada"
   >
-    <p class="text-sm text-fg-secondary">
+    <p class="text-fg-secondary text-sm">
       {{ regraSelecionada?.codigo }} - {{ regraSelecionada?.nome }}
     </p>
   </TorqDialogWrapper>

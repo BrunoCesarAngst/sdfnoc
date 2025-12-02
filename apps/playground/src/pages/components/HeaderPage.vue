@@ -5,7 +5,6 @@ import {
   TorqCard,
   TorqSection,
   TorqBreadcrumb,
-  TorqBtn,
   type TorqHeaderNavigationItem,
 } from "@torq/ds";
 
@@ -35,8 +34,8 @@ const simpleNavItems: TorqHeaderNavigationItem[] = [
           { label: 'Header' },
         ]"
       />
-      <h1 class="text-4xl font-bold mt-4 mb-2 text-fg">TorqHeader</h1>
-      <p class="text-lg text-fg-secondary">
+      <h1 class="text-fg mt-4 mb-2 text-4xl font-bold">TorqHeader</h1>
+      <p class="text-fg-secondary text-lg">
         Cabeçalho da aplicação com navegação, busca e controle de tema. Componente principal para
         estruturar o topo da aplicação.
       </p>
@@ -44,31 +43,31 @@ const simpleNavItems: TorqHeaderNavigationItem[] = [
 
     <!-- Uso Básico -->
     <TorqCard>
-      <h2 class="text-2xl font-semibold mb-4 text-fg">Uso Básico</h2>
-      <p class="text-sm text-fg-secondary mb-4">
+      <h2 class="text-fg mb-4 text-2xl font-semibold">Uso Básico</h2>
+      <p class="text-fg-secondary mb-4 text-sm">
         Header completo com nome da aplicação, navegação e busca.
       </p>
-      <div class="border border-border rounded-lg overflow-hidden">
+      <div class="border-border overflow-hidden rounded-lg border">
         <TorqHeader
+          v-model:search-term="searchTerm"
           app-name="Torq Design System"
           app-subtitle="Sistema de Design Completo"
           :navigation-items="navigationItems"
           :active-navigation-id="activeNavId"
           :show-search="true"
-          v-model:search-term="searchTerm"
           @navigation-click="(item) => (activeNavId = item.id)"
         />
       </div>
-      <div class="mt-4 p-3 bg-bg-secondary rounded-lg">
-        <p class="text-sm text-fg">
+      <div class="bg-bg-secondary mt-4 rounded-lg p-3">
+        <p class="text-fg text-sm">
           <strong>Termo de busca:</strong>
-          <span class="ml-2 font-mono text-primary-600 dark:text-primary-400">
+          <span class="text-primary-600 dark:text-primary-400 ml-2 font-mono">
             {{ searchTerm || "(vazio)" }}
           </span>
         </p>
-        <p class="text-sm text-fg mt-1">
+        <p class="text-fg mt-1 text-sm">
           <strong>Navegação ativa:</strong>
-          <span class="ml-2 font-mono text-success-600 dark:text-success-400">
+          <span class="text-success-600 dark:text-success-400 ml-2 font-mono">
             {{ activeNavId }}
           </span>
         </p>
@@ -77,11 +76,9 @@ const simpleNavItems: TorqHeaderNavigationItem[] = [
 
     <!-- Com Logo -->
     <TorqCard>
-      <h2 class="text-2xl font-semibold mb-4 text-fg">Com Logo</h2>
-      <p class="text-sm text-fg-secondary mb-4">
-        Header com logo personalizado.
-      </p>
-      <div class="border border-border rounded-lg overflow-hidden">
+      <h2 class="text-fg mb-4 text-2xl font-semibold">Com Logo</h2>
+      <p class="text-fg-secondary mb-4 text-sm">Header com logo personalizado.</p>
+      <div class="border-border overflow-hidden rounded-lg border">
         <TorqHeader
           app-name="Minha Aplicação"
           :logo="{ src: '/logo.svg', alt: 'Logo' }"
@@ -94,11 +91,9 @@ const simpleNavItems: TorqHeaderNavigationItem[] = [
 
     <!-- Sem Busca -->
     <TorqCard>
-      <h2 class="text-2xl font-semibold mb-4 text-fg">Sem Busca</h2>
-      <p class="text-sm text-fg-secondary mb-4">
-        Header sem campo de busca, apenas navegação.
-      </p>
-      <div class="border border-border rounded-lg overflow-hidden">
+      <h2 class="text-fg mb-4 text-2xl font-semibold">Sem Busca</h2>
+      <p class="text-fg-secondary mb-4 text-sm">Header sem campo de busca, apenas navegação.</p>
+      <div class="border-border overflow-hidden rounded-lg border">
         <TorqHeader
           app-name="Aplicação Simples"
           :navigation-items="simpleNavItems"
@@ -111,11 +106,9 @@ const simpleNavItems: TorqHeaderNavigationItem[] = [
 
     <!-- Sem Toggle de Tema -->
     <TorqCard>
-      <h2 class="text-2xl font-semibold mb-4 text-fg">Sem Toggle de Tema</h2>
-      <p class="text-sm text-fg-secondary mb-4">
-        Header sem o botão de alternância de tema.
-      </p>
-      <div class="border border-border rounded-lg overflow-hidden">
+      <h2 class="text-fg mb-4 text-2xl font-semibold">Sem Toggle de Tema</h2>
+      <p class="text-fg-secondary mb-4 text-sm">Header sem o botão de alternância de tema.</p>
+      <div class="border-border overflow-hidden rounded-lg border">
         <TorqHeader
           app-name="Aplicação"
           :navigation-items="simpleNavItems"
@@ -128,9 +121,9 @@ const simpleNavItems: TorqHeaderNavigationItem[] = [
 
     <!-- Como Usar -->
     <TorqCard>
-      <h2 class="text-2xl font-semibold mb-4 text-fg">Como Usar</h2>
+      <h2 class="text-fg mb-4 text-2xl font-semibold">Como Usar</h2>
       <div
-        class="bg-[var(--color-gray-900)] dark:bg-[var(--color-gray-950)] rounded-lg p-4 overflow-x-auto"
+        class="overflow-x-auto rounded-lg bg-[var(--color-gray-900)] p-4 dark:bg-[var(--color-gray-950)]"
       >
         <pre class="text-sm text-[var(--color-gray-50)]"><code>&lt;script setup lang="ts"&gt;
 import { ref } from 'vue';
@@ -159,4 +152,3 @@ const navigationItems: TorqHeaderNavigationItem[] = [
     </TorqCard>
   </div>
 </template>
-

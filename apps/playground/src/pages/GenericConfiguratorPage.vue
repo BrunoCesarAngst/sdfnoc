@@ -11,7 +11,7 @@ import ProposalSummary from "@/components/configurator/ProposalSummary.vue";
 const schemaId = ref(schemas[0].id);
 
 const schema = computed<ProductSchema>(
-  () => schemas.find((s) => s.id === schemaId.value) as ProductSchema
+  () => schemas.find((s) => s.id === schemaId.value) as ProductSchema,
 );
 
 const { state } = useConfigurator(schema.value);
@@ -22,16 +22,17 @@ watch(
   () => {
     const newStore = useConfigurator(schema.value);
     Object.assign(state, newStore.state);
-  }
+  },
 );
 
 const schemaOptions = computed(() =>
-  schemas.map((s: ProductSchema) => ({ value: s.id, label: s.name }))
+  schemas.map((s: ProductSchema) => ({ value: s.id, label: s.name })),
 );
 
 const selectedSchemaOption = computed({
   get: () =>
-    schemaOptions.value.find((o: { value: string; label: string }) => o.value === schemaId.value) || null,
+    schemaOptions.value.find((o: { value: string; label: string }) => o.value === schemaId.value) ||
+    null,
   set: (val: { value: string; label: string } | null) => {
     if (val) {
       schemaId.value = val.value;
@@ -41,9 +42,9 @@ const selectedSchemaOption = computed({
 </script>
 
 <template>
-  <main class="min-h-screen p-4 md:p-8 bg-gray-50 dark:bg-gray-900">
-    <div class="max-w-7xl mx-auto space-y-6">
-      <header class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+  <main class="min-h-screen bg-gray-50 p-4 md:p-8 dark:bg-gray-900">
+    <div class="mx-auto max-w-7xl space-y-6">
+      <header class="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
         <h1 class="text-2xl font-bold text-gray-900 dark:text-gray-100">
           Playground do Configurador Genérico
         </h1>
@@ -68,9 +69,11 @@ const selectedSchemaOption = computed({
 
       <div class="grid gap-4 md:grid-cols-2">
         <ConstraintPanel :errors="state.errors" />
-        <ProposalSummary :schema="schema" :state="state" />
+        <ProposalSummary
+          :schema="schema"
+          :state="state"
+        />
       </div>
     </div>
   </main>
 </template>
-

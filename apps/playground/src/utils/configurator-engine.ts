@@ -3,7 +3,7 @@
  * Funções utilitárias para avaliação de expressões, validação de constraints, aplicação de regras e persistência
  */
 
-import type { Constraint, ProductSchema, Rule, ConfigState, ConfigError } from "@/types/configurator";
+import type { ProductSchema, Rule, ConfigState, ConfigError } from "@/types/configurator";
 
 // ==================== Helpers de Path ====================
 
@@ -20,6 +20,7 @@ export function get(state: Record<string, unknown>, path: string): unknown {
 
 export function set(state: Record<string, unknown>, path: string, value: unknown): void {
   const parts = path.split(".");
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   let cur: any = state;
 
   for (let i = 0; i < parts.length - 1; i++) {
@@ -38,7 +39,7 @@ export function set(state: Record<string, unknown>, path: string, value: unknown
 function safeEvalBoolean(expr: string, state: Record<string, unknown>): boolean {
   try {
     // Limita o escopo a get, state e Math.
-    // eslint-disable-next-line no-new-func
+
     const fn = new Function("get", "state", "Math", `return Boolean(${expr});`);
     return !!fn(get, state, Math);
   } catch {
@@ -48,7 +49,6 @@ function safeEvalBoolean(expr: string, state: Record<string, unknown>): boolean 
 
 function safeEvalAny(expr: string, state: Record<string, unknown>): unknown {
   try {
-    // eslint-disable-next-line no-new-func
     const fn = new Function("get", "state", "Math", `return (${expr});`);
     return fn(get, state, Math);
   } catch {
@@ -121,9 +121,7 @@ export function initEmptyState(schema: ProductSchema): ConfigState {
   for (const comp of schema.components) {
     for (const a of comp.attributes) {
       const key = `${comp.code}.${a.key}`;
-      values[key] =
-        a.default ??
-        (a.type === "number" ? 0 : a.type === "boolean" ? false : "");
+      values[key] = a.default ?? (a.type === "number" ? 0 : a.type === "boolean" ? false : "");
     }
   }
 
@@ -145,4 +143,3 @@ export function restore(schemaId: string): ConfigState | null {
     return null;
   }
 }
-

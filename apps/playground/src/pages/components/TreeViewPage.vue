@@ -39,14 +39,14 @@ const treeData = [
           { label: 'TreeView' },
         ]"
       />
-      <h1 class="text-4xl font-bold mt-4 mb-2 text-fg">TorqTreeView</h1>
-      <p class="text-lg text-fg-secondary">
+      <h1 class="text-fg mt-4 mb-2 text-4xl font-bold">TorqTreeView</h1>
+      <p class="text-fg-secondary text-lg">
         Visualização em árvore para estruturas hierárquicas de dados.
       </p>
     </TorqSection>
 
     <TorqCard>
-      <h2 class="text-2xl font-semibold mb-4 text-fg">Uso Básico</h2>
+      <h2 class="text-fg mb-4 text-2xl font-semibold">Uso Básico</h2>
       <div class="max-w-md">
         <TorqTreeView
           :items="treeData"
@@ -58,9 +58,9 @@ const treeData = [
     </TorqCard>
 
     <TorqCard>
-      <h2 class="text-2xl font-semibold mb-4 text-fg">Como Usar</h2>
+      <h2 class="text-fg mb-4 text-2xl font-semibold">Como Usar</h2>
       <div
-        class="bg-[var(--color-gray-900)] dark:bg-[var(--color-gray-950)] rounded-lg p-4 overflow-x-auto"
+        class="overflow-x-auto rounded-lg bg-[var(--color-gray-900)] p-4 dark:bg-[var(--color-gray-950)]"
       >
         <pre class="text-sm text-[var(--color-gray-50)]"><code>&lt;script setup lang="ts"&gt;
 import { TorqTreeView } from '@torq/ds';

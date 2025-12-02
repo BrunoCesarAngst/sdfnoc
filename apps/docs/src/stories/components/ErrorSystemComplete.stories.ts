@@ -97,7 +97,7 @@ export const CompleteExample: Story = {
         setTimeout(() => {
           errorHandler.handleNetworkError(
             new Error("Connection timeout"),
-            "https://api.example.com/data"
+            "https://api.example.com/data",
           );
         }, 1500);
 

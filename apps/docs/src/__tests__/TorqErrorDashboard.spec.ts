@@ -63,7 +63,7 @@ describe("TorqErrorDashboard", () => {
     errorHandler.handleComponentError(
       new Error("Erro de teste 1"), // Mesmo erro para agrupar
       "TestComponent",
-      "render"
+      "render",
     );
     errorHandler.handleComponentError(new Error("Erro diferente"), "TestComponent", "render");
 
@@ -105,7 +105,7 @@ describe("TorqErrorDashboard", () => {
     errorHandler.handleComponentError(
       new Error("Erro específico para busca"),
       "TestComponent",
-      "render"
+      "render",
     );
 
     const wrapper = mount(TorqErrorDashboard, {

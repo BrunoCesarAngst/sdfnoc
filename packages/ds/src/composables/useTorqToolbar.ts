@@ -152,7 +152,7 @@ export interface UseTorqToolbarSearchReturn {
 }
 
 export function useTorqToolbarSearch(
-  options: UseTorqToolbarSearchOptions = {}
+  options: UseTorqToolbarSearchOptions = {},
 ): UseTorqToolbarSearchReturn {
   const { initialQuery = "", onSearch, debounce = 300, minLength = 0 } = options;
 
@@ -239,7 +239,7 @@ export interface UseTorqToolbarActionsReturn {
 }
 
 export function useTorqToolbarActions(
-  options: UseTorqToolbarActionsOptions = {}
+  options: UseTorqToolbarActionsOptions = {},
 ): UseTorqToolbarActionsReturn {
   const { initialActions = [], maxVisible = Infinity } = options;
 

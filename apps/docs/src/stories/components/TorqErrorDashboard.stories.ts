@@ -38,16 +38,16 @@ export const Default: Story = {
         errorHandler.handleValidationError(
           new Error("Email validation failed"),
           "email",
-          "invalid@"
+          "invalid@",
         );
         errorHandler.handleComponentError(
           new Error("Component initialization failed"),
           "TestComponent",
-          "initialize"
+          "initialize",
         );
         errorHandler.handleNetworkError(
           new Error("Network request failed"),
-          "https://api.example.com/data"
+          "https://api.example.com/data",
         );
         errorHandler.handleUnknownError(new Error("Unexpected error occurred"));
       };
@@ -102,7 +102,7 @@ export const WithFiltering: Story = {
           errorHandler.handleValidationError(
             new Error(`Validation error ${i + 1}`),
             `field${i}`,
-            "invalid"
+            "invalid",
           );
         }
 
@@ -113,7 +113,7 @@ export const WithFiltering: Story = {
         for (let i = 0; i < 2; i++) {
           errorHandler.handleNetworkError(
             new Error(`Network error ${i + 1}`),
-            `https://api${i}.example.com`
+            `https://api${i}.example.com`,
           );
         }
       };
@@ -159,16 +159,16 @@ export const WithSearch: Story = {
         errorHandler.handleValidationError(
           new Error("Email format is invalid"),
           "email",
-          "test@invalid"
+          "test@invalid",
         );
         errorHandler.handleComponentError(
           new Error("Failed to load user data"),
           "UserProfile",
-          "loadData"
+          "loadData",
         );
         errorHandler.handleNetworkError(
           new Error("API endpoint not found"),
-          "https://api.example.com/users"
+          "https://api.example.com/users",
         );
       };
 

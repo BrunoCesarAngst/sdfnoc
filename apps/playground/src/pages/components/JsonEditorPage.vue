@@ -18,7 +18,7 @@ const editorValue = ref(`{
 }`);
 
 const wrapValue = ref(
-  '{"descricao":"Esse exemplo demonstra a quebra automática de linhas quando wrapLines está ativado."}'
+  '{"descricao":"Esse exemplo demonstra a quebra automática de linhas quando wrapLines está ativado."}',
 );
 const readonlyValue = ref(`{
   "versao": "1.0.0",
@@ -72,16 +72,16 @@ const statusChip = computed(() => {
           { label: 'JSON Editor' },
         ]"
       />
-      <h1 class="text-4xl font-bold mt-4 mb-2 text-fg">TorqJsonEditor</h1>
-      <p class="text-lg text-fg-secondary">
+      <h1 class="text-fg mt-4 mb-2 text-4xl font-bold">TorqJsonEditor</h1>
+      <p class="text-fg-secondary text-lg">
         Editor de JSON com validação automática, formatação padronizada e ações integradas. Ideal
         para payloads de regras, webhooks ou logs estruturados.
       </p>
     </TorqSection>
 
     <TorqCard>
-      <h2 class="text-2xl font-semibold text-fg mb-4">Exemplo interativo</h2>
-      <p class="text-sm text-fg-secondary mb-4">
+      <h2 class="text-fg mb-4 text-2xl font-semibold">Exemplo interativo</h2>
+      <p class="text-fg-secondary mb-4 text-sm">
         Digite, cole ou ajuste o JSON abaixo para testar validação, formatação e cópia. O chip
         acompanha o estado retornado pelos eventos
         <code class="font-mono text-xs">validation-success</code> e
@@ -98,9 +98,16 @@ const statusChip = computed(() => {
         @validation-error="handleValidationError"
       />
 
-      <div class="flex items-center gap-2 mt-4">
-        <TorqChip :variant="statusChip.variant" size="sm">
-          <TorqIcon :icon="statusChip.icon" size="14" class="mr-1" />
+      <div class="mt-4 flex items-center gap-2">
+        <TorqChip
+          :variant="statusChip.variant"
+          size="sm"
+        >
+          <TorqIcon
+            :icon="statusChip.icon"
+            size="14"
+            class="mr-1"
+          />
           {{ statusChip.label }}
         </TorqChip>
       </div>
@@ -109,8 +116,8 @@ const statusChip = computed(() => {
     <div class="grid gap-6 lg:grid-cols-2">
       <TorqCard class="space-y-4">
         <div>
-          <h2 class="text-xl font-semibold text-fg">Wrap e sem numeração</h2>
-          <p class="text-sm text-fg-secondary">
+          <h2 class="text-fg text-xl font-semibold">Wrap e sem numeração</h2>
+          <p class="text-fg-secondary text-sm">
             Ative a quebra de linhas para visualizar textos longos e remova a coluna de números
             quando desejar economizar espaço horizontal.
           </p>
@@ -127,8 +134,8 @@ const statusChip = computed(() => {
 
       <TorqCard class="space-y-4">
         <div>
-          <h2 class="text-xl font-semibold text-fg">Somente leitura</h2>
-          <p class="text-sm text-fg-secondary">
+          <h2 class="text-fg text-xl font-semibold">Somente leitura</h2>
+          <p class="text-fg-secondary text-sm">
             Utilize o modo read-only para exibir payloads retornados pelo motor, logs capturados ou
             histórico de alterações.
           </p>
@@ -144,8 +151,8 @@ const statusChip = computed(() => {
     </div>
 
     <TorqCard>
-      <h2 class="text-2xl font-semibold text-fg mb-3">Boas práticas</h2>
-      <ul class="list-disc list-inside text-sm text-fg-secondary space-y-2">
+      <h2 class="text-fg mb-3 text-2xl font-semibold">Boas práticas</h2>
+      <ul class="text-fg-secondary list-inside list-disc space-y-2 text-sm">
         <li>Padronize a indentação ao salvar para garantir diffs limpos em versionamento.</li>
         <li>
           Valide o JSON antes de enviar para o backend e exiba mensagens amigáveis ao usuário.

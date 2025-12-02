@@ -335,7 +335,7 @@ export function useTorqTabs(options: UseTorqTabsOptions = {}): UseTorqTabsReturn
  */
 export function createTabsFromItems<T>(
   items: T[],
-  mapFn: (item: T, index: number) => TabItem
+  mapFn: (item: T, index: number) => TabItem,
 ): TabItem[] {
   return items.map(mapFn);
 }

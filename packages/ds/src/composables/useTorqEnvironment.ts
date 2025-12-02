@@ -28,7 +28,7 @@ export interface UseTorqEnvironmentReturn {
  * Composable para detectar e trabalhar com ambientes (QA, produção, desenvolvimento)
  */
 export function useTorqEnvironment(
-  options: UseTorqEnvironmentOptions = {}
+  options: UseTorqEnvironmentOptions = {},
 ): UseTorqEnvironmentReturn {
   const {
     qaUrl = "https://rules-editor-qa.br.tkelevator.com",
@@ -51,7 +51,7 @@ export function useTorqEnvironment(
 
     // Verificar se é produção
     const isProductionDomain = productionDomains.some((domain) =>
-      href.includes(domain.toLowerCase())
+      href.includes(domain.toLowerCase()),
     );
     if (isProductionDomain) {
       return "production";

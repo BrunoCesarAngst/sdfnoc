@@ -246,7 +246,7 @@ function validateStringSize(str, context = "string") {
   const size = Buffer.byteLength(str, "utf8");
   if (size > MAX_STRING_LENGTH) {
     throw new Error(
-      `❌ ${context} excede o tamanho máximo permitido (${(size / 1024 / 1024).toFixed(2)}MB > ${(MAX_STRING_LENGTH / 1024 / 1024).toFixed(2)}MB)`
+      `❌ ${context} excede o tamanho máximo permitido (${(size / 1024 / 1024).toFixed(2)}MB > ${(MAX_STRING_LENGTH / 1024 / 1024).toFixed(2)}MB)`,
     );
   }
   return size;
@@ -440,7 +440,7 @@ async function generateSafelist() {
         const stats = await stat(filePath);
         if (stats.size > MAX_FILE_SIZE) {
           console.warn(
-            `⚠️  Arquivo ${file} muito grande (${(stats.size / 1024 / 1024).toFixed(2)}MB), pulando...`
+            `⚠️  Arquivo ${file} muito grande (${(stats.size / 1024 / 1024).toFixed(2)}MB), pulando...`,
           );
           continue;
         }
@@ -466,7 +466,7 @@ async function generateSafelist() {
 
     console.log(`\n✅ Generated ${safelist.length} classes total`);
     console.log(
-      `   (${SAFELIST_REQUIRED.length} required + ${safelist.length - SAFELIST_REQUIRED.length} from components)\n`
+      `   (${SAFELIST_REQUIRED.length} required + ${safelist.length - SAFELIST_REQUIRED.length} from components)\n`,
     );
 
     // Valida tamanho da safelist
@@ -571,7 +571,7 @@ async function updateTailwindConfig(configPath, safelistPath) {
       const stats = await stat(configPath);
       if (stats.size > MAX_FILE_SIZE) {
         console.warn(
-          `⚠️  Arquivo ${configPath} muito grande (${(stats.size / 1024 / 1024).toFixed(2)}MB), recriando...`
+          `⚠️  Arquivo ${configPath} muito grande (${(stats.size / 1024 / 1024).toFixed(2)}MB), recriando...`,
         );
         return await recreateTailwindConfig(configPath, safelistPath);
       }

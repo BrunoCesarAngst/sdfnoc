@@ -120,7 +120,7 @@ export function useTorqCrudList(options: UseTorqCrudListOptions): UseTorqCrudLis
     // Esta função deve ser substituída pela implementação real
     // Por exemplo, usando axios ou fetch
     throw new Error(
-      "fetchItems não implementado. Forneça uma função customizada ou use uma implementação padrão."
+      "fetchItems não implementado. Forneça uma função customizada ou use uma implementação padrão.",
     );
   };
 

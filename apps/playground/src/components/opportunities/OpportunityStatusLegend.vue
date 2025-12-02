@@ -9,7 +9,7 @@ interface Props {
   compact?: boolean;
 }
 
-const props = withDefaults(defineProps<Props>(), {
+withDefaults(defineProps<Props>(), {
   compact: false,
 });
 
@@ -23,10 +23,7 @@ const legendItems = [
 
 <template>
   <div
-    :class="[
-      'flex items-center gap-4 flex-wrap',
-      compact ? 'text-xs' : '',
-    ]"
+    :class="['flex flex-wrap items-center gap-4', compact ? 'text-xs' : '']"
     data-testid="opportunity-status-legend"
   >
     <div
@@ -34,11 +31,13 @@ const legendItems = [
       :key="item.color"
       class="flex items-center gap-2"
     >
-      <OpportunityStatusDot :color="item.color" :size="compact ? 'sm' : 'md'" />
-      <span :class="compact ? 'text-xs text-fg-secondary' : 'text-sm text-fg'">
+      <OpportunityStatusDot
+        :color="item.color"
+        :size="compact ? 'sm' : 'md'"
+      />
+      <span :class="compact ? 'text-fg-secondary text-xs' : 'text-fg text-sm'">
         {{ item.label }}
       </span>
     </div>
   </div>
 </template>
-

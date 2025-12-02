@@ -74,13 +74,23 @@ async function removerSelecionado() {
       @row-dblclick="handleEditar"
     >
       <template #actions>
-        <TorqBtn variant="primary" size="lg" @click="handleNovo">Novo opcional</TorqBtn>
+        <TorqBtn
+          variant="primary"
+          size="lg"
+          @click="handleNovo"
+        >
+          Novo opcional
+        </TorqBtn>
       </template>
 
       <template #empty>
         <div class="space-y-3">
-          <p class="text-sm text-fg-secondary">Nenhum opcional encontrado.</p>
-          <TorqBtn variant="primary" size="md" @click="handleNovo">
+          <p class="text-fg-secondary text-sm">Nenhum opcional encontrado.</p>
+          <TorqBtn
+            variant="primary"
+            size="md"
+            @click="handleNovo"
+          >
             Adicionar primeiro opcional
           </TorqBtn>
         </div>
@@ -96,15 +106,28 @@ async function removerSelecionado() {
 
       <template #cell-acoes="{ row }">
         <div class="flex items-center gap-2">
-          <TorqBtn variant="secondary" size="sm" @click="handleEditar(row)"> Editar </TorqBtn>
-          <TorqBtn variant="ghost" size="sm" @click="solicitarExclusao(row as Opcional)">
+          <TorqBtn
+            variant="secondary"
+            size="sm"
+            @click="handleEditar(row)"
+          >
+            Editar
+          </TorqBtn>
+          <TorqBtn
+            variant="ghost"
+            size="sm"
+            @click="solicitarExclusao(row as Opcional)"
+          >
             Remover
           </TorqBtn>
         </div>
       </template>
     </TorqTable>
 
-    <div v-if="erro" class="p-4 rounded-xl bg-danger-50 border border-danger-200 text-danger-700">
+    <div
+      v-if="erro"
+      class="bg-danger-50 border-danger-200 text-danger-700 rounded-xl border p-4"
+    >
       {{ erro }}
     </div>
   </div>
@@ -119,7 +142,7 @@ async function removerSelecionado() {
     :loading="carregando"
     @confirm="removerSelecionado"
   >
-    <p class="text-sm text-fg-secondary">
+    <p class="text-fg-secondary text-sm">
       {{ opcionalSelecionado?.nome }}
     </p>
   </TorqDialogWrapper>

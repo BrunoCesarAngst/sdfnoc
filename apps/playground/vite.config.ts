@@ -4,7 +4,7 @@ import { existsSync, readdirSync, unlinkSync, watch } from "fs";
 import { dirname, resolve } from "path";
 import { visualizer } from "rollup-plugin-visualizer";
 import { fileURLToPath } from "url";
-import type { Plugin } from "vite";
+import type { ModuleNode, Plugin } from "vite";
 import { defineConfig } from "vite";
 
 // resolve __dirname para es modules
@@ -218,7 +218,7 @@ function watchDebug(): Plugin {
       };
 
       // Hook adicional: quando o Vite processa uma mudança
-      server.middlewares.use((req, res, next) => {
+      server.middlewares.use((_req, _res, next) => {
         // Isso ajuda a garantir que mudanças sejam processadas
         next();
       });
@@ -361,7 +361,7 @@ function watchDSPackages(): Plugin {
 
           // invalida todos os módulos que importam @torq/ds
           const modules = Array.from(server.moduleGraph.urlToModuleMap.values());
-          const modulesToInvalidate = new Set();
+          const modulesToInvalidate = new Set<ModuleNode>();
 
           for (const module of modules) {
             if (
@@ -597,13 +597,9 @@ export default defineConfig({
       clientPort: process.env.VITE_HMR_CLIENT_PORT
         ? parseInt(process.env.VITE_HMR_CLIENT_PORT)
         : undefined,
-      // clientHost: em container remoto, sempre usar localhost (port forwarding do VS Code)
-      // Em outros ambientes, detecta automaticamente baseado na URL do navegador
-      // IMPORTANTE: Se VITE_HMR_CLIENT_HOST estiver definido, usar; senão, detectar container
-      clientHost: process.env.VITE_HMR_CLIENT_HOST || (isRemoteContainer ? "localhost" : undefined),
       // Timeout para conexões HMR (evita erros 504)
       timeout: 30000, // 30 segundos
-    },
+    } as any,
     // middleware para melhorar hot reload
     middlewareMode: false,
     // fs serve - permite servir arquivos fora da raiz do projeto (útil para monorepo)

@@ -45,7 +45,8 @@ Componente de alerta para exibir mensagens importantes ao usuário com diferente
   },
   argTypes: {
     variant: {
-      description: "Variante visual do alerta. Cada variante possui cores e ícones específicos baseados nos tokens do Design System.",
+      description:
+        "Variante visual do alerta. Cada variante possui cores e ícones específicos baseados nos tokens do Design System.",
       table: {
         type: {
           summary: "info | success | warning | error",
@@ -60,7 +61,8 @@ Componente de alerta para exibir mensagens importantes ao usuário com diferente
       },
     },
     closable: {
-      description: "Se verdadeiro, exibe um botão de fechar no canto superior direito do alerta. Emite o evento 'close' quando clicado.",
+      description:
+        "Se verdadeiro, exibe um botão de fechar no canto superior direito do alerta. Emite o evento 'close' quando clicado.",
       table: {
         type: {
           summary: "boolean",
@@ -118,7 +120,8 @@ export const Info: Story = {
     setup() {
       return { args };
     },
-    template: '<TorqAlert v-bind="args">Esta é uma mensagem informativa para comunicar informações gerais ao usuário.</TorqAlert>',
+    template:
+      '<TorqAlert v-bind="args">Esta é uma mensagem informativa para comunicar informações gerais ao usuário.</TorqAlert>',
   }),
   play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
     const element =
@@ -144,7 +147,8 @@ export const Success: Story = {
     setup() {
       return { args };
     },
-    template: '<TorqAlert v-bind="args">Operação realizada com sucesso! Use para confirmar ações bem-sucedidas.</TorqAlert>',
+    template:
+      '<TorqAlert v-bind="args">Operação realizada com sucesso! Use para confirmar ações bem-sucedidas.</TorqAlert>',
   }),
   play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
     const element =
@@ -170,7 +174,8 @@ export const Warning: Story = {
     setup() {
       return { args };
     },
-    template: '<TorqAlert v-bind="args">Atenção: Esta ação requer confirmação. Use para alertar sobre possíveis problemas.</TorqAlert>',
+    template:
+      '<TorqAlert v-bind="args">Atenção: Esta ação requer confirmação. Use para alertar sobre possíveis problemas.</TorqAlert>',
   }),
   play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
     const element =
@@ -198,7 +203,8 @@ export const Error: Story = {
     setup() {
       return { args };
     },
-    template: '<TorqAlert v-bind="args">Ocorreu um erro ao processar a solicitação. Use para comunicar erros e falhas.</TorqAlert>',
+    template:
+      '<TorqAlert v-bind="args">Ocorreu um erro ao processar a solicitação. Use para comunicar erros e falhas.</TorqAlert>',
   }),
   play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
     const element =
@@ -255,7 +261,8 @@ export const Closable: Story = {
     setup() {
       return { args };
     },
-    template: '<TorqAlert v-bind="args">Esta mensagem pode ser fechada clicando no botão X no canto superior direito.</TorqAlert>',
+    template:
+      '<TorqAlert v-bind="args">Esta mensagem pode ser fechada clicando no botão X no canto superior direito.</TorqAlert>',
   }),
   play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
     const element =
@@ -347,8 +354,12 @@ export const WithActions: Story = {
   }),
   play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.getByText("Nova funcionalidade disponível! Clique para saber mais.")).toBeInTheDocument();
-    await expect(canvas.getByText("Sua sessão expirará em 5 minutos. Deseja estender?")).toBeInTheDocument();
+    await expect(
+      canvas.getByText("Nova funcionalidade disponível! Clique para saber mais."),
+    ).toBeInTheDocument();
+    await expect(
+      canvas.getByText("Sua sessão expirará em 5 minutos. Deseja estender?"),
+    ).toBeInTheDocument();
     await expect(canvas.getByText("Alterações salvas com sucesso!")).toBeInTheDocument();
     await expect(canvas.getByRole("button", { name: "Saiba Mais" })).toBeInTheDocument();
     await expect(canvas.getByRole("button", { name: "Revisar" })).toBeInTheDocument();
@@ -374,7 +385,8 @@ export const NonClosable: Story = {
     `,
   }),
   play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
-    const elements = canvasElement.querySelectorAll('[data-testid="torq-alert"]') ||
+    const elements =
+      canvasElement.querySelectorAll('[data-testid="torq-alert"]') ||
       canvasElement.querySelectorAll("[data-variant]");
     expect(elements.length).toBe(3);
     // Verificar que nenhum botão de fechar existe

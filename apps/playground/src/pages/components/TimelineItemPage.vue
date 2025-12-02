@@ -12,8 +12,8 @@ import { TorqTimelineItem, TorqCard, TorqSection, TorqBreadcrumb } from "@torq/d
           { label: 'TimelineItem' },
         ]"
       />
-      <h1 class="text-4xl font-bold mt-4 mb-2 text-fg">TorqTimelineItem</h1>
-      <p class="text-lg text-fg-secondary">
+      <h1 class="text-fg mt-4 mb-2 text-4xl font-bold">TorqTimelineItem</h1>
+      <p class="text-fg-secondary text-lg">
         Item de linha do tempo cronológica para exibir eventos e atividades em ordem temporal. Ideal
         para históricos, logs e atividades do sistema.
       </p>
@@ -21,11 +21,11 @@ import { TorqTimelineItem, TorqCard, TorqSection, TorqBreadcrumb } from "@torq/d
 
     <!-- Uso Básico -->
     <TorqCard>
-      <h2 class="text-2xl font-semibold mb-4 text-fg">Uso Básico</h2>
-      <p class="text-sm text-fg-secondary mb-4">
+      <h2 class="text-fg mb-4 text-2xl font-semibold">Uso Básico</h2>
+      <p class="text-fg-secondary mb-4 text-sm">
         Timeline simples com itens básicos mostrando título, descrição e data.
       </p>
-      <div class="relative pl-8 border-l-2 border-primary-200 dark:border-primary-800">
+      <div class="border-primary-200 dark:border-primary-800 relative border-l-2 pl-8">
         <TorqTimelineItem
           title="Evento Inicial"
           description="Primeiro evento da timeline"
@@ -53,11 +53,11 @@ import { TorqTimelineItem, TorqCard, TorqSection, TorqBreadcrumb } from "@torq/d
 
     <!-- Com Diferentes Variantes -->
     <TorqCard>
-      <h2 class="text-2xl font-semibold mb-4 text-fg">Variantes</h2>
-      <p class="text-sm text-fg-secondary mb-4">
+      <h2 class="text-fg mb-4 text-2xl font-semibold">Variantes</h2>
+      <p class="text-fg-secondary mb-4 text-sm">
         Diferentes variantes para diferentes tipos de eventos.
       </p>
-      <div class="relative pl-8 border-l-2 border-primary-200 dark:border-primary-800">
+      <div class="border-primary-200 dark:border-primary-800 relative border-l-2 pl-8">
         <TorqTimelineItem
           title="Informação"
           description="Evento informativo"
@@ -92,12 +92,12 @@ import { TorqTimelineItem, TorqCard, TorqSection, TorqBreadcrumb } from "@torq/d
 
     <!-- Tamanhos -->
     <TorqCard>
-      <h2 class="text-2xl font-semibold mb-4 text-fg">Tamanhos</h2>
-      <p class="text-sm text-fg-secondary mb-4">
+      <h2 class="text-fg mb-4 text-2xl font-semibold">Tamanhos</h2>
+      <p class="text-fg-secondary mb-4 text-sm">
         Diferentes tamanhos para diferentes densidades de interface.
       </p>
       <div class="space-y-6">
-        <div class="relative pl-8 border-l-2 border-primary-200 dark:border-primary-800">
+        <div class="border-primary-200 dark:border-primary-800 relative border-l-2 pl-8">
           <TorqTimelineItem
             title="Pequeno"
             description="Timeline item pequeno"
@@ -126,9 +126,9 @@ import { TorqTimelineItem, TorqCard, TorqSection, TorqBreadcrumb } from "@torq/d
 
     <!-- Como Usar -->
     <TorqCard>
-      <h2 class="text-2xl font-semibold mb-4 text-fg">Como Usar</h2>
+      <h2 class="text-fg mb-4 text-2xl font-semibold">Como Usar</h2>
       <div
-        class="bg-[var(--color-gray-900)] dark:bg-[var(--color-gray-950)] rounded-lg p-4 overflow-x-auto"
+        class="overflow-x-auto rounded-lg bg-[var(--color-gray-900)] p-4 dark:bg-[var(--color-gray-950)]"
       >
         <pre class="text-sm text-[var(--color-gray-50)]"><code>&lt;template&gt;
   &lt;div class="relative pl-8 border-l-2 border-primary-200"&gt;
@@ -154,4 +154,3 @@ import { TorqTimelineItem, TorqCard, TorqSection, TorqBreadcrumb } from "@torq/d
     </TorqCard>
   </div>
 </template>
-

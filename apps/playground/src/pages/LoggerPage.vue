@@ -239,7 +239,7 @@ const formatTimestamp = (date: Date): string => {
     minute: "2-digit",
     second: "2-digit",
     fractionalSecondDigits: 3,
-  }).format(date);
+  } as Intl.DateTimeFormatOptions).format(date);
 };
 
 const formatRelativeTime = (date: Date): string => {

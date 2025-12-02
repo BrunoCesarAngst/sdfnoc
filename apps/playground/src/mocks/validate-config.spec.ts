@@ -29,7 +29,7 @@ describe("validateConfig", () => {
 
     expect(result.valid).toBe(false);
     expect(result.errors.some((e) => e.includes("não é compatível com sistema monofásico"))).toBe(
-      true
+      true,
     );
   });
 
@@ -59,7 +59,7 @@ describe("validateConfig", () => {
 
     expect(result.valid).toBe(false);
     expect(result.errors.some((e) => e.includes("não possui nenhum componente mecânico"))).toBe(
-      true
+      true,
     );
   });
 

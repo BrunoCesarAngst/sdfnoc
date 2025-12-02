@@ -26,21 +26,21 @@ const contextMenuItems = ref([
           { label: 'ContextMenu' },
         ]"
       />
-      <h1 class="text-4xl font-bold mt-4 mb-2 text-fg">TorqContextMenu</h1>
-      <p class="text-lg text-fg-secondary">
+      <h1 class="text-fg mt-4 mb-2 text-4xl font-bold">TorqContextMenu</h1>
+      <p class="text-fg-secondary text-lg">
         Menu de contexto que aparece ao clicar com o botão direito do mouse.
       </p>
     </TorqSection>
 
     <TorqCard>
-      <h2 class="text-2xl font-semibold mb-4 text-fg">Uso Básico</h2>
-      <p class="text-sm text-fg-secondary mb-4">
+      <h2 class="text-fg mb-4 text-2xl font-semibold">Uso Básico</h2>
+      <p class="text-fg-secondary mb-4 text-sm">
         Clique com o botão direito na área abaixo para abrir o menu de contexto.
       </p>
-      <div class="p-8 border-2 border-dashed rounded-lg text-center bg-bg-secondary">
+      <div class="bg-bg-secondary rounded-lg border-2 border-dashed p-8 text-center">
         <p class="text-fg-secondary mb-2">Clique com o botão direito aqui</p>
         <div
-          class="inline-block p-4 bg-bg rounded cursor-pointer border border-border hover:border-primary-500 transition-colors shadow-sm"
+          class="bg-bg border-border hover:border-primary-500 inline-block cursor-pointer rounded border p-4 shadow-sm transition-colors"
           @contextmenu.prevent="
             (e) => {
               contextMenuX = e.clientX;
@@ -61,9 +61,9 @@ const contextMenuItems = ref([
     </TorqCard>
 
     <TorqCard>
-      <h2 class="text-2xl font-semibold mb-4 text-fg">Como Usar</h2>
+      <h2 class="text-fg mb-4 text-2xl font-semibold">Como Usar</h2>
       <div
-        class="bg-[var(--color-gray-900)] dark:bg-[var(--color-gray-950)] rounded-lg p-4 overflow-x-auto"
+        class="overflow-x-auto rounded-lg bg-[var(--color-gray-900)] p-4 dark:bg-[var(--color-gray-950)]"
       >
         <pre class="text-sm text-[var(--color-gray-50)]"><code>&lt;script setup lang="ts"&gt;
 import { ref } from 'vue';

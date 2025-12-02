@@ -96,7 +96,7 @@ export function useTorqPricing(options: UseTorqPricingOptions): UseTorqPricingRe
 
     // Calcular adicionais de material com impostos
     preco.value.adicionaisFabricaComImposto = calcularTotalAdicionais(
-      preco.value.itensAdicionaisMaterialComImposto
+      preco.value.itensAdicionaisMaterialComImposto,
     );
 
     // Calcular adicionais de material sem impostos
@@ -104,7 +104,7 @@ export function useTorqPricing(options: UseTorqPricingOptions): UseTorqPricingRe
 
     // Calcular adicionais de instalação
     preco.value.adicionaisInstalacao = calcularTotalAdicionais(
-      preco.value.itensAdicionaisInstalacao
+      preco.value.itensAdicionaisInstalacao,
     );
 
     // Calcular custo total (exemplo - ajustar conforme regras de negócio)
@@ -151,11 +151,11 @@ export function useTorqPricing(options: UseTorqPricingOptions): UseTorqPricingRe
     if (preco.value.precoVista && preco.value.custoTotal) {
       preco.value.percentualMateriais = calcularPercentual(
         preco.value.precoMateriais || 0,
-        preco.value.precoVista
+        preco.value.precoVista,
       );
       preco.value.percentualInstalacao = calcularPercentual(
         preco.value.precoInstalacao || 0,
-        preco.value.precoVista
+        preco.value.precoVista,
       );
     }
 
@@ -164,7 +164,7 @@ export function useTorqPricing(options: UseTorqPricingOptions): UseTorqPricingRe
       preco.value.resultadoContratacao = preco.value.precoVista - preco.value.custoTotal;
       preco.value.margemContratacao = calcularPercentual(
         preco.value.resultadoContratacao,
-        preco.value.precoVista
+        preco.value.precoVista,
       );
     }
 
@@ -194,7 +194,7 @@ export function useTorqPricing(options: UseTorqPricingOptions): UseTorqPricingRe
     () => {
       recalcular();
     },
-    { deep: true }
+    { deep: true },
   );
 
   return {

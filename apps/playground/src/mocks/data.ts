@@ -59,7 +59,7 @@ const buildHelp = () =>
           probability: 0.3,
         }) ?? null,
     }),
-    { probability: 0.8 }
+    { probability: 0.8 },
   ) ?? null;
 
 const atributosMock: Atributo[] = [];
@@ -98,7 +98,7 @@ const opcionaisMock: Opcional[] = Array.from({ length: OPCIONAIS_TOTAL }).map((_
       codigoOpcional: codigo,
       tipo: "STRING",
       nome: `Complemento ${nomeBase}`,
-    })
+    }),
   );
 
   return opcional;
@@ -208,7 +208,7 @@ if (entidadesMock.length > 0) {
   raiz.atributos = atributosMock;
   raiz.tabelas = faker.helpers.arrayElements(
     tabelasMock,
-    faker.number.int({ min: 4, max: TABELAS_TOTAL })
+    faker.number.int({ min: 4, max: TABELAS_TOTAL }),
   );
 }
 
@@ -230,13 +230,13 @@ entidadesMock.forEach((entidade) => {
   if (!entidade.atributos && faker.datatype.boolean({ probability: 0.4 })) {
     entidade.atributos = faker.helpers.arrayElements(
       atributosMock,
-      faker.number.int({ min: 5, max: 15 })
+      faker.number.int({ min: 5, max: 15 }),
     );
   }
   if (!entidade.tabelas && faker.datatype.boolean({ probability: 0.3 })) {
     entidade.tabelas = faker.helpers.arrayElements(
       tabelasMock,
-      faker.number.int({ min: 2, max: 6 })
+      faker.number.int({ min: 2, max: 6 }),
     );
   }
 });

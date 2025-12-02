@@ -65,7 +65,7 @@ export interface DataTableKeyboardState<T = unknown> {
 }
 
 export function useTorqDataTableKeyboard<T = unknown>(
-  options: UseDataTableKeyboardOptions<T>
+  options: UseDataTableKeyboardOptions<T>,
 ): DataTableKeyboardState<T> {
   const {
     visibleRows,
@@ -146,7 +146,7 @@ export function useTorqDataTableKeyboard<T = unknown>(
 
     // Encontrar o elemento DOM da linha focada
     const element = containerRef.value.querySelector(
-      `[data-testid="torq-datatable-row-${row.index}"]`
+      `[data-testid="torq-datatable-row-${row.index}"]`,
     ) as HTMLElement;
 
     if (element) {
@@ -378,7 +378,7 @@ export function useTorqDataTableKeyboard<T = unknown>(
       if (newLength !== oldLength && focusedRowIndex.value >= newLength) {
         focusRow(Math.max(0, newLength - 1));
       }
-    }
+    },
   );
 
   // Observar mudanças no estado de edição (removido - será gerenciado externamente)
@@ -400,4 +400,3 @@ export function useTorqDataTableKeyboard<T = unknown>(
     getRowAttrs,
   };
 }
-

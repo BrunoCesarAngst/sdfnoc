@@ -82,4 +82,3 @@ export interface ConfigState {
   errors: ConfigError[];
   meta: Record<string, unknown>;
 }
-

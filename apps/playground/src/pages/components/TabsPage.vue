@@ -26,36 +26,40 @@ function handleTabClose(tab: unknown, index: number) {
           { label: 'Tabs' },
         ]"
       />
-      <h1 class="text-4xl font-bold mt-4 mb-2 text-fg">TorqTabs</h1>
-      <p class="text-lg text-fg-secondary">
+      <h1 class="text-fg mt-4 mb-2 text-4xl font-bold">TorqTabs</h1>
+      <p class="text-fg-secondary text-lg">
         Sistema de abas para organizar conteúdo em seções navegáveis.
       </p>
     </TorqSection>
 
     <TorqCard>
-      <h2 class="text-2xl font-semibold mb-4 text-fg">Uso Básico</h2>
-      <TorqTabs v-model="activeTab" :items="tabsItems" @close="handleTabClose">
+      <h2 class="text-fg mb-4 text-2xl font-semibold">Uso Básico</h2>
+      <TorqTabs
+        v-model="activeTab"
+        :items="tabsItems"
+        @close="handleTabClose"
+      >
         <template #tab1>
           <div class="p-4">
-            <h3 class="font-semibold mb-2">Dashboard</h3>
+            <h3 class="mb-2 font-semibold">Dashboard</h3>
             <p class="text-fg-secondary">Conteúdo da aba Dashboard</p>
           </div>
         </template>
         <template #tab2>
           <div class="p-4">
-            <h3 class="font-semibold mb-2">Perfil</h3>
+            <h3 class="mb-2 font-semibold">Perfil</h3>
             <p class="text-fg-secondary">Conteúdo da aba Perfil</p>
           </div>
         </template>
         <template #tab3>
           <div class="p-4">
-            <h3 class="font-semibold mb-2">Configurações</h3>
+            <h3 class="mb-2 font-semibold">Configurações</h3>
             <p class="text-fg-secondary">Conteúdo da aba Configurações</p>
           </div>
         </template>
         <template #tab4>
           <div class="p-4">
-            <h3 class="font-semibold mb-2">Documentação</h3>
+            <h3 class="mb-2 font-semibold">Documentação</h3>
             <p class="text-fg-secondary">Conteúdo da aba Documentação</p>
           </div>
         </template>
@@ -63,9 +67,9 @@ function handleTabClose(tab: unknown, index: number) {
     </TorqCard>
 
     <TorqCard>
-      <h2 class="text-2xl font-semibold mb-4 text-fg">Como Usar</h2>
+      <h2 class="text-fg mb-4 text-2xl font-semibold">Como Usar</h2>
       <div
-        class="bg-[var(--color-gray-900)] dark:bg-[var(--color-gray-950)] rounded-lg p-4 overflow-x-auto"
+        class="overflow-x-auto rounded-lg bg-[var(--color-gray-900)] p-4 dark:bg-[var(--color-gray-950)]"
       >
         <pre class="text-sm text-[var(--color-gray-50)]"><code>&lt;script setup lang="ts"&gt;
 import { ref } from 'vue';
